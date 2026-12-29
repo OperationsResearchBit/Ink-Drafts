@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Harbor Junction — Emergency Response Orders</title>
+<style>
+:root{color-scheme:dark;--bg:#111a20;--panel:#1b282f;--line:#34434a;--paper:#eee8d8;--ink:#25313a;--muted:#9eabb0;--gold:#e5bd68;--fire:#c95d52;--police:#6796d3;--ems:#5ba99b;--safe:#8eae83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf1ee;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px clamp(14px,3vw,30px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}h1{font-size:clamp(22px,4vw,34px);line-height:1.1;margin:5px 0 3px}header p{margin:0;color:var(--muted)}.draft{border:1px solid #806d43;color:#f1d48c;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:.08em}
+main{max-width:1320px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.8fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panelhead{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.panelhead h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0}.small{font-size:12px;color:var(--muted)}
+.mapwrap{padding:10px;background:#dcd5c4}.map{display:block;width:100%;height:auto;max-height:70vh;background:var(--paper);border-radius:8px;touch-action:manipulation}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 14px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.side{display:flex;flex-direction:column;gap:16px}.body{padding:14px}.incident{width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:#202f37;color:inherit;padding:11px;margin:0 0 8px;cursor:pointer}.incident[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 3px 0 var(--gold);background:#293840}.incident strong{display:block}.incident small{color:var(--muted)}.pill{display:inline-block;border-radius:99px;padding:2px 7px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-left:6px}.high{background:#61342f;color:#ffd1c8}.medium{background:#66502c;color:#ffe0a2}.unknown{background:#45515a;color:#d7e0e3}
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.unit{background:#202f37;border:1px solid var(--line);border-radius:9px;padding:10px 7px;color:inherit;cursor:pointer;text-align:center}.unit[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}.unit b{display:block;font-size:12px}.unit span{font-size:10px;color:var(--muted)}.agency{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.actions button,.reset{border:1px solid #52636b;border-radius:8px;padding:8px 10px;background:#26363e;color:#f2f4ef;font-weight:750;cursor:pointer}.actions button.primary{background:var(--gold);border-color:var(--gold);color:#202b30}.actions button:disabled{opacity:.35;cursor:not-allowed}
+.status{padding:10px 12px;border-radius:8px;background:#142127;color:#c4d0d1;font-size:12px;margin-top:10px}.queue{margin:0;padding-left:20px;color:#dce3e1}.queue li{padding:5px 0;border-bottom:1px solid #2a3940}.footer{max-width:1320px;margin:0 auto;padding:0 18px 22px;color:#849398;font-size:11px}
+svg text{font-family:system-ui,sans-serif;pointer-events:none}.zone{fill:#c4c0b4;stroke:#9a978e;stroke-width:1}.road{fill:#f8f3e7;stroke:#b4ad9e;stroke-width:1}.water{fill:#9ec5d1}.park{fill:#b7c9a3}.label{font-size:11px;fill:#566067;font-weight:700;letter-spacing:.03em}.tiny{font-size:8px;fill:#59636a}.route{fill:none;stroke:#d5a74d;stroke-width:4;stroke-linecap:round;stroke-dasharray:8 7;opacity:.9}.unitmark{stroke:#fff8e9;stroke-width:2}.incidentmark{stroke:#fff8e9;stroke-width:2}.selected-ring{fill:none;stroke:#2e3940;stroke-width:2;stroke-dasharray:4 3}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.mapwrap{padding:5px}.map{max-height:none}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.side .panel:last-child{grid-column:1/-1}}
+@media(max-width:540px){.side{display:flex}.units{grid-template-columns:repeat(3,1fr)}.unit{padding:9px 3px}header{padding:14px}.footer{padding:0 12px 18px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">Ink Skirmish · standalone mode exploration</div><h1>Harbor Junction: Incident Command</h1><p>Coordinate police, fire and EMS across three simultaneous calls.</p></div>
+ <span class="draft">EASEL CONCEPT PREVIEW</span>
+</header>
+<main>
+<section class="panel">
+ <div class="panelhead"><h2>District operations map</h2><span class="small">Shift 01 · 08:42</span></div>
+ <div class="mapwrap">
+ <svg class="map" viewBox="0 0 900 700" role="img" aria-label="Harbor Junction district map with residential fire, traffic collision, uncertain rail smoke report, hospital, staging areas and command post">
+  <rect width="900" height="700" fill="#eee8d8"/>
+  <rect class="water" x="755" y="0" width="145" height="700"/><path d="M755 0 Q735 100 755 185 T755 370 T755 555 T755 700" fill="none" stroke="#78aebe" stroke-width="5"/>
+  <rect class="road" x="0" y="280" width="755" height="92"/><rect class="road" x="330" y="0" width="92" height="700"/><rect class="road" x="0" y="535" width="755" height="62"/>
+  <path d="M0 326H755 M376 0V700 M0 566H755" stroke="#c3b9a7" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
+  <rect class="zone" x="40" y="45" width="235" height="185" rx="8"/><rect class="zone" x="465" y="55" width="220" height="170" rx="8"/>
+  <rect class="zone" x="470" y="425" width="210" height="85" rx="8"/><rect class="zone" x="55" y="425" width="205" height="85" rx="8"/>
+  <rect class="park" x="480" y="610" width="185" height="65" rx="10"/><rect class="zone" x="475" y="385" width="195" height="115" rx="8"/>
+  <g fill="#858b8d" stroke="#697176" stroke-width="2">
+   <rect x="65" y="75" width="75" height="55" rx="4"/><rect x="155" y="75" width="95" height="55" rx="4"/><rect x="65" y="150" width="185" height="58" rx="4"/>
+   <rect x="490" y="80" width="75" height="58" rx="4"/><rect x="580" y="80" width="82" height="58" rx="4"/><rect x="490" y="155" width="172" height="52" rx="4"/>
+   <rect x="505" y="440" width="65" height="48" rx="4"/><rect x="585" y="440" width="75" height="48" rx="4"/>
+  </g>
+  <g class="label"><text x="55" y="32">NORTH RESIDENTIAL</text><text x="480" y="42">CIVIC / OFFICE BLOCK</text><text x="510" y="413">WATERFRONT WAREHOUSES</text><text x="65" y="412">RAIL & TRANSIT</text><text x="495" y="650">CIVILIAN ASSEMBLY PARK</text><text x="765" y="330" transform="rotate(90 765 330)">HARBOR CANAL</text></g>
+  <g fill="#5b6870"><rect x="75" y="450" width="145" height="20" rx="3"/><rect x="75" y="480" width="145" height="14" rx="3"/></g><text class="tiny" x="92" y="464" fill="#fff">ELEVATED RAIL STATION</text>
+  <rect x="45" y="615" width="230" height="55" rx="8" fill="#c7c0ae" stroke="#918a7c"/><text class="label" x="60" y="638">REGIONAL HOSPITAL</text><text class="tiny" x="60" y="655">Priority access corridor</text>
+  <path class="route" d="M260 566 C320 555 340 480 376 420 S445 345 505 325"/>
+  <path class="route" d="M260 566 C315 500 315 440 375 325 S450 235 505 170" opacity=".55"/>
+  <g id="staging"><circle cx="280" cy="415" r="29" fill="#e6c66f" fill-opacity=".65" stroke="#9c7830" stroke-width="3" stroke-dasharray="5 4"/><text x="280" y="419" text-anchor="middle" font-size="11" font-weight="900" fill="#45391f">FIRE</text><circle cx="280" cy="485" r="25" fill="#e6c66f" fill-opacity=".45" stroke="#9c7830" stroke-width="2" stroke-dasharray="4 4"/><text x="280" y="489" text-anchor="middle" font-size="10" font-weight="900" fill="#45391f">POLICE</text><circle cx="420" cy="485" r="25" fill="#e6c66f" fill-opacity=".45" stroke="#9c7830" stroke-width="2" stroke-dasharray="4 4"/><text x="420" y="489" text-anchor="middle" font-size="10" font-weight="900" fill="#45391f">EMS</text></g>
+  <g id="incident-fire" data-incident="fire"><circle class="incidentmark" cx="565" cy="170" r="31" fill="#c95d52"/><text x="565" y="176" text-anchor="middle" fill="white" font-size="22" font-weight="900">!</text><circle class="selected-ring" cx="565" cy="170" r="41"/><text x="565" y="220" text-anchor="middle" class="label">RESIDENTIAL FIRE</text></g>
+  <g id="incident-crash" data-incident="crash"><circle class="incidentmark" cx="375" cy="325" r="27" fill="#d39a4d"/><text x="375" y="332" text-anchor="middle" fill="#26313a" font-size="20" font-weight="900">×</text><text x="375" y="365" text-anchor="middle" class="label">ROAD COLLISION</text></g>
+  <g id="incident-rail" data-incident="rail"><circle class="incidentmark" cx="155" cy="455" r="25" fill="#7d8991" stroke-dasharray="4 3"/><text x="155" y="461" text-anchor="middle" fill="white" font-size="18" font-weight="900">?</text><text x="155" y="520" text-anchor="middle" class="label">SMOKE REPORT</text></g>
+  <g id="units"><g data-unit="engine"><circle class="unitmark" cx="280" cy="415" r="12" fill="#c95d52"/><text x="280" y="419" text-anchor="middle" fill="white" font-size="10" font-weight="900">F</text></g><g data-unit="patrol"><circle class="unitmark" cx="280" cy="485" r="12" fill="#6796d3"/><text x="280" y="489" text-anchor="middle" fill="white" font-size="10" font-weight="900">P</text></g><g data-unit="medic"><circle class="unitmark" cx="420" cy="485" r="12" fill="#5ba99b"/><text x="420" y="489" text-anchor="middle" fill="white" font-size="10" font-weight="900">M</text></g></g>
+  <g><circle cx="260" cy="566" r="18" fill="#34464c" stroke="#fff" stroke-width="3"/><text x="260" y="571" text-anchor="middle" fill="white" font-size="12" font-weight="900">IC</text><text x="260" y="595" text-anchor="middle" class="label">COMMAND POST</text></g>
+  <g fill="none" stroke="#6e7d83" stroke-width="2"><path d="M20 20h25M20 20v25M880 20h-25M880 20v25M20 680h25M20 680v-25M880 680h-25M880 680v-25"/></g>
+ </svg>
+ </div>
+ <div class="legend"><span><i class="dot" style="background:var(--fire)"></i>Fire / hazard</span><span><i class="dot" style="background:var(--police)"></i>Police / access</span><span><i class="dot" style="background:var(--ems)"></i>EMS / medical</span><span><i class="dot" style="background:var(--gold)"></i>Staging / command</span><span>Dashed gold = priority corridor</span></div>
+</section>
+<aside class="side">
+<section class="panel"><div class="panelhead"><h2>Active incidents</h2><span class="small">3 calls</span></div><div class="body">
+ <button class="incident" data-call="fire" aria-pressed="true"><strong>01 · Residential fire <i class="pill high">High · confirmed</i></strong><small>North block · assisted evacuation required</small></button>
+ <button class="incident" data-call="crash" aria-pressed="false"><strong>02 · Multi-vehicle collision <i class="pill medium">Medium · confirmed</i></strong><small>Central spine · hospital route partly blocked</small></button>
+ <button class="incident" data-call="rail" aria-pressed="false"><strong>03 · Rail smoke report <i class="pill unknown">Unknown · unconfirmed</i></strong><small>Station entrance · severity not yet verified</small></button>
+ <div class="status" id="incidentInfo">Priority: protect occupants, establish a safe perimeter and begin fire containment. Avoid sending all available units north; the hospital corridor remains vulnerable.</div>
+</div></section>
+<section class="panel"><div class="panelhead"><h2>Available units</h2><span class="small">Select a unit</span></div><div class="body">
+ <div class="units">
+ <button class="unit" data-unit-btn="engine" aria-pressed="true"><b><i class="agency" style="background:var(--fire)"></i>Engine 1</b><span>Fire & rescue</span></button>
+ <button class="unit" data-unit-btn="patrol" aria-pressed="false"><b><i class="agency" style="background:var(--police)"></i>Patrol 2</b><span>Police</span></button>
+ <button class="unit" data-unit-btn="medic" aria-pressed="false"><b><i class="agency" style="background:var(--ems)"></i>Medic 1</b><span>EMS</span></button>
+ </div>
+ <div class="small" style="margin-top:12px">Selected unit: <strong id="selectedUnit">Engine 1</strong></div>
+ <div class="actions"><button class="primary" data-order="Dispatch">Dispatch</button><button data-order="Stage">Stage</button><button data-order="Contain">Contain</button><button data-order="Rescue">Rescue</button><button data-order="Secure">Secure perimeter</button><button data-order="Clear route">Clear route</button><button data-order="Triage">Triage</button><button data-order="Evacuate">Evacuate</button></div>
+ <div class="status" id="feedback" aria-live="polite">Choose an incident and a unit, then issue an order. This is a visual interaction prototype, not a simulation.</div>
+</div></section>
+<section class="panel"><div class="panelhead"><h2>Command log</h2><button class="reset" id="reset">Reset</button></div><div class="body"><ol class="queue" id="queue"><li>Command post established. Three calls awaiting allocation.</li></ol></div></section>
+</aside>
+</main>
+<div class="footer">Concept exploration only · no dispatch, emergency-service procedures or real-world response guidance. The preview demonstrates map hierarchy and order presentation, not operational advice or a playable runtime mode.</div>
+<script>
+const calls={
+ fire:{name:"Residential fire",info:"Priority: protect occupants, establish a safe perimeter and begin fire containment. Avoid sending all available units north; the hospital corridor remains vulnerable."},
+ crash:{name:"Multi-vehicle collision",info:"Priority: secure the scene, triage casualties and reopen the hospital approach. Keep staging clear of the central access corridor."},
+ rail:{name:"Rail smoke report",info:"Priority: verify the report before committing specialist resources. Keep a reserve available while maintaining safe station access."}
+};
+const unitNames={engine:"Engine 1",patrol:"Patrol 2",medic:"Medic 1"};
+let call="fire",unit="engine",orders=[];
+const $=s=>document.querySelector(s);
+function render(){document.querySelectorAll("[data-call]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.call===call)));document.querySelectorAll("[data-unit-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.unitBtn===unit)));$("#incidentInfo").textContent=calls[call].info;$("#selectedUnit").textContent=unitNames[unit];$("#queue").innerHTML=orders.length?orders.map(o=>"<li><b>"+o.unit+"</b> · "+o.order+" → "+o.call+"</li>").join(""):"<li>Command post established. Three calls awaiting allocation.</li>";}
+document.querySelectorAll("[data-call]").forEach(b=>b.addEventListener("click",()=>{call=b.dataset.call;render()}));
+document.querySelectorAll("[data-unit-btn]").forEach(b=>b.addEventListener("click",()=>{unit=b.dataset.unitBtn;render()}));
+document.querySelectorAll("[data-order]").forEach(b=>b.addEventListener("click",()=>{const order=b.dataset.order;orders.unshift({unit:unitNames[unit],order,call:calls[call].name});$("#feedback").textContent=unitNames[unit]+" assigned: "+order+" — "+calls[call].name+". The order is recorded in this prototype only.";render()}));
+$("#reset").addEventListener("click",()=>{orders=[];$("#feedback").textContent="Command log cleared. Select a unit and incident to explore the order flow.";render()});
+render();
+</script>
+</body></html>
