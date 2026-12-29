@@ -124,7 +124,7 @@ var zones=[
 ];
 var state={day:1,cash:18500,backlog:14,wait:8.5,satisfaction:82,stock:68,kitchen:2,cashiers:1,floor:1,runner:0,cars:5,couriers:3,pickups:4,clean:71,ordersServed:0,rushes:0,overlay:"flow",selected:"kitchen",log:[]};
 function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
-function zstat(id){var v={dock:"2 pallets expected",storage:state.stock+"% stock cover",kitchen:state.kitchen+" kitchen crew",counter:state.cashiers+" active register"+(state.cashiers===1?"":"s"),pickup:state.pickups+" orders waiting",dining:"18 guests · "+state.floor+" floor crew",drive:state.cars+" cars queued",delivery:state.couriers+" couriers waiting",wash:state.clean+"% cleanliness};return v[id]||""}
+function zstat(id){var v={dock:"2 pallets expected",storage:state.stock+"% stock cover",kitchen:state.kitchen+" kitchen crew",counter:state.cashiers+" active register"+(state.cashiers===1?"":"s"),pickup:state.pickups+" orders waiting",dining:"18 guests · "+state.floor+" floor crew",drive:state.cars+" cars queued",delivery:state.couriers+" couriers waiting",wash:state.clean+"% cleanliness"};return v[id]||""}
 function zoneTone(id){if(state.overlay==="stock"){if(id==="storage"||id==="kitchen")return state.stock<35?"warn":"good";return""}if(state.overlay==="staff"){if(id==="kitchen"||id==="counter"||id==="dining"||id==="drive")return"blue";return""}if(id==="counter"||id==="pickup"||id==="drive")return state.backlog>20||state.cars>7?"warn":"good";return""}
 function meter(id){if(id==="storage"||id==="kitchen")return state.stock;if(id==="wash")return state.clean;if(id==="counter")return Math.min(100,state.cashiers*50);if(id==="drive")return Math.max(12,100-state.cars*10);if(id==="pickup")return Math.max(10,100-state.pickups*13);return 64}
 function tile(z){return '<button class="zone '+zoneTone(z.id)+(state.selected===z.id?" selected":"")+'" data-zone="'+z.id+'" aria-pressed="'+(state.selected===z.id)+'"><div class="zone-top"><span class="zone-icon">'+z.icon+'</span><span class="zone-code">'+(state.overlay==="flow"?"STATION":state.overlay==="staff"?"CREW VIEW":"RISK VIEW")+'</span></div><div><div class="zone-title">'+z.name+'</div><div class="zone-value">'+zstat(z.id)+'</div></div><div class="zone-foot"><span>'+z.role+'</span><span class="zone-meter"><i style="width:'+meter(z.id)+'%"></i></span></div></button>'}
@@ -133,8 +133,9 @@ function renderMap(){
  document.getElementById("frontOfHouse").innerHTML=zones.filter(function(z){return z.group==="front"}).map(tile).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-zone]"),function(btn){btn.addEventListener("click",function(){state.selected=btn.getAttribute("data-zone");render()})});
  document.getElementById("carCount").textContent=state.cars+" CARS";
- Array.prototype.forEach.call(document.querySelectorAll("[data-overlay]"),function(btn){btn.classList.toggle("active",btn.getAttribute("data-overlay")===state.overlay);btn.addEventListener("click",function(){state.overlay=btn.getAttribute("data-overlay");renderMap()})});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-overlay]"),function(btn){btn.classList.toggle("active",btn.getAttribute("data-overlay")===state.overlay)});
 }
+Array.prototype.forEach.call(document.querySelectorAll("[data-overlay]"),function(btn){btn.addEventListener("click",function(){state.overlay=btn.getAttribute("data-overlay");renderMap();renderDesk()})});
 function runAction(){
  var z=zones.find(function(item){return item.id===state.selected});if(state.cash<z.cost)return;
  state.cash-=z.cost;
