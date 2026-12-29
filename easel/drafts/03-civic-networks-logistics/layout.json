@@ -1,0 +1,245 @@
+{
+  "schema": "easel-network-draft",
+  "version": 1,
+  "id": "triport-civic-networks",
+  "title": "Triport — Keep the City Moving",
+  "map": {
+    "width": 20,
+    "height": 14,
+    "orientation": "regional-network-top-down"
+  },
+  "districts": [
+    {
+      "id": "airport",
+      "label": "Airport cargo apron",
+      "rect": [
+        0,
+        0,
+        7,
+        5
+      ]
+    },
+    {
+      "id": "rail-yard",
+      "label": "Rail freight yard",
+      "rect": [
+        8,
+        0,
+        6,
+        5
+      ]
+    },
+    {
+      "id": "distribution",
+      "label": "Distribution warehouses",
+      "rect": [
+        14,
+        0,
+        6,
+        6
+      ]
+    },
+    {
+      "id": "city",
+      "label": "City service district",
+      "rect": [
+        0,
+        9,
+        8,
+        5
+      ]
+    },
+    {
+      "id": "utility",
+      "label": "Utility corridor",
+      "rect": [
+        9,
+        9,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "repair-depot",
+      "label": "Repair depot",
+      "rect": [
+        15,
+        9,
+        5,
+        5
+      ]
+    }
+  ],
+  "networkNodes": [
+    {
+      "id": "airport-transfer",
+      "label": "Airport transfer gate",
+      "at": [
+        6,
+        4
+      ],
+      "kind": "transfer"
+    },
+    {
+      "id": "rail-interchange",
+      "label": "Rail interchange",
+      "at": [
+        10,
+        4
+      ],
+      "kind": "transfer"
+    },
+    {
+      "id": "warehouse-gate",
+      "label": "Warehouse gate",
+      "at": [
+        16,
+        4
+      ],
+      "kind": "facility"
+    },
+    {
+      "id": "arterial-junction",
+      "label": "Arterial junction",
+      "at": [
+        9,
+        7
+      ],
+      "kind": "chokepoint"
+    },
+    {
+      "id": "substation",
+      "label": "Power substation",
+      "at": [
+        11,
+        11
+      ],
+      "kind": "utility"
+    },
+    {
+      "id": "repair-base",
+      "label": "Repair crew depot",
+      "at": [
+        17,
+        11
+      ],
+      "kind": "depot"
+    },
+    {
+      "id": "city-hospital",
+      "label": "Hospital supply receiving",
+      "at": [
+        3,
+        11
+      ],
+      "kind": "critical-service"
+    }
+  ],
+  "links": [
+    {
+      "id": "air-rail",
+      "from": "airport-transfer",
+      "to": "rail-interchange",
+      "mode": "cargo-road",
+      "capacity": 7,
+      "status": "open"
+    },
+    {
+      "id": "rail-warehouse",
+      "from": "rail-interchange",
+      "to": "warehouse-gate",
+      "mode": "rail",
+      "capacity": 9,
+      "status": "open"
+    },
+    {
+      "id": "warehouse-city",
+      "from": "warehouse-gate",
+      "to": "arterial-junction",
+      "mode": "road",
+      "capacity": 6,
+      "status": "open"
+    },
+    {
+      "id": "junction-hospital",
+      "from": "arterial-junction",
+      "to": "city-hospital",
+      "mode": "road",
+      "capacity": 5,
+      "status": "blocked",
+      "disruption": "storm debris"
+    },
+    {
+      "id": "utility-link",
+      "from": "substation",
+      "to": "warehouse-gate",
+      "mode": "utility",
+      "capacity": 4,
+      "status": "degraded",
+      "disruption": "power fault"
+    },
+    {
+      "id": "depot-link",
+      "from": "repair-base",
+      "to": "arterial-junction",
+      "mode": "road",
+      "capacity": 3,
+      "status": "open"
+    }
+  ],
+  "crews": [
+    {
+      "id": "road-clearance",
+      "label": "Road clearance crew",
+      "at": "repair-base",
+      "capabilities": [
+        "debris-clearance",
+        "traffic-control"
+      ]
+    },
+    {
+      "id": "utility-team",
+      "label": "Utility repair team",
+      "at": "repair-base",
+      "capabilities": [
+        "power-isolation",
+        "substation-repair"
+      ]
+    },
+    {
+      "id": "rail-team",
+      "label": "Rail maintenance crew",
+      "at": "rail-interchange",
+      "capabilities": [
+        "track-inspection",
+        "switch-repair"
+      ]
+    }
+  ],
+  "servicePriorities": [
+    {
+      "id": "medical-supplies",
+      "label": "Hospital supplies",
+      "destination": "city-hospital",
+      "priority": 1
+    },
+    {
+      "id": "cold-chain",
+      "label": "Cold-chain cargo",
+      "destination": "warehouse-gate",
+      "priority": 2
+    },
+    {
+      "id": "general-freight",
+      "label": "General freight",
+      "destination": "warehouse-gate",
+      "priority": 3
+    }
+  ],
+  "states": [
+    "normal",
+    "storm-disruption",
+    "recovery"
+  ],
+  "designNote": "Draw the links as a network over districts; show capacity/status and why the blocked junction propagates into service delays."
+}

@@ -1,0 +1,264 @@
+{
+  "schema": "easel-map-draft",
+  "version": 1,
+  "id": "harbor-junction-incident-command",
+  "title": "Harbor Junction — Incident Command",
+  "grid": {
+    "columns": 18,
+    "rows": 14,
+    "cell": 1,
+    "orientation": "top-down"
+  },
+  "legend": {
+    "road": "#b8b5ad",
+    "building": "#777e86",
+    "water": "#82b8ce",
+    "park": "#9dbb8c",
+    "hazard": "#d98e72",
+    "staging": "#dfc77b"
+  },
+  "areas": [
+    {
+      "id": "downtown",
+      "label": "Downtown",
+      "kind": "building-zone",
+      "rect": [
+        1,
+        1,
+        6,
+        4
+      ]
+    },
+    {
+      "id": "residential",
+      "label": "Residential block",
+      "kind": "building-zone",
+      "rect": [
+        9,
+        1,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "rail",
+      "label": "Rail station",
+      "kind": "transport",
+      "rect": [
+        0,
+        8,
+        4,
+        3
+      ]
+    },
+    {
+      "id": "waterfront",
+      "label": "Waterfront warehouses",
+      "kind": "industrial",
+      "rect": [
+        13,
+        8,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "hospital",
+      "label": "Regional hospital",
+      "kind": "critical-facility",
+      "rect": [
+        5,
+        10,
+        4,
+        3
+      ]
+    },
+    {
+      "id": "assembly",
+      "label": "Civilian assembly park",
+      "kind": "safe-area",
+      "rect": [
+        10,
+        10,
+        3,
+        3
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "north-avenue",
+      "label": "North Avenue",
+      "kind": "road",
+      "rect": [
+        0,
+        6,
+        18,
+        2
+      ]
+    },
+    {
+      "id": "central-spine",
+      "label": "Central spine",
+      "kind": "road",
+      "rect": [
+        7,
+        0,
+        2,
+        14
+      ]
+    },
+    {
+      "id": "canal",
+      "label": "Canal",
+      "kind": "water",
+      "rect": [
+        15,
+        0,
+        3,
+        7
+      ]
+    },
+    {
+      "id": "fire",
+      "label": "Fire incident",
+      "kind": "hazard",
+      "rect": [
+        11,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "collision",
+      "label": "Road collision / blocked lanes",
+      "kind": "hazard",
+      "rect": [
+        7,
+        6,
+        2,
+        2
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "command",
+      "label": "Command post",
+      "at": [
+        3,
+        7
+      ],
+      "kind": "command"
+    },
+    {
+      "id": "fire-scene",
+      "label": "Residential fire",
+      "at": [
+        11,
+        3
+      ],
+      "kind": "incident",
+      "severity": "high",
+      "certainty": "confirmed"
+    },
+    {
+      "id": "rail-report",
+      "label": "Rail smoke report",
+      "at": [
+        2,
+        9
+      ],
+      "kind": "incident",
+      "severity": "unknown",
+      "certainty": "unconfirmed"
+    },
+    {
+      "id": "collision-scene",
+      "label": "Traffic collision",
+      "at": [
+        8,
+        7
+      ],
+      "kind": "incident",
+      "severity": "medium",
+      "certainty": "confirmed"
+    },
+    {
+      "id": "hospital-entry",
+      "label": "Hospital access",
+      "at": [
+        7,
+        11
+      ],
+      "kind": "critical-access"
+    },
+    {
+      "id": "assembly-point",
+      "label": "Assembly point",
+      "at": [
+        11,
+        11
+      ],
+      "kind": "evacuation"
+    }
+  ],
+  "routes": [
+    {
+      "id": "hospital-route",
+      "from": "command",
+      "to": "hospital-entry",
+      "status": "contested",
+      "label": "Priority hospital corridor"
+    },
+    {
+      "id": "north-access",
+      "from": "command",
+      "to": "fire-scene",
+      "status": "open",
+      "label": "North approach"
+    },
+    {
+      "id": "rail-access",
+      "from": "command",
+      "to": "rail-report",
+      "status": "open",
+      "label": "Station access"
+    }
+  ],
+  "staging": [
+    {
+      "id": "fire-stage",
+      "label": "Fire staging",
+      "at": [
+        9,
+        4
+      ],
+      "capacity": 3
+    },
+    {
+      "id": "police-stage",
+      "label": "Police staging",
+      "at": [
+        5,
+        8
+      ],
+      "capacity": 3
+    },
+    {
+      "id": "ems-stage",
+      "label": "EMS staging",
+      "at": [
+        5,
+        9
+      ],
+      "capacity": 2
+    }
+  ],
+  "annotations": [
+    "Do not place staging on the hospital corridor.",
+    "Keep incident markers visually distinct from unit tokens.",
+    "Leave room for route arrows and update labels."
+  ]
+}

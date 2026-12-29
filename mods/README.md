@@ -1,8 +1,14 @@
-# InkMod — CLI-first community map starter
+# InkMod — archived technical sandbox (not a deliverable)
 
-This is a standalone **sandbox prototype** for community-authored Ink Skirmish map packs. It does not modify or load into the live game. The first milestone deliberately uses declarative JSON only: no arbitrary JavaScript, plugins, or executable code from downloaded packs.
+> **DRAFT ONLY — NOT FOR RELEASE, NOT AN INSTALLABLE GAME FEATURE, AND NOT A CLAUDE RUNTIME HANDOFF.**
 
-## Quick start
+This folder preserves an early CLI/data-format experiment. It is not the community mod kit, not approved for distribution, and not part of Ink Skirmish. Do not copy it into the game, publish it as an official mod tool, or assign it to Claude or Easel as implementation work.
+
+The actual sequel/map design material for Easel review lives separately under **`easel/drafts/`**. Those drafts are visual/design references, not runtime specifications.
+
+The experiment is intentionally kept here for reference. It does not modify or load into the live game. It uses declarative JSON rather than arbitrary executable JavaScript.
+
+## Local experiment commands
 
 Requires Python 3.9+; no third-party packages.
 
@@ -10,46 +16,17 @@ Requires Python 3.9+; no third-party packages.
 python3 mods/inkmod.py validate mods/examples/downtown-incident
 python3 mods/inkmod.py preview mods/examples/downtown-incident --out /tmp/downtown.svg
 python3 mods/inkmod.py pack mods/examples/downtown-incident --out /tmp/downtown-incident.zip
-
-python3 mods/inkmod.py validate mods/examples/mall-opening-weekend
-python3 mods/inkmod.py preview mods/examples/mall-opening-weekend --out /tmp/mall.svg
 ```
 
-Open the generated SVG in a browser. A pack contains `mod.json` and the map files listed by its `maps` field.
+These commands exercise the prototype only. A successful validation or ZIP build does **not** certify compatibility, security, playability, release readiness, or acceptance as a community mod.
 
-## Pack layout
+## Prototype format
 
-```text
-my-map/
-  mod.json
-  maps/
-    my-scenario.json
-  assets/                 # optional; referenced asset support is future work
-```
+A pack has a `mod.json` manifest and map JSON files. The validator checks basic structure, safe relative paths, IDs, coordinate bounds, actor spawn references, and objective references. It is not a full schema, route solver, simulation engine, or runtime security boundary.
 
-## Format v1
+## Non-goals
 
-A map has a fixed rectangular coordinate space and these data-driven collections:
-
-- `terrain`: named rectangular terrain/features with `x,y,w,h`.
-- `nodes`: points such as entrances, hydrants, dispatch, kitchens, depots.
-- `actors`: units or operating teams, spawn node, capability tags, available orders.
-- `objectives`: named outcomes attached to nodes.
-- `events`: scenario triggers and declarative effects.
-
-Domain-specific mechanics are expressed with tags and data, not executable callbacks. The first adapter can interpret a small shared core and ignore unknown `metadata` keys safely.
-
-## Validation and trust boundaries
-
-`validate` checks JSON shape, supported format version, safe relative map paths, IDs, coordinates, references, actor spawn nodes, and objective node references. It is a starter validator, not yet a full JSON Schema implementation or gameplay simulator.
-
-`pack` revalidates before packaging and refuses path traversal. It packages only the manifest and listed map JSON files. Asset packaging, dependency resolution, signatures, publishing, and game-version negotiation are later milestones.
-
-Never run code from a community pack. Treat all imported data and asset paths as untrusted. Runtime integration must independently validate content; this prototype is not a security boundary for the live game.
-
-## Current limitations
-
-- SVG preview is schematic and not the in-game renderer.
-- Reachability, route connectivity, objective satisfiability, balance, and deterministic replay are not yet simulated.
-- No runtime loader or compatibility promise exists.
-- No existing `quality/drafts/` content was migrated.
+- No integration with the live Ink Skirmish runtime.
+- No automatic transfer to Claude or Easel implementation queues.
+- No official publishing, distribution, installation, dependency system, or compatibility promise.
+- No migration of files from `quality/drafts/`.

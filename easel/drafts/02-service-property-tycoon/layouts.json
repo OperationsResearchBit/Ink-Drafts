@@ -1,0 +1,383 @@
+{
+  "schema": "easel-property-draft",
+  "version": 1,
+  "id": "service-property-tycoon",
+  "title": "Service & Property Tycoon — three boards",
+  "boards": [
+    {
+      "id": "fast-food",
+      "title": "Fast-food / Drive-through",
+      "grid": {
+        "columns": 14,
+        "rows": 10,
+        "orientation": "top-down"
+      },
+      "zones": [
+        {
+          "id": "parking",
+          "label": "Customer parking",
+          "rect": [
+            0,
+            7,
+            4,
+            3
+          ],
+          "kind": "customer"
+        },
+        {
+          "id": "dining",
+          "label": "Dining room",
+          "rect": [
+            1,
+            2,
+            4,
+            4
+          ],
+          "kind": "customer"
+        },
+        {
+          "id": "counter",
+          "label": "Counter / pickup",
+          "rect": [
+            5,
+            3,
+            2,
+            2
+          ],
+          "kind": "service"
+        },
+        {
+          "id": "kitchen",
+          "label": "Kitchen",
+          "rect": [
+            7,
+            2,
+            4,
+            3
+          ],
+          "kind": "back-of-house"
+        },
+        {
+          "id": "storage",
+          "label": "Cold / dry storage",
+          "rect": [
+            10,
+            0,
+            3,
+            2
+          ],
+          "kind": "back-of-house"
+        },
+        {
+          "id": "drive-thru",
+          "label": "Drive-through lane",
+          "rect": [
+            5,
+            7,
+            9,
+            2
+          ],
+          "kind": "customer-flow"
+        },
+        {
+          "id": "delivery",
+          "label": "Courier pickup",
+          "rect": [
+            10,
+            5,
+            3,
+            2
+          ],
+          "kind": "service"
+        },
+        {
+          "id": "loading",
+          "label": "Supplier access",
+          "rect": [
+            12,
+            0,
+            2,
+            2
+          ],
+          "kind": "logistics"
+        }
+      ],
+      "flows": [
+        {
+          "label": "Supplier → Storage → Kitchen → Counter",
+          "nodes": [
+            "loading",
+            "storage",
+            "kitchen",
+            "counter"
+          ]
+        },
+        {
+          "label": "Drive-through queue",
+          "nodes": [
+            "drive-thru",
+            "kitchen"
+          ]
+        },
+        {
+          "label": "Courier collection",
+          "nodes": [
+            "kitchen",
+            "delivery"
+          ]
+        }
+      ],
+      "pressures": [
+        "Order backlog",
+        "Drive-through queue length",
+        "Ingredient stock cover",
+        "Staff load",
+        "Food waste"
+      ]
+    },
+    {
+      "id": "shopping-mall",
+      "title": "Shopping Mall",
+      "grid": {
+        "columns": 18,
+        "rows": 13,
+        "orientation": "isometric-or-top-down"
+      },
+      "zones": [
+        {
+          "id": "west-entry",
+          "label": "West entrance",
+          "rect": [
+            0,
+            5,
+            2,
+            3
+          ],
+          "kind": "public"
+        },
+        {
+          "id": "east-entry",
+          "label": "East entrance",
+          "rect": [
+            16,
+            5,
+            2,
+            3
+          ],
+          "kind": "public"
+        },
+        {
+          "id": "mall-spine",
+          "label": "Main concourse",
+          "rect": [
+            2,
+            5,
+            14,
+            3
+          ],
+          "kind": "public-flow"
+        },
+        {
+          "id": "anchor-north",
+          "label": "Anchor store",
+          "rect": [
+            3,
+            0,
+            5,
+            4
+          ],
+          "kind": "tenant"
+        },
+        {
+          "id": "anchor-south",
+          "label": "Cinema / leisure",
+          "rect": [
+            10,
+            9,
+            6,
+            4
+          ],
+          "kind": "tenant"
+        },
+        {
+          "id": "food-court",
+          "label": "Food court",
+          "rect": [
+            8,
+            0,
+            5,
+            4
+          ],
+          "kind": "tenant"
+        },
+        {
+          "id": "loading",
+          "label": "Loading dock",
+          "rect": [
+            15,
+            0,
+            3,
+            3
+          ],
+          "kind": "back-of-house"
+        },
+        {
+          "id": "parking",
+          "label": "Parking",
+          "rect": [
+            0,
+            9,
+            5,
+            4
+          ],
+          "kind": "access"
+        }
+      ],
+      "flows": [
+        {
+          "label": "Customer circulation",
+          "nodes": [
+            "west-entry",
+            "mall-spine",
+            "east-entry"
+          ]
+        },
+        {
+          "label": "Goods replenishment",
+          "nodes": [
+            "loading",
+            "anchor-north",
+            "food-court"
+          ]
+        }
+      ],
+      "pressures": [
+        "Footfall by zone",
+        "Queue spillback",
+        "Tenant stockouts",
+        "Cleaning coverage",
+        "Equipment uptime"
+      ]
+    },
+    {
+      "id": "hotel",
+      "title": "Hotel / Resort",
+      "grid": {
+        "columns": 16,
+        "rows": 12,
+        "orientation": "top-down-cutaway"
+      },
+      "zones": [
+        {
+          "id": "lobby",
+          "label": "Lobby / check-in",
+          "rect": [
+            5,
+            5,
+            5,
+            3
+          ],
+          "kind": "guest"
+        },
+        {
+          "id": "rooms-north",
+          "label": "Guest rooms — north wing",
+          "rect": [
+            2,
+            0,
+            12,
+            4
+          ],
+          "kind": "guest"
+        },
+        {
+          "id": "rooms-south",
+          "label": "Guest rooms — south wing",
+          "rect": [
+            2,
+            9,
+            12,
+            3
+          ],
+          "kind": "guest"
+        },
+        {
+          "id": "housekeeping",
+          "label": "Housekeeping staging",
+          "rect": [
+            0,
+            5,
+            3,
+            3
+          ],
+          "kind": "staff"
+        },
+        {
+          "id": "kitchen",
+          "label": "Kitchen / banquet service",
+          "rect": [
+            11,
+            5,
+            4,
+            3
+          ],
+          "kind": "back-of-house"
+        },
+        {
+          "id": "laundry",
+          "label": "Laundry / linen",
+          "rect": [
+            0,
+            9,
+            2,
+            3
+          ],
+          "kind": "back-of-house"
+        },
+        {
+          "id": "maintenance",
+          "label": "Maintenance",
+          "rect": [
+            14,
+            0,
+            2,
+            4
+          ],
+          "kind": "staff"
+        }
+      ],
+      "flows": [
+        {
+          "label": "Guest arrival",
+          "nodes": [
+            "lobby",
+            "rooms-north"
+          ]
+        },
+        {
+          "label": "Room turnover",
+          "nodes": [
+            "housekeeping",
+            "rooms-south",
+            "laundry"
+          ]
+        },
+        {
+          "label": "Event service",
+          "nodes": [
+            "kitchen",
+            "lobby"
+          ]
+        }
+      ],
+      "pressures": [
+        "Occupancy",
+        "Rooms ready",
+        "Check-in queue",
+        "Housekeeping backlog",
+        "Guest satisfaction"
+      ]
+    }
+  ],
+  "designNote": "These boards share a service-operations visual language, not one identical gameplay loop."
+}
