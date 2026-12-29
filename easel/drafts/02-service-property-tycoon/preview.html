@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2eee5">
+<title>Market Street — Service &amp; Property Tycoon</title>
+<style>
+:root{--paper:#f2eee5;--paper2:#e8e1d4;--ink:#282c2b;--muted:#747a73;--line:#d4cbbb;--green:#557866;--green2:#dce8dd;--gold:#c38a3b;--gold2:#f4e8cb;--red:#b75d4e;--blue:#607f93;--shadow:0 8px 22px #29272012}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #607f93;outline-offset:2px}
+.shell{max-width:1420px;margin:auto;padding:22px clamp(14px,3vw,34px) 40px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{width:44px;height:44px;border:2px solid var(--ink);border-radius:13px;background:var(--gold2);display:grid;place-items:center;font-size:24px;box-shadow:3px 3px 0 var(--ink)}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:900;color:var(--green)}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.05;margin:2px 0 0;letter-spacing:-.04em}
+.top-actions{display:flex;align-items:center;gap:8px}.day-chip,.mode-chip{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff9;font-size:12px;font-weight:800}
+.button{border:1px solid var(--ink);border-radius:10px;padding:10px 14px;font-weight:900;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}.button.primary{background:var(--green);color:white;border-color:#344d40;box-shadow:0 3px 0 #344d40}.button.gold{background:var(--gold2)}.button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.metric{background:#fff9;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);min-width:0}
+.metric-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:900}
+.metric-value{font-size:clamp(18px,2.5vw,25px);font-weight:950;letter-spacing:-.04em;margin-top:3px;font-variant-numeric:tabular-nums}
+.metric-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.82fr);gap:16px;align-items:start}
+.panel{background:#fff9;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{padding:15px 17px 12px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.panel-head h2{font-size:17px;margin:0;letter-spacing:-.02em}.panel-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;padding:10px 16px 0;font-size:10px;color:var(--muted);font-weight:800}
+.legend span{display:inline-flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#aaa}.dot.owned{background:var(--green)}.dot.vacant{background:var(--gold)}.dot.civic{background:var(--blue)}
+.district{padding:14px 16px 18px;background:linear-gradient(135deg,#e7e2d6,#eee9df)}
+.neighborhood-label{display:flex;justify-content:space-between;gap:10px;font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#77796e;font-weight:900;margin:0 2px 10px}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.lot{position:relative;min-height:142px;border:1.5px solid #bcb7a9;border-radius:13px;background:#f9f7f0;padding:10px;text-align:left;color:var(--ink);box-shadow:0 3px 0 #c5bfb1;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.lot:before{content:"";position:absolute;width:85px;height:85px;border-radius:50%;right:-30px;top:-35px;background:#e9e4d8;opacity:.7}
+.lot.selected{outline:3px solid var(--gold);outline-offset:1px;border-color:#876027;box-shadow:0 4px 0 #876027}
+.lot.owned{background:#edf2e9;border-color:#a6b8a3}.lot.civic{background:#e9eff1;border-color:#a7b9c0}
+.lot-top,.lot-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lot-icon{font-size:29px;line-height:1.1;filter:drop-shadow(1px 2px 0 #00000010)}
+.lot-tag{font-size:9px;text-transform:uppercase;letter-spacing:.09em;font-weight:950;color:#667067}
+.lot-name{font-size:13px;font-weight:950;line-height:1.18;margin-top:9px;position:relative;z-index:1}
+.lot-detail{font-size:10px;color:#68716b;margin-top:3px;position:relative;z-index:1}
+.lot-bottom{font-size:10px;color:#59645c;font-weight:850}
+.lot-bar{height:4px;background:#d8ded4;border-radius:8px;overflow:hidden;flex:1;max-width:58px}.lot-bar i{display:block;height:100%;background:var(--green);border-radius:8px}
+.street{height:24px;margin:8px 0;background:repeating-linear-gradient(90deg,#c6c2b8 0 28px,#d7d3c9 28px 48px);border:1px solid #bbb7ac;border-radius:5px;position:relative}
+.street:after{content:"MARKET STREET  •  BUS ROUTE  •  MARKET STREET";position:absolute;inset:0;display:grid;place-items:center;font-size:8px;letter-spacing:.2em;font-weight:900;color:#77776f}
+.district-note{margin:12px 2px 0;display:flex;gap:8px;align-items:flex-start;color:#626a62;font-size:11px}
+.right-stack{display:grid;gap:14px}
+.detail-body{padding:16px}.empty-state{padding:24px 18px;text-align:center;color:var(--muted)}
+.selected-title{display:flex;align-items:center;gap:12px}.selected-icon{width:52px;height:52px;border-radius:14px;background:var(--gold2);border:1px solid #e2c58e;display:grid;place-items:center;font-size:29px;flex:none}
+.selected-title h3{font-size:19px;line-height:1.1;margin:0;letter-spacing:-.03em}.selected-title p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.details-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.detail-stat{background:#f2f0e9;border-radius:10px;padding:9px}.detail-stat b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.detail-stat span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:900}
+.copy{font-size:12px;color:#626a62;margin:0 0 13px}
+.action-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action-list .button{font-size:12px;padding:10px 8px}
+.build-options{display:grid;gap:8px;margin-top:12px}.build-option{border:1px solid var(--line);background:#f8f6ef;padding:10px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px}
+.build-option strong{font-size:12px;display:block}.build-option small{font-size:10px;color:var(--muted)}.build-option b{font-size:12px;white-space:nowrap}
+.progress-wrap{margin-top:14px}.progress-label{display:flex;justify-content:space-between;font-size:10px;font-weight:900;color:var(--muted);margin-bottom:5px}.progress{height:8px;background:#e6e2d9;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);border-radius:20px}
+.goal-list{padding:12px 16px 16px;display:grid;gap:12px}.goal{display:flex;gap:9px;align-items:flex-start}.goal-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:var(--green2);flex:none}.goal strong{display:block;font-size:12px}.goal small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.log{padding:12px 16px 15px;max-height:190px;overflow:auto;display:grid;gap:9px}.log-item{display:grid;grid-template-columns:44px 1fr;gap:8px;font-size:11px}.log-day{font-size:9px;color:var(--green);font-weight:950;text-transform:uppercase}.log-text{color:#5f675f}
+.footer-note{font-size:10px;color:#818176;text-align:center;margin:18px 0 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:white;padding:11px 16px;border-radius:999px;font-size:12px;font-weight:850;box-shadow:var(--shadow);transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.main{grid-template-columns:1fr}.right-stack{grid-template-columns:1fr 1fr}.right-stack .detail-panel{grid-column:1/-1}}
+@media(max-width:580px){.shell{padding:14px 12px 30px}.topline{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.mode-chip{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric:last-child{grid-column:span 2}.blocks{gap:6px}.lot{min-height:118px;padding:8px}.lot-icon{font-size:24px}.lot-name{font-size:11px}.lot-detail{font-size:9px}.lot-tag{font-size:8px}.street{height:20px}.right-stack{grid-template-columns:1fr}.right-stack .detail-panel{grid-column:auto}.panel-head{padding:13px}.panel-head h2{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topline">
+    <div class="brand">
+      <div class="brandmark" aria-hidden="true">⌂</div>
+      <div><div class="eyebrow">A neighborhood management game</div><h1>Market Street</h1></div>
+    </div>
+    <div class="top-actions">
+      <span class="mode-chip">SERVICE &amp; PROPERTY TYCOON</span>
+      <span class="day-chip" id="dayChip">DAY 01</span>
+      <button class="button primary" id="advanceBtn">Advance day →</button>
+    </div>
+  </header>
+
+  <section class="metrics" aria-label="Town business metrics">
+    <div class="metric"><div class="metric-label">Treasury</div><div class="metric-value" id="cash">$86,000</div><div class="metric-sub" id="cashSub">Available to invest</div></div>
+    <div class="metric"><div class="metric-label">Daily net</div><div class="metric-value" id="net">$1,420</div><div class="metric-sub">Forecast after operating costs</div></div>
+    <div class="metric"><div class="metric-label">Reputation</div><div class="metric-value" id="rep">52 / 100</div><div class="metric-sub">Trust brings repeat customers</div></div>
+    <div class="metric"><div class="metric-label">Foot traffic</div><div class="metric-value" id="traffic">184</div><div class="metric-sub">Estimated visits per day</div></div>
+    <div class="metric"><div class="metric-label">Local jobs</div><div class="metric-value" id="jobs">5</div><div class="metric-sub" id="businessCount">2 businesses open</div></div>
+  </section>
+
+  <main class="main">
+    <section class="panel">
+      <div class="panel-head"><div><h2>Your district</h2><p>Select a property to inspect it, invest or manage the business.</p></div><span class="mode-chip">HARBOR QUARTER</span></div>
+      <div class="legend"><span><i class="dot owned"></i> Your businesses</span><span><i class="dot vacant"></i> Vacant property</span><span><i class="dot civic"></i> Community service</span></div>
+      <div class="district">
+        <div class="neighborhood-label"><span>North blocks</span><span>Harbor Quarter · 6 parcels</span></div>
+        <div class="blocks" id="blocks"></div>
+        <div class="street"></div>
+        <div class="neighborhood-label"><span>South blocks</span><span>Town center</span></div>
+        <div class="blocks" id="blocksSouth"></div>
+        <div class="district-note"><span>✦</span><span>Build a balanced high street. A useful mix of shops and services attracts more visitors than a row of identical businesses.</span></div>
+      </div>
+    </section>
+
+    <div class="right-stack">
+      <section class="panel detail-panel">
+        <div class="panel-head"><div><h2>Property desk</h2><p>One parcel, several ways to grow.</p></div><span class="eyebrow">Manage</span></div>
+        <div class="detail-body" id="propertyDesk"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Quarterly ambitions</h2><p>Long-term goals for a thriving district.</p></div></div>
+        <div class="goal-list" id="goals"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Town ledger</h2><p>Recent decisions and daily results.</p></div><span class="eyebrow">Live log</span></div>
+        <div class="log" id="log" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <p class="footer-note">Easel visual prototype · Fictional economy and simplified rules · Not connected to the Ink Skirmish runtime.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var businesses={
+  cafe:{name:"Corner Café",icon:"☕",base:1280,staff:2,build:31000,desc:"A welcoming stop for coffee and quick bites.",color:"cafe"},
+  grocery:{name:"Market Grocery",icon:"🥕",base:1680,staff:3,build:42000,desc:"Everyday essentials keep the block busy.",color:"grocery"},
+  workshop:{name:"Repair Workshop",icon:"🛠️",base:1860,staff:2,build:36000,desc:"Repairs, practical skills and steady local demand.",color:"workshop"},
+  hotel:{name:"Harbor House",icon:"🛎️",base:2860,staff:4,build:76000,desc:"A small hotel brings visitors into the quarter.",color:"hotel"},
+  clinic:{name:"Community Clinic",icon:"✚",base:1980,staff:3,build:52000,desc:"A useful service that lifts neighborhood wellbeing.",color:"clinic"}
+};
+var lots=[
+{id:1,name:"Corner Café",kind:"cafe",level:1,staff:2,stock:72,owned:true,zone:"north"},
+{id:2,name:"Canal Corner",price:24000,owned:false,zone:"north"},
+{id:3,name:"Market Grocery",kind:"grocery",level:1,staff:3,stock:68,owned:true,zone:"north"},
+{id:4,name:"Foundry Lane",price:33000,owned:false,zone:"north"},
+{id:5,name:"Harbor House",price:61000,owned:false,zone:"north"},
+{id:6,name:"Station Walk",price:28000,owned:false,zone:"south"},
+{id:7,name:"Old Depot",kind:"civic",owned:true,level:1,staff:0,zone:"south"},
+{id:8,name:"Willow Corner",price:26000,owned:false,zone:"south"},
+{id:9,name:"Riverside Lot",price:39000,owned:false,zone:"south"}
+];
+var state={day:1,cash:86000,rep:52,traffic:184,selected:1,log:[],lastNet:1420};
+function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+function business(lot){return lot.kind&&businesses[lot.kind]}
+function income(lot){var b=business(lot);if(!b)return 0;return Math.round(b.base*(1+(lot.level-1)*.32)*(0.65+lot.staff/(b.staff+1)*.35)*(0.65+lot.stock/200))}
+function expense(lot){var b=business(lot);if(!b)return 0;return lot.staff*180+Math.max(100,Math.round(b.base*.08))}
+function totals(){var revenue=0,cost=0,jobs=0,count=0;lots.forEach(function(l){if(business(l)){revenue+=income(l);cost+=expense(l);jobs+=l.staff;count++}});return{revenue:revenue,cost:cost,net:revenue-cost,jobs:jobs,count:count}}
+function say(message){state.log.unshift({day:state.day,text:message});state.log=state.log.slice(0,12);renderLog()}
+function toast(message){var el=document.getElementById("toast");el.textContent=message;el.classList.add("show");window.clearTimeout(toast.timer);toast.timer=window.setTimeout(function(){el.classList.remove("show")},1900)}
+function selected(){return lots.find(function(l){return l.id===state.selected})}
+function tile(lot){
+ var b=business(lot),isCivic=lot.kind==="civic",icon=b?b.icon:(isCivic?"🏛️":"＋"),tag=b?"OPEN BUSINESS":(isCivic?"COMMUNITY":"AVAILABLE"),detail=b?"Level "+lot.level+" · "+lot.staff+" staff":(isCivic?"Public square":"Lot value "+money(lot.price)),bottom=b?money(income(lot))+" / day":(isCivic?"Town asset":money(lot.price));
+ return '<button class="lot '+(b?"owned":(isCivic?"civic":""))+(state.selected===lot.id?" selected":"")+'" data-lot="'+lot.id+'" aria-pressed="'+(state.selected===lot.id)+'"><div class="lot-top"><span class="lot-icon">'+icon+'</span><span class="lot-tag">'+tag+'</span></div><div><div class="lot-name">'+lot.name+'</div><div class="lot-detail">'+detail+'</div></div><div class="lot-bottom"><span>'+bottom+'</span>'+(b?'<span class="lot-bar"><i style="width:'+lot.stock+'%"></i></span>':'')+'</div></button>';
+}
+function renderMap(){
+ document.getElementById("blocks").innerHTML=lots.filter(function(l){return l.zone==="north"}).map(tile).join("");
+ document.getElementById("blocksSouth").innerHTML=lots.filter(function(l){return l.zone==="south"}).map(tile).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-lot]"),function(btn){btn.addEventListener("click",function(){state.selected=Number(btn.getAttribute("data-lot"));render()})});
+}
+function renderDesk(){
+ var l=selected(),b=business(l),desk=document.getElementById("propertyDesk");
+ if(!l){desk.innerHTML='<div class="empty-state">Choose a parcel on the map.</div>';return}
+ if(b){
+  var nextCost=23000+l.level*9000;
+  desk.innerHTML='<div class="selected-title"><div class="selected-icon">'+b.icon+'</div><div><h3>'+l.name+'</h3><p>'+b.name+' · Level '+l.level+'</p></div></div>'+
+  '<div class="details-grid"><div class="detail-stat"><b>'+money(income(l))+'</b><span>Daily sales</span></div><div class="detail-stat"><b>'+l.staff+'</b><span>Team members</span></div><div class="detail-stat"><b>'+l.stock+'%</b><span>Stock level</span></div></div>'+
+  '<p class="copy">'+b.desc+' Better staffing and a well-stocked shop improve service and daily earnings.</p>'+
+  '<div class="action-list"><button class="button gold" id="upgradeBtn" '+(state.cash<nextCost?'disabled':'')+'>Upgrade · '+money(nextCost)+'</button><button class="button" id="hireBtn" '+(state.cash<1800||l.staff>=7?'disabled':'')+'>Hire staff · $1,800</button><button class="button" id="stockBtn" '+(state.cash<2200||l.stock>=100?'disabled':'')+'>Restock · $2,200</button><button class="button" id="promoBtn" '+(state.cash<3200?'disabled':'')+'>Local campaign · $3,200</button></div>'+
+  '<div class="progress-wrap"><div class="progress-label"><span>Inventory readiness</span><span>'+l.stock+'%</span></div><div class="progress"><i style="width:'+l.stock+'%"></i></div></div>'+
+  '<p class="copy" style="margin:12px 0 0">Operating cost: <b>'+money(expense(l))+'/day</b> · Next level: <b>'+money(nextCost)+'</b></p>';
+  document.getElementById("upgradeBtn").addEventListener("click",function(){if(state.cash<nextCost)return;state.cash-=nextCost;l.level++;state.rep=Math.min(100,state.rep+2);say(l.name+" upgraded to level "+l.level+".");toast("Property improved");render()});
+  document.getElementById("hireBtn").addEventListener("click",function(){if(state.cash<1800||l.staff>=7)return;state.cash-=1800;l.staff++;say("A new team member joined "+l.name+".");toast("New hire added");render()});
+  document.getElementById("stockBtn").addEventListener("click",function(){if(state.cash<2200||l.stock>=100)return;state.cash-=2200;l.stock=Math.min(100,l.stock+45);say(l.name+" received a fresh delivery.");toast("Inventory replenished");render()});
+  document.getElementById("promoBtn").addEventListener("click",function(){if(state.cash<3200)return;state.cash-=3200;state.traffic+=24;state.rep=Math.min(100,state.rep+3);say("A neighborhood campaign brought new visitors to "+l.name+".");toast("More people on the street");render()});
+ }else if(l.kind==="civic"){
+  desk.innerHTML='<div class="selected-title"><div class="selected-icon">🏛️</div><div><h3>'+l.name+'</h3><p>Community space · Town-owned</p></div></div><p class="copy" style="margin-top:15px">The depot plaza is not a commercial property. It adds a small amount of foot traffic and gives the district a shared meeting place.</p><div class="details-grid"><div class="detail-stat"><b>+18</b><span>Daily visits</span></div><div class="detail-stat"><b>+2</b><span>Reputation</span></div><div class="detail-stat"><b>—</b><span>Revenue</span></div></div>';
+ }else{
+  var opts=Object.keys(businesses).map(function(key){var item=businesses[key];return '<button class="build-option" data-build="'+key+'" '+(state.cash<item.build+l.price?'disabled':'')+'><span><strong>'+item.icon+' '+item.name+'</strong><small>'+item.desc+'</small></span><b>'+money(item.build+l.price)+'</b></button>'}).join("");
+  desk.innerHTML='<div class="selected-title"><div class="selected-icon">＋</div><div><h3>'+l.name+'</h3><p>Vacant commercial parcel</p></div></div><div class="details-grid"><div class="detail-stat"><b>'+money(l.price)+'</b><span>Land price</span></div><div class="detail-stat"><b>5</b><span>Business types</span></div><div class="detail-stat"><b>0</b><span>Local jobs</span></div></div><p class="copy">Choose a business to open here. The total includes the parcel and its opening investment.</p><div class="build-options">'+opts+'</div>';
+  Array.prototype.forEach.call(document.querySelectorAll("[data-build]"),function(btn){btn.addEventListener("click",function(){var key=btn.getAttribute("data-build"),item=businesses[key],total=l.price+item.build;if(state.cash<total)return;state.cash-=total;l.kind=key;l.owned=true;l.level=1;l.staff=Math.max(1,item.staff-1);l.stock=70;l.name=item.name;say(item.name+" opened on "+l.name+".");state.rep=Math.min(100,state.rep+1);toast("New business opened");render()})});
+ }
+}
+function renderGoals(){
+ var t=totals(),goals=[
+ {icon:"🏪",title:"Build a diverse high street",desc:t.count+" of 4 businesses open",done:t.count>=4},
+ {icon:"📈",title:"Reach $6,000 daily net",desc:money(t.net)+" current forecast",done:t.net>=6000},
+ {icon:"🤝",title:"Earn neighborhood trust",desc:"Reputation "+state.rep+" / 75",done:state.rep>=75}
+ ];
+ document.getElementById("goals").innerHTML=goals.map(function(g){return '<div class="goal"><span class="goal-icon">'+(g.done?"✓":g.icon)+'</span><div><strong>'+g.title+(g.done?" · Complete":"")+'</strong><small>'+g.desc+'</small></div></div>'}).join("");
+}
+function renderLog(){document.getElementById("log").innerHTML=state.log.length?state.log.map(function(x){return '<div class="log-item"><span class="log-day">DAY '+String(x.day).padStart(2,"0")+'</span><span class="log-text">'+x.text+'</span></div>'}).join(""):'<div class="empty-state">Your first business decision will appear here.</div>'}
+function render(){
+ var t=totals();state.lastNet=t.net;
+ document.getElementById("dayChip").textContent="DAY "+String(state.day).padStart(2,"0");
+ document.getElementById("cash").textContent=money(state.cash);
+ document.getElementById("cashSub").textContent=state.cash<20000?"Investment reserve is getting tight":"Available to invest";
+ document.getElementById("net").textContent=(t.net>=0?"+":"")+money(t.net);
+ document.getElementById("net").style.color=t.net>=0?"var(--green)":"var(--red)";
+ document.getElementById("rep").textContent=state.rep+" / 100";
+ document.getElementById("traffic").textContent=Math.round(state.traffic).toLocaleString("en-US");
+ document.getElementById("jobs").textContent=t.jobs;
+ document.getElementById("businessCount").textContent=t.count+" businesses open";
+ renderMap();renderDesk();renderGoals();renderLog();
+}
+document.getElementById("advanceBtn").addEventListener("click",function(){
+ var t=totals();state.cash+=t.net;state.day++;
+ lots.forEach(function(l){if(business(l)){l.stock=Math.max(12,l.stock-7);if(l.stock<35)state.rep=Math.max(15,state.rep-1)}});
+ var civicBonus=lots.some(function(l){return l.kind==="civic"})?18:0;
+ state.traffic=Math.max(50,Math.round(state.traffic*.985+civicBonus+(state.rep-50)*.25));
+ if(t.net>=0)state.rep=Math.min(100,state.rep+(t.net>3500?2:1));else state.rep=Math.max(10,state.rep-2);
+ say("Daily books closed: "+money(t.revenue)+" sales, "+money(t.cost)+" costs, "+(t.net>=0?"net gain ":"net loss ")+money(t.net)+".");
+ render();toast("Day "+state.day+" complete · "+(t.net>=0?"+":"")+money(t.net));
+});
+say("Welcome to Market Street. Your café and grocery are open; choose a vacant parcel to expand.");
+render();
+})();
+</script>
+</body>
+</html>
