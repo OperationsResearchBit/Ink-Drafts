@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ink Skirmish — Campaign Mobile Board Study</title>
+<style>
+:root{
+  color-scheme:light;--paper:#f5f0e2;--paper2:#e9dfca;--ink:#292820;--muted:#68614f;
+  --line:#c9bea7;--red:#b64237;--blue:#426c8d;--gold:#b88742;--green:#687b61;
+  --shadow:0 7px 22px #342d2018;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#dcd4c2;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;color:inherit}
+.topbar{max-width:1180px;margin:auto;padding:13px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kicker{font:800 10px/1.3 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#786b53}
+h1{font-size:clamp(20px,3vw,29px);line-height:1;margin:4px 0 3px}
+.subhead{font:12px/1.35 system-ui,sans-serif;color:var(--muted);margin:0}
+.chapter-pill{flex:none;border:1px solid #b8a987;background:#eee5d1;border-radius:99px;padding:7px 10px;font:800 10px system-ui,sans-serif;letter-spacing:.04em}
+.shell{max-width:1180px;margin:auto;padding:0 14px 16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(285px,.8fr);gap:13px;align-items:start}
+.map-card,.dock{background:var(--paper);border:1px solid #b9ad96;box-shadow:var(--shadow)}
+.map-title{padding:10px 13px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.map-title strong{font-size:14px}
+.map-title span{font:10px system-ui,sans-serif;color:var(--muted)}
+.map-wrap{position:relative;width:100%;aspect-ratio:600/380;background:#e8e0cf;overflow:hidden;border-block:1px solid #d2c7ae}
+.map-wrap svg{display:block;width:100%;height:100%}
+.terrain{fill:#d4c9aa;stroke:#8b8168;stroke-width:2}
+.water{fill:#a9c6cf;stroke:#6d8e99;stroke-width:3}
+.thin{fill:none;stroke:#817862;stroke-width:2;stroke-linecap:round}
+.inkline{fill:none;stroke:#514b3f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.pathwash{fill:none;stroke:#b9a987;stroke-width:12;stroke-linecap:round;opacity:.34}
+.tree{fill:#718466;stroke:#435a45;stroke-width:2}
+.marker{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;border:2px solid #302e27;border-radius:50%;background:#fbf4df;box-shadow:0 2px 0 #5b5445;display:grid;place-items:center;font:900 15px system-ui,sans-serif;cursor:pointer;padding:0;touch-action:manipulation}
+.marker[aria-pressed=true]{background:#f1d99d;border:3px solid #7a5726;outline:3px solid #f5f0e2;outline-offset:1px;z-index:2}
+.marker .mini{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--ink);color:white;border:1px solid var(--paper);font:800 9px/16px system-ui,sans-serif}
+.map-legend{padding:7px 11px;display:flex;gap:12px;flex-wrap:wrap;font:10px system-ui,sans-serif;color:#504a3e}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border:2px solid var(--ink);border-radius:50%;background:#fbf4df}
+.legend-line{width:17px;border-top:3px solid #8b8168}
+.objective-strip{display:flex;gap:6px;padding:0 10px 10px;overflow-x:auto;scrollbar-width:thin}
+.objective-chip{flex:1 0 auto;min-height:42px;padding:6px 9px;border:1px solid #c7baa0;background:#eee5d1;border-radius:8px;text-align:left;display:flex;align-items:center;gap:7px;font:700 11px/1.15 system-ui,sans-serif;cursor:pointer}
+.objective-chip b{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#d9ceb7;font-size:11px}
+.objective-chip[aria-pressed=true]{border:2px solid #98713b;background:#f4e4be;padding:5px 8px}
+.dock{padding:12px;position:sticky;top:10px}
+.dock-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dock-head h2{font-size:17px;margin:0}
+.dock-head small{font:700 10px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#81724f}
+.instruction{padding:8px 9px;margin:0 0 10px;background:#eee5d1;border-left:3px solid var(--gold);font:11px/1.4 system-ui,sans-serif;color:#514a3d}
+.selected{border:1px solid #c8b99a;background:#faf6e9;padding:9px;border-radius:8px}
+.selected-label{font:800 9px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#82704e}
+.selected h3{font-size:18px;margin:3px 0 8px}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.count-card{border:1px solid #d0c5ae;border-radius:6px;padding:7px 8px;background:white;display:flex;justify-content:space-between;align-items:center;gap:5px}
+.count-card span{font:700 10px system-ui,sans-serif;color:#5a5447}
+.count-card strong{font:900 19px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.count-card.attack strong{color:var(--red)}
+.count-card.defend strong{color:var(--blue)}
+.mode-label{font:800 10px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7e704e;margin:12px 0 6px}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mode-btn{min-height:46px;border:1px solid #bdb19a;background:#eee5d1;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:7px;font:900 12px system-ui,sans-serif;cursor:pointer}
+.mode-btn.attack[aria-pressed=true]{background:#f4ded7;border:2px solid var(--red);padding:0}
+.mode-btn.defend[aria-pressed=true]{background:#dce7ed;border:2px solid var(--blue);padding:0}
+.mode-symbol{width:9px;height:9px;border-radius:50%;background:var(--red)}
+.defend .mode-symbol{background:var(--blue)}
+.pool-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.pool{padding:8px;border-radius:6px;background:#eee8db;text-align:center}
+.pool span{display:block;font:700 9px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6d6657}
+.pool strong{display:block;font:900 22px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.pool.attack strong{color:var(--red)}
+.pool.defend strong{color:var(--blue)}
+.pool em{font:normal 9px system-ui,sans-serif;color:#6d6657}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.action-btn{min-height:44px;border:1px solid #bdb19a;border-radius:7px;background:#f9f5e9;font:800 11px system-ui,sans-serif;cursor:pointer}
+.action-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.feedback{min-height:18px;margin:8px 0 0;font:10px/1.35 system-ui,sans-serif;color:#635b4b}
+.disclaimer{font:9px/1.35 system-ui,sans-serif;color:#77705f;margin:9px 1px 0}
+button:focus-visible{outline:3px solid #d69a35;outline-offset:2px}
+@media(max-width:720px){
+ .topbar{padding:11px 12px 9px}
+ .shell{padding:0 9px 12px}
+ .layout{grid-template-columns:1fr;gap:9px}
+ .dock{position:relative;top:auto;padding:10px}
+ .map-title{padding:8px 10px 7px}
+ .objective-strip{padding:0 8px 8px}
+ .instruction{margin-bottom:8px}
+ .selected{padding:8px}
+ .mode-label{margin-top:9px}
+ .disclaimer{margin-top:7px}
+}
+@media(max-width:360px){
+ .topbar{padding-inline:9px}
+ .shell{padding-inline:6px}
+ .topbar .subhead{font-size:10px}
+ .chapter-pill{padding:6px 8px;font-size:9px}
+ .map-title strong{font-size:13px}
+ .objective-chip{font-size:10px;padding-inline:7px}
+ .dock{padding:9px}
+ .selected h3{font-size:17px}
+}
+@media(max-height:500px) and (min-width:721px){
+ .topbar{padding-top:7px;padding-bottom:6px}
+ h1{font-size:21px}
+ .subhead{font-size:10px}
+ .shell{padding-bottom:7px}
+ .layout{grid-template-columns:minmax(0,1fr) 290px;gap:9px}
+ .map-title{padding:6px 9px}
+ .map-legend{padding:5px 9px}
+ .dock{padding:9px;position:relative;top:auto}
+ .instruction{padding:6px 8px;margin-bottom:7px}
+ .selected{padding:7px}
+ .selected h3{font-size:16px;margin-bottom:6px}
+ .mode-label{margin-top:8px}
+ .mode-btn{min-height:42px}
+ .pool{padding:5px}
+ .pool strong{font-size:19px}
+ .actions{margin-top:7px}
+ .action-btn{min-height:40px}
+ .disclaimer{margin-top:6px}
+}
+@media(prefers-reduced-motion:no-preference){.marker,.objective-chip,.mode-btn{transition:background .12s,border-color .12s,box-shadow .12s}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="kicker">Ink Skirmish · Campaign interface study</div>
+    <h1>Hold the Timber Span</h1>
+    <p class="subhead">Chapter III · Select an objective, then place your limited orders.</p>
+  </div>
+  <div class="chapter-pill">03 / 08 · NORMAL</div>
+</header>
+<main class="shell">
+  <div class="layout">
+    <section class="map-card" aria-label="Campaign map and objectives">
+      <div class="map-title"><strong>River crossing</strong><span>Tap a numbered marker</span></div>
+      <div class="map-wrap" id="map">
+        <svg viewBox="0 0 600 380" role="img" aria-label="Hand-drawn river and timber bridge landscape. Four numbered controls mark the objectives.">
+          <rect width="600" height="380" fill="#e8e0cf"/>
+          <path class="terrain" d="M0 0H600V110Q470 150 350 110T0 125Z"/>
+          <path class="terrain" d="M0 275Q130 245 250 285T480 270T600 290V380H0Z"/>
+          <path class="water" d="M0 135Q140 105 250 135T475 135T600 110V260Q500 280 380 250T140 255T0 275Z"/>
+          <path class="thin" d="M0 170Q140 140 250 170T475 170T600 145M0 225Q140 195 250 225T475 225T600 200"/>
+          <path class="pathwash" d="M0 88Q115 75 210 105T405 95T600 90M0 320Q150 290 250 325T480 305T600 320"/>
+          <path class="inkline" d="M215 185L345 185M215 205L345 205M220 178L220 214M245 178L245 214M270 178L270 214M295 178L295 214M320 178L320 214M340 178L340 214"/>
+          <g class="tree"><path d="M45 90l22-58 22 58zM530 325l21-55 21 55zM90 345l17-43 17 43zM470 65l19-48 19 48z"/></g>
+          <path class="thin" d="M180 145l-12-17m24 19l-9-17M395 270l-13-14m25 16l-8-16" />
+        </svg>
+        <button class="marker" type="button" data-index="0" style="--x:14.167%;--y:48.684%" aria-label="Select objective 1, West Bank" aria-pressed="false">1<span class="mini" aria-hidden="true">0</span></button>
+        <button class="marker" type="button" data-index="1" style="--x:46.667%;--y:48.684%" aria-label="Select objective 2, Timber Span" aria-pressed="true">2<span class="mini" aria-hidden="true">0</span></button>
+        <button class="marker" type="button" data-index="2" style="--x:80.833%;--y:48.684%" aria-label="Select objective 3, East Bank" aria-pressed="false">3<span class="mini" aria-hidden="true">0</span></button>
+        <button class="marker" type="button" data-index="3" style="--x:46.667%;--y:82.895%" aria-label="Select objective 4, South Ford" aria-pressed="false">4<span class="mini" aria-hidden="true">0</span></button>
+      </div>
+      <div class="map-legend">
+        <span class="legend-item"><i class="legend-dot"></i> Objective marker</span>
+        <span class="legend-item"><i class="legend-line"></i> Terrain edge</span>
+        <span>Map remains free of tiny count labels.</span>
+      </div>
+      <div class="objective-strip" aria-label="Objective list">
+        <button class="objective-chip" type="button" data-index="0" aria-pressed="false"><b>1</b> West Bank</button>
+        <button class="objective-chip" type="button" data-index="1" aria-pressed="true"><b>2</b> Timber Span</button>
+        <button class="objective-chip" type="button" data-index="2" aria-pressed="false"><b>3</b> East Bank</button>
+        <button class="objective-chip" type="button" data-index="3" aria-pressed="false"><b>4</b> South Ford</button>
+      </div>
+    </section>
+
+    <aside class="dock" aria-label="Order placement panel">
+      <div class="dock-head"><h2>Field orders</h2><small>Player allocation</small></div>
+      <p class="instruction">Choose Attack or Defend, then tap a numbered objective. The map markers stay large; counts are shown here at readable size.</p>
+      <section class="selected" aria-live="polite">
+        <div class="selected-label">Selected objective</div>
+        <h3 id="selected-name">Timber Span</h3>
+        <div class="counts">
+          <div class="count-card attack"><span>Attack orders</span><strong id="assigned-attack">0</strong></div>
+          <div class="count-card defend"><span>Defense orders</span><strong id="assigned-defend">0</strong></div>
+        </div>
+      </section>
+      <div class="mode-label">Order to place</div>
+      <div class="mode-switch" role="group" aria-label="Choose order type">
+        <button class="mode-btn attack" type="button" data-mode="attack" aria-pressed="true"><i class="mode-symbol"></i> Attack</button>
+        <button class="mode-btn defend" type="button" data-mode="defend" aria-pressed="false"><i class="mode-symbol"></i> Defend</button>
+      </div>
+      <div class="pool-row">
+        <div class="pool attack"><span>Attack remaining</span><strong id="attack-left">2</strong><em>of 2 orders</em></div>
+        <div class="pool defend"><span>Defense remaining</span><strong id="defend-left">1</strong><em>of 1 order</em></div>
+      </div>
+      <div class="actions">
+        <button class="action-btn" id="undo" type="button" disabled>Undo last</button>
+        <button class="action-btn primary" id="reset" type="button">Reset demo</button>
+      </div>
+      <p class="feedback" id="feedback" role="status">Attack is selected. Tap any numbered objective to place an order.</p>
+      <p class="disclaimer">Standalone Easel concept prototype. Not connected to the game, save data, or runtime order resolver. This layout study does not change campaign rules.</p>
+    </aside>
+  </div>
+</main>
+<script>
+(function(){
+  'use strict';
+  const objectives=['West Bank','Timber Span','East Bank','South Ford'];
+  const budgets={attack:2,defend:1};
+  const orders=objectives.map(()=>({attack:0,defend:0}));
+  const history=[];
+  let selected=1,mode='attack';
+  const $=id=>document.getElementById(id);
+  const markers=[...document.querySelectorAll('.marker')];
+  const chips=[...document.querySelectorAll('.objective-chip')];
+  const modeButtons=[...document.querySelectorAll('.mode-btn')];
+  function remaining(type){return budgets[type]-orders.reduce((sum,o)=>sum+o[type],0)}
+  function render(){
+    $('selected-name').textContent=objectives[selected];
+    $('assigned-attack').textContent=orders[selected].attack;
+    $('assigned-defend').textContent=orders[selected].defend;
+    $('attack-left').textContent=remaining('attack');
+    $('defend-left').textContent=remaining('defend');
+    markers.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(i===selected));
+      const total=orders[i].attack+orders[i].defend;
+      button.querySelector('.mini').textContent=total;
+      button.setAttribute('aria-label','Select objective '+(i+1)+', '+objectives[i]+', '+orders[i].attack+' attack and '+orders[i].defend+' defense orders');
+    });
+    chips.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===selected)));
+    modeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+    $('undo').disabled=history.length===0;
+  }
+  function select(index){
+    selected=index;render();
+    $('feedback').textContent=objectives[selected]+' selected. Choose an order type, then tap this or another marker.';
+  }
+  function place(index){
+    selected=index;
+    if(remaining(mode)<=0){
+      render();$('feedback').textContent='No '+mode+' orders remain. Choose the other order type or reset the demo.';return;
+    }
+    orders[index][mode]+=1;
+    history.push({index,mode});
+    render();
+    $('feedback').textContent=(mode==='attack'?'Attack':'Defense')+' order placed at '+objectives[index]+'.';
+  }
+  markers.forEach(button=>button.addEventListener('click',()=>place(Number(button.dataset.index))));
+  chips.forEach(button=>button.addEventListener('click',()=>select(Number(button.dataset.index))));
+  modeButtons.forEach(button=>button.addEventListener('click',()=>{
+    mode=button.dataset.mode;render();
+    $('feedback').textContent=(mode==='attack'?'Attack':'Defense')+' selected. Tap a numbered objective to place an order.';
+  }));
+  $('undo').addEventListener('click',()=>{
+    const last=history.pop();if(!last)return;
+    orders[last.index][last.mode]-=1;selected=last.index;render();
+    $('feedback').textContent='Last order removed from '+objectives[selected]+'.';
+  });
+  $('reset').addEventListener('click',()=>{
+    orders.forEach(o=>{o.attack=0;o.defend=0});history.length=0;selected=1;mode='attack';render();
+    $('feedback').textContent='Demo reset. Attack is selected.';
+  });
+  render();
+})();
+</script>
+</body>
+</html>
