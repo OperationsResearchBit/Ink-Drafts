@@ -1,0 +1,11 @@
+{
+  "format": "ink-map-pack",
+  "formatVersion": 1,
+  "id": "community.mall-opening-weekend",
+  "name": "Mall Opening Weekend",
+  "author": "InkMod Example",
+  "description": "Open a new shopping centre while managing queues, stock, staffing and service.",
+  "gameVersion": "prototype",
+  "maps": ["maps/mall.json"],
+  "license": "CC-BY-4.0"
+}

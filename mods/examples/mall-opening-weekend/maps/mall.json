@@ -1,0 +1,36 @@
+{
+  "id": "mall-opening-weekend",
+  "name": "Mall Opening Weekend",
+  "width": 16,
+  "height": 11,
+  "terrain": [
+    {"id":"main-corridor","kind":"road","x":1,"y":4,"w":14,"h":2},
+    {"id":"food-court","kind":"shop","x":2,"y":1,"w":4,"h":2},
+    {"id":"anchor-store","kind":"shop","x":10,"y":1,"w":4,"h":2},
+    {"id":"loading-dock","kind":"service","x":12,"y":8,"w":3,"h":2},
+    {"id":"parking-west","kind":"parking","x":0,"y":7,"w":4,"h":3},
+    {"id":"parking-east","kind":"parking","x":12,"y":7,"w":4,"h":3}
+  ],
+  "nodes": [
+    {"id":"main-entrance","kind":"entrance","x":8,"y":5},
+    {"id":"food-court-node","kind":"food-court","x":4,"y":2},
+    {"id":"anchor-node","kind":"anchor-store","x":12,"y":2},
+    {"id":"loading","kind":"loading-dock","x":13,"y":9},
+    {"id":"service-desk","kind":"service","x":7,"y":8}
+  ],
+  "actors": [
+    {"id":"floor-team","kind":"operations-team","spawn":"service-desk","capabilities":["cleaning","queue-management","customer-support"],"orders":["open","clean","reassign","resolve-complaint"]},
+    {"id":"stock-team","kind":"stock-team","spawn":"loading","capabilities":["receiving","restocking","inventory-count"],"orders":["receive-delivery","restock","transfer-stock"]},
+    {"id":"security-team","kind":"security","spawn":"main-entrance","capabilities":["crowd-flow","safety","incident-response"],"orders":["patrol","manage-queue","close-area","assist-customer"]}
+  ],
+  "objectives": [
+    {"id":"open-on-time","kind":"operate","node":"main-entrance","complete_when":"opening_checklist_complete == true"},
+    {"id":"food-service","kind":"service-level","node":"food-court-node","complete_when":"average_wait_minutes <= 8"},
+    {"id":"stock-anchor","kind":"inventory","node":"anchor-node","complete_when":"critical_stockouts == 0"}
+  ],
+  "events": [
+    {"id":"opening-rush","trigger":"minute == 3","effect":{"type":"demand-multiplier","target":"food-court-node","value":2.0}},
+    {"id":"late-delivery","trigger":"minute == 5","effect":{"type":"delay-delivery","target":"loading","minutes":4}}
+  ],
+  "metadata": {"genre":"tycoon-management","scenario":"opening-weekend","seed":12025}
+}

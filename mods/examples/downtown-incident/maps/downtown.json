@@ -1,0 +1,37 @@
+{
+  "id": "downtown-incident",
+  "name": "Downtown Incident Command",
+  "width": 14,
+  "height": 10,
+  "terrain": [
+    {"id":"north-road","kind":"road","x":0,"y":3,"w":14,"h":2},
+    {"id":"west-road","kind":"road","x":5,"y":0,"w":2,"h":10},
+    {"id":"civic-block","kind":"building","x":1,"y":0,"w":3,"h":2},
+    {"id":"tower-block","kind":"building","x":9,"y":0,"w":4,"h":3},
+    {"id":"river","kind":"water","x":11,"y":6,"w":3,"h":4},
+    {"id":"assembly-park","kind":"park","x":1,"y":7,"w":3,"h":2},
+    {"id":"incident-zone","kind":"hazard","x":8,"y":5,"w":2,"h":2}
+  ],
+  "nodes": [
+    {"id":"dispatch","kind":"command","x":2,"y":5},
+    {"id":"fire-scene","kind":"incident","x":8,"y":5},
+    {"id":"hospital","kind":"hospital","x":3,"y":8},
+    {"id":"evac-point","kind":"assembly","x":10,"y":8},
+    {"id":"roadblock","kind":"access-control","x":7,"y":4}
+  ],
+  "actors": [
+    {"id":"engine-1","kind":"fire-engine","spawn":"dispatch","capabilities":["fire-suppression","rescue","water-supply"],"orders":["dispatch","contain","rescue","protect-exposure"]},
+    {"id":"patrol-1","kind":"police-unit","spawn":"dispatch","capabilities":["perimeter","traffic-control","search"],"orders":["dispatch","secure","establish-perimeter","clear-route"]},
+    {"id":"medic-1","kind":"ems-unit","spawn":"dispatch","capabilities":["triage","transport","treatment"],"orders":["dispatch","triage","evacuate","transport"]}
+  ],
+  "objectives": [
+    {"id":"contain-fire","kind":"contain","node":"fire-scene","complete_when":"hazard_level <= controlled"},
+    {"id":"protect-civilians","kind":"evacuate","node":"evac-point","complete_when":"evacuees_remaining == 0"},
+    {"id":"keep-hospital-route","kind":"access","node":"hospital","complete_when":"route_open == true"}
+  ],
+  "events": [
+    {"id":"smoke-spread","trigger":"minute >= 4 and fire_not_contained","effect":{"type":"increase-hazard","target":"fire-scene","amount":1}},
+    {"id":"mutual-aid","trigger":"minute >= 6","effect":{"type":"unlock-actor","actor":"mutual-aid-engine"}}
+  ],
+  "metadata": {"genre":"emergency-response","scenario":"incident-command","seed":12024}
+}

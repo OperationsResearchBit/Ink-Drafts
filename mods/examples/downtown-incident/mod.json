@@ -1,0 +1,11 @@
+{
+  "format": "ink-map-pack",
+  "formatVersion": 1,
+  "id": "community.downtown-incident",
+  "name": "Downtown Incident Command",
+  "author": "InkMod Example",
+  "description": "Coordinate police, fire and EMS across a compact downtown grid.",
+  "gameVersion": "prototype",
+  "maps": ["maps/downtown.json"],
+  "license": "CC-BY-4.0"
+}
