@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e7df">
+<title>Triport — Civic Networks &amp; Logistics</title>
+<style>
+:root{--paper:#e9e7df;--card:#f8f7f1;--ink:#29332f;--muted:#6e7871;--line:#c8cec5;--green:#47745c;--amber:#c18b42;--red:#b75d4e;--blue:#547d9b;--purple:#7c6b9c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1440px;margin:auto;padding:20px clamp(12px,3vw,34px) 32px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:45px;height:45px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:14px;background:#e3e7dc;font-size:24px;box-shadow:3px 3px 0 var(--ink)}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:9px;font-weight:950;color:var(--green)}h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.045em;line-height:1.05;margin:3px 0 0}
+.header-note{font-size:10px;color:var(--muted);text-align:right;max-width:240px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.tabs,.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tab,.tool{border:1px solid var(--line);border-radius:999px;background:#f8f7f1;color:var(--ink);padding:8px 12px;font-size:10px;font-weight:950}
+.tab.active{background:var(--ink);border-color:var(--ink);color:white}.tool.active{background:#e1e8e0;border-color:#8ca28d;color:#315641}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0}
+.metric{background:#f8f7f1;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+.metric label{display:block;text-transform:uppercase;letter-spacing:.11em;font-size:8px;font-weight:950;color:var(--muted)}
+.metric strong{display:block;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin-top:2px}
+.metric small{font-size:9px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(285px,.72fr);gap:14px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 25px #29332f0d;overflow:hidden}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.phead h2{margin:0;font-size:16px;letter-spacing:-.025em}.phead p{margin:3px 0 0;color:var(--muted);font-size:10px}
+.pill{font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:950;border-radius:999px;padding:5px 8px;background:#e7ece5;color:#42654e;white-space:nowrap}
+.maparea{padding:12px;background:#e6e7df}
+.mapcaption{display:flex;justify-content:space-between;gap:8px;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#707a71;font-weight:950;margin:0 3px 7px}
+svg{display:block;width:100%;height:auto;border:1px solid #c9cec4;border-radius:13px;background:#e9ede5}
+.district{stroke:#c2cbbd;stroke-width:1.3;fill:#dce4d8}.district.alt{fill:#e4e7dc}.district.utility{fill:#e5e1d4}.district.industrial{fill:#dce3e7}
+.district-label{font-size:11px;letter-spacing:1.3px;font-weight:900;fill:#647067;opacity:.9}
+.road-under{fill:none;stroke:#c1c6bc;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.road{fill:none;stroke:#f8f7f1;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.link{fill:none;stroke:#65816d;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.link.rail{stroke:#607b90;stroke-width:6;stroke-dasharray:10 4}
+.link.utility{stroke:#c18b42;stroke-width:4;stroke-dasharray:3 5}
+.link.blocked{stroke:var(--red);stroke-width:7;stroke-dasharray:8 6}
+.link.degraded{stroke:#c18b42;stroke-width:6;stroke-dasharray:3 5}
+.link.alternate{stroke:#7c6b9c;stroke-width:4;stroke-dasharray:5 6}
+.link.route{stroke:#2e7854;stroke-width:8;stroke-dasharray:13 7;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+svg[data-view="routes"] .link{opacity:.15}
+svg[data-view="routes"] .link.priority{opacity:1;stroke-width:8}
+svg[data-view="crews"] .link{opacity:.25}
+svg[data-view="crews"] .crew-marker{display:block}
+.crew-marker{display:none}
+.link-label{font-size:9px;font-weight:950;fill:#596c5e;paint-order:stroke;stroke:#e9ede5;stroke-width:4px}
+.link-label.warn{fill:#a04f42}.link-label.alt{fill:#76658f}
+.node{cursor:pointer}.node circle{stroke:#f8f7f1;stroke-width:3;fill:#547d9b}
+.node.utility-node circle{fill:#c18b42}.node.depot circle{fill:#7c6b9c}.node.critical circle{fill:#b75d4e}
+.node.selected circle{stroke:#26352d;stroke-width:5}
+.node text{font-size:10px;font-weight:950;fill:#2d3832;paint-order:stroke;stroke:#e9ede5;stroke-width:4px;stroke-linejoin:round}
+.node .sub{font-size:8px;font-weight:700;fill:#657168}
+.crew-marker circle{fill:#fff;stroke:#344e40;stroke-width:2}.crew-marker text{font-size:8px;font-weight:950;fill:#344e40}
+.mapfoot{display:flex;gap:12px;flex-wrap:wrap;padding:10px 3px 0;font-size:9px;color:#626e64;font-weight:850}
+.key{display:flex;align-items:center;gap:5px}.swatch{width:17px;height:4px;border-radius:3px;background:#65816d}.swatch.rail{background:#607b90}.swatch.block{background:var(--red)}.swatch.utility{background:var(--amber)}.swatch.alt{background:var(--purple)}
+.side{display:grid;gap:13px}.body{padding:14px 15px}
+.nodehead{display:flex;align-items:center;gap:10px}.nodeicon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#e6ebe4;border:1px solid #cbd7ca;font-size:23px}
+.nodehead h3{margin:0;font-size:17px;letter-spacing:-.03em}.nodehead p{margin:3px 0 0;font-size:10px;color:var(--muted)}
+.node-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0}
+.node-metric{background:#eeefe8;border-radius:9px;padding:8px}.node-metric b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.node-metric span{font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:950}
+.explain{font-size:11px;color:#606b62;margin:0 0 12px}
+.action{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;background:#f1f2eb;padding:10px;width:100%;margin-top:7px;text-align:left;color:var(--ink)}
+.action strong{display:block;font-size:10px}.action small{display:block;font-size:9px;color:var(--muted);margin-top:2px}.action b{font-size:9px;white-space:nowrap}
+.action:disabled{opacity:.4;cursor:not-allowed}.action.primary{background:#e4eee4;border-color:#93aa96}
+.statebox{border-radius:11px;padding:10px;background:#f0eee5;font-size:10px;color:#626d63;margin-top:10px}.statebox strong{display:block;color:var(--ink);margin-bottom:3px}
+.crewlist{display:grid;gap:8px}.crewrow{display:flex;align-items:center;gap:8px;font-size:10px}.crewmark{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#e5e9e3}.crewrow small{display:block;color:var(--muted);font-size:9px}
+.priorities{display:grid;gap:9px}.priority{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;font-size:10px}.num{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:#e5e9e3;font-size:9px;font-weight:950}.priority small{display:block;color:var(--muted);font-size:9px}.priority b{font-size:9px;color:#536b59}
+.bottom{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.timeline{padding:13px 15px;display:grid;gap:9px}.event{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:10px}.event time{font-size:8px;font-weight:950;color:var(--green)}.event p{margin:0;color:#657066}
+.footer{text-align:center;color:#7b837a;font-size:9px;margin-top:15px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .detail{grid-column:1/-1}}
+@media(max-width:560px){.wrap{padding:12px 10px 25px}.header-note{display:none}.side,.bottom{grid-template-columns:1fr}.side .detail{grid-column:auto}.phead{padding:12px}.phead h2{font-size:14px}.maparea{padding:7px}.mapfoot{gap:8px}.tab,.tool{padding:7px 9px;font-size:9px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.link.route{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">🛤️</div><div><div class="kicker">Civic Networks &amp; Logistics · Visual exploration</div><h1>Triport — Keep the City Moving</h1></div></div><div class="header-note">One connected regional system.<br>One disruption can ripple across every operator.</div></header>
+<div class="toolbar">
+ <div class="tabs" aria-label="Network condition">
+  <button class="tab" data-state="normal">Normal operations</button>
+  <button class="tab active" data-state="storm">Storm disruption</button>
+  <button class="tab" data-state="recovery">Recovery</button>
+ </div>
+ <div class="tools" aria-label="Map overlays">
+  <button class="tool active" data-view="network">Network status</button>
+  <button class="tool" data-view="routes">Priority routes</button>
+  <button class="tool" data-view="crews">Crew assignments</button>
+ </div>
+</div>
+<section class="metrics" aria-label="Network performance">
+ <div class="metric"><label>Essential deliveries</label><strong id="deliveries">1 / 3</strong><small>Priority loads reaching destination</small></div>
+ <div class="metric"><label>Network throughput</label><strong id="throughput">62%</strong><small>Estimated available capacity</small></div>
+ <div class="metric"><label>Repair crews ready</label><strong id="crewsReady">3 / 3</strong><small>Specialist teams not yet dispatched</small></div>
+ <div class="metric"><label>Disrupted links</label><strong id="disrupted">2</strong><small>Blocked or degraded connections</small></div>
+</section>
+<main class="grid">
+<section class="panel">
+ <div class="phead"><div><h2>Regional interchange map</h2><p>Connected facilities, transfer nodes and service links — not a tile battlefield.</p></div><span class="pill" id="statePill">Storm conditions</span></div>
+ <div class="maparea">
+  <div class="mapcaption"><span>North · air / rail / freight</span><span>South · city / utilities / repair</span></div>
+  <svg id="networkMap" data-view="network" viewBox="0 0 900 590" role="img" aria-label="Triport regional network map">
+   <rect x="12" y="12" width="876" height="566" rx="17" fill="#e9ede5"/>
+   <path class="district" d="M28 28H300V220H28Z"/><path class="district alt" d="M318 28H570V220H318Z"/><path class="district industrial" d="M588 28H870V240H588Z"/>
+   <path class="district alt" d="M28 385H360V560H28Z"/><path class="district utility" d="M385 385H595V560H385Z"/><path class="district" d="M620 385H870V560H620Z"/>
+   <text class="district-label" x="48" y="55">AIRPORT CARGO APRON</text><text class="district-label" x="340" y="55">RAIL FREIGHT YARD</text><text class="district-label" x="610" y="55">DISTRIBUTION WAREHOUSES</text>
+   <text class="district-label" x="48" y="416">CITY SERVICE DISTRICT</text><text class="district-label" x="407" y="416">UTILITY CORRIDOR</text><text class="district-label" x="645" y="416">REPAIR DEPOT</text>
+   <g opacity=".45" fill="#b7c5b4"><rect x="60" y="92" width="85" height="48" rx="5"/><rect x="166" y="92" width="90" height="48" rx="5"/><rect x="350" y="95" width="70" height="38" rx="4"/><rect x="445" y="95" width="88" height="38" rx="4"/><rect x="630" y="92" width="92" height="54" rx="5"/><rect x="740" y="92" width="92" height="54" rx="5"/></g>
+   <g opacity=".5" fill="#c0c9c1"><rect x="75" y="458" width="105" height="60" rx="7"/><rect x="205" y="458" width="105" height="60" rx="7"/><rect x="430" y="460" width="120" height="58" rx="7"/><rect x="665" y="460" width="150" height="58" rx="7"/></g>
+   <g id="links">
+    <path id="air-rail" class="link priority" d="M220 170L430 170"/><text class="link-label" x="300" y="157">ROAD · 7</text>
+    <path id="rail-warehouse" class="link rail priority" d="M430 170L720 170"/><text class="link-label" x="535" y="157">RAIL · 9</text>
+    <path id="warehouse-junction" class="link priority" d="M720 170L720 255L470 310"/><text class="link-label" x="625" y="238">ARTERIAL · 6</text>
+    <path id="junction-hospital" class="link blocked priority" d="M470 310L170 465"/><text class="link-label warn" x="295" y="366">BLOCKED · DEBRIS</text>
+    <path id="power-link" class="link utility priority" d="M470 465L720 170"/><text class="link-label warn" x="555" y="365">POWER · DEGRADED</text>
+    <path id="depot-junction" class="link" d="M745 465L470 310"/><text class="link-label" x="605" y="408">DEPOT ACCESS · 3</text>
+    <path id="airport-hospital" class="link alternate priority" d="M220 170L115 280L170 465"/><text class="link-label alt" x="63" y="306">ALT A · 2</text>
+    <path id="depot-hospital" class="link alternate priority" d="M745 465L470 535L170 465"/><text class="link-label alt" x="420" y="550">ALT B · 2</text>
+   </g>
+   <g id="nodes">
+    <g class="node" data-node="airport" tabindex="0" role="button" aria-label="Airport cargo apron"><circle cx="220" cy="170" r="11"/><text x="220" y="196" text-anchor="middle">Airport gate</text><text class="sub" x="220" y="209" text-anchor="middle">Cargo transfer</text></g>
+    <g class="node" data-node="rail" tabindex="0" role="button" aria-label="Rail freight yard"><circle cx="430" cy="170" r="11"/><text x="430" y="196" text-anchor="middle">Rail interchange</text><text class="sub" x="430" y="209" text-anchor="middle">Freight transfer</text></g>
+    <g class="node" data-node="warehouse" tabindex="0" role="button" aria-label="Distribution warehouses"><circle cx="720" cy="170" r="11"/><text x="720" y="196" text-anchor="middle">Warehouse gate</text><text class="sub" x="720" y="209" text-anchor="middle">Capacity reduced</text></g>
+    <g class="node critical" data-node="junction" tabindex="0" role="button" aria-label="Arterial junction"><circle cx="470" cy="310" r="13"/><text x="470" y="287" text-anchor="middle">Arterial junction</text><text class="sub" x="470" y="275" text-anchor="middle">Critical chokepoint</text></g>
+    <g class="node critical" data-node="hospital" tabindex="0" role="button" aria-label="Hospital supply receiving"><circle cx="170" cy="465" r="12"/><text x="170" y="492" text-anchor="middle">Hospital receiving</text><text class="sub" x="170" y="505" text-anchor="middle">Essential service</text></g>
+    <g class="node utility-node" data-node="substation" tabindex="0" role="button" aria-label="Power substation"><circle cx="470" cy="465" r="11"/><text x="470" y="443" text-anchor="middle">Power substation</text><text class="sub" x="470" y="431" text-anchor="middle">Utility repair site</text></g>
+    <g class="node depot" data-node="depot" tabindex="0" role="button" aria-label="Repair crew depot"><circle cx="745" cy="465" r="11"/><text x="745" y="492" text-anchor="middle">Repair crew depot</text><text class="sub" x="745" y="505" text-anchor="middle">Three specialist teams</text></g>
+   </g>
+   <g class="crew-marker"><circle cx="705" cy="430" r="12"/><text x="705" y="433" text-anchor="middle">R</text><circle cx="490" cy="448" r="12"/><text x="490" y="451" text-anchor="middle">U</text><circle cx="430" cy="142" r="12"/><text x="430" y="145" text-anchor="middle">T</text></g>
+  </svg>
+  <div class="mapfoot"><span class="key"><i class="swatch"></i> Open road</span><span class="key"><i class="swatch rail"></i> Rail freight</span><span class="key"><i class="swatch block"></i> Blocked link</span><span class="key"><i class="swatch utility"></i> Degraded utility</span><span class="key"><i class="swatch alt"></i> Alternate route</span></div>
+ </div>
+</section>
+<div class="side">
+ <section class="panel detail"><div class="phead"><div><h2>Network inspector</h2><p>Select a place on the map.</p></div><span class="pill">Selected node</span></div><div class="body" id="inspector"></div></section>
+ <section class="panel"><div class="phead"><div><h2>Repair dispatch</h2><p>Limited specialist crews, competing priorities.</p></div></div><div class="body" id="dispatch"></div></section>
+ <section class="panel"><div class="phead"><div><h2>Essential deliveries</h2><p>Service continuity comes before raw tonnage.</p></div></div><div class="body"><div class="priorities" id="priorities"></div></div></section>
+</div>
+</main>
+<div class="bottom">
+ <section class="panel"><div class="phead"><div><h2>Available teams</h2><p>Specialist skills determine which links can be repaired.</p></div></div><div class="body"><div class="crewlist" id="crewlist"></div></div></section>
+ <section class="panel"><div class="phead"><div><h2>Network event log</h2><p>State changes and response decisions.</p></div></div><div class="timeline" id="events" aria-live="polite"></div></section>
+</div>
+<p class="footer">Easel concept board · Fictional regional network · Simplified illustrative capacities · Not a live logistics control system.</p>
+</div>
+<script>
+(function(){
+"use strict";
+var nodes={
+ airport:{name:"Airport cargo apron",icon:"✈️",type:"Transfer node",capacity:"7 / 10",detail:"Air cargo enters the regional network here. The gate connects airport cargo tractors to the rail interchange and the hospital-side alternate road."},
+ rail:{name:"Rail freight yard",icon:"🚆",type:"Transfer node",capacity:"9 / 10",detail:"The rail yard is the highest-capacity freight transfer in the district. It remains open during the storm scenario."},
+ warehouse:{name:"Distribution warehouses",icon:"🏭",type:"Critical facility",capacity:"40%",detail:"A power fault limits refrigeration, sorting and loading. Cold-chain cargo is at risk until the utility link is restored."},
+ junction:{name:"Arterial junction",icon:"🚧",type:"Network chokepoint",capacity:"0 / 5",detail:"Storm debris blocks the high-capacity road between the freight network and the city hospital. This is the road crew's priority repair target."},
+ hospital:{name:"Hospital supply receiving",icon:"✚",type:"Essential service",capacity:"Priority 1",detail:"Medical supplies must reach the hospital even while the main arterial is blocked. Two lower-capacity alternatives remain available."},
+ substation:{name:"Power substation",icon:"⚡",type:"Utility node",capacity:"Degraded",detail:"The utility fault reduces power delivered to the warehouse district. A specialist utility team can isolate and restore the connection."},
+ depot:{name:"Repair crew depot",icon:"🛠️",type:"Crew staging",capacity:"3 teams",detail:"The depot supports road clearance and utility repair. Sending one crew removes it from other tasks until recovery."}
+};
+var state="storm",view="network",selected="junction",roadDone=false,powerDone=false,events=[];
+var crew={road:"Ready",utility:"Ready",rail:"Ready"};
+var scenarios={
+ normal:{pill:"Normal operations",deliveries:"3 / 3",throughput:"100%",disrupted:"0",note:"All primary links are available. Crews remain staged at the depot."},
+ storm:{pill:"Storm disruption",deliveries:"1 / 3",throughput:"62%",disrupted:"2",note:"The hospital arterial is blocked and warehouse power is degraded. Route alternatives are available but capacity is limited."},
+ recovery:{pill:"Recovery operations",deliveries:"2 / 3",throughput:"84%",disrupted:"1",note:"The main road has reopened. Warehouse power is still limited until the utility team completes its repair."}
+};
+function byId(id){return document.getElementById(id)}
+function setEvent(text){events.unshift({day:state==="normal"?"BASELINE":state==="storm"?"STORM":"RECOVERY",text:text});events=events.slice(0,7)}
+function effectiveRoad(){return state==="normal"||roadDone}
+function effectivePower(){return state==="normal"||powerDone}
+function renderLinks(){
+ var road=effectiveRoad(),power=effectivePower();
+ byId("junction-hospital").setAttribute("class","link priority "+(road?"":"blocked"));
+ byId("power-link").setAttribute("class","link utility priority "+(power?"":"degraded"));
+ byId("depot-junction").setAttribute("class","link "+(road?"route":""));
+ byId("airport-hospital").setAttribute("class","link alternate priority");
+ byId("depot-hospital").setAttribute("class","link alternate priority");
+ byId("warehouse-junction").setAttribute("class","link priority");
+ byId("networkMap").setAttribute("data-view",view);
+ document.querySelectorAll(".node").forEach(function(n){n.classList.toggle("selected",n.getAttribute("data-node")===selected)});
+}
+function renderMetrics(){
+ var s=scenarios[state];
+ byId("statePill").textContent=state==="recovery"&&powerDone?"Network restored":s.pill;
+ var d=state==="normal"?3:((roadDone?1:0)+(powerDone?1:0)+1);
+ var throughput=state==="normal"?100:state==="storm"?(roadDone?(powerDone?100:84):(powerDone?78:62)):(powerDone?100:84);
+ byId("deliveries").textContent=(state==="normal"?3:Math.min(3,d))+" / 3";
+ byId("throughput").textContent=throughput+"%";
+ byId("crewsReady").textContent=Object.keys(crew).filter(function(k){return crew[k]==="Ready"}).length+" / 3";
+ byId("disrupted").textContent=(effectiveRoad()?0:1)+(effectivePower()?0:1);
+}
+function renderInspector(){
+ var n=nodes[selected];
+ byId("inspector").innerHTML='<div class="nodehead"><div class="nodeicon">'+n.icon+'</div><div><h3>'+n.name+'</h3><p>'+n.type+'</p></div></div><div class="node-metrics"><div class="node-metric"><b>'+n.capacity+'</b><span>Current signal</span></div><div class="node-metric"><b>'+(selected==="warehouse"?(effectivePower()?"100%":"40%"):selected==="junction"?(effectiveRoad()?"5 / 5":"0 / 5"):"Linked")+'</b><span>Availability</span></div><div class="node-metric"><b>'+(selected==="hospital"?"P1":selected==="depot"?"3":selected==="rail"?"P2":"—")+'</b><span>Priority</span></div></div><p class="explain">'+n.detail+'</p><div class="statebox"><strong>Network consequence</strong>'+(selected==="junction"&&!effectiveRoad()?"The blocked link forces hospital supplies onto lower-capacity alternate routes.":selected==="warehouse"&&!effectivePower()?"The power limit constrains cold-chain handling and freight throughput.":"This node remains connected to the surrounding network in the current view.")+'</div>';
+}
+function renderDispatch(){
+ var roadDisabled=state==="normal"||effectiveRoad()||crew.road!=="Ready";
+ var powerDisabled=state==="normal"||effectivePower()||crew.utility!=="Ready";
+ byId("dispatch").innerHTML='<button class="action primary" id="roadBtn" '+(roadDisabled?"disabled":"")+'><span><strong>Dispatch road clearance crew</strong><small>'+(effectiveRoad()?"Main hospital approach open":"Restore blocked hospital arterial")+'</small></span><b>'+(effectiveRoad()?"DONE":"ROAD")+'</b></button><button class="action primary" id="powerBtn" '+(powerDisabled?"disabled":"")+'><span><strong>Dispatch utility repair team</strong><small>'+(effectivePower()?"Warehouse power restored":"Restore substation connection")+'</small></span><b>'+(effectivePower()?"DONE":"UTILITY")+'</b></button><div class="statebox"><strong>Decision trade-off</strong>Each crew can address only its specialist problem. Repairing the arterial restores medical access; repairing power restores warehouse capacity and cold-chain handling.</div>';
+ byId("roadBtn").addEventListener("click",function(){if(roadDisabled)return;roadDone=true;crew.road="Deployed";state="recovery";selected="junction";setEvent("Road clearance crew opened the hospital arterial. Medical access restored; road crew remains deployed.");render()});
+ byId("powerBtn").addEventListener("click",function(){if(powerDisabled)return;powerDone=true;crew.utility="Deployed";state="recovery";selected="warehouse";setEvent("Utility team restored power to the warehouse district. Cold-chain capacity recovered.");render()});
+}
+function renderPriorities(){
+ var data=[
+  {id:"medical",name:"Hospital supplies",dest:"City hospital",rank:1,status:effectiveRoad()?"Primary route open":state==="normal"?"Delivered":"Using alternate route",ok:effectiveRoad()||state==="normal"},
+  {id:"cold",name:"Cold-chain cargo",dest:"Warehouse gate",rank:2,status:effectivePower()?"Power restored":state==="normal"?"Delivered":"At risk · power limited",ok:effectivePower()||state==="normal"},
+  {id:"general",name:"General freight",dest:"Warehouse gate",rank:3,status:state==="normal"?"Delivered":"Rerouted · lower capacity",ok:state==="normal"||effectiveRoad()}
+ ];
+ byId("priorities").innerHTML=data.map(function(x){return'<div class="priority"><span class="num">'+x.rank+'</span><span><strong>'+x.name+'</strong><small>'+x.dest+'</small></span><b style="color:'+(x.ok?"#47745c":"#b75d4e")+'">'+x.status+'</b></div>'}).join("");
+}
+function renderCrews(){
+ var labels=[["road","🚜","Road clearance crew","Debris removal · traffic control"],["utility","⚡","Utility repair team","Power isolation · substation repair"],["rail","🚆","Rail maintenance crew","Track inspection · switch repair"]];
+ byId("crewlist").innerHTML=labels.map(function(x){return'<div class="crewrow"><span class="crewmark">'+x[1]+'</span><span><strong>'+x[2]+'</strong><small>'+x[3]+'</small></span><span style="margin-left:auto;font-size:9px;font-weight:950;color:'+(crew[x[0]]==="Ready"?"#47745c":"#8b6b42")+'">'+crew[x[0]]+'</span></div>'}).join("");
+}
+function renderEvents(){byId("events").innerHTML=events.map(function(e){return'<div class="event"><time>'+e.day+'</time><p>'+e.text+'</p></div>'}).join("")}
+function renderTabs(){
+ document.querySelectorAll("[data-state]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-state")===state)});
+ document.querySelectorAll("[data-view]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===view)});
+}
+function render(){renderTabs();renderLinks();renderMetrics();renderInspector();renderDispatch();renderPriorities();renderCrews();renderEvents()}
+document.querySelectorAll("[data-state]").forEach(function(b){b.addEventListener("click",function(){
+ state=b.getAttribute("data-state");roadDone=state==="normal";powerDone=state==="normal";crew={road:"Ready",utility:"Ready",rail:"Ready"};
+ if(state==="storm"){roadDone=false;powerDone=false;selected="junction";setEvent("Storm state loaded: arterial blocked and warehouse power degraded.");}
+ if(state==="normal"){selected="airport";setEvent("Baseline state loaded: all primary links operating normally.");}
+ if(state==="recovery"){roadDone=true;powerDone=false;crew.road="Deployed";selected="junction";setEvent("Recovery example loaded: hospital road reopened; warehouse power remains degraded.");}
+ render();
+})});
+document.querySelectorAll("[data-view]").forEach(function(b){b.addEventListener("click",function(){view=b.getAttribute("data-view");renderLinks();renderTabs()})});
+document.querySelectorAll("[data-node]").forEach(function(n){function selectNode(){selected=n.getAttribute("data-node");renderLinks();renderInspector()}n.addEventListener("click",selectNode);n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectNode()}})});
+setEvent("Storm scenario loaded: hospital supplies, cold-chain cargo and general freight compete for limited network capacity.");
+render();
+})();
+</script>
+</body>
+</html>
