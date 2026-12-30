@@ -9,13 +9,14 @@ This does not test Ink Skirmish runtime integration or a physical device.
 from __future__ import annotations
 import asyncio
 import base64
+import os
 from pathlib import Path
 from playwright.async_api import async_playwright
 
 HERE = Path(__file__).resolve().parent
 HTML_PATH = HERE / "index.html"
 IMAGE_PATH = HERE / "campaign-folio.webp"
-EVIDENCE = Path("/mnt/data/story-campaign-folio-evidence")
+EVIDENCE = Path(os.environ.get("FOLIO_EVIDENCE_DIR", str(HERE / "evidence"))).resolve()
 
 
 def check(condition: bool, message: str) -> None:
@@ -30,7 +31,10 @@ async def main() -> None:
     html = html.replace('src="./campaign-folio.webp"', f'src="data:image/webp;base64,{image64}"')
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True, executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+        launch_options = {"headless": True, "args": ["--no-sandbox"]}
+        if os.environ.get("CHROME_BIN"):
+            launch_options["executable_path"] = os.environ["CHROME_BIN"]
+        browser = await p.chromium.launch(**launch_options)
         page = await browser.new_page(viewport={"width":320,"height":568}, device_scale_factor=1)
         page_errors: list[str] = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
