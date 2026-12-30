@@ -46,7 +46,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
 .squad-row{padding:12px 15px;border-bottom:1px solid #eee7dc;display:grid;grid-template-columns:35px 1fr auto;gap:10px;align-items:center}
 .squad-row:last-child{border-bottom:0}
 .squad-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);color:#225b70;font-size:11px;font-weight:900;border:2px solid #6e9caf}
-.squad-row.selected .squad-icon{outline:3px solid #d4a34f;outline-offset:2px}
+.squad-row[data-row] .squad-icon{outline:0}
 .squad-name{font-weight:800;font-size:13px}
 .squad-detail{font-size:11px;color:#747d80;margin-top:2px}
 .squad-status{font-size:9px;font-weight:850;letter-spacing:.08em;color:#778084;text-transform:uppercase}
@@ -59,9 +59,9 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
 .objective circle{fill:#f8f1df;stroke:#8b7b61;stroke-width:2}
 .objective text{font:700 13px Georgia,serif;fill:#4d514e;text-anchor:middle}
 .objective .kind{font:9px ui-sans-serif,system-ui;letter-spacing:.13em;fill:#847c6e}
-.squad{cursor:pointer;outline:none}
+.squad{cursor:default;outline:none;pointer-events:none}
 .squad .halo{fill:none;stroke:transparent;stroke-width:4}
-.squad.selected .halo{stroke:var(--gold);stroke-dasharray:4 4}
+.squad.defender .token{fill:#a77637}.squad.defender .label{fill:#785326}
 .squad:focus .halo{stroke:#243039;stroke-dasharray:2 3}
 .squad .token{fill:#347d9a;stroke:#fdfaf3;stroke-width:3}
 .squad .initial{font:900 12px ui-sans-serif,system-ui;fill:white;text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -92,15 +92,14 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
   <button class="mode" id="defendMode" data-mode="def" aria-pressed="false">Defend</button>
  </div>
  <div class="group">
-  <span class="group-label">Recipients</span><span class="scope" id="scopeText" aria-live="polite">All 3 friendly squads</span>
-  <button class="clear" id="clearSelection" type="button">Clear · apply to all</button>
+  <span class="group-label">Unit assignment</span><span class="scope" id="scopeText" aria-live="polite">Attack role · 3 assigned</span>
  </div>
 </section>
 <div class="layout">
  <main class="panel">
   <div class="panel-head"><h2>Field orders</h2><span class="mini" id="fieldMode">ATTACK · GROUP COMMAND</span></div>
   <div class="field-wrap">
-   <svg id="field" viewBox="0 0 760 470" role="group" aria-label="Interactive battlefield. Tap friendly squad tokens to select them, then draw a route on the field.">
+   <svg id="field" viewBox="0 0 760 470" role="group" aria-label="Interactive battlefield. Draw one stroke to command every friendly squad assigned to the selected Attack or Defense role in Units Selection.">
     <defs>
      <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r=".65" fill="#988e79" opacity=".24"/><circle cx="17" cy="15" r=".55" fill="#988e79" opacity=".2"/></pattern>
      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
@@ -132,16 +131,19 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
     <path id="lastOrder" class="route" d="" marker-end="url(#arrowBlue)" visibility="hidden"/>
     <path id="draftPath" d="" visibility="hidden"/>
     <g id="squadLayer">
-     <g class="squad friendly" data-squad="alpha" role="button" tabindex="0" aria-label="Select Alpha squad"><circle class="halo" cx="330" cy="348" r="23"/><circle class="token" cx="330" cy="348" r="15"/><text class="initial" x="330" y="348">A</text><text class="label" x="330" y="376">Alpha</text></g>
-     <g class="squad friendly" data-squad="bravo" role="button" tabindex="0" aria-label="Select Bravo squad"><circle class="halo" cx="380" cy="330" r="23"/><circle class="token" cx="380" cy="330" r="15"/><text class="initial" x="380" y="330">B</text><text class="label" x="380" y="358">Bravo</text></g>
-     <g class="squad friendly" data-squad="charlie" role="button" tabindex="0" aria-label="Select Charlie squad"><circle class="halo" cx="430" cy="348" r="23"/><circle class="token" cx="430" cy="348" r="15"/><text class="initial" x="430" y="348">C</text><text class="label" x="430" y="376">Charlie</text></g>
+     <g class="squad friendly" data-squad="alpha" data-role="atk"><circle class="halo" cx="280" cy="320" r="23"/><circle class="token" cx="280" cy="320" r="15"/><text class="initial" x="280" y="320">A</text><text class="label" x="280" y="347">Alpha · ATK</text></g>
+     <g class="squad friendly" data-squad="bravo" data-role="atk"><circle class="halo" cx="380" cy="320" r="23"/><circle class="token" cx="380" cy="320" r="15"/><text class="initial" x="380" y="320">B</text><text class="label" x="380" y="347">Bravo · ATK</text></g>
+     <g class="squad friendly" data-squad="charlie" data-role="atk"><circle class="halo" cx="480" cy="320" r="23"/><circle class="token" cx="480" cy="320" r="15"/><text class="initial" x="480" y="320">C</text><text class="label" x="480" y="347">Charlie · ATK</text></g>
+     <g class="squad friendly defender" data-squad="delta" data-role="def"><circle class="halo" cx="280" cy="385" r="23"/><circle class="token" cx="280" cy="385" r="15"/><text class="initial" x="280" y="385">D</text><text class="label" x="280" y="412">Delta · DEF</text></g>
+     <g class="squad friendly defender" data-squad="echo" data-role="def"><circle class="halo" cx="380" cy="385" r="23"/><circle class="token" cx="380" cy="385" r="15"/><text class="initial" x="380" y="385">E</text><text class="label" x="380" y="412">Echo · DEF</text></g>
+     <g class="squad friendly defender" data-squad="foxtrot" data-role="def"><circle class="halo" cx="480" cy="385" r="23"/><circle class="token" cx="480" cy="385" r="15"/><text class="initial" x="480" y="385">F</text><text class="label" x="480" y="412">Foxtrot · DEF</text></g>
     </g>
     <g id="recipientPins"></g>
     <text x="18" y="24" fill="#77796e" font-size="10" font-weight="800" letter-spacing="1.4">NORTH FIELD</text>
     <text x="18" y="451" fill="#77796e" font-size="10" font-weight="800" letter-spacing="1.4">SOUTH FIELD</text>
    </svg>
   </div>
-  <div class="field-hint"><span id="drawHint">Draw anywhere on the field to issue one shared Attack command.</span><span class="legend"><span><i class="swatch" style="background:#347d9a"></i>Friendly</span><span><i class="swatch" style="background:#b65e52"></i>Enemy</span><span><i class="swatch" style="background:#c18a36"></i>Selected</span></span></div>
+  <div class="field-hint"><span id="drawHint">Draw anywhere on the field to issue one shared Attack command.</span><span class="legend"><span><i class="swatch" style="background:#347d9a"></i>Attack group</span><span><i class="swatch" style="background:#a77637"></i>Defense group</span><span><i class="swatch" style="background:#b65e52"></i>Enemy</span></span></div>
  </main>
  <aside class="side">
   <section class="panel readout" aria-live="polite">
@@ -152,13 +154,16 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
    <div class="order-note" id="orderDetail">Choose Attack or Defend, then draw on the field.</div>
   </section>
   <section class="panel">
-   <div class="panel-head"><h2>Squad orders</h2><span class="mini">Per-squad records</span></div>
+   <div class="panel-head"><h2>Units Selection groups</h2><span class="mini">Role assigned before battle</span></div>
    <div class="squad-list" id="squadList">
-    <div class="squad-row" data-row="alpha"><div class="squad-icon">A</div><div><div class="squad-name">Alpha</div><div class="squad-detail">No order yet</div></div><span class="squad-status">Ready</span></div>
-    <div class="squad-row" data-row="bravo"><div class="squad-icon">B</div><div><div class="squad-name">Bravo</div><div class="squad-detail">No order yet</div></div><span class="squad-status">Ready</span></div>
-    <div class="squad-row" data-row="charlie"><div class="squad-icon">C</div><div><div class="squad-name">Charlie</div><div class="squad-detail">No order yet</div></div><span class="squad-status">Ready</span></div>
+    <div class="squad-row" data-row="alpha"><div class="squad-icon">A</div><div><div class="squad-name">Alpha · Attack</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Attack</span></div>
+    <div class="squad-row" data-row="bravo"><div class="squad-icon">B</div><div><div class="squad-name">Bravo · Attack</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Attack</span></div>
+    <div class="squad-row" data-row="charlie"><div class="squad-icon">C</div><div><div class="squad-name">Charlie · Attack</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Attack</span></div>
+    <div class="squad-row" data-row="delta"><div class="squad-icon">D</div><div><div class="squad-name">Delta · Defense</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Defense</span></div>
+    <div class="squad-row" data-row="echo"><div class="squad-icon">E</div><div><div class="squad-name">Echo · Defense</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Defense</span></div>
+    <div class="squad-row" data-row="foxtrot"><div class="squad-icon">F</div><div><div class="squad-name">Foxtrot · Defense</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Defense</span></div>
    </div>
-   <div class="note"><strong>Same command, separate records.</strong> One drawn route creates one squad-specific order per recipient. Later strokes can update only selected squads; other squads keep their existing orders.</div>
+   <div class="note"><strong>Role assignment sets recipients.</strong> An Attack stroke reaches every friendly Attack-assigned squad; a Defense stroke reaches every friendly Defense-assigned squad. No battlefield tap-selection is required.</div>
   </section>
  </aside>
 </div>
@@ -170,39 +175,31 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
  const pathEl=document.getElementById('draftPath');
  const lastEl=document.getElementById('lastOrder');
  const pinLayer=document.getElementById('recipientPins');
- const squads=[{id:'alpha',name:'Alpha',x:330,y:348},{id:'bravo',name:'Bravo',x:380,y:330},{id:'charlie',name:'Charlie',x:430,y:348}];
+ const squads=[{id:'alpha',name:'Alpha',role:'atk',x:280,y:320},{id:'bravo',name:'Bravo',role:'atk',x:380,y:320},{id:'charlie',name:'Charlie',role:'atk',x:480,y:320},{id:'delta',name:'Delta',role:'def',x:280,y:385},{id:'echo',name:'Echo',role:'def',x:380,y:385},{id:'foxtrot',name:'Foxtrot',role:'def',x:480,y:385}];
  const objectives=[{name:'Bridge',x:380,y:184},{name:'Ford',x:175,y:290},{name:'Ridge',x:585,y:290}];
- const selected=new Set();
- const orders={alpha:{},bravo:{},charlie:{}};
+ const orders=Object.fromEntries(squads.map(s=>[s.id,{}]));
  let mode='atk',drawing=false,pointer=null,points=[],lastTarget='';
  const byId=id=>document.getElementById(id);
  function pOf(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
  function pathD(ps){return ps.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ')}
  function length(ps){let n=0;for(let i=1;i<ps.length;i++)n+=Math.hypot(ps[i].x-ps[i-1].x,ps[i].y-ps[i-1].y);return n}
  function nearest(p){return objectives.reduce((best,o)=>Math.hypot(o.x-p.x,o.y-p.y)<Math.hypot(best.x-p.x,best.y-p.y)?o:best,objectives[0])}
- function recipients(){return selected.size? squads.filter(s=>selected.has(s.id)):squads}
- function setMode(next){mode=next;byId('attackMode').setAttribute('aria-pressed',String(mode==='atk'));byId('defendMode').setAttribute('aria-pressed',String(mode==='def'));byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFEND')+(selected.size?' · SELECTED SQUADS':' · GROUP COMMAND');byId('drawHint').textContent=mode==='atk'?'Draw an Attack route; its tip chooses the objective.':'Draw a Defend stroke; its middle sampled point chooses the objective.';byId('orderDetail').textContent=mode==='atk'?'Attack target is read from the stroke tip.':'Defense target uses the stroke’s middle sampled point.';byId('orderTitle').textContent='No '+(mode==='atk'?'Attack':'Defend')+' stroke placed yet';pathEl.setAttribute('class',mode==='def'?'def':'')}
+ function recipients(){return squads.filter(s=>s.role===mode)}
+ function setMode(next){mode=next;byId('attackMode').setAttribute('aria-pressed',String(mode==='atk'));byId('defendMode').setAttribute('aria-pressed',String(mode==='def'));byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFENSE')+' · UNITS SELECTION GROUP';byId('drawHint').textContent=mode==='atk'?'Draw one Attack stroke for every friendly squad assigned to Attack in Units Selection.':'Draw one Defense stroke for every friendly squad assigned to Defense in Units Selection.';byId('orderDetail').textContent=mode==='atk'?'Recipients come from the Attack assignment in Units Selection.':'Recipients come from the Defense assignment in Units Selection.';byId('orderTitle').textContent='No '+(mode==='atk'?'Attack':'Defense')+' stroke placed yet';pathEl.setAttribute('class',mode==='def'?'def':'')
  function render(){
-  const rs=recipients(),global=!selected.size;
-  byId('scopeText').textContent=global?'All 3 friendly squads':selected.size+' selected · '+selected.size+' of 3';
-  byId('recipientCount').textContent=rs.length+' / 3';
-  byId('recipientCaption').textContent=global?'All eligible friendly squads receive the command.':'Only selected squads receive this stroke; other orders stay unchanged.';
-  byId('clearSelection').textContent=global?'All squads active':'Clear selection · apply to all';
-  byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFEND')+(global?' · GROUP COMMAND':' · SELECTED SQUADS');
-  document.querySelectorAll('.friendly').forEach(g=>{const on=selected.has(g.dataset.squad);g.classList.toggle('selected',on);g.setAttribute('aria-pressed',String(on));});
-  document.querySelectorAll('.squad-row').forEach(row=>{const id=row.dataset.row,s=orders[id],o=s[mode],on=selected.has(id);row.classList.toggle('selected',on);row.querySelector('.squad-status').textContent=on?'Selected':o?'Ordered':'Ready';row.querySelector('.squad-detail').textContent=o?(o.role==='atk'?'Attack → ':'Defend → ')+o.target:'No '+(mode==='atk'?'Attack':'Defend')+' order yet';});
+  const rs=recipients();
+  byId('scopeText').textContent=(mode==='atk'?'Attack':'Defense')+' role · '+rs.length+' assigned';
+  byId('recipientCount').textContent=rs.length+' / '+rs.length;
+  byId('recipientCaption').textContent='Every friendly squad assigned to '+(mode==='atk'?'Attack':'Defense')+' in Units Selection receives this order.';
+  byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFENSE')+' · UNITS SELECTION GROUP';
+  document.querySelectorAll('.friendly').forEach(g=>{const active=g.dataset.role===mode;g.style.opacity=active?'1':'.28';g.style.filter=active?'none':'grayscale(1)';});
+  document.querySelectorAll('.squad-row').forEach(row=>{const s=squads.find(x=>x.id===row.dataset.row),o=orders[s.id][mode];row.querySelector('.squad-status').textContent=o?'Ordered':'Assigned';row.querySelector('.squad-detail').textContent=o?(o.role==='atk'?'Attack → ':'Defense → ')+o.target:'Awaiting '+(mode==='atk'?'Attack':'Defense')+' stroke';});
  }
- function select(id){if(selected.has(id))selected.delete(id);else selected.add(id);render()}
- document.querySelectorAll('.friendly').forEach(g=>{
-  g.addEventListener('click',()=>select(g.dataset.squad));
-  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(g.dataset.squad)}});
- });
  byId('attackMode').addEventListener('click',()=>setMode('atk'));
  byId('defendMode').addEventListener('click',()=>setMode('def'));
- byId('clearSelection').addEventListener('click',()=>{selected.clear();render()});
- byId('resetDemo').addEventListener('click',()=>{selected.clear();Object.keys(orders).forEach(id=>{orders[id].atk=null;orders[id].def=null});lastEl.setAttribute('visibility','hidden');pathEl.setAttribute('visibility','hidden');pinLayer.innerHTML='';byId('orderTitle').textContent='No stroke placed yet';byId('orderDetail').textContent='Choose Attack or Defend, then draw on the field.';render()});
+ byId('resetDemo').addEventListener('click',()=>{Object.keys(orders).forEach(id=>{orders[id].atk=null;orders[id].def=null});lastEl.setAttribute('visibility','hidden');pathEl.setAttribute('visibility','hidden');pinLayer.innerHTML='';byId('orderTitle').textContent='No stroke placed yet';byId('orderDetail').textContent='Choose Attack or Defend, then draw on the field.';render()});
  svg.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.friendly')||e.target.closest('.enemy'))return;
+  if(e.target.closest('.enemy'))return;
   drawing=true;pointer=e.pointerId;points=[pOf(e)];svg.setPointerCapture(pointer);pathEl.setAttribute('visibility','visible');pathEl.setAttribute('d',pathD(points));pathEl.setAttribute('class',mode==='def'?'def':'');
  });
  svg.addEventListener('pointermove',e=>{if(!drawing||e.pointerId!==pointer)return;const p=pOf(e),last=points[points.length-1];if(Math.hypot(p.x-last.x,p.y-last.y)>4){points.push(p);pathEl.setAttribute('d',pathD(points))}});
@@ -220,7 +217,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
   pinLayer.innerHTML='';
   rs.forEach((s,i)=>{const el=document.createElementNS('http://www.w3.org/2000/svg','circle');el.setAttribute('cx',s.x+(i-1)*7);el.setAttribute('cy',s.y-24);el.setAttribute('r','7');el.setAttribute('class','order-pin'+(mode==='def'?' def':''));pinLayer.appendChild(el)});
   byId('orderTitle').textContent=(mode==='atk'?'Attack':'Defend')+' → '+target.name;
-  byId('orderDetail').textContent='One stroke created '+rs.length+' squad-specific '+(rs.length===1?'order':'orders')+'. '+(selected.size?'Unselected squads were not changed.':'All eligible squads received it.');
+  byId('orderDetail').textContent='One stroke created '+rs.length+' separate '+(mode==='atk'?'Attack':'Defense')+' orders for the Units Selection role group.';
   render();
  }
  setMode('atk');render();
