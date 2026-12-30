@@ -153,3 +153,14 @@ When ChatGPT helps complete another Easel ticket or design follow-up:
 - No runtime files were changed. Ship Claude retains runtime implementation and tests.
 
 **Ship activity check before this design-only pass:** latest visible repository commits included Ship's EAS-010–012 report and related implementation commits (8644147, afb1a82, 0b9260e, 928ec3f, b86a0c6). No runtime task was taken and no runtime files were touched.
+
+
+## E2-006 guardrail decision — 2026-12-30
+
+**Decision: NOT CLEARED for production runtime yet.** The design-direction and no-gameplay-change checks pass, but the current evidence does not establish live-match readability, physical-device touch/mobile behavior, performance, implemented accessibility/reduced-motion behavior, or runtime regression safety.
+
+- [Guardrail review](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/easel-2/quality/easel-2/E2-006-GUARDRAIL-REVIEW.md) records PASS / PARTIAL / NOT TESTED evidence against quality/GATE.md and quality/PLAYTEST.md.
+- The architecture is static docs/ delivery with no build step; future client JS modules must remain at or below 2,048 bytes. Do not add a mandatory CDN dependency.
+- Ship Claude retains runtime implementation and tests. This is a design review/prototype candidate for Ship to assess, not a ChatGPT runtime assignment. No runtime path is authorized by this entry and no runtime file was changed.
+- Before any production promotion, require integrated 320px/390px portrait and landscape previews, readability and accessibility checks, physical-device touch/performance evidence, and regression results for client size/load order, Quick Play, 5v5 and the server suite.
+- Ship activity checked before the review: EAS-010/011 reported complete and EAS-012 blocked pending a rules decision; latest visible report commit 8644147. No overlap was introduced.
