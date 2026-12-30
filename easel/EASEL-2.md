@@ -294,6 +294,7 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 
 - [Responsive sensing cue study board](drafts/15-dot-sensing-cues/E2-003-SENSING-CUE-STUDY.html) compares Field slip (recommended), Ink whisper (compact), and Margin note (editorial). All three use the same words, neutral paper/ink treatment, own-dot anchor, and one matching Radio Traffic line.
 - [E2-003 design brief and acceptance criteria](drafts/15-dot-sensing-cues/E2-003-SENSING-CUE-STUDY.md) reconciles the old EAS-005 ripple proposal with the later owner-approved “words first” direction and Ship's current EAS-018 ticket.
+- [EAS-018 source integration note](drafts/15-dot-sensing-cues/EAS-018-SOURCE-INTEGRATION-NOTE.md) maps the design to the live per-seat send helper, own-dot coordinates, one-shot speech cache and replay-clock radio events. It recommends privacy-safe scheduling and a deterministic single-bubble queue for Ship to confirm; it is not a runtime assignment.
 - The 300 XP “I could Rally” suffix is informational copy only. Ability permission/grant behavior belongs to EAS-024 and is not part of EAS-018.
 - The board shows only the player's own dot and reveals no enemy identity, count, type, path, coordinate or direction. No taps, buttons, prompts, sonar rings or motion are introduced.
 - Ship Claude retains all runtime, server-authority, payload, timing/scheduling, accessibility implementation, test and deployment work. This study authorizes no runtime edits.

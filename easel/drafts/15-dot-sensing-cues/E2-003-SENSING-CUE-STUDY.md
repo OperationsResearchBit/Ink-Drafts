@@ -45,6 +45,10 @@ Use **Field slip** as the first prototype candidate. Its tail establishes that t
 
 Do not settle the bubble's duration, replacement/queue policy for simultaneous events, or collision priority from this design board. Those are runtime details for Ship to define with deterministic, privacy-safe behavior and then return for review.
 
+## Source integration follow-up
+
+A separate [EAS-018 source integration note](EAS-018-SOURCE-INTEGRATION-NOTE.md) maps the words-only design to the current server delivery, local dot coordinates, speech-bubble cache and replay-synchronized Radio Traffic timeline. It proposes an owner-private event shape and deterministic queue behavior for Ship to review. It is not a fixed API, implementation assignment or evidence of runtime tests.
+
 ## Acceptance evidence for Ship's eventual EAS-018 implementation
 
 - [ ] Server-only trigger; no client inference from proximity, path, or hidden enemy state.
