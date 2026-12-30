@@ -9,7 +9,7 @@
 
 ## Owner clarification — role pools come from Units Selection (2026-12-30)
 
-This clarification supersedes any reading of Phase 1 as “all same-team seats” or as requiring the player to tap-select battlefield tokens.
+This clarification supersedes any reading of Phase 1 as a seat-based recipient rule or as requiring the player to tap-select battlefield tokens. Units Selection defines the Attack and Defense pools; the server-side friendly roster boundary still needs to be specified.
 
 - **Squad Attack:** draw one stroke; every friendly squad/unit assigned to the **Attack / Attacker** role in Units Selection receives an Attack order.
 - **Squad Defense:** draw one stroke; every friendly squad/unit assigned to the **Defense / Defender / Guard** role in Units Selection receives a Defense order.
@@ -29,7 +29,7 @@ The current runtime source was refreshed at Ink-Skirmish main `71b57847a37cbfd7d
 
 Important distinction: today's visible Units Selection state stores one selected unit *type/index* for each role in client localStorage. It does not yet expose a server-authoritative array of individual squad IDs assigned to each role. The existing order message remains `{t:'order', k, pts, style, done}`, and the server stores one `p.orders.atk` / `p.orders.def` per seat. Therefore the intended group fan-out needs a canonical roster mapping from the selected Attack/Defense role pools to actual recipient squad identities. Do not pretend the localStorage selection alone is server authority, and do not infer that all other human seats are automatically recipients.
 
-**Cross-seat guardrail:** only units in the role pool that the server authoritatively associates with the issuing player's commandable friendly roster are recipients by default. Do not overwrite a different human teammate's separate orders unless the owner explicitly approves a shared-team command model. This replaces the earlier open question framed as whether the stroke should blanket-overwrite every same-team seat.
+**Cross-seat guardrail:** the recipient pool is the authoritative friendly Attack or Defense role pool, not “all seats on this team” by assumption and not “only the issuing seat” by assumption. The server must define which role-assigned units are in that friendly pool. Do not overwrite a different human teammate's separate orders unless the owner explicitly approves a shared-team command model.
 
 The prototype illustrates three recipients in each role purely to demonstrate role-pool fan-out; those counts and names are not a claim about the current runtime roster.
 
