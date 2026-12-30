@@ -39,7 +39,7 @@ The first milestone is deliberately small: one Attack stroke commands every frie
 
 One player gesture must fan out into a distinct, authoritative order record for each recipient. This is not merely a visual effect in which several tokens follow a shared line. Every recipient must participate in the existing resolution, replay, squad history and result systems as an actual order.
 
-The board uses three illustrative friendly tokens to make the interaction testable. It is not a statement about the current match roster or a connected game preview.
+The board uses six illustrative friendly tokens (three Attack-assigned and three Defense-assigned) to make the two role pools testable. It is not a statement about the current match roster or a connected game preview.
 
 ## Phase 1 behavior
 
@@ -78,7 +78,7 @@ Before runtime implementation, Ship and the project owner must settle and record
 - How are already-ready / locked seats handled: excluded with a visible reason, or does an authorized group command unlock them?
 - What is the authoritative squad identity when a seat has both an Attack and a Defend role?
 
-The default safe technical rule is: **the server computes the complete eligible recipient set from the authoritative Units Selection role mapping; client fan-out is never authoritative; locked orders are not silently overwritten.** Any cross-seat exception needs explicit product approval and tests.
+The default safe technical rule is: **the server computes the complete friendly recipient set from the authoritative Units Selection role mapping; client fan-out is never authoritative; locked orders are not silently overwritten.** The exact boundary of a friendly role pool across multiple human seats must be explicitly confirmed before implementation; do not silently narrow “all friendly” to one seat or silently overwrite independently controlled teammate orders.
 
 ## Required tests for the first runtime slice
 
