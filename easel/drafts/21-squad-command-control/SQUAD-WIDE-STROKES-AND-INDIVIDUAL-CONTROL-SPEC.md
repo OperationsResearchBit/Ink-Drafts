@@ -19,6 +19,8 @@ A squad-wide command must be just as powerful as an individual order. It must pr
 - Units Selection determines membership. Switching the active stroke tool chooses the corresponding preassigned pool; drawing does not reassign units.
 - Phase 1 does not require tapping battlefield tokens. Individual/multi-select is a later opt-in override layer.
 - The role pools are separate; Attack strokes never reach Defense-assigned units and Defense strokes never reach Attack-assigned units.
+- The recipient set means the friendly role-assigned pool, not an automatic blanket overwrite of every seat on the same team. The project owner must confirm whether the role pool crosses human-seat boundaries; once its authoritative membership is defined, every member of that friendly pool receives the corresponding stroke.
+- Current Units Selection source stores one selected unit type/index per role in client localStorage (`inkArmy`); it does not yet expose a server-authoritative list of individual squad IDs. Runtime implementation must map the selected role pools to canonical server-owned squad identities. Do not trust localStorage or client-supplied IDs as the authority.
 - Derive target and tactical meaning using canonical rules, then create an order record for each squad with stable identity.
 - Personality may change execution style, but not the shared command intent.
 - Preview shows recipient count and which squads are assigned.
