@@ -128,7 +128,7 @@ function renderChapterList(){
   chapterList.replaceChildren();
   items.forEach((name,index)=>{
     const button=document.createElement('button');button.type='button';button.className='chapter';button.disabled=index>0;
-    if(storyMode){const painting=document.createElement('img');painting.src=`./art/ch${index+1}.webp`;painting.dataset.art=`ch${index+1}.webp`;painting.alt='';painting.loading='lazy';button.append(painting);}
+    if(storyMode){const painting=document.createElement('img');painting.src=`./art/ch${index+1}.webp`;painting.dataset.art=`ch${index+1}.webp`;painting.alt='';painting.loading='eager';button.append(painting);}
     const number=document.createElement('span');number.className='number';number.textContent=String(index+1).padStart(2,'0');
     const title=document.createElement('span');title.className='chapter-name';title.textContent=name;
     const state=document.createElement('span');state.className='chapter-state';state.textContent=index===0?'READY':'LOCKED';
