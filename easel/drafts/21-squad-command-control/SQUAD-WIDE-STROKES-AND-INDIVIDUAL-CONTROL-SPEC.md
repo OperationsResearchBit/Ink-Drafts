@@ -6,7 +6,7 @@
 
 Build two command layers, in this order:
 
-1. **Squad-wide stroke (default):** one attack stroke distributes a meaningful order to every eligible friendly attacking squad; one defense stroke does the same for every eligible friendly defending squad.
+1. **Role-wide squad stroke (default):** one Attack stroke distributes an order to every friendly squad/unit assigned to Attack/Attacker in Units Selection; one Defense stroke distributes an order to every friendly squad/unit assigned to Defense/Defender/Guard in Units Selection.
 2. **Individual / selected-squad mode (opt-in):** tap one or more friendly squad dots, then draw a route to override the distributed order for only those selected squads.
 
 A squad-wide command must be just as powerful as an individual order. It must preserve the full command vocabulary: target, approach/side, movement style, and later formation / behavior parameters. It is not a weak auto-follow shortcut.
@@ -14,8 +14,11 @@ A squad-wide command must be just as powerful as an individual order. It must pr
 ## Command semantics
 
 ### Default squad-wide mode
-- Attack stroke distributes an attack order to all eligible friendly attacking squads.
-- Defense stroke distributes a defense order to all eligible friendly defending squads.
+- Attack stroke distributes an Attack order to every eligible friendly unit in the Units Selection Attack/Attacker role pool.
+- Defense stroke distributes a Defense order to every eligible friendly unit in the Units Selection Defense/Defender/Guard role pool.
+- Units Selection determines membership. Switching the active stroke tool chooses the corresponding preassigned pool; drawing does not reassign units.
+- Phase 1 does not require tapping battlefield tokens. Individual/multi-select is a later opt-in override layer.
+- The role pools are separate; Attack strokes never reach Defense-assigned units and Defense strokes never reach Attack-assigned units.
 - Derive target and tactical meaning using canonical rules, then create an order record for each squad with stable identity.
 - Personality may change execution style, but not the shared command intent.
 - Preview shows recipient count and which squads are assigned.
@@ -66,7 +69,7 @@ Rules:
 
 ## Runtime architecture required
 
-The current client stroke code in docs/game/tap.js replaces the previous order of the active role (tool) and pushes one pen object. docs/game/paths.js sends one order payload with tx({t:'order', k, pts, style, done}). The current server resolver in server/lib/rules.js flattens seat.orders as one order per role; server/lib/link.js likewise assumes one attack order per seat. Therefore this is an end-to-end change, not a drawing-loop tweak.
+Units Selection currently defines the Attack/Attacker and Defense/Defender unit-type roles in docs/units/army-data.js, docs/units/army-fields.js and docs/units/army-shelf.js. The current client stroke code in docs/game/tap.js replaces the previous order of the active role (tool) and pushes one pen object. docs/game/paths.js sends one order payload with tx({t:'order', k, pts, style, done}). The current server resolver in server/lib/rules.js flattens seat.orders as one order per role; server/lib/link.js likewise assumes one attack order per seat. Therefore this is an end-to-end change, not a drawing-loop tweak.
 
 Conceptual order record (exact wire shape belongs to Ship review):
 
@@ -85,7 +88,7 @@ Conceptual order record (exact wire shape belongs to Ship review):
 Do not assume current NAMES are permanent unique squad IDs. Confirm the actual army / dot identity lifecycle before using them as keys.
 
 Required layers:
-1. Client input / selection state distinguishes role-wide strokes from selected-squad strokes.
+1. Client input distinguishes Attack-role-wide and Defense-role-wide strokes; Units Selection supplies the role assignment. Later selected-squad overrides remain a separate layer.
 2. Client preview shows recipients, routes, selection and override state.
 3. Wire protocol sends stable squad IDs and validated command intent.
 4. Server validates ownership, membership, order count, route bounds, target visibility / legality, and role.
@@ -113,7 +116,7 @@ Required layers:
 - Tests cover 1, 2, 3+ squads; both roles; missing / inactive squad; route edges; clean / unclean paths; and order replacement.
 
 ### Phase 2 — optional individual and multi-selection
-- Tap to select; tap more to multi-select; explicit clear selection.
+- Optional tap-to-select one or more individual squads; explicit clear selection. This is not the Phase 1 recipient definition.
 - Selected stroke affects only selected squads.
 - Show override badges and recipient count.
 - Support independent routes and objectives.
