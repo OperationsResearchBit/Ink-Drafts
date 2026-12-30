@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Ink Skirmish campaign — flowing ink and illustrated map direction</title>
+<desc id="desc">A hand-painted river crossing campaign map with softly layered water, paper grain, rolling hills, woodland, a stone bridge, opposing miniature squads and restrained ink territory washes. Navigation is shown as small engraved chapter seals rather than web buttons.</desc>
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f7f0dc"/><stop offset="1" stop-color="#e8dcc0"/></linearGradient>
+ <linearGradient id="water" x2="0.1" y2="1"><stop stop-color="#b9d3d1"/><stop offset=".45" stop-color="#8fb9c0"/><stop offset="1" stop-color="#6f9da8"/></linearGradient>
+ <linearGradient id="redwash"><stop stop-color="#c94f42" stop-opacity=".05"/><stop offset=".5" stop-color="#c94f42" stop-opacity=".5"/><stop offset="1" stop-color="#c94f42" stop-opacity=".04"/></linearGradient>
+ <linearGradient id="bluewash"><stop stop-color="#477da4" stop-opacity=".04"/><stop offset=".5" stop-color="#477da4" stop-opacity=".48"/><stop offset="1" stop-color="#477da4" stop-opacity=".04"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="14"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .29 0 0 0 0 .19 0 0 0 .10 0"/></filter>
+ <pattern id="fibres" width="38" height="31" patternUnits="userSpaceOnUse"><path d="M2 8l9-1m14 16l8-2M16 3l3 1" stroke="#8b795b" stroke-opacity=".12" stroke-width="1"/></pattern>
+ </defs>
+ <rect width="1200" height="760" fill="#d7cbb1"/>
+ <rect x="22" y="22" width="1156" height="716" rx="8" fill="url(#paper)" stroke="#9d8968" stroke-width="2"/>
+ <rect x="35" y="35" width="1130" height="690" fill="url(#fibres)" opacity=".8"/>
+ <text x="66" y="84" font-family="Georgia,serif" font-size="17" letter-spacing="5" fill="#806d4c">INK SKIRMISH  /  FIELD ATLAS</text>
+ <text x="66" y="133" font-family="Georgia,serif" font-size="42" fill="#302c25">The Misty Ford</text>
+ <text x="68" y="163" font-family="Georgia,serif" font-size="17" fill="#786b54">First crossing. Mist hides the far bank.</text>
+ <g transform="translate(62 190)">
+  <rect width="1076" height="438" rx="4" fill="#eee5d0" stroke="#b7a789" stroke-width="2"/>
+  <path d="M0 0H1076V112Q970 155 850 117T610 122T380 92T0 125Z" fill="#b8bd91" opacity=".75"/>
+  <path d="M0 0H1076V77Q940 104 830 76T590 86T380 58T0 86Z" fill="#d1c89e" opacity=".8"/>
+  <path d="M0 438V320Q150 275 270 328T520 318T790 333T1076 298V438Z" fill="#b5b98e" opacity=".85"/>
+  <path d="M0 0H1076M0 438H1076" stroke="#8d8a68" stroke-opacity=".25" stroke-width="3"/>
+  <g fill="none" stroke="#8b8c68" stroke-opacity=".5" stroke-width="2">
+   <path d="M24 84q110-55 218-12t203 2m-390 34q130-53 232-12t185 4"/>
+   <path d="M38 354q115-60 230-16t230 0m-432 34q120-55 240-14t190 2"/>
+  </g>
+  <g fill="#738363" stroke="#4f604b" stroke-width="2">
+   <path d="M72 138l24-65 25 65zM114 154l20-54 22 54zM188 115l22-60 24 60zM878 91l25-68 26 68zM941 117l20-56 21 56zM1005 145l23-63 24 63z"/>
+   <path d="M58 281l20-52 21 52zM130 308l24-62 23 62zM940 318l22-58 24 58zM1000 286l21-56 22 56z"/>
+  </g>
+  <g fill="#e5d6b2" stroke="#84785d" stroke-width="2">
+   <path d="M820 126l38-40 38 40v38h-76zM875 142l31-33 33 33v34h-64zM1015 204l34-35 34 35v42h-68z"/>
+  </g>
+  <g stroke="#6d6552" stroke-width="3" fill="none">
+   <path d="M838 126v-16l20-22 20 22v16M892 142v-14l14-19 17 19v14M1030 204v-16l19-19 19 19v16"/>
+  </g>
+  <path d="M0 156C120 137 176 194 278 183S454 148 548 183 717 230 820 191 980 147 1076 168V305C962 281 899 331 796 303S614 270 510 302 318 334 218 302 85 274 0 300Z" fill="url(#water)" stroke="#668d91" stroke-width="4"/>
+  <path d="M0 184C120 164 176 221 278 210S454 175 548 210 717 257 820 218 980 174 1076 195" fill="none" stroke="#e5e6d2" stroke-opacity=".85" stroke-width="6"/>
+  <path d="M0 268C120 248 176 305 278 294S454 259 548 294 717 341 820 302 980 258 1076 279" fill="none" stroke="#d5e3d9" stroke-opacity=".8" stroke-width="5"/>
+  <g fill="none" stroke="#e7f0e4" stroke-opacity=".62" stroke-linecap="round">
+   <path d="M70 211q28-10 60 2m38 17q35-12 66 2m95-42q27-9 50 1m86 36q33-10 62 2m80 29q30-9 56 1m112-83q33-10 60 0m50 72q29-9 57 1" stroke-width="4"/>
+   <path d="M90 248q19-7 36 0m250-22q21-7 39 1m300 49q25-8 48 0m192-78q20-6 38 1" stroke-width="2"/>
+  </g>
+  <path d="M0 0H1076V438H0Z" fill="#fff" opacity=".025" filter="url(#grain)"/>
+  <ellipse cx="268" cy="192" rx="220" ry="93" fill="#c44e43" opacity=".38" filter="url(#soft)"/>
+  <ellipse cx="786" cy="280" rx="235" ry="90" fill="#477da4" opacity=".38" filter="url(#soft)"/>
+  <path d="M75 170C158 115 248 145 325 175S455 190 523 183" fill="none" stroke="#b84d40" stroke-width="34" stroke-linecap="round" stroke-opacity=".24"/>
+  <path d="M1010 290C922 345 831 321 760 295S632 280 562 287" fill="none" stroke="#477da4" stroke-width="38" stroke-linecap="round" stroke-opacity=".24"/>
+  <path d="M492 191L585 191M492 213L585 213M500 183v38m24-38v38m24-38v38m24-38v38m13-38v38" stroke="#6c5740" stroke-width="7" stroke-linecap="round"/>
+  <path d="M486 184q52-24 105 0M486 221q52 24 105 0" fill="none" stroke="#4b4234" stroke-width="3"/>
+  <g transform="translate(0 0)" fill="#f5e9c8" stroke="#40382e" stroke-width="3">
+   <g transform="translate(158 172)"><circle r="17"/><path d="M-3-11h6v-19h-6z" fill="#b94b40"/><path d="M-3-29l19 7-19 7z" fill="#b94b40"/></g>
+   <g transform="translate(248 190)"><circle r="17"/><path d="M-3-11h6v-19h-6z" fill="#b94b40"/><path d="M-3-29l19 7-19 7z" fill="#b94b40"/></g>
+   <g transform="translate(916 275)"><circle r="17"/><path d="M-3-11h6v-19h-6z" fill="#477da4"/><path d="M-3-29l19 7-19 7z" fill="#477da4"/></g>
+   <g transform="translate(830 296)"><circle r="17"/><path d="M-3-11h6v-19h-6z" fill="#477da4"/><path d="M-3-29l19 7-19 7z" fill="#477da4"/></g>
+  </g>
+  <path d="M250 173C330 128 420 136 489 184" fill="none" stroke="#b94b40" stroke-width="7" stroke-linecap="round"/>
+  <path d="M470 171l22 13-24 7" fill="none" stroke="#b94b40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M820 299C735 340 651 324 584 282" fill="none" stroke="#477da4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M602 295l-22-13 24-7" fill="none" stroke="#477da4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff" opacity=".32"><ellipse cx="230" cy="72" rx="115" ry="23"/><ellipse cx="405" cy="93" rx="130" ry="19"/><ellipse cx="680" cy="83" rx="145" ry="22"/></g>
+  <g font-family="Georgia,serif" fill="#5f543f" font-size="15">
+   <text x="80" y="406">LOWER BANK</text><text x="880" y="58">UPPER WOOD</text>
+  </g>
+ </g>
+ <g transform="translate(66 662)">
+  <text x="0" y="0" font-family="Georgia,serif" font-size="16" letter-spacing="3" fill="#806d4c">CHAPTER SEALS</text>
+  <g transform="translate(255 -7)" fill="#efe2c2" stroke="#806b4c" stroke-width="2">
+   <circle cx="0" cy="0" r="22"/><circle cx="0" cy="0" r="17" fill="none" stroke-dasharray="2 3"/><text x="0" y="6" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#554833" stroke="none">I</text>
+   <circle cx="82" cy="0" r="22"/><circle cx="82" cy="0" r="17" fill="none" stroke-dasharray="2 3"/><text x="82" y="6" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#554833" stroke="none">II</text>
+   <circle cx="164" cy="0" r="22"/><circle cx="164" cy="0" r="17" fill="none" stroke-dasharray="2 3"/><text x="164" y="6" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#554833" stroke="none">III</text>
+   <circle cx="246" cy="0" r="22"/><circle cx="246" cy="0" r="17" fill="none" stroke-dasharray="2 3"/><text x="246" y="6" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#554833" stroke="none">IV</text>
+   <circle cx="328" cy="0" r="22"/><circle cx="328" cy="0" r="17" fill="none" stroke-dasharray="2 3"/><text x="328" y="6" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#554833" stroke="none">V</text>
+   <circle cx="410" cy="0" r="22"/><circle cx="410" cy="0" r="17" fill="none" stroke-dasharray="2 3"/><text x="410" y="6" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#554833" stroke="none">VI</text>
+   <circle cx="492" cy="0" r="22"/><circle cx="492" cy="0" r="17" fill="none" stroke-dasharray="2 3"/><text x="492" y="6" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#554833" stroke="none">VII</text>
+   <circle cx="574" cy="0" r="22"/><circle cx="574" cy="0" r="17" fill="none" stroke-dasharray="2 3"/><text x="574" y="6" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#554833" stroke="none">VIII</text>
+  </g>
+  <text x="820" y="5" font-family="Georgia,serif" font-size="17" fill="#76674c">A field journal, not a web form.</text>
+ </g>
+ <rect x="22" y="22" width="1156" height="716" rx="8" fill="none" stroke="#9d8968" stroke-width="2"/>
+</svg>
