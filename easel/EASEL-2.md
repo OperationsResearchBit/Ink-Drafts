@@ -344,3 +344,35 @@ Checked Ink-Skirmish main, the current ticket index, the latest concept-art tick
 - Latest inspected runtime commits: [dc316395 (EAS-018)](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/dc316395f881285c78d5820a8d7d12515a990c28) and [6821ecd (EAS-021)](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/6821ecd933b8fe52e7c308239220bd802db5b00f).
 - Current Ship queue: EAS-018 done, redeploy required; EAS-024 plan in; EAS-019 ready; EAS-021 built, game check pending. EAS-033 and EAS-034 remain design-only Easel handoffs and are not runtime assignments.
 - No Ink-Skirmish runtime, server, deployment or production asset files were changed by this review. No new test or device run is claimed.
+
+
+## E2-013 — The Waterline System: engagement, material, sound and accessibility — 2026-12-30
+
+**Status:** Four source-grounded design tickets and a responsive direction board committed. Design-only; no runtime assignment.  
+**Product framing:** Make the game more satisfying and worth returning through tactical mastery, personalization and clear feedback—not through compulsion, streak pressure or artificial urgency.
+
+### Runtime source refresh
+
+- Latest inspected Ink-Skirmish main commit is [5fb5b66 — Wax seal buttons for Attack, Ready and Defend (EAS-019)](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/5fb5b6603ec43a0c450f1fdddaba0c8a25a500b8). It integrates seal art and styling through the extra game files. The runtime ticket index still says EAS-019 “ready”; that status is stale relative to the visible code commit. No separate visual/device acceptance report was found, so Easel does not mark it accepted.
+- Banner already has real DOM choice buttons/chips, a six-achievement ledger, wallet-backed shop data and a “Next unlock” panel. Improve their hierarchy and clarity instead of replacing them wholesale.
+- Current progression is server-owned. `finish.js` returns reward fields and the first-win-of-day bonus; `shop.js` defines the current catalogue and six achievements. The “Next unlock” module chooses a target with an opaque proximity score.
+- Sound is synthesized SFX through one Web Audio master gain and a persisted mute control. No music bed, adaptive stems or independent audio buses were found.
+- The UI is a DOM/canvas hybrid, not an HTML-in-Canvas API. Ink Tides is the red/blue/violet material renderer; Ink Flow is cloth displacement coupled to the river mask. Neither is a general-purpose UI control engine.
+- High-contrast support is not a complete app-wide preference in the inspected source. The game has dark color-scheme variables, local contrast halos, reduced-motion handling in Ink Tides and a separate `calm` flag whose coverage needs consolidation.
+
+### New Easel tickets
+
+| Ticket | Proposed P | Artifact | Direction |
+|---|---:|---|---|
+| EAS-035 | P2 | [Water material and micro-interactions](drafts/19-water-engagement-system/EAS-035-WATER-MATERIAL-AND-MICROINTERACTIONS.md) | Water-depth hierarchy, tactile states, safe reuse of Tides / Skins, no Flow hit-target coupling. |
+| EAS-036 | P2 | [Studio progression clarity](drafts/19-water-engagement-system/EAS-036-STUDIO-PROGRESSION-CLARITY.md) | Clear reward receipt and player-chosen cosmetic goal; preserve server economy, no grind / FOMO changes. |
+| EAS-037 | P3 | [Sound hierarchy and mix](drafts/19-water-engagement-system/EAS-037-SOUND-HIERARCHY-AND-MIX.md) | Mix existing SFX first; music bed and adaptive stems are future opt-in phases, not current features. |
+| EAS-038 | P2 | [Calm water and contrast modes](drafts/19-water-engagement-system/EAS-038-CALM-AND-CONTRAST-MODES.md) | Unify motion / water / contrast preferences; preserve redundant tactical encoding, keyboard and touch access. |
+
+- [EAS-035–038 Waterline direction board](drafts/19-water-engagement-system/EAS-035-038-DIRECTION-BOARD.html) is a local-only responsive concept. Its controls change the board only; no live game, server or wallet state is connected.
+- Material preset names Tide / Rain / Deep / Frost are explorations, not approved themes or new shop inventory.
+- The sample receipt / cosmetic progress is illustrative. The Powder price shown (120 coins + 30 XP) matches the current catalogue; sample progress figures do not represent a player wallet.
+- Do not implement `drawElementImage()`, `canvas.onpaint` or ESM imports against global-script modules. They are not verified browser/runtime APIs in this codebase.
+- Ship Claude owns all runtime work, implementation, testing and deployment for EAS-035–038 unless a specific reassignment with exact paths is later recorded. These design tickets do not authorize edits to `docs/`, `server/`, loaders, audio, accessibility settings, wallet data or gameplay.
+
+**Validation:** Source inspection and static board authoring only. No runtime, browser automation, contrast measurement, audio listening test, physical-device check or playtest was performed.
