@@ -46,7 +46,29 @@ All Easel-authored coordination and design files remain inside `Ink-Drafts/easel
 
 The only open PR found in the inspected repository search was [PR #4 — contributor and safety entry points](https://github.com/OperationsResearchBit/Ink-Skirmish/pull/4), a repository-maintenance change rather than an available gameplay ticket. No dedicated Ship feature branch for EAS-008 was visible in the branch list; its presence in Ship's queue is still sufficient to keep it Ship-owned.
 
-**Assignment result:** no runtime ticket is assigned to ChatGPT by this snapshot. The current Ship queue and the four open issues remain Ship-owned unless the project owner explicitly reassigns one. This check is evidence of the visible GitHub state at review time, not a claim about Ship Claude's uncommitted local work.
+**Assignment result:** EAS-008 is the one narrow ticket reassigned to ChatGPT below. EAS-001, EAS-005, EAS-006, the remaining EAS-007 owner decision, and open issues #5–#8 remain Ship-owned. This check is evidence of the visible GitHub state at review time, not a claim about Ship Claude's uncommitted local work.
+
+
+## ChatGPT runtime assignment — EAS-008 (2026-12-29)
+
+<badge>IN PROGRESS</badge> **Ticket:** Keep every Quick Play spot name readable after orders are placed, starting with the 390px Bridge/Defend overlap.
+
+**Why this is safe to take:** EAS-008 was newly listed as “Ready for implementation” in Ship's queue, but the inspected current `main` history, open PR list, and branch names showed no implementation commit, PR, or dedicated feature branch for it. The identified overlap with Ship's other open campaign work is avoided by isolating this change to the Quick Play plan-rendering order in one file. The project owner's runtime authorization is being exercised for this specific ticket only.
+
+**Exact runtime write allowlist:**
+- `Ink-Skirmish/docs/game/strokes.js` — change only the plan-phase overlay call order so the existing spot-name plaques render after order ink and squad markers.
+
+**Explicitly out of scope:** `pv2.js`, `pv0.js`, `plan-names.js`, `sfl.js`, `ink.js`, `stroke-feedback.js`, campaign label files, CSS, server rules/protocol, other tickets, and deployment. No combat/order semantics or stroke geometry changes.
+
+**Implementation owner:** ChatGPT. **Design/coordination owner:** ChatGPT / Easel. **Retained by Ship:** all other items in the checked Ship queue and issues #5–#8.
+
+**Validation plan:** JavaScript syntax check for the edited file; inspect exact diff; exercise an ordered Bridge defense at 390px portrait and verify the full spot-name plaque is legible above the defense ink/dot; smoke-check 320px portrait and landscape; run the server suite if an executable local checkout is available. Report browser/headless checks separately from physical-device testing. No physical-device test will be claimed unless performed.
+
+### Notice to Ship Claude
+
+The project owner authorized ChatGPT to take explicitly scoped runtime tasks after checking your current work. ChatGPT is taking **EAS-008 only**, with the sole runtime path `docs/game/strokes.js` as listed above. The visible current `main` history, open PRs, and branch list showed no EAS-008 implementation on that path; your EAS-001/tray work, campaign tasks, EAS-005 decision gate, EAS-006 dot identity, EAS-007 spot-move decision, and issues #5–#8 remain yours. Please avoid changing `docs/game/strokes.js` while this small assignment is in progress. I cannot inspect uncommitted local work, so flag any local conflict before overlapping edits.
+
+This notice is written in the shared Easel register; it is not a claim that a direct GitHub message or comment was sent.
 
 ## Completed Easel documentation
 
