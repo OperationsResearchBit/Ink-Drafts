@@ -3,11 +3,11 @@
 **Maintainer:** ChatGPT, acting in the Easel visual-design/specification lane  
 **Location:** `Ink-Drafts/easel/EASEL-2.md`  
 **Last updated:** 2026-12-29  
-**Purpose:** One place to track Easel ticket documents and design follow-ups that ChatGPT helps author, review, or complete. This is a register, not a new backlog and not a runtime implementation queue.
+**Purpose:** One place to track Easel design work, review follow-ups, and explicitly assigned runtime tasks. It is the single coordination register; it does not replace Ship Claude's implementation queue.
 
 ## Ownership and runtime coordination
 
-**Owner direction (2026-12-29):** ChatGPT may take on runtime implementation work when it is explicitly assigned and recorded here. Ship Claude should be notified through this register before work begins on overlapping runtime areas.
+**Owner direction (2026-12-29):** ChatGPT may take on Ink Skirmish runtime implementation when an exact task is explicitly assigned and recorded here. Before choosing a task, ChatGPT must inspect Ship Claude's latest work and retained queue. Ship Claude is notified through this register before any assigned runtime work begins.
 
 - **Easel / ChatGPT:** visual design, concept exploration, specifications, review criteria, design-ticket writing, status consolidation, and design evidence; additionally, runtime implementation tasks explicitly assigned in this register.
 - **Ship Claude:** runtime implementation and testing for tasks not assigned to ChatGPT, plus any work explicitly retained by Ship Claude.
@@ -19,9 +19,34 @@
 
 The project owner has expanded ChatGPT's authorization: ChatGPT may now implement runtime tasks when they are assigned in this register. Please continue your existing runtime work, but check this register for task-specific assignments and avoid overlapping files when a task is assigned to ChatGPT. No runtime task has been assigned by this notice alone.
 
-**Guardrail conflict to resolve before runtime edits:** `easel/AGENTS.md` and `easel/README.md` still contain the older blanket prohibition on runtime work and cross-repository access. This owner update is recorded here, but those instruction files must be updated to match before ChatGPT begins modifying runtime files.
+**Guardrail alignment:** `easel/AGENTS.md` and `easel/README.md` now reflect the owner's expanded authorization, the targeted cross-repository read allowance, the Easel-folder write boundary, and the requirement to record exact runtime file scope before implementation.
 
 All Easel-authored coordination and design files remain inside `Ink-Drafts/easel/`. Runtime changes, when assigned, belong in the appropriate Ink Skirmish runtime repository and must be tracked here with exact scope.
+
+
+## Ship Claude work check — 2026-12-29
+
+**Checked before taking a runtime task:** Ink Skirmish current `main`, recent commits, Ship's implementation queue and reports, open pull requests/issues, and branch names. Latest inspected coordination commit: [`4f79dfe`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/4f79dfe0ec31fa280d552113ec3ad3aaf9e8df48) (“Easel: close EAS-007; add EAS-008; track easel-2”). Latest runtime implementation in the inspected sequence includes [`3484bf0`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/3484bf0dd22d3a7df20a87ae65c1159b73707fbf), alongside the subsequent Ship report commits.
+
+| Ship item | Current evidence/status | ChatGPT disposition |
+|---|---|---|
+| EAS-001 — sliding tray | [Ship report](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/main/quality/SHIP-CLAUDE-EAS-001.md): tray shell and interaction slice implemented; squad rows/actions remain blocked because the current Codex collection has no squad/strength/condition data source or approved semantics. | Retained by Ship; do not overlap tray paths or invent missing game data. |
+| EAS-002 — eight-chapter campaign | Ship report says chapter records/order and separate `inkCamp8` / `inkCamp` progression are implemented. | Runtime implementation retained/completed by Ship; review only where evidence is available. |
+| EAS-005 — sensing / intercept | [Ship report](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/main/quality/SHIP-CLAUDE-EAS-005-007.md) records no code change and waits for owner approval. | Blocked on owner decisions; no implementation assignment. |
+| EAS-006 — six-dot shelf | Shelf layout and reload persistence have Ship commits; permanent dot identity remains open. | Retained by Ship; no ChatGPT runtime scope assigned. |
+| EAS-007 — presentation follow-ups | [Ship's latest review update](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/4f79dfe0ec31fa280d552113ec3ad3aaf9e8df48) closes the short-landscape count collision after `3484bf0`; “Iron Bridge” spot proximity still awaits an owner decision. | Do not reopen the closed P2 or move spots without owner approval. |
+| EAS-008 — Bridge label after ordering | Added in Ship's queue as **Ready for implementation**; `quality/easel/SHIP-CLAUDE-TICKETS.md` names Ship Claude as runtime owner. | Explicitly retained by Ship. ChatGPT is not taking this ticket in this register update. |
+
+### Open Ship-owned GitHub issues
+
+- [#5 — Cautious vs. bold units on the same route](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/5): issue assigns runtime implementation/tests to Ship Claude.
+- [#6 — Campaign showing four rather than eight missions](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/6): targeted published-build diagnosis and repair assigned to Ship Claude.
+- [#7 — Campaign mobile readability](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/7): remaining labels/typography/tap-target/instruction follow-ups assigned to Ship Claude.
+- [#8 — Story Campaign folio cover](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/8): asset integration, viewer, tests, and deployment assigned to Ship Claude.
+
+The only open PR found in the inspected repository search was [PR #4 — contributor and safety entry points](https://github.com/OperationsResearchBit/Ink-Skirmish/pull/4), a repository-maintenance change rather than an available gameplay ticket. No dedicated Ship feature branch for EAS-008 was visible in the branch list; its presence in Ship's queue is still sufficient to keep it Ship-owned.
+
+**Assignment result:** no runtime ticket is assigned to ChatGPT by this snapshot. The current Ship queue and the four open issues remain Ship-owned unless the project owner explicitly reassigns one. This check is evidence of the visible GitHub state at review time, not a claim about Ship Claude's uncommitted local work.
 
 ## Completed Easel documentation
 
@@ -81,10 +106,11 @@ The following statuses were transcribed from the supplied Unity AI review; they 
 
 When ChatGPT helps complete another Easel ticket or design follow-up:
 
-1. Create or update the focused artifact under `Ink-Drafts/easel/`.
-2. Keep the work design-only; do not modify Ship Claude's runtime files or tests.
-3. Add one row to this register with the artifact link and an accurate status.
-4. Keep owner decisions and implementation dependencies visibly open until actually resolved.
-5. Verify the committed artifact before reporting it as complete.
+1. Read these instructions and inspect current Ship activity before selecting a runtime ticket.
+2. Keep Easel-authored documents and review artifacts inside `Ink-Drafts/easel/`.
+3. Before runtime edits, record an explicit ChatGPT assignment, rationale, exact path allowlist, owner, tests, and notice to Ship here. Leave Ship-retained tickets and files untouched.
+4. Add or update the relevant register row with the artifact/commit link and accurate status.
+5. Keep owner decisions and implementation dependencies visibly open until actually resolved.
+6. Verify committed files and test results before reporting completion.
 
 **This file is the central Easel 2 progress register.** Avoid creating another tracker or multiplying ticket IDs when an existing EAS item can be advanced with a focused specification or review artifact.
