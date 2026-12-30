@@ -18,6 +18,7 @@ All Easel-authored files remain inside `Ink-Drafts/easel/`. This register does n
 | Work item | What Easel completed | Artifact |
 |---|---|---|
 | Sliding menu and battlefield layout | Five design tickets covering landscape-first composition, Command and Radio Traffic drawers, contextual squad inspection, input priority, and playback controls. | [07 — Design tickets](drafts/07-sliding-menu-and-layout/DESIGN-TICKETS.md) |
+| EAS-001 tray interaction and accessibility | Defined mid-stroke feedback, safe dismissal/cancellation, lost-pointer-capture recovery, keyboard operation, screen-reader semantics, and acceptance checks. Runtime implementation and hands-on accessibility validation remain open. | [EAS-001 — Tray specification](drafts/10-campaign-balance-and-open-items-review/EAS-001-TRAY-INTERACTION-ACCESSIBILITY-SPEC.md) |
 | Unity AI art review | Five visual tickets covering desk props, battlefield map and river, fighter silhouettes, fighter-sheet cleanup, and style cohesion; code-only findings were separated for Ship. | [08 — Design tickets](drafts/08-unity-ai-art-review/DESIGN-TICKETS.md) |
 | Banner and Options review | Seven tickets covering missing-price safety feedback, XP-only unlock labels, offline restoration feedback, emblem intent, mobile canvas cost, toast/state issues, and chip readability. Maintenance notes were recorded separately. | [09 — Design tickets](drafts/09-unity-ai-banner-options-review/DESIGN-TICKETS.md) |
 | Campaign balance and open-ticket review | Recorded the supplied Chapter VI balance concern, conditional Ship handoff, Chapter V difficulty note, and status of EAS-001 through EAS-007. The proposed balance change remains unapproved. | [10 — Campaign review](drafts/10-campaign-balance-and-open-items-review/DESIGN-TICKETS.md) |
@@ -29,6 +30,7 @@ All Easel-authored files remain inside `Ink-Drafts/easel/`. This register does n
 The entries above mean the Easel-side document, specification, or review plan was authored and committed. They do **not** mean that the underlying game feature, art, runtime behavior, or validation has shipped.
 
 In particular:
+- EAS-001 now has an interaction/accessibility specification; runtime implementation, keyboard-only testing, screen-reader testing, and pointer-capture validation remain open.
 - EAS-007 has a proposed layout specification, but it still needs a current screenshot review and visual confirmation. Runtime repositioning, if approved, belongs to Ship Claude.
 - EAS-002 has a review plan, but Chapters 1–7 result screens still need to be inspected against actual screenshots and available result states.
 - EAS-003 has comparison directions, but no background direction has been selected or approved and no production art has been created.
@@ -40,7 +42,7 @@ The following statuses were transcribed from the supplied Unity AI review; they 
 
 | Ticket | Reported status | Remaining decision or work |
 |---|---|---|
-| EAS-001 — tray | Shell accepted | Mid-stroke state, cancel while open, lost pointer capture, keyboard, and screen-reader review remain open. Easel can complete interaction/accessibility specifications; Ship owns implementation. |
+| EAS-001 — tray | Shell accepted; Easel interaction/accessibility spec committed | Ship owns runtime implementation. Keyboard-only, screen-reader, interrupted-stroke, and lost-pointer-capture validation remain open. |
 | EAS-002 — campaign | Visual accepted at 320px and landscape | Review Chapter 1–7 result screens. Chapter VI balance is a separate owner decision, not a visual acceptance item. |
 | EAS-003 — art | Card art accepted | Chapter map background direction remains undecided. |
 | EAS-004 — contrast | Reported done | No open item was reported. |
