@@ -20,7 +20,7 @@ The board uses three illustrative friendly tokens to make the interaction testab
 2. **Defend:** a single completed Defend stroke creates a Defend order for every eligible friendly defender in the command scope.
 3. **Per-squad identity:** the server derives the recipient set and writes one squad-specific record per recipient. The client must not be trusted to supply arbitrary squad IDs or team membership.
 4. **Equal command strength:** a group stroke preserves the same target, route intent, style options, validation and resolution strength that an individual stroke receives. Fan-out must not weaken or simplify the command.
-5. **Target semantics remain stable:** preserve the current Attack target-at-tip and Defend target-at-midpoint behavior unless a separate owner-approved design changes it.
+5. **Target semantics remain stable:** preserve the current Attack target-at-tip and Defend target-at-middle-sampled-point behavior unless a separate owner-approved design changes it. The current resolver uses the middle array sample (pts[pts.length >> 1]), not geometric half-distance interpolation.
 6. **Visible confirmation:** show the number of recipients and make omissions visible with a reason (for example, unavailable / already locked). Do not imply success for a squad that did not receive an order.
 7. **Server authority:** the server validates role, phase, recipient eligibility, limits, locks and team membership, and determines the final recipient set.
 8. **Replay parity:** the fan-out and each generated order must survive serialization, replay, pause, speed changes and reconnect without creating duplicate or missing orders.
@@ -58,7 +58,7 @@ The default safe technical rule is: **the server computes the complete eligible 
 - 1, 2, 3 and full-roster recipient counts for both Attack and Defend.
 - One stroke creates exactly one order per eligible squad, with no duplicated recipients.
 - Every generated order preserves the original points, resolved spot, style and lock state.
-- Attack still resolves its target from the tip; Defend still resolves from the midpoint.
+- Attack still resolves its target from the tip; Defend still resolves from the middle sampled point (index pts.length >> 1), not geometric half-distance interpolation.
 - Missing, disconnected, inactive, bot, ready and locked seats follow the agreed recipient policy.
 - A group command has the same combat strength and available parameters as the equivalent individual order.
 - Existing link-pair behavior works across generated Attack orders; no squad can be paired with itself.
