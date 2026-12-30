@@ -38,7 +38,7 @@ The exploration uses a separate dialog-like viewer:
 - A single zoom control enlarges the poster; the stage then scrolls in both directions, allowing the reader to inspect individual paintings and titles.
 - The close action remains in the header and is designed as a 44px square target.
 - Escape closes the viewer and returns keyboard focus to the “View Folio” action.
-- The source poster is embedded unchanged in the HTML as a WebP data URI; no repainting, cropping, or replacement art is used.
+- A lightweight 640×480 WebP preview rendition of the user-supplied poster is embedded in the HTML as a data URI. It preserves the complete composition and all eight panels without cropping or repainting; the original 1536×1152 upload remains the master artwork.
 
 ## Visual trade-offs
 
