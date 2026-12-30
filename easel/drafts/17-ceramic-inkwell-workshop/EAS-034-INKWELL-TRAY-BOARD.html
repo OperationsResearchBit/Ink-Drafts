@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAS-034 — Ceramic inkwell Workshop tray</title>
+<style>
+:root{color-scheme:light;--paper:#f5ebd1;--ink:#34251a;--line:#9b8060;--gold:#d4af37;--red:#d92d20;--blue:#2f5bea}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#35261b;color:var(--ink);font-family:Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,34px);background:radial-gradient(ellipse at 50% 0,#fff9e8 0,#f4e8ca 72%);border:1px solid #b89d75;border-radius:8px;box-shadow:0 12px 34px #150f0a88}
+header{text-align:center;border-bottom:1px solid #bda987;padding-bottom:17px}
+.kicker{margin:0 0 5px;font:700 11px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#876947}
+h1{font-size:clamp(24px,5vw,38px);margin:4px 0}
+.intro{font:14px/1.5 Arial,sans-serif;color:#66523c;margin:8px auto 0;max-width:540px}
+section{margin-top:20px}
+h2{font-size:18px;margin:0 0 12px}
+.note{font:12px/1.4 Arial,sans-serif;color:#735e45;margin:6px 0 0}
+.wells{display:flex;justify-content:center;gap:clamp(8px,3vw,18px);flex-wrap:wrap;padding:8px 0}
+.well{width:62px;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;border:0;background:transparent;color:var(--ink);font:12px Georgia,serif;cursor:pointer;padding:2px}
+.well:focus-visible,.seal:focus-visible{outline:3px solid #2452ad;outline-offset:4px;border-radius:12px}
+.pot{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;border:4px solid #8c7355;box-shadow:inset 0 2px 5px #fff9,0 3px 5px #39251555;transition:box-shadow .22s cubic-bezier(.22,1,.36,1),transform .22s cubic-bezier(.22,1,.36,1);position:relative;background:radial-gradient(circle at 35% 25%,#d7c5a3,#8e7151 52%,#4d3929)}
+.pot:before{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid #d8c5a0;box-shadow:inset 0 2px 5px #1e140d88}
+.pool{width:34px;height:34px;border-radius:50%;position:relative;z-index:1;box-shadow:inset 0 2px 6px #140d0b99,0 1px 1px #fff8}
+[data-kind=ink] .pool{background:radial-gradient(circle at 35% 25%,#5a5148,#171614 58%,#080808)}
+[data-kind=crayon] .pool{background:radial-gradient(circle at 35% 25%,#e07a59,#a42d2b 65%,#68201f)}
+[data-kind=pencil] .pool{background:radial-gradient(circle at 35% 25%,#c7b59a,#756655 65%,#45392e)}
+[data-kind=powder] .pool{background:radial-gradient(circle at 35% 25%,#79a9df,#2860a7 63%,#183967)}
+.well[aria-pressed=true] .pot{box-shadow:0 0 0 3px var(--gold),0 0 0 6px #f8edcf,0 4px 8px #39251555;transform:translateY(-2px)}
+.well:active .pot{transform:scale(.94)}
+.paper{background:#fff8e9;border:1px solid #bda987;border-radius:6px;padding:13px}
+.paper-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:700 11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#826748}
+canvas{display:block;width:100%;height:94px;margin-top:8px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font:12px Arial,sans-serif;color:#5c4934}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:24px;border-top:4px solid var(--red)}
+.legend .def{border-color:var(--blue);border-top-style:dashed}
+.seals{display:flex;justify-content:center;gap:19px;flex-wrap:wrap;padding:6px 0}
+.seal-wrap{display:grid;justify-items:center;gap:6px}
+.seal{width:52px;height:52px;border-radius:50%;border:3px solid #885b48;background:radial-gradient(circle at 32% 25%,#d88c73,#9d4034 62%,#60241f);color:#f8e7d6;box-shadow:inset 0 2px 5px #fff6,0 3px 5px #39251555;font-size:20px;cursor:pointer}
+.seal[disabled]{filter:grayscale(.8);opacity:.46;cursor:default}
+.seal-label{font:11px Arial,sans-serif;color:#65513b}
+.footer{border-top:1px solid #bda987;margin-top:20px;padding-top:12px;font:11px/1.5 Arial,sans-serif;color:#745f48}
+@media(max-width:380px){body{padding:8px}main{padding:16px 12px}.wells{gap:7px}.well{width:56px}.seals{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Ink Skirmish · Workshop</p>
+<h1>Choose your instrument</h1>
+<p class="intro">Four ceramic inkwells, one living line texture. The gold ring marks the equipped skin; the vellum below is only a test stroke.</p>
+</header>
+<section aria-labelledby="well-title">
+<h2 id="well-title">Ink style</h2>
+<div class="wells" role="group" aria-label="Choose a line texture">
+<button class="well" data-kind="ink" aria-label="Equip Ink texture" aria-pressed="true"><span class="pot"><span class="pool"></span></span><span>Ink</span></button>
+<button class="well" data-kind="crayon" aria-label="Equip Crayon texture" aria-pressed="false"><span class="pot"><span class="pool"></span></span><span>Crayon</span></button>
+<button class="well" data-kind="pencil" aria-label="Equip Pencil texture" aria-pressed="false"><span class="pot"><span class="pool"></span></span><span>Pencil</span></button>
+<button class="well" data-kind="powder" aria-label="Equip Powder texture" aria-pressed="false"><span class="pot"><span class="pool"></span></span><span>Powder</span></button>
+</div>
+</section>
+<section aria-labelledby="swatch-title">
+<div class="paper">
+<div class="paper-head"><span id="swatch-title">Vellum · live test stroke</span><span id="active-label">Ink equipped</span></div>
+<canvas id="sample" width="640" height="188" role="img" aria-label="Preview: solid red Attack arrow and dashed blue Defend stroke"></canvas>
+<div class="legend"><span><i></i> Attack · solid</span><span><i class="def"></i> Defend · dashed</span></div>
+<p class="note">Texture changes; team color and order meaning do not.</p>
+</div>
+</section>
+<section aria-labelledby="seal-title">
+<h2 id="seal-title">Earned wax seals</h2>
+<div class="seals" role="group" aria-label="Earned achievement seals">
+<div class="seal-wrap"><button class="seal" disabled aria-label="First Splat achievement seal, concept placeholder">✦</button><span class="seal-label">First Splat*</span></div>
+<div class="seal-wrap"><button class="seal" disabled aria-label="Top Brush achievement seal, concept placeholder">❧</button><span class="seal-label">Top Brush*</span></div>
+<div class="seal-wrap"><button class="seal" disabled aria-label="Old Master achievement seal, concept placeholder">✒</button><span class="seal-label">Old Master*</span></div>
+</div>
+<p class="note">*Concept names only. Production stamps must map to existing server-owned earned awards, or wait for owner approval.</p>
+</section>
+<p class="footer">Static design preview · Workshop skin row only · No game order, purchase, unlock or battle-HUD action is performed here.</p>
+</main>
+<script>
+(function(){
+  var buttons=Array.prototype.slice.call(document.querySelectorAll('.well'));
+  var canvas=document.getElementById('sample'),ctx=canvas.getContext('2d');
+  var label=document.getElementById('active-label');
+  var styles={
+    ink:{width:10,rough:0,alpha:1},
+    crayon:{width:12,rough:5,alpha:.92},
+    pencil:{width:5,rough:2,alpha:.8},
+    powder:{width:15,rough:3,alpha:.48}
+  };
+  function stroke(points,color,kind,dashed,arrow){
+    var s=styles[kind],n=points.length;
+    ctx.save();ctx.strokeStyle=color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=s.alpha;
+    ctx.setLineDash(dashed?[12,12]:[]);
+    for(var pass=0;pass<(s.rough?3:1);pass++){
+      ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);
+      for(var i=1;i<n;i++)ctx.lineTo(points[i][0],points[i][1]+(s.rough?Math.sin(i*7+pass*4)*s.rough:0));
+      if(s.rough){ctx.globalAlpha=s.alpha/(pass+1);ctx.lineWidth=Math.max(1,s.width-pass*2)}
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    if(arrow){var p=points[n-1],q=points[n-2],a=Math.atan2(p[1]-q[1],p[0]-q[0]);ctx.globalAlpha=1;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]-18*Math.cos(a-.45),p[1]-18*Math.sin(a-.45));ctx.lineTo(p[0]-18*Math.cos(a+.45),p[1]-18*Math.sin(a+.45));ctx.closePath();ctx.fill()}
+    ctx.restore();
+  }
+  function draw(kind){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#fff8e9';ctx.fillRect(0,0,canvas.width,canvas.height);
+    stroke([[46,65],[130,35],[216,62],[300,26]],'#d92d20',kind,false,true);
+    stroke([[46,143],[148,127],[220,151],[310,126]],'#2f5bea',kind,true,false);
+  }
+  buttons.forEach(function(button){
+    button.addEventListener('click',function(){
+      buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button))});
+      var kind=button.getAttribute('data-kind');
+      label.textContent=button.textContent.trim()+' texture · preview only';
+      draw(kind);
+    });
+  });
+  draw('ink');
+})();
+</script>
+</body>
+</html>
