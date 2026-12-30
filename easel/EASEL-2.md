@@ -334,3 +334,13 @@ Checked Ink-Skirmish main, the current ticket index, the latest concept-art tick
 - The live queue now marks EAS-018 done (Render redeploy required), EAS-024 plan in, EAS-019 ready, and EAS-021 built but awaiting a game check. Open PR #4 is repository maintenance; open issues #5–#8 remain Ship-owned.
 - No visible EAS-033 or EAS-034 implementation branch/PR was found. The visible branches include main and unrelated existing branches; this does not prove absence of Ship's uncommitted local work.
 - EAS-033 and EAS-034 are Easel design handoffs only. They have **not** been added to Ship's runtime queue and authorize no runtime edit. Ship/owner should review priorities and sequence before implementation.
+
+
+## Runtime review refresh — EAS-018 and EAS-021 — 2026-12-30
+
+- [EAS-018 / EAS-021 runtime review](drafts/18-eas-018-021-review/EAS-018-EAS-021-RUNTIME-REVIEW.md) checks Ship's latest implementation commits and report against the current source.
+- **EAS-018:** source-level review passed. The server selects at most one owner dot (defense first), derives veteran wording from server-side XP, and sends the cue and matching radio line through per-seat `send`. The focused test covers the selection and 300 XP wording cases. Follow-up evidence: add/attach a multi-seat owner-isolation assertion if practical; veteran “I could Rally” remains informational copy until EAS-024 defines eligibility; Render redeploy is still required. Ship reports a local bot match, but no phone, live-server or 5v5 test. Easel did not independently run the test suite.
+- **EAS-021:** source crop math is correct for preserving the 660:500 destination ratio: a centered 720×approximately545 source crop is drawn into 660×500. The crop removes about 354.5 vertical source pixels, so the actual focal content still needs visual verification. Ship's crop comparison is not an in-game fallback run; before/after fallback evidence during march and result remains pending.
+- Latest inspected runtime commits: [dc316395 (EAS-018)](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/dc316395f881285c78d5820a8d7d12515a990c28) and [6821ecd (EAS-021)](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/6821ecd933b8fe52e7c308239220bd802db5b00f).
+- Current Ship queue: EAS-018 done, redeploy required; EAS-024 plan in; EAS-019 ready; EAS-021 built, game check pending. EAS-033 and EAS-034 remain design-only Easel handoffs and are not runtime assignments.
+- No Ink-Skirmish runtime, server, deployment or production asset files were changed by this review. No new test or device run is claimed.
