@@ -1,20 +1,21 @@
 # Story Campaign Folio — prototype validation record
 
 **Run date:** 2026-12-30  
-**Status:** Prototype-tested in headless Chromium; not runtime-integrated or device-validated.  
+**Status:** The pre-thumbnail prototype passed headless Chromium checks. The latest thumbnail-aware assertions are committed but still require a fresh run; not runtime-integrated or device-validated.  
 **Purpose:** Record the repeatable browser check results for the isolated Folio menu/viewer before Ship Claude's runtime implementation.
 
 ## Source versions
 
-- Runtime behavior reference: `Ink-Skirmish/main` at `1a0d8c9c1ecdf9adc54c5c074b5bbf96928e0bef` (Campaign wording update and Easel landscape-fit follow-up).
-- Sandbox menu prototype: `87d16988c6733f384efb9ac97766b4588f81fba1`.
+- Runtime behavior reference: `Ink-Skirmish/main` at `71e03c3ebdc931aa4d80fc1c47706c77b13d6a0c` (Campaign wording, landscape fit, and Story chapter painting thumbnails).
+- Sandbox menu prototype: `7f25a8181d2a50a17115a699e9fe04ab3c22f0f1`.
+- Bundled chapter image commit: `0d7a10a532c3bcd8075158eb1ca8ee1324488254`.
 - Browser test suite: `247e2dd9f7573bea71618d68054c6f0a5110c193`, with portable Chromium/evidence-path updates in `35be0936e81a3cc026a3de411cc4e77b8616fa2d`.
 - Run command: `python test_folio.py`.
 - Environment observed during this run: Python Playwright 1.57.0; Chromium 144.0.7559.96.
 
 ## Results
 
-**Result: 28 baseline checks passed on the pre-thumbnail prototype.** No failed assertions and no uncaught page errors.
+**Baseline result: 28 checks passed on the pre-thumbnail prototype.** No failed assertions and no uncaught page errors were observed in that run.
 
 The 24 viewport-specific baseline checks were run at each of:
 - 320×568 portrait
@@ -36,9 +37,15 @@ Four additional checks verified:
 - The file picker can restore the original poster.
 - No uncaught page errors occurred.
 
+## Latest thumbnail follow-up
+
+The current sandbox mirrors runtime's Campaign heading/switch wording and displays the eight Story card paintings from `art/ch1.webp` through `art/ch8.webp`. The eight binary files were copied from runtime `docs/art/` without transformation; their Git blob SHAs match the source asset SHAs returned from runtime `main` at `71e03c3`.
+
+`test_folio.py` now additionally waits for all eight Story thumbnails to load, verifies their `data-art` mapping, and verifies Classic has zero painting thumbnails. These added assertions are committed but **have not yet been rerun in this environment**. Run `python test_folio.py` from a checkout of the current sandbox folder to complete that follow-up validation.
+
 ## Evidence files
 
-The repeatable test captures:
+The baseline repeatable test captured:
 - `evidence/01-menu-320.png`
 - `evidence/02-viewer-fit-320.png`
 - `evidence/03-viewer-zoom-320.png`
