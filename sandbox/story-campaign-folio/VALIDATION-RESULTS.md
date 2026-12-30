@@ -14,9 +14,9 @@
 
 ## Results
 
-**Result: 28 checks passed.** No failed assertions and no uncaught page errors.
+**Result: 28 baseline checks passed on the pre-thumbnail prototype.** No failed assertions and no uncaught page errors.
 
-The 24 viewport-specific checks were run at each of:
+The 24 viewport-specific baseline checks were run at each of:
 - 320×568 portrait
 - 390×844 portrait
 - 844×390 landscape
