@@ -125,13 +125,30 @@ Do not feed live planning pointer movement into `FLOW.splat()` under the current
 
 Do not add a new quill-sweep sound in this pass. The game already has wet-brush input audio and synchronized battle audio. Revisit audio only after the visual effect is stable and a sound gap is identified.
 
-## Ship overlap and ownership
+## Ship overlap and ownership — checked 2026-12-30
 
-The latest visible Ship commit is `ba752455` (“Report EAS-013/014; art concept ticket for Easel”). The current queue reports EAS-013 and EAS-014 done, while EAS-017 and EAS-018 are ready/not started. EAS-017 changes march tap behavior and EAS-018 adds automatic owner-facing dot/radio messages after orders lock.
+The runtime source snapshot reviewed above remains ba752455040d17c61644c97c31c2214ae7280e61. Two later visible commits on Ink Skirmish main were checked:
 
-A future fluid integration could overlap the march renderer, message handling, playback and tap removal. In particular, do not change `msgs.js`, `trails-drawmarch.js`, `battle.js`, `bo.js`, `tapmarch.js` or `server/` as part of this review. Ship must check its local working tree and complete/reconcile EAS-017/018 before any shared runtime files are selected.
+- [cad0806](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cad08062fc05c04f84623bd979791a51ef531a41) adds the EAS-019 wax-seal / Codex-tabs design proposal and ticket. It does not change the fluid solver.
+- [2dec452](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/2dec45267443f3349ae4fb2c61fa08122053af49) adds Ship's EAS-017 status report. It does not publish the reported local runtime implementation.
 
-No runtime path is assigned to ChatGPT by this review. If the owner later wants ChatGPT to implement a slice, the exact path allowlist, tests and Ship notice must first be added to the central Easel register.
+The current visible docs/ink-flow/step.js still has blob SHA 67fff3881fc74c04057884752265f55d6ca368ef; the fluid-decay source described in this review is unchanged on main.
+
+### Updated Ship status
+
+- **EAS-017:** Ship reports the tap-removal implementation and server tests are complete in its local working copy, but the runtime changes are **not pushed**. The report says removing tap also makes the "Perfect Timing" synergy and "Disciplined" label unearnable. It reports a 15.6% score difference in its simulation and captures per match changing from 2.926 to 2.760 when tapping stops. These figures are Ship-reported, not independently reproduced by Easel. The project owner decision is still pending because the ticket says to change no other rule.
+- **EAS-018:** Waiting on EAS-017. It remains Ship-owned and is not cleared for overlapping implementation.
+- **EAS-019:** A separate wax-seal / Codex-tabs proposal has been added. Its runtime ticket explicitly comes after EAS-017 and EAS-018; it is not a fluid-motion assignment.
+
+The reported EAS-017 local edit list includes conn.js, resolve.js, tap.js, files.js, trails-drawmarch.js, and deletion of tapmarch.js. Because that working tree is not available here, this review cannot verify its exact local state. Do not assume those changes are present on main or ready to integrate.
+
+### Fluid-motion next step
+
+The safe next deliverable is the [Phase A velocity-decay calibration protocol](E2-009-DECAY-CALIBRATION-TEST-PROTOCOL.md). It isolates the .45 / .55 / .65 comparison and records the theoretical multiplier-only expectations, deterministic pulse setup, measurements and selection gates.
+
+The protocol is design/test guidance only. Even though the currently visible source change for Phase A would be narrowly located in docs/ink-flow/step.js, no runtime path is assigned to ChatGPT. Before any integrated experiment, Ship must reconcile its unpushed local work and confirm no collision in its working tree. Do not change msgs.js, trails-drawmarch.js, battle.js, bo.js, tapmarch.js, server/ or other Ship-owned paths as part of this review.
+
+No direct message to Ship is claimed; the updated handoff is recorded in the shared Easel register.
 
 ## Source snapshots checked
 
