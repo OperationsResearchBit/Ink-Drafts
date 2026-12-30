@@ -51,7 +51,7 @@ The only open PR found in the inspected repository search was [PR #4 — contrib
 
 ## ChatGPT runtime assignment — EAS-008 (2026-12-29)
 
-**Status: In progress** **Ticket:** Keep every Quick Play spot name readable after orders are placed, starting with the 390px Bridge/Defend overlap.
+**Status: Runtime change committed; visual acceptance pending** **Ticket:** Keep every Quick Play spot name readable after orders are placed, starting with the 390px Bridge/Defend overlap.
 
 **Why this is safe to take:** EAS-008 was newly listed as “Ready for implementation” in Ship's queue, but the inspected current `main` history, open PR list, and branch names showed no implementation commit, PR, or dedicated feature branch for it. The identified overlap with Ship's other open campaign work is avoided by isolating this change to the Quick Play plan-rendering order in one file. The project owner's runtime authorization is being exercised for this specific ticket only.
 
@@ -62,7 +62,11 @@ The only open PR found in the inspected repository search was [PR #4 — contrib
 
 **Implementation owner:** ChatGPT. **Design/coordination owner:** ChatGPT / Easel. **Retained by Ship:** all other items in the checked Ship queue and issues #5–#8.
 
-**Validation plan:** JavaScript syntax check for the edited file; inspect exact diff; exercise an ordered Bridge defense at 390px portrait and verify the full spot-name plaque is legible above the defense ink/dot; smoke-check 320px portrait and landscape; run the server suite if an executable local checkout is available. Report browser/headless checks separately from physical-device testing. No physical-device test will be claimed unless performed.
+**Implementation:** [runtime commit `3da61e3`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/3da61e31e59a958abc9ae3a032f7f945b10cfb5d), changing only `docs/game/strokes.js`. Plan render order is now fog → order ink/markers → spot-name plaques.
+
+**Validation performed:** `node --check /tmp/ink-skirmish-strokes.js` passed on the fetched-and-patched source. A Node VM harness invoked the plan render path and confirmed the order `fog → preview → spot-name-plaques`. GitHub reports no push workflow run for this commit.
+
+**Still pending:** visual browser verification at 390px portrait, 320px portrait, and landscape. No headless-browser, physical-device, live-server, or human-playtest pass is claimed. The attempted local checkout could not reach GitHub, so the full server suite was not run. Keep EAS-008 out of visual acceptance until the viewport check is performed.
 
 ### Notice to Ship Claude
 
