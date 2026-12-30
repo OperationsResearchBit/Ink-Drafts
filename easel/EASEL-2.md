@@ -431,3 +431,14 @@ EAS-039 now includes the eight-map visual atlas linked above. The latest inspect
 - No snippets were installed or executed. No runtime code, tests, Banner, loader, sound, settings, deployment or production configuration changed. Ship Claude retains all runtime implementation and validation; no task is assigned to ChatGPT by this review.
 
 **Validation:** source snapshots checked against Ink-Skirmish main ed6c3d6639ecbf7f039a05fc8b7b60edfd53ccf7; contrast ratios calculated for the supplied theme colors; no browser/device/runtime test performed.
+
+## Second Waterline module batch review — 2026-12-30
+
+**Status:** Review committed; supplied modules are not ready for runtime integration.  
+**Artifact:** [EAS-035–039 — second-batch supplied-code review](drafts/19-water-engagement-system/EAS-039-SECOND-BATCH-SUPPLIED-CODE-REVIEW.md)  
+**Runtime baseline checked:** Ink-Skirmish `main` at `ed6c3d6639ecbf7f039a05fc8b7b60edfd53ccf7`.  
+**Coordination check:** Ship queue still has its existing items; visible open PR #4 is repository contributor/safety work. No runtime assignment for this module batch is recorded.
+
+The review covers juice/hit-stop, cues, adaptive music stems, meta progression, banner persistence, keyboard/gamepad input, scout tips, canvas fallback, smoke tests and Banner wiring. Key blockers include unsupported ESM imports against the current classic-script loader, reduced-motion effects that still animate, hover audio, a second AudioContext bypassing the shared mute master, unsafe/unvalidated progression and banner storage, global keyboard interception, an inaccurate scout distribution, inaccessible canvas-only fallback controls, and placeholder Banner selectors/callbacks.
+
+**Disposition:** no runtime files changed. Ship Claude retains runtime implementation. Product-owner decisions are required for music, progression/economy, scout signal/accuracy and the touch-target policy before those systems can be implemented. The review proposes a staged source-aligned sequence and explicit acceptance evidence.
