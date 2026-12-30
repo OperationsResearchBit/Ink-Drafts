@@ -575,3 +575,17 @@ Key corrections:
 **Ownership / boundaries:** This is an Easel source-review artifact only. No runtime files were edited. Ship Claude retains runtime implementation and tests. No new gameplay behavior is approved by this reconciliation.
 
 **Validation:** Source fetched from GitHub `main`; review is static. No server suite, browser, physical-device or human-playtest run is claimed.
+
+
+## Core gameplay source-grounded ticket pack — 2026-12-30
+
+**Status:** Six Easel design/source-reconciliation tickets committed. No runtime implementation assigned or changed.
+
+- [CORE-01 to CORE-06 — Core gameplay source tickets](drafts/23-core-gameplay-source-tickets/CORE-GAMEPLAY-SOURCE-TICKETS.md)
+- Commit: [766b9ca](https://github.com/OperationsResearchBit/Ink-Drafts/commit/766b9ca48e22db81327f13f8212231ad75945e6a)
+
+The pack turns the supplied Declutter Grok explanation into six focused tickets: canonical draw-to-capture rules map; attack/defense side geometry; blocking and breakthrough; fog and heard intelligence; ability/progression lifecycle; and simultaneous strategy versus sequential presentation.
+
+**Source corrections recorded:** current source stores one attack and one defense order per seat; attack side is sampled along the path near the objective (defense uses its midpoint); defender capacity and attacker requirement have several modifiers; linked pairs share earlier arrival pace; and the ability/fog timing needs more precise cross-module documentation. The Grok explanation is therefore treated as a hypothesis, not canonical mechanics.
+
+**Ownership:** Easel owns the documentation and visual concepts. Ship Claude retains runtime implementation/tests for all unassigned work. No runtime paths were assigned to ChatGPT. No runtime files, tests, browser previews or device checks were changed/performed in this pass.
