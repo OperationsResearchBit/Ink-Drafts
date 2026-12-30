@@ -226,3 +226,17 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 - The small red/blue splat fragments are preloaded, but no MAPART.splat code use was found beyond the preload loop. Keep them as unverified inventory until Ship confirms intent.
 - No production art, runtime, gameplay, server, asset-loader or balance file changed. Ship Claude retains all implementation and testing. No implementation handoff or runtime assignment was issued.
 - Evidence remains design-only: no live runtime screenshot, device, performance, regression-suite or human-playtest pass is claimed. PNG alpha-boundary margins were not measured.
+
+## E2-008 — Campaign map illustration, flowing ink and paper-ledger UI — 2026-12-30
+
+**Status:** Source-backed diagnosis and visual direction committed; design-only, not production-approved.
+
+- Visual board: [E2-008 Campaign Field Atlas](drafts/12-campaign-field-atlas/E2-008-CAMPAIGN-MAP-ART-AND-INK-DIRECTION.svg) — illustrated river crossing, smooth flowing water, soft territorial pigment, tabletop-scale forces and engraved chapter seals.
+- Design brief: [E2-008 Campaign map art and ink direction](drafts/12-campaign-field-atlas/E2-008-CAMPAIGN-MAP-ART-AND-INK-DIRECTION.md) — source diagnosis, eight chapter art plan, smooth-ink/water principles, paper-ledger menu direction, accessibility guardrails and Ship handoff.
+- **Confirmed root cause:** current `docs/game/camp-c.js` and `camp-d.js` give all eight Story Campaign records `art:[]`. `camp-art.js` draws only from `sc.art`; empty arrays produce zero terrain strokes. `camp-spots.js` adds objective rings and labels, not landscape illustration. This directly explains why the Story Campaign maps have no drawings.
+- E2-008 supersedes the broad uncertainty in the older campaign inventory: the specific eight-chapter Story Campaign records are missing their art data. This does not establish that every Classic campaign map is blank.
+- User supplied four UnityAI campaign mockups in-chat; their compositions inform the direction. Four linked Claude artifacts were not accessible during review; their contents are explicitly not represented or inferred.
+- Art direction: smooth Bézier-like ink paths, layered translucent pigment, coherent water currents and broken highlights, distinct neutral water vs faction washes, illustrated terrain beneath live objective overlays.
+- UI direction: paper-ledger/chapter-seal navigation and ink-stamped actions instead of oversized HTML-like cards/buttons/dropdowns, while preserving semantic controls, focus, screen-reader support and 44px targets.
+- No runtime, campaign data, loader, save, gameplay or production image file changed. Ship Claude owns implementation and runtime tests. The handoff is a proposed sequence, not permission to edit runtime files before confirming the loader/asset contract and pilot.
+- No browser/device, performance or regression tests were run. EAS-003's spot-move decision and loader confirmation remain dependencies before final chapter paintings.
