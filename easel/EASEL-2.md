@@ -376,3 +376,16 @@ Checked Ink-Skirmish main, the current ticket index, the latest concept-art tick
 - Ship Claude owns all runtime work, implementation, testing and deployment for EAS-035–038 unless a specific reassignment with exact paths is later recorded. These design tickets do not authorize edits to `docs/`, `server/`, loaders, audio, accessibility settings, wallet data or gameplay.
 
 **Validation:** Source inspection and static board authoring only. No runtime, browser automation, contrast measurement, audio listening test, physical-device check or playtest was performed.
+
+
+## E2-014 — Restore Story Campaign map illustration — 2026-12-30
+
+**Status:** Source-confirmed P1 visual gap; Easel handoff committed, runtime remains Ship-owned.
+
+- [EAS-039 — Missing campaign map drawings](drafts/20-campaign-map-illustration/EAS-039-CAMPAIGN-MAP-ILLUSTRATION.md) documents the empty `art: []` arrays in all eight Story Campaign records and specifies a distinct hand-painted field-atlas treatment for each chapter.
+- The chapter-card paintings are not map backgrounds. `camp-art.js` has no terrain strokes to draw when `sc.art` is empty; Classic records demonstrate the existing populated-art format.
+- EAS-039 keeps the current 600×380 map, all spot coordinates, tactical overlays, Classic maps, save keys and combat semantics intact. Ship should first use the existing renderer/data contract; any renderer extension requires an explicit scoped plan.
+- Four Waterline tickets EAS-035–038 remain design-only. EAS-039 is the separate, higher-priority campaign-map restoration task.
+- External Claude artifact links supplied by the owner remain listed in the EAS-016 handoff; they were inaccessible to this review and are not treated as inspected references.
+
+**Validation:** source inspection of current Ink-Skirmish `main` at `203b8cc1c2f0af9cead0728c59bb927e84176137`; no runtime tests or visual/device tests were run. No runtime files were changed.
