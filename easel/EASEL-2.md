@@ -521,3 +521,8 @@ Artifacts:
 - [Updated command board](drafts/21-squad-command-control/SQUAD-COMMAND-CONTROL-BOARD.html)
 
 **Ship coordination:** latest visible Ship queue has no team-wide squad-fan-out implementation ticket; issue #5 remains the separate Ship-owned Cautious-vs-Bold tutorial. No runtime assignment is made here. No Ink-Skirmish runtime files changed and no tests were run.
+### Squad command board prototype integrity fix — 2026-12-30
+
+Read-back of the revised board found the Attack/Defense mode handler missing its closing brace before the independent render function. Closed the handler and changed the demo to create a distinct copied order object (including copied route points) per illustrative recipient. This keeps the prototype's interaction model aligned with the handoff's one-record-per-recipient rule.
+
+Source-only static inspection; no browser/device test is claimed. The prototype remains a local concept, not connected to runtime.

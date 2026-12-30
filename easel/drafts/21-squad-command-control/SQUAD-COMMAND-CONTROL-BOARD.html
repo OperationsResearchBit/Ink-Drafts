@@ -185,7 +185,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
  function length(ps){let n=0;for(let i=1;i<ps.length;i++)n+=Math.hypot(ps[i].x-ps[i-1].x,ps[i].y-ps[i-1].y);return n}
  function nearest(p){return objectives.reduce((best,o)=>Math.hypot(o.x-p.x,o.y-p.y)<Math.hypot(best.x-p.x,best.y-p.y)?o:best,objectives[0])}
  function recipients(){return squads.filter(s=>s.role===mode)}
- function setMode(next){mode=next;byId('attackMode').setAttribute('aria-pressed',String(mode==='atk'));byId('defendMode').setAttribute('aria-pressed',String(mode==='def'));byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFENSE')+' · SAME-TEAM GROUP';byId('drawHint').textContent=mode==='atk'?'Draw one Attack stroke for every eligible friendly Attack-role squad on your team.':'Draw one Defense stroke for every eligible friendly Defense-role squad on your team.';byId('orderDetail').textContent=mode==='atk'?'Recipients are eligible friendly Attack-role squads on your team.':'Recipients are eligible friendly Defense-role squads on your team.';byId('orderTitle').textContent='No '+(mode==='atk'?'Attack':'Defense')+' stroke placed yet';pathEl.setAttribute('class',mode==='def'?'def':'')
+ function setMode(next){mode=next;byId('attackMode').setAttribute('aria-pressed',String(mode==='atk'));byId('defendMode').setAttribute('aria-pressed',String(mode==='def'));byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFENSE')+' · SAME-TEAM GROUP';byId('drawHint').textContent=mode==='atk'?'Draw one Attack stroke for every eligible friendly Attack-role squad on your team.':'Draw one Defense stroke for every eligible friendly Defense-role squad on your team.';byId('orderDetail').textContent=mode==='atk'?'Recipients are eligible friendly Attack-role squads on your team.':'Recipients are eligible friendly Defense-role squads on your team.';byId('orderTitle').textContent='No '+(mode==='atk'?'Attack':'Defense')+' stroke placed yet';pathEl.setAttribute('class',mode==='def'?'def':'')}
  function render(){
   const rs=recipients();
   byId('scopeText').textContent=(mode==='atk'?'Attack':'Defense')+' role · '+rs.length+' demo recipients';
@@ -210,7 +210,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
   const anchor=mode==='atk'?points[points.length-1]:points[Math.floor(points.length/2)];
   const target=nearest(anchor),rs=recipients();
   const record={role:mode,target:target.name,points:points.map(p=>({x:Math.round(p.x),y:Math.round(p.y)}))};
-  rs.forEach(s=>{orders[s.id][mode]=record});
+  rs.forEach(s=>{orders[s.id][mode]={role:record.role,target:record.target,points:record.points.map(p=>({x:p.x,y:p.y}))}});
   const d=pathD(points);
   lastEl.setAttribute('d',d);lastEl.setAttribute('visibility','visible');lastEl.setAttribute('class','route'+(mode==='def'?' def':''));lastEl.setAttribute('marker-end',mode==='atk'?'url(#arrowBlue)':'url(#arrowGold)');
   pathEl.setAttribute('visibility','hidden');
