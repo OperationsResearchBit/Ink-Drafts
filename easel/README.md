@@ -1,28 +1,26 @@
-# Easel-only reading area
+# Easel workspace and coordination
 
-**This directory is the complete Easel reading boundary for Ink-Drafts.**
+This directory contains Easel-owned design work, review artifacts, specifications, and the central task/ownership register.
 
-Start with [Easel agent instructions](AGENTS.md) and this README. If you are Easel (human or agent), read only files under this easel/ directory. Do not browse, index, summarize, or ingest the repository root or sibling directories such as game/, handoffs/, mods/, research/, sandbox/, or units/.
+Start with [Easel agent instructions](AGENTS.md) and [EASEL-2](EASEL-2.md).
 
-This is a deliberately isolated design-review feed. It contains visual briefs and disposable layout data—not production code, game-ready mods, runtime tickets, or instructions to Claude.
+## Scope
 
-## Current review set
+- Easel-authored files stay inside `Ink-Drafts/easel/`.
+- Relevant source, test, queue, report, branch, issue, or PR files in Ink Skirmish may be read when needed to ground a task and check Ship Claude's current work.
+- ChatGPT may implement Ink Skirmish runtime work only when the exact task is explicitly assigned in EASEL-2 with a precise runtime path allowlist and coordination notice.
+- No runtime edits are permitted outside that recorded scope. Do not overlap Ship Claude's retained or active files.
+- A task in Ship Claude's queue is still Ship-owned unless the project owner explicitly reassigns it and EASEL-2 records the change.
 
-- drafts/01-emergency-response/ — police, fire and EMS incident-command sequel.
-- drafts/02-service-property-tycoon/ — fast-food, shopping mall and hotel operations.
-- drafts/03-civic-networks-logistics/ — airport, rail, freight and civic network resilience.
+## Before taking a runtime ticket
 
-Start with [the draft index](drafts/README.md), then open only the concept and layout files for the chosen review.
+1. Read EASEL-2 and these instructions.
+2. Inspect Ship Claude's latest commits/reports, current ticket queue, open PRs/issues, and relevant branches.
+3. Identify retained Ship tasks and check for file-level overlap.
+4. Record the ChatGPT assignment, exact file paths, implementation owner, validation plan, and notice to Ship Claude in EASEL-2 before editing runtime code.
 
-## Rules
+Ship Claude remains responsible for all runtime work not specifically assigned to ChatGPT. The project owner retains gameplay, balance, and product decisions.
 
-1. Treat all content as **Easel-only draft material**.
-2. Do not copy these files into Ink-Skirmish runtime paths.
-3. Do not send these concepts to Claude as implementation work.
-4. Do not package, publish, or install them as mods.
-5. Edit or add review artifacts only inside this easel/ directory.
-6. Preserve the three concepts as independent explorations; do not assume they are approved sequels.
-7. Feedback should be visual/design feedback: composition, map readability, hierarchy, flow, iconography and mobile legibility.
-8. Do not read or migrate old files from Ink-Skirmish/quality/drafts/.
+## Work records
 
-The rest of Ink-Drafts is intentionally out of scope for Easel.
+Use EASEL-2 as the single register. Keep design artifacts in their focused draft folders, keep evidence and open decisions explicit, and distinguish a committed specification from a shipped runtime feature. Do not create duplicate trackers.
