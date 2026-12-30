@@ -179,10 +179,9 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
  function pOf(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
  function pathD(ps){return ps.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ')}
  function length(ps){let n=0;for(let i=1;i<ps.length;i++)n+=Math.hypot(ps[i].x-ps[i-1].x,ps[i].y-ps[i-1].y);return n}
- function halfPoint(ps){const total=length(ps),mid=total/2;let passed=0;for(let i=1;i<ps.length;i++){const a=ps[i-1],b=ps[i],d=Math.hypot(b.x-a.x,b.y-a.y);if(passed+d>=mid){const t=(mid-passed)/(d||1);return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}}passed+=d}return ps[ps.length-1]}
  function nearest(p){return objectives.reduce((best,o)=>Math.hypot(o.x-p.x,o.y-p.y)<Math.hypot(best.x-p.x,best.y-p.y)?o:best,objectives[0])}
  function recipients(){return selected.size? squads.filter(s=>selected.has(s.id)):squads}
- function setMode(next){mode=next;byId('attackMode').setAttribute('aria-pressed',String(mode==='atk'));byId('defendMode').setAttribute('aria-pressed',String(mode==='def'));byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFEND')+(selected.size?' · SELECTED SQUADS':' · GROUP COMMAND');byId('drawHint').textContent=mode==='atk'?'Draw an Attack route; its tip chooses the objective.':'Draw a Defend stroke; its midpoint chooses the objective.';byId('orderDetail').textContent=mode==='atk'?'Attack target is read from the stroke tip.':'Defense target is read from the stroke midpoint.';byId('orderTitle').textContent='No '+(mode==='atk'?'Attack':'Defend')+' stroke placed yet';pathEl.setAttribute('class',mode==='def'?'def':'')}
+ function setMode(next){mode=next;byId('attackMode').setAttribute('aria-pressed',String(mode==='atk'));byId('defendMode').setAttribute('aria-pressed',String(mode==='def'));byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFEND')+(selected.size?' · SELECTED SQUADS':' · GROUP COMMAND');byId('drawHint').textContent=mode==='atk'?'Draw an Attack route; its tip chooses the objective.':'Draw a Defend stroke; its middle sampled point chooses the objective.';byId('orderDetail').textContent=mode==='atk'?'Attack target is read from the stroke tip.':'Defense target uses the stroke’s middle sampled point.';byId('orderTitle').textContent='No '+(mode==='atk'?'Attack':'Defend')+' stroke placed yet';pathEl.setAttribute('class',mode==='def'?'def':'')}
  function render(){
   const rs=recipients(),global=!selected.size;
   byId('scopeText').textContent=global?'All 3 friendly squads':selected.size+' selected · '+selected.size+' of 3';
@@ -211,7 +210,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
  svg.addEventListener('pointerup',finish);
  svg.addEventListener('pointercancel',()=>{drawing=false;pathEl.setAttribute('visibility','hidden')});
  function commitStroke(){
-  const anchor=mode==='atk'?points[points.length-1]:halfPoint(points);
+  const anchor=mode==='atk'?points[points.length-1]:points[Math.floor(points.length/2)];
   const target=nearest(anchor),rs=recipients();
   const record={role:mode,target:target.name,points:points.map(p=>({x:Math.round(p.x),y:Math.round(p.y)}))};
   rs.forEach(s=>{orders[s.id][mode]=record});
