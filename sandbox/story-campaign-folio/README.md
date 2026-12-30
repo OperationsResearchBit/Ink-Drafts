@@ -42,9 +42,9 @@ Run:
 python test_folio.py
 ~~~
 
-The script uses Python Playwright and Chromium. It injects the HTML into a browser page (rather than navigating to `file://` or localhost) and tests 320×568, 390×844, 844×390 landscape, and 1024×768. It checks overflow, eight-vs-four mission lists, correct set labels, image dimensions, viewer fit/zoom, 44px Close control, focus restoration, Escape, invalid-image fallback, restoring the original asset through the file picker, and uncaught page errors.
+The script uses Python Playwright and Chromium. Install Playwright with `pip install playwright` and install its browser with `playwright install chromium`, or set `CHROME_BIN` to an installed Chromium executable. It injects the HTML into a browser page (rather than navigating to `file://` or localhost) and tests 320×568, 390×844, 844×390 landscape, and 1024×768. It checks overflow, eight-vs-four mission lists, correct set labels, image dimensions, viewer fit/zoom, 44px Close control, focus restoration, Escape, invalid-image fallback, restoring the original asset through the file picker, and uncaught page errors.
 
-Observed result on this prototype revision: **all checks passed**. Screenshots are captured in `/mnt/data/story-campaign-folio-evidence/` during the local run. These are headless Chromium checks, not physical-device checks, published-build validation, or proof of runtime integration.
+Observed result on this prototype revision: **all checks passed**. Screenshots are captured in the local `evidence/` folder; set `FOLIO_EVIDENCE_DIR` to choose another output folder. These are headless Chromium checks, not physical-device checks, published-build validation, or proof of runtime integration.
 
 ## Ownership and next step
 
