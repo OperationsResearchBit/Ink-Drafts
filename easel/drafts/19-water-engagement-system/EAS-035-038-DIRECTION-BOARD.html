@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink Skirmish — Waterline Design Direction</title>
+<style>
+:root{color-scheme:light;--paper:#f4ecd9;--paper2:#fffaf0;--ink:#29251f;--muted:#766b5c;--rule:#cbbd9e;--red:#a92c2d;--blue:#244f8e;--gold:#b28a32;--focus:#1d2e49}
+*{box-sizing:border-box}body{margin:0;background:#e8dfce;color:var(--ink);font:15px/1.55 Georgia,serif}
+main{width:min(1100px,100% - 32px);margin:28px auto 56px;background:var(--paper2);border:1px solid #d1c2a3;box-shadow:0 18px 50px #382d1c22}
+header{padding:28px clamp(18px,4vw,48px);border-bottom:1px solid var(--rule);background:radial-gradient(ellipse at 70% 20%,#d4e0d7aa,transparent 55%),var(--paper)}
+.kicker{font:800 11px/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:#77694d}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.04;margin:12px 0}h2{font-size:24px;margin:0 0 8px}h3{font-size:17px;margin:0 0 8px}
+p{margin:5px 0 12px}.sub{max-width:720px;color:#62594d;font-size:17px}
+.flag{display:inline-block;margin-top:12px;border:1px solid var(--gold);padding:5px 9px;border-radius:3px;color:#604d1e;font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+section{padding:24px clamp(18px,4vw,48px);border-bottom:1px solid #dfd3bc}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.material{min-height:130px;padding:12px;border:1px solid var(--rule);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.swatch{height:42px;border-radius:40px;background:linear-gradient(105deg,#e0d5bd,#d3daca,#b8c9c5);border-bottom:3px solid #758b83}
+.material:nth-child(2) .swatch{background:linear-gradient(110deg,#eef0e8,#c7d9d1,#b2c9c3)}
+.material:nth-child(3) .swatch{background:radial-gradient(ellipse at 30% 60%,#829f96 0 18%,transparent 58%),linear-gradient(110deg,#ced9ca,#d9e2d7)}
+.material:nth-child(4) .swatch{background:linear-gradient(100deg,#3b5048,#263a37,#5c6b5b)}
+.material:nth-child(5) .swatch{background:linear-gradient(90deg,#f4ecd9 0 9%,#b18a36 10% 13%,#f4ecd9 14% 100%);border:2px solid #b18a36}
+.small{font:11px/1.4 Arial,sans-serif;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{border:1px solid var(--rule);background:#f8f1e3;padding:16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seal{min-width:86px;min-height:84px;border:0;border-radius:50%;background:radial-gradient(circle at 36% 28%,#ca4b43,#9c282a 70%);color:#fff8e9;font-weight:bold;box-shadow:inset 0 0 0 3px #e0aa81,inset 0 0 0 6px #7a2425,0 5px 0 #6f4b35;cursor:pointer}
+.seal.blue{background:radial-gradient(circle at 36% 28%,#497ab3,#1e477f 70%);box-shadow:inset 0 0 0 3px #b1c4d9,inset 0 0 0 6px #173761,0 5px 0 #6f4b35}
+.seal.gold{background:radial-gradient(circle at 36% 28%,#d4ac55,#96702a 70%);box-shadow:inset 0 0 0 3px #f0dba7,inset 0 0 0 6px #73531c,0 5px 0 #6f4b35}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.seal:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px #e0aa81,inset 0 0 0 6px #7a2425,0 2px 0 #6f4b35}
+.seal[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:5px}
+.choice{background:transparent;border:0;border-bottom:2px solid transparent;padding:9px 3px;color:var(--ink);cursor:pointer;font:700 13px Arial}
+.choice[aria-pressed=true]{border-color:var(--gold);font-weight:900}
+.demo-action{background:#253c35;color:#fff8e9;border:1px solid #172d27;border-radius:3px;padding:12px 18px;min-height:46px;font:bold 13px Arial;cursor:pointer}
+.demo-action.secondary{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.progress{height:9px;background:#e0d6c2;border:1px solid #c6b99d;margin:7px 0 4px;overflow:hidden}.progress i{display:block;width:58%;height:100%;background:linear-gradient(90deg,#8a9e88,#335c4f)}
+.receipt{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #d7c9b0;padding:8px 0}
+.tag{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#756a56}
+.soundrow{display:grid;grid-template-columns:110px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid #ddd1bc;align-items:center}
+.toggle{border:1px solid var(--rule);background:var(--paper);padding:8px 10px;cursor:pointer;font:700 12px Arial}
+body.quiet .swatch{filter:saturate(.35);background-image:linear-gradient(110deg,#e7e1d4,#cfd6cd)!important}body.quiet .material{background:#f8f4ea}
+body.hc{--paper:#fff;--paper2:#fff;--ink:#000;--muted:#222;--rule:#333;--focus:#000}
+body.hc .material,body.hc .panel{background:#fff;border:2px solid #000}body.hc .swatch{background:#fff!important;border:2px solid #000}
+body.hc .seal,body.hc .demo-action{filter:grayscale(1);outline:2px solid #000}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.soundrow{grid-template-columns:90px 1fr}}
+@media(max-width:390px){main{width:100%;margin:0;border:0}.grid{gap:6px}.material{min-height:112px;padding:9px}section{padding:20px 16px}.seal{min-width:76px;min-height:76px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="kicker">Ink Skirmish · Easel design direction</div><h1>The Waterline System</h1>
+<p class="sub">Water becomes the material language across controls, match feedback, progression and sound. The map stays tactical; the player stays in control.</p>
+<div class="flag">Exploration board · not production art or live game UI</div></header>
+<section><div class="kicker">01 / Visual hierarchy</div><h2>Depth, not another palette</h2>
+<p>Use the waterline to establish emphasis: dry paper for rest, shallow wash for support, concentrated pigment for the important action, deep ink for text, and a crisp meniscus for focus.</p>
+<div class="grid">
+<div class="material"><div class="swatch"></div><b>Dry paper</b><span class="small">Resting surface · quiet grain</span></div>
+<div class="material"><div class="swatch"></div><b>Shallow wash</b><span class="small">Secondary panels · low texture</span></div>
+<div class="material"><div class="swatch"></div><b>Mid pigment</b><span class="small">Primary action · selected pool</span></div>
+<div class="material"><div class="swatch"></div><b>Deep ink</b><span class="small">Text · decisive marks</span></div>
+<div class="material"><div class="swatch"></div><b>Meniscus rim</b><span class="small">Focus / hover / emphasis</span></div></div></section>
+<section><div class="kicker">02 / Tactile controls</div><h2>Immediate, stable, legible</h2>
+<div class="two"><div class="panel"><p class="tag">Command seals · illustrative state sample</p><div class="controls">
+<button class="seal" aria-pressed="true">Attack</button><button class="seal gold" aria-pressed="false">Ready</button><button class="seal blue" aria-pressed="false">Defend</button></div>
+<p class="small">Attack and Defend are selected tools; Ready is an action. This local sample does not submit an order.</p></div>
+<div class="panel"><p class="tag">Choice and primary action</p><div class="controls" role="group" aria-label="Demo material choice">
+<button class="choice" aria-pressed="true">Tide</button><button class="choice" aria-pressed="false">Rain</button><button class="choice" aria-pressed="false">Deep</button><button class="choice" aria-pressed="false">Frost</button></div>
+<p><button class="demo-action">Open the studio</button> <button class="demo-action secondary">View awards</button></p>
+<p class="small">Presets are concepts, not an existing theme catalogue. Red / blue remain tactical roles.</p></div></div></section>
+<section><div class="kicker">03 / Healthy replayability</div><h2>A clear receipt and a chosen next goal</h2>
+<div class="two"><div class="panel"><p class="tag">Match receipt · illustrative layout</p>
+<div class="receipt"><span>Match result</span><b>Bridge held</b></div><div class="receipt"><span>Coins earned</span><b>+ [match reward]</b></div>
+<div class="receipt"><span>XP earned</span><b>+ [match XP]</b></div><div class="receipt"><span>New award</span><b>[when earned]</b></div>
+<p class="small">No fabricated account totals. Use only the server's actual reward fields, once.</p></div>
+<div class="panel"><p class="tag">Chosen cosmetic goal · illustrative</p><h3>Powder line skin</h3>
+<p class="small">Example catalogue price: 120 coins + 30 XP. Progress below is mock data, not a wallet.</p>
+<div class="receipt"><span>Coins</span><b>70 / 120</b></div><div class="progress"><i></i></div>
+<div class="receipt"><span>XP gate</span><b>30 required</b></div><p class="small">Browse other options at any time. No expiring reward, streak or countdown.</p></div></div></section>
+<section><div class="kicker">04 / Sound hierarchy</div><h2>Save the bloom for the moment</h2><div class="panel">
+<div class="soundrow"><b>Droplet</b><span>Explicit selection / confirm</span><span class="tag">Quiet</span></div>
+<div class="soundrow"><b>Brush</b><span>Drawing an order</span><span class="tag">Capped</span></div>
+<div class="soundrow"><b>Radio</b><span>Report / instruction</span><span class="tag">Subtle</span></div>
+<div class="soundrow"><b>Bloom</b><span>Spot capture / decisive event</span><span class="tag">Rare · strong</span></div>
+<div class="soundrow"><b>Sweep</b><span>Match result</span><span class="tag">Signature</span></div>
+<p class="small">Current source has synthesized SFX and master mute, but no music bed or stems. Current / Swell / Surge / Recede are future score concepts only.</p></div></section>
+<section><div class="kicker">05 / Accessibility preview</div><h2>Water can recede without losing information</h2>
+<p>Toggle this local preview. These controls do not change game settings.</p><div class="controls">
+<button class="toggle" id="quiet" aria-pressed="false">Quiet water</button><button class="toggle" id="hc" aria-pressed="false">High contrast</button></div>
+<p class="small">Production modes should unify reduced motion, the existing calm flag, keyboard focus, redundant red/blue encoding and 44px touch targets.</p></section>
+<footer style="padding:14px 22px;color:#766b5c;font:11px Arial">Static Easel concept board · local-only interactions · no server calls, account data, wallet changes, sound playback or gameplay input.</footer>
+</main>
+<script>
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))));
+document.querySelectorAll('.seal').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.seal').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))));
+const quiet=document.getElementById('quiet'),hc=document.getElementById('hc');
+quiet.addEventListener('click',()=>{const on=quiet.getAttribute('aria-pressed')!=='true';quiet.setAttribute('aria-pressed',String(on));document.body.classList.toggle('quiet',on)});
+hc.addEventListener('click',()=>{const on=hc.getAttribute('aria-pressed')!=='true';hc.setAttribute('aria-pressed',String(on));document.body.classList.toggle('hc',on)});
+</script></body></html>
