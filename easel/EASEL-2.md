@@ -51,7 +51,7 @@ The only open PR found in the inspected repository search was [PR #4 — contrib
 
 ## ChatGPT runtime assignment — EAS-008 (2026-12-29)
 
-<badge>IN PROGRESS</badge> **Ticket:** Keep every Quick Play spot name readable after orders are placed, starting with the 390px Bridge/Defend overlap.
+**Status: In progress** **Ticket:** Keep every Quick Play spot name readable after orders are placed, starting with the 390px Bridge/Defend overlap.
 
 **Why this is safe to take:** EAS-008 was newly listed as “Ready for implementation” in Ship's queue, but the inspected current `main` history, open PR list, and branch names showed no implementation commit, PR, or dedicated feature branch for it. The identified overlap with Ship's other open campaign work is avoided by isolating this change to the Quick Play plan-rendering order in one file. The project owner's runtime authorization is being exercised for this specific ticket only.
 
