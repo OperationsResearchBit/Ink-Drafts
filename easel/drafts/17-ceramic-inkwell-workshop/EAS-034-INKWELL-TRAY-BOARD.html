@@ -30,14 +30,14 @@ h2{font-size:18px;margin:0 0 12px}
 .well:active .pot{transform:scale(.94)}
 .paper{background:#fff8e9;border:1px solid #bda987;border-radius:6px;padding:13px}
 .paper-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:700 11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#826748}
-canvas{display:block;width:100%;height:94px;margin-top:8px}
+canvas{display:block;width:100%;height:auto;margin-top:8px}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font:12px Arial,sans-serif;color:#5c4934}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:24px;border-top:4px solid var(--red)}
 .legend .def{border-color:var(--blue);border-top-style:dashed}
 .seals{display:flex;justify-content:center;gap:19px;flex-wrap:wrap;padding:6px 0}
 .seal-wrap{display:grid;justify-items:center;gap:6px}
-.seal{width:52px;height:52px;border-radius:50%;border:3px solid #885b48;background:radial-gradient(circle at 32% 25%,#d88c73,#9d4034 62%,#60241f);color:#f8e7d6;box-shadow:inset 0 2px 5px #fff6,0 3px 5px #39251555;font-size:20px;cursor:pointer}
+.seal{width:44px;height:44px;border-radius:50%;border:3px solid #885b48;background:radial-gradient(circle at 32% 25%,#d88c73,#9d4034 62%,#60241f);color:#f8e7d6;box-shadow:inset 0 2px 5px #fff6,0 3px 5px #39251555;font-size:20px;cursor:pointer}
 .seal[disabled]{filter:grayscale(.8);opacity:.46;cursor:default}
 .seal-label{font:11px Arial,sans-serif;color:#65513b}
 .footer{border-top:1px solid #bda987;margin-top:20px;padding-top:12px;font:11px/1.5 Arial,sans-serif;color:#745f48}
@@ -108,8 +108,8 @@ canvas{display:block;width:100%;height:94px;margin-top:8px}
   function draw(kind){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.fillStyle='#fff8e9';ctx.fillRect(0,0,canvas.width,canvas.height);
-    stroke([[46,65],[130,35],[216,62],[300,26]],'#d92d20',kind,false,true);
-    stroke([[46,143],[148,127],[220,151],[310,126]],'#2f5bea',kind,true,false);
+    stroke([[46,65],[150,36],[275,62],[390,28],[500,58],[590,32]],'#d92d20',kind,false,true);
+    stroke([[46,143],[170,127],[290,151],[405,126],[520,146],[590,124]],'#2f5bea',kind,true,false);
   }
   buttons.forEach(function(button){
     button.addEventListener('click',function(){
