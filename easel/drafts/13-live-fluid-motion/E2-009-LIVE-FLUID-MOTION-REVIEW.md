@@ -127,28 +127,17 @@ Do not add a new quill-sweep sound in this pass. The game already has wet-brush 
 
 ## Ship overlap and ownership — checked 2026-12-30
 
-The runtime source snapshot reviewed above remains ba752455040d17c61644c97c31c2214ae7280e61. Two later visible commits on Ink Skirmish main were checked:
-
-- [cad0806](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cad08062fc05c04f84623bd979791a51ef531a41) adds the EAS-019 wax-seal / Codex-tabs design proposal and ticket. It does not change the fluid solver.
-- [2dec452](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/2dec45267443f3349ae4fb2c61fa08122053af49) adds Ship's EAS-017 status report. It does not publish the reported local runtime implementation.
-
-The current visible docs/ink-flow/step.js still has blob SHA 67fff3881fc74c04057884752265f55d6ca368ef; the fluid-decay source described in this review is unchanged on main.
+The runtime source snapshot for the solver remains current at Ink Skirmish `main` commit `70459ce71e6dd6e3800cab69412be0a2275cd163`. The live `docs/ink-flow/step.js` still has blob SHA `67fff3881fc74c04057884752265f55d6ca368ef`; the `.55` retention line is unchanged.
 
 ### Updated Ship status
 
-- **EAS-017:** Ship reports the tap-removal implementation and server tests are complete in its local working copy, but the runtime changes are **not pushed**. The report says removing tap also makes the "Perfect Timing" synergy and "Disciplined" label unearnable. It reports a 15.6% score difference in its simulation and captures per match changing from 2.926 to 2.760 when tapping stops. These figures are Ship-reported, not independently reproduced by Easel. The project owner decision is still pending because the ticket says to change no other rule.
-- **EAS-018:** Waiting on EAS-017. It remains Ship-owned and is not cleared for overlapping implementation.
-- **EAS-019:** A separate wax-seal / Codex-tabs proposal has been added. Its runtime ticket explicitly comes after EAS-017 and EAS-018; it is not a fluid-motion assignment.
+- **EAS-017:** Done and pushed in `bbe9b769` and `d53ac4c`. March taps and the related client/server tap path are removed. Perfect Timing and Disciplined are not awarded until EAS-024; saved marks remain. Ship reports server/easel tests passed, but phone and live-server testing were not performed, and Render still needs a redeploy.
+- **EAS-018:** Ready for Ship implementation after EAS-017. The approved slice is words-only: after orders lock, the server decides whether an enemy is attacking the affected player's dot's spot; show one owner-only “Something is near” bubble and one matching Radio Traffic line. A 300 XP veteran may add “I could Rally.” No ability effect, approval, tap, enemy identity/count/path, or direction is part of EAS-018.
+- **EAS-024:** A later ability-request/reward step, after EAS-018. The owner has decided requests are first-come-first-served and limited to one per dot per battle. Ship must provide its plan before code. Do not treat EAS-018's “I could Rally” copy as a permission request or ability grant.
+- **EAS-019:** The wax-seal proposal has been narrowed to the existing bottom HUD row (Units, Attack, Ready, Defend, Options); tabs and the sideways rail are dropped. The look still awaits owner approval, and Ship retains runtime implementation.
+- **E2-009:** The decay protocol remains a design/test plan only. No candidate value has been tested or selected, and no runtime assignment exists.
 
-The reported EAS-017 local edit list includes conn.js, resolve.js, tap.js, files.js, trails-drawmarch.js, and deletion of tapmarch.js. Because that working tree is not available here, this review cannot verify its exact local state. Do not assume those changes are present on main or ready to integrate.
-
-### Fluid-motion next step
-
-The safe next deliverable is the [Phase A velocity-decay calibration protocol](E2-009-DECAY-CALIBRATION-TEST-PROTOCOL.md). It isolates the .45 / .55 / .65 comparison and records the theoretical multiplier-only expectations, deterministic pulse setup, measurements and selection gates.
-
-The protocol is design/test guidance only. Even though the currently visible source change for Phase A would be narrowly located in docs/ink-flow/step.js, no runtime path is assigned to ChatGPT. Before any integrated experiment, Ship must reconcile its unpushed local work and confirm no collision in its working tree. Do not change msgs.js, trails-drawmarch.js, battle.js, bo.js, tapmarch.js, server/ or other Ship-owned paths as part of this review.
-
-No direct message to Ship is claimed; the updated handoff is recorded in the shared Easel register.
+No direct message to Ship is claimed. The ownership and sequencing notes are recorded in the shared Ink-Drafts register.
 
 ## Source snapshots checked
 

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>E2-003 · Something is near — cue study</title>
+<style>
+:root{color-scheme:light;--paper:#f2e7cd;--ink:#2d2117;--muted:#6e5a44;--rule:#a58b68;--river:#91b0ad}
+*{box-sizing:border-box}
+html{background:#d8ccb2}
+body{margin:0;background:#eee3c9;color:var(--ink);font:15px/1.45 Georgia,serif}
+header{max-width:1180px;margin:auto;padding:26px 22px 18px}
+.kicker{font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#786146}
+h1{margin:7px 0 5px;font-size:clamp(25px,4vw,38px);line-height:1.08;font-weight:600}
+.deck{max-width:760px;margin:0;color:#5e4c38}
+.status{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.status span{border:1px solid #9d8767;border-radius:999px;padding:5px 10px;font:700 10px system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;background:#f8f0dd}
+main{max-width:1180px;margin:auto;padding:0 22px 30px}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:12px 0}
+h2{font-size:20px;font-weight:600;margin:0}
+.section-title p{font:12px/1.4 system-ui,sans-serif;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{min-width:0;border:1px solid #b7a17f;border-radius:13px;background:linear-gradient(160deg,#f9f1de,#eee1c2);padding:15px;box-shadow:0 3px 9px #38271412}
+.card-head{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:10px}
+.num{font:700 10px system-ui,sans-serif;letter-spacing:.12em;color:#896f4e}
+h3{font-size:18px;margin:2px 0;font-weight:600}
+.card-head p{font:12px/1.35 system-ui,sans-serif;color:#6d5a43;margin:0}
+.tag{white-space:nowrap;border:1px solid #b9a27d;border-radius:6px;padding:3px 6px;font:700 9px system-ui,sans-serif;letter-spacing:.08em;color:#725b3d}
+.scene{height:158px;position:relative;overflow:hidden;border:1px solid #c4b08e;border-radius:9px;background:radial-gradient(ellipse at 22% 18%,#fff9e8 0,transparent 56%),linear-gradient(135deg,#e8d8b7,#f3e9cf 58%,#e4d3b0)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.own-dot{position:absolute;left:25%;top:61%;width:35px;height:35px;border:2px solid #fff8e8;border-radius:50%;background:#b8292f;box-shadow:0 0 0 2px #74563b,0 3px 6px #34251640;display:grid;place-items:center}
+.own-dot:after{content:"";width:7px;height:7px;border-radius:50%;background:#fff8e8}
+.own-label{position:absolute;left:calc(25% - 12px);top:88%;font:700 8px system-ui,sans-serif;letter-spacing:.1em;color:#55422c;white-space:nowrap}
+.bubble{position:absolute;z-index:2;left:43%;top:16%;width:53%;min-height:54px;display:flex;flex-direction:column;justify-content:center;padding:9px 11px;font-size:13px;line-height:1.2;color:#302419}
+.bubble strong{font-weight:700}
+.bubble small{font:700 8px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#846c4b;margin-bottom:4px}
+.field-slip{background:#fff7e5;border:1px solid #8d7653;border-radius:9px 9px 3px 9px;box-shadow:2px 3px 0 #8d76531c}
+.field-slip:after{content:"";position:absolute;left:14px;bottom:-9px;width:15px;height:15px;background:#fff7e5;border-right:1px solid #8d7653;border-bottom:1px solid #8d7653;transform:rotate(45deg)}
+.ink-whisper{background:#f8f0dc;border:1px dashed #7e6749;border-radius:17px 17px 17px 5px;box-shadow:0 2px 0 #6e543c22}
+.ink-whisper:after{content:"";position:absolute;left:10px;bottom:-7px;width:12px;height:12px;background:#f8f0dc;border-left:1px dashed #7e6749;border-bottom:1px dashed #7e6749;transform:skew(-18deg) rotate(-34deg)}
+.margin-note{left:39%;top:22%;width:57%;min-height:51px;padding:7px 9px;background:#f8efdaee;border-left:3px solid #8a6f4c;border-top:1px solid #c4b08e;border-bottom:1px solid #c4b08e;border-radius:1px 5px 5px 1px;font-style:italic}
+.margin-note:after{content:"";position:absolute;left:-42px;bottom:-24px;width:42px;border-top:1px solid #8a6f4c;transform:rotate(31deg);transform-origin:right center}
+.radio{display:flex;gap:9px;align-items:center;border-top:1px solid #c4b08e;margin-top:11px;padding-top:9px;min-height:33px}
+.radio b{flex:none;font:700 8px system-ui,sans-serif;letter-spacing:.11em;color:#806b4b}
+.radio span{font-size:12px;line-height:1.25}
+.note{font:11px/1.45 system-ui,sans-serif;color:#6c5942;margin:9px 0 0}
+.copy-section{margin-top:22px;border-top:1px solid #a9926c;padding-top:15px}
+.copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.copy-card{border:1px solid #b7a17f;border-radius:10px;background:#f8f0dc;padding:13px 15px}
+.copy-card small{display:block;font:700 9px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#806b4b}
+.copy-card p{font-size:17px;margin:5px 0 7px}
+.copy-card em{font-style:normal;text-decoration:underline;text-decoration-color:#9a7950;text-underline-offset:3px}
+.copy-card .radio-copy{border-top:1px solid #c7b38f;padding-top:6px;font:11px system-ui,sans-serif;color:#594832}
+.guardrails{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.guardrail{border-left:2px solid #9b805b;padding:6px 9px;background:#e9ddc1;font:11px/1.4 system-ui,sans-serif;color:#54432f}
+footer{max-width:1180px;margin:auto;padding:0 22px 26px;color:#6d5941;font:11px/1.5 system-ui,sans-serif}
+@media(max-width:760px){header{padding:20px 14px 15px}main{padding:0 14px 24px}.grid{grid-template-columns:1fr}.card{padding:13px}.scene{height:150px}.copy-grid{grid-template-columns:1fr}.guardrails{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{display:block}.section-title p{margin-top:4px}}
+@media(max-width:360px){header{padding:17px 11px 13px}main{padding:0 10px 20px}.card{padding:10px}.scene{height:142px}.bubble{font-size:12px;padding:8px 9px}.own-label{font-size:7px}.guardrails{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Ink Skirmish · Easel study E2-003</div>
+  <h1>“Something is near”</h1>
+  <p class="deck">Three quiet ways to show a server-confirmed sensing report beside the player’s own dot. The message, timing, radio copy and information limits stay identical; only the visual treatment changes.</p>
+  <div class="status" aria-label="Design constraints"><span>Words first</span><span>After orders lock</span><span>Owner only</span><span>One bubble at a time</span><span>Static / reduced-motion safe</span></div>
+</header>
+<main>
+  <div class="section-title"><h2>Three visual treatments</h2><p>Illustrative field diagrams · no enemy marker or enemy direction is shown</p></div>
+  <section class="grid" aria-label="Three alternative sensing cue treatments">
+    <article class="card"><div class="card-head"><div><div class="num">01 · RECOMMENDED</div><h3>Field slip</h3><p>A small paper note with a clear tail to your own dot.</p></div><span class="tag">CALM</span></div><div class="scene"><svg viewBox="0 0 320 158" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 120 C45 85 76 108 120 89 S207 45 340 66" fill="none" stroke="#91b0ad" stroke-width="38" opacity=".55"/><path d="M-20 120 C45 85 76 108 120 89 S207 45 340 66" fill="none" stroke="#c4d4c6" stroke-width="28" opacity=".9"/><path d="M-20 114 C45 79 76 102 120 83 S207 39 340 60" fill="none" stroke="#fff7e5" stroke-width="2" stroke-dasharray="12 14" opacity=".85"/></svg><div class="own-dot" aria-hidden="true"></div><div class="own-label">YOUR DOT</div><div class="bubble field-slip"><small>FIELD NOTE</small><strong>Something is near.</strong></div></div><div class="radio"><b>RADIO</b><span>Something is near.</span></div><p class="note">The tail identifies which friendly dot spoke. It does not point toward an enemy or indicate a bearing.</p></article>
+    <article class="card"><div class="card-head"><div><div class="num">02 · COMPACT</div><h3>Ink whisper</h3><p>A soft outline that stays close to the token.</p></div><span class="tag">LOW SPACE</span></div><div class="scene"><svg viewBox="0 0 320 158" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 120 C45 85 76 108 120 89 S207 45 340 66" fill="none" stroke="#91b0ad" stroke-width="38" opacity=".55"/><path d="M-20 120 C45 85 76 108 120 89 S207 45 340 66" fill="none" stroke="#c4d4c6" stroke-width="28" opacity=".9"/><path d="M-20 114 C45 79 76 102 120 83 S207 39 340 60" fill="none" stroke="#fff7e5" stroke-width="2" stroke-dasharray="12 14" opacity=".85"/></svg><div class="own-dot" aria-hidden="true"></div><div class="own-label">YOUR DOT</div><div class="bubble ink-whisper"><small>REPORT</small><strong>Something is near.</strong></div></div><div class="radio"><b>RADIO</b><span>Something is near.</span></div><p class="note">Most compact. Keep the complete sentence visible; do not collapse it to an icon or color-only pulse.</p></article>
+    <article class="card"><div class="card-head"><div><div class="num">03 · EDITORIAL</div><h3>Margin note</h3><p>A restrained annotation in the field-journal style.</p></div><span class="tag">QUIET</span></div><div class="scene"><svg viewBox="0 0 320 158" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 120 C45 85 76 108 120 89 S207 45 340 66" fill="none" stroke="#91b0ad" stroke-width="38" opacity=".55"/><path d="M-20 120 C45 85 76 108 120 89 S207 45 340 66" fill="none" stroke="#c4d4c6" stroke-width="28" opacity=".9"/><path d="M-20 114 C45 79 76 102 120 83 S207 39 340 60" fill="none" stroke="#fff7e5" stroke-width="2" stroke-dasharray="12 14" opacity=".85"/></svg><div class="own-dot" aria-hidden="true"></div><div class="own-label">YOUR DOT</div><div class="bubble margin-note"><small>FIELD REPORT</small><strong>Something is near.</strong></div></div><div class="radio"><b>RADIO</b><span>Something is near.</span></div><p class="note">Best integrated with the paper/ink language, but the connector must remain short and terminate only at your dot.</p></article>
+  </section>
+  <section class="copy-section" aria-labelledby="copy-title">
+    <div class="section-title"><h2 id="copy-title">Copy states</h2><p>Text stays explicit in both the bubble and Radio Traffic.</p></div>
+    <div class="copy-grid">
+      <div class="copy-card"><small>Standard dot</small><p>Something is near.</p><div class="radio-copy">RADIO · Something is near.</div></div>
+      <div class="copy-card"><small>Veteran dot · 300 XP</small><p>Something is near. <em>I could Rally.</em></p><div class="radio-copy">RADIO · Something is near. I could Rally.</div></div>
+    </div>
+  </section>
+  <section class="guardrails" aria-label="Information and interaction limits">
+    <div class="guardrail"><b>No enemy detail.</b><br>No identity, count, type, path, coordinate or direction.</div>
+    <div class="guardrail"><b>No march interaction.</b><br>No tap, button, approval prompt or ability execution.</div>
+    <div class="guardrail"><b>One event at a time.</b><br>One owner-only bubble and one matching radio line.</div>
+    <div class="guardrail"><b>Reduced motion.</b><br>No sonar sweep, pulsing ring, directional animation or required sound.</div>
+  </section>
+</main>
+<footer>Concept study only · not loaded by the game · not production-approved · not connected to server events. The field illustration is schematic and contains only the player’s own dot.</footer>
+</body>
+</html>

@@ -265,9 +265,11 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 - `FLOW.splat` changes the displacement field that `FLOW.unwarp` reads for pointer coordinate correction. Do not bind it directly to planning pointer moves under the current no-hitbox/no-pointer-mapping-change constraint.
 - Recommendation: calibrate existing velocity dissipation first (baseline `.55`; compare test-only `.45` and `.65` candidates), holding pressure projection and displacement-return constants fixed. Defer colored land wakes to a separate 2D pigment renderer and do not add new audio yet; existing wet-brush and battle audio already cover those cues.
 - [Phase A velocity-decay calibration protocol](drafts/13-live-fluid-motion/E2-009-DECAY-CALIBRATION-TEST-PROTOCOL.md) defines a controlled .45 / .55 / .65 comparison, theoretical multiplier-only expectations, measurement set and acceptance gates. It is a test plan, not test evidence or an implementation assignment.
-- Ship's latest visible report ([commit 2dec452](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/2dec45267443f3349ae4fb2c61fa08122053af49)) says EAS-017 is built/tested in Ship's local working copy but **not pushed**, pending an owner decision: removing tap also removes access to "Perfect Timing" synergy and the "Disciplined" label. The report's simulation shows a 15.6% score difference and captures per match changing from 2.926 to 2.760; these are Ship-reported, not independently reproduced by Easel.
-- EAS-018 remains waiting on EAS-017. The later EAS-019 wax-seal ticket is ordered after EAS-017/018. Do not infer that any of these local/in-queue changes are present in the live runtime.
-- The visible docs/ink-flow/step.js is unchanged at blob SHA 67fff3881fc74c04057884752265f55d6ca368ef. The latest visible commits after the source snapshot add design/report material, not a fluid runtime change. Any integrated test must first reconcile Ship's unpushed work and confirm no local overlap.
+- EAS-017 is done and pushed (`bbe9b769`, `d53ac4c`); taps are removed, saved marks are kept, and Perfect Timing / Disciplined are not awarded until EAS-024. Ship reports server/easel tests passed; phone/live-server checks remain untested and Render needs a redeploy.
+- EAS-018 is now the next Ship-owned implementation ticket: words-only, owner-only “Something is near” bubble plus one matching Radio Traffic line after orders lock. The server decides; no tap, effect, enemy identity/count/path/direction or ability grant.
+- EAS-024 follows EAS-018. Owner decisions: ability requests are first-come-first-served and limited to one per dot per battle; Ship must provide a plan before code. “I could Rally” in EAS-018 is copy only, not a permission request.
+- EAS-019 remains a separate seal presentation ticket; it is narrowed to the bottom HUD row and still awaits owner approval.
+- The decay protocol remains unrun and no runtime value has been selected. `docs/ink-flow/step.js` is still blob SHA `67fff3881fc74c04057884752265f55d6ca368ef` on current runtime main.
 - No runtime, gameplay, server, sound or production asset files changed. No runtime assignment is made. No fluid tuning, browser, frame-time, device or playtest result is claimed.
 
 
@@ -282,5 +284,17 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 - Attack and Defend are selected tools and should expose aria-pressed from their real selected state. Ready sends the existing Ready message and must remain an action, not a pressed/toggle tool.
 - At 320px, the current dock leaves 304px for its row. With Units and Options unchanged at 48px, 64px seal controls fit only with 4px row gaps; the board demonstrates that responsive adjustment and a 72–74px vertical seal target.
 - Source review found docs/game/files.js at 2,046 bytes, just below the 2KB module ceiling. The current extra-files.js is loaded after the main HUD, so it is not automatically an early dependency path. Ship must verify a size-safe pre-HUD integration.
-- Latest visible Ship queue leaves EAS-017 and EAS-018 ahead of EAS-019; the seal ticket is still waiting for the owner to approve the look. Ship retains runtime implementation.
+- EAS-017 is done; EAS-018 is the next Ship-owned runtime ticket. EAS-019 is still waiting for owner approval of the look and remains Ship-owned for implementation. Ship's latest visible EAS-019 handoff keeps the existing bottom-row layout and drops Codex tabs / the landscape rail.
 - No runtime, server, loader, production asset or deployment file changed. No browser/device/physical-phone/playtest test was run. No runtime assignment or production-art approval is made.
+
+
+## E2-003 — “Something is near” sensing cue study — 2026-12-30
+
+**Status:** Three static visual treatments and a source-aligned design brief committed; design-only and not production-approved.
+
+- [Responsive sensing cue study board](drafts/15-dot-sensing-cues/E2-003-SENSING-CUE-STUDY.html) compares Field slip (recommended), Ink whisper (compact), and Margin note (editorial). All three use the same words, neutral paper/ink treatment, own-dot anchor, and one matching Radio Traffic line.
+- [E2-003 design brief and acceptance criteria](drafts/15-dot-sensing-cues/E2-003-SENSING-CUE-STUDY.md) reconciles the old EAS-005 ripple proposal with the later owner-approved “words first” direction and Ship's current EAS-018 ticket.
+- The 300 XP “I could Rally” suffix is informational copy only. Ability permission/grant behavior belongs to EAS-024 and is not part of EAS-018.
+- The board shows only the player's own dot and reveals no enemy identity, count, type, path, coordinate or direction. No taps, buttons, prompts, sonar rings or motion are introduced.
+- Ship Claude retains all runtime, server-authority, payload, timing/scheduling, accessibility implementation, test and deployment work. This study authorizes no runtime edits.
+- Validation is static artifact/source inspection only. No browser automation, screen-reader, physical-device, live-server or human-playtest results are claimed.

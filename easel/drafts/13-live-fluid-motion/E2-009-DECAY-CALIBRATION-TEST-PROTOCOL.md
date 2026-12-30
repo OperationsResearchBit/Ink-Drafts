@@ -96,9 +96,14 @@ The isolated experiment is not enough to accept a runtime change. On the integra
 
 ## Ship dependency and current implementation boundary
 
-The current visible Ship report says EAS-017's tap removal is implemented and tested in Ship's local working copy but not pushed. Ship reports that it also makes the "Perfect Timing" synergy and "Disciplined" label unearnable; an owner decision is pending. EAS-018 waits on EAS-017. The later EAS-019 wax-seal visual ticket is also ordered after EAS-017 and EAS-018.
+The runtime source `docs/ink-flow/step.js` remains at blob SHA `67fff3881fc74c04057884752265f55d6ca368ef` on Ink Skirmish main commit `70459ce71e6dd6e3800cab69412be0a2275cd163`. The `.55` coefficient is unchanged.
 
-That local work is not present on main and cannot be inspected as a working tree from this review. Before any integrated fluid change, Ship must reconcile its local EAS-017 work and confirm there is no local edit to docs/ink-flow/step.js. No EAS-017 or EAS-018 path is to be changed for this calibration. The fluid-motion review and this protocol grant ChatGPT no runtime assignment.
+- **EAS-017 is done and pushed** (`bbe9b769`, `d53ac4c`). Ship reports its server/easel tests passed; physical-phone and live-server checks remain untested, and Render needs a redeploy. Until EAS-024, Perfect Timing and Disciplined are not awarded; saved marks are kept.
+- **EAS-018 is next and remains Ship-owned.** It is the words-only, owner-only, post-lock sensing bubble plus matching radio line. It has no tap, ability effect or approval. A veteran's “I could Rally” is informational copy only.
+- **EAS-024 follows EAS-018.** The owner decided one ability request per dot per battle, granted first-come-first-served; Ship must deliver a plan before implementation. These rules do not change this decay protocol.
+- **EAS-019** is a separate seal-button presentation ticket and still awaits owner approval.
+
+Before any integrated fluid experiment, Ship must reconcile any local work and confirm there is no collision in `docs/ink-flow/step.js`. This protocol grants ChatGPT no runtime assignment. The decay values remain comparison candidates, not approved defaults.
 
 ## Evidence boundary
 
