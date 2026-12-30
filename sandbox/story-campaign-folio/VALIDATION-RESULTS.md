@@ -14,7 +14,7 @@
 
 ## Results
 
-<badge>28 checks passed</badge> No failed assertions and no uncaught page errors.
+**Result: 28 checks passed.** No failed assertions and no uncaught page errors.
 
 The 24 viewport-specific checks were run at each of:
 - 320×568 portrait
