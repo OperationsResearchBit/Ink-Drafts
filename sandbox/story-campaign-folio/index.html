@@ -1,0 +1,153 @@
+<!--
+PURPOSE: Responsive, isolated preview of the proposed Story Campaign Folio entry point and viewer.
+AUDIENCE / EVENTUAL RUNTIME OWNER: Project owner for review; Ship Claude owns any runtime implementation.
+STATUS: Prototype-tested locally at 320x568, 390x844, and 1024x768 using headless Chromium. This is not a live-game or physical-device test.
+SOURCE BASIS: Current Ink-Skirmish main at runtime commit 4be0a67ea0bc4abe3e935bbe3c5bd8d9a7b0e178; campaign data in docs/game/camp-c.js, camp-d.js, camp-a.js, and camp-b.js; menu in docs/game/camp-menu.js.
+ASSET: Put the original uploaded 1536x1152 WebP beside this file as campaign-folio.webp. A file picker fallback is available if it is absent.
+NON-GOALS: This prototype is not loaded by the game, does not access game APIs, does not store or mutate progress, and does not replace playable maps/cards.
+NEXT VALIDATION: Ship Claude's mockup/integration review; test the deployed build and a physical phone before calling the feature integrated or validated.
+RUN: Keep campaign-folio.webp beside index.html, then open index.html or serve this directory with: python -m http.server 8000
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#25231f">
+<title>Ink Skirmish — Campaign Folio Mockup (Sandbox)</title>
+<!-- Isolated sandbox prototype only. Not loaded by the live game. Place campaign-folio.webp beside this file. -->
+<style>
+:root{color-scheme:light;--ink:#292720;--muted:#686252;--paper:#f8f3e8;--paper2:#eee6d5;--gold:#a78a4b;--line:#cfc3a9;--red:#9b3f33}
+*{box-sizing:border-box}
+html{min-height:100%;background:#ded6c7}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at top,#f1e7d3 0,#d9cfbd 68%,#c6b99f 100%)}
+button{font:inherit;cursor:pointer}
+.topbar{height:54px;background:#25231f;color:#f7efdc;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 760px)/2));letter-spacing:.12em;font:700 12px system-ui,sans-serif}
+.topbar .mark{font-family:Georgia,serif;font-size:18px;letter-spacing:.08em;color:#ead8aa}
+.topbar .mode{color:#cfc4a8;font-size:10px}
+main{width:min(100% - 24px,520px);margin:22px auto 42px}
+.panel{background:linear-gradient(155deg,#fffdf7,#f3ecdd);border:1px solid #b6a98d;border-radius:15px;box-shadow:0 12px 34px #50412a22, inset 0 0 0 4px #fff9;overflow:hidden}
+.panel-head{padding:22px 20px 14px;border-bottom:1px solid #d8ceb9;background:linear-gradient(180deg,#fbf7ed,#f4eddf)}
+.eyebrow{font:700 10px system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#82734f;margin-bottom:6px}
+h1{font-size:clamp(25px,7vw,34px);font-weight:500;line-height:1.05;margin:0 0 8px;letter-spacing:-.025em}
+.sub{margin:0;color:var(--muted);font:13px/1.45 system-ui,sans-serif}
+.progress{height:5px;background:#e0d7c6;margin-top:15px;border-radius:8px;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:var(--gold)}
+.folio-card{margin:14px 16px 10px;border:1px solid #a58e5c;border-radius:12px;background:linear-gradient(130deg,#eee4cd,#fff9e9);padding:13px 13px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 5px #4c3b1b18}
+.folio-seal{width:42px;height:42px;flex:0 0 42px;border:1px solid #ad9766;border-radius:50%;display:grid;place-items:center;color:#887044;font-size:22px;background:#fbf6e9}
+.folio-copy{min-width:0;flex:1}
+.folio-title{font-size:16px;font-weight:bold;margin-bottom:3px}
+.folio-note{font:11px/1.35 system-ui,sans-serif;color:var(--muted)}
+.folio-button{flex:0 0 auto;border:1px solid #5a503d;border-radius:8px;background:#302d26;color:#fff9e9;padding:10px 12px;font:700 11px system-ui,sans-serif;min-height:42px}
+.folio-button:focus-visible,button:focus-visible{outline:3px solid #bd9a4d;outline-offset:2px}
+.folio-card[hidden]{display:none}
+.tools{display:flex;gap:8px;padding:0 16px 13px}
+.tool{flex:1;min-height:42px;border:1px solid #c8bda8;border-radius:8px;background:#f7f2e8;color:#4a4438;font:700 11px system-ui,sans-serif}
+.switch{width:calc(100% - 32px);margin:0 16px 14px;min-height:42px;border:1px solid #c8bda8;border-radius:8px;background:#e9e1d1;color:#514b3e;font:700 11px system-ui,sans-serif}
+.list-head{padding:0 18px 8px;display:flex;align-items:baseline;justify-content:space-between}
+.list-head strong{font-size:17px;font-weight:normal}
+.list-head span{font:10px system-ui,sans-serif;color:var(--muted)}
+.chapters{padding:0 14px 16px;display:grid;gap:7px}
+.chapter{width:100%;text-align:left;min-height:48px;padding:9px 12px;border:1px solid #bfb39b;border-radius:8px;background:#fffdf7;color:var(--ink);display:flex;align-items:center;gap:10px}
+.chapter:disabled{background:#eee8dc;color:#8b8375;border-color:#ded6c8;cursor:default}
+.number{width:26px;height:26px;flex:0 0 26px;border:1px solid #c8b78f;border-radius:50%;display:grid;place-items:center;font:11px system-ui,sans-serif;color:#826b3b}
+.chapter-name{min-width:0;flex:1;font-size:14px;line-height:1.2}
+.chapter-state{font:10px system-ui,sans-serif;color:#7b725f}
+.chapter:disabled .chapter-state{color:#988f80}
+.footnote{text-align:center;color:#776d5b;font:10px/1.4 system-ui,sans-serif;padding:12px 18px 18px}
+
+/* Dedicated folio viewer — independent from the mission list. */
+dialog{width:min(96vw,1100px);height:min(94dvh,900px);max-width:none;max-height:none;padding:0;border:1px solid #9e8a5d;border-radius:13px;background:#f8f3e8;color:var(--ink);box-shadow:0 18px 70px #0009;overflow:hidden}
+dialog::backdrop{background:#171510d9;backdrop-filter:blur(3px)}
+.viewer{height:100%;display:flex;flex-direction:column;min-height:0}
+.viewer-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#28251f;color:#f7efdc;min-height:54px}
+.viewer-heading{min-width:0;flex:1;font:700 12px system-ui,sans-serif;letter-spacing:.06em}
+.viewer-hint{font:10px system-ui,sans-serif;color:#d4c7a5;margin-top:2px}
+.viewer-action{min-height:40px;padding:8px 12px;border:1px solid #88764d;border-radius:7px;background:#f0e5c9;color:#30291d;font:700 11px system-ui,sans-serif}
+.viewer-close{min-width:42px;min-height:42px;padding:8px;border:1px solid #94896f;border-radius:7px;background:transparent;color:white;font:700 20px system-ui,sans-serif}
+.viewer-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;align-items:center;justify-content:center;padding:12px;background:radial-gradient(ellipse,#ede1c8,#d7c9ac)}
+.viewer-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 8px 26px #40331e4d;border:1px solid #b6a477}
+.viewer-scroll.zoomed{display:block;text-align:center}
+.viewer-scroll.zoomed img{width:200%;max-width:none;max-height:none;height:auto;margin:0 auto}
+.viewer-footer{padding:8px 12px;background:#f7f1e5;border-top:1px solid #cfc3a9;color:#69604f;font:10px/1.35 system-ui,sans-serif;text-align:center}
+.viewer-error{padding:30px;text-align:center;color:#5d5140;font:14px/1.5 system-ui,sans-serif}
+@media(min-width:700px){main{margin-top:32px}.chapters{grid-template-columns:1fr 1fr}.chapter-name{font-size:13px}.folio-card{padding:15px 17px}.viewer-scroll{padding:20px}}
+@media(max-width:360px){main{width:calc(100% - 16px);margin-top:12px}.panel-head{padding:18px 14px 12px}.folio-card{margin:11px 10px 8px;padding:10px;gap:8px}.folio-seal{width:34px;height:34px;flex-basis:34px;font-size:18px}.folio-button{padding:8px 9px;font-size:10px}.tools{padding:0 10px 11px}.switch{width:calc(100% - 20px);margin:0 10px 12px}.chapters{padding:0 9px 12px}.chapter{padding:8px 9px}.chapter-name{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.panel{animation:arrive .35s ease-out}@keyframes arrive{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="topbar"><span class="mark">INK SKIRMISH</span><span class="mode">CAMPAIGN MENU MOCKUP</span></header>
+<main>
+<section class="panel" aria-label="Story Campaign menu mockup">
+  <div class="panel-head">
+    <div class="eyebrow">The Story Campaign</div>
+    <h1>Eight chapters.<br>One unfolding war.</h1>
+    <p class="sub">Choose your next campaign chapter. Your orders decide what happens next.</p>
+    <div class="progress" aria-label="Campaign progress: zero of eight chapters won"><span></span></div>
+  </div>
+  <div class="folio-card">
+    <div class="folio-seal" aria-hidden="true">✦</div>
+    <div class="folio-copy"><div class="folio-title">Campaign Folio</div><div class="folio-note">The illustrated field guide to all eight chapters.</div></div>
+    <button class="folio-button" id="openFolio">VIEW FOLIO</button>
+  </div>
+  <div class="tools">
+    <button class="tool" type="button">Drawing Drills · 0/8</button>
+    <button class="tool" type="button">Field Lab</button>
+  </div>
+  <button class="switch" type="button">Switch to Classic · 4 missions</button>
+  <div class="list-head"><strong>Story chapters</strong><span>0 of 8 won</span></div>
+  <div class="chapters" id="chapters"></div>
+  <div class="footnote">SANDBOX MOCKUP · Illustrative chapter cards only; not connected to live game progress.</div>
+</section>
+</main>
+<dialog id="folioDialog" aria-labelledby="viewerTitle">
+  <div class="viewer">
+    <div class="viewer-bar">
+      <div class="viewer-heading"><div id="viewerTitle">STORY CAMPAIGN · FOLIO</div><div class="viewer-hint" id="viewHint">Full poster · Fit to screen</div></div>
+      <button class="viewer-action" id="zoomButton" type="button">Zoom in</button>
+      <button class="viewer-close" id="closeFolio" type="button" aria-label="Close folio">×</button>
+    </div>
+    <div class="viewer-scroll" id="imageViewport">
+      <img id="folioImage" alt="Ink Skirmish eight-chapter Story Campaign folio, showing all eight chapter illustrations and titles." src="./campaign-folio.webp">
+      <div class="viewer-error" id="imageError" hidden>The folio image is not beside this prototype.<br>Choose the original Campaign Folio WebP to preview it:<br><input id="assetPicker" type="file" accept="image/webp,image/*"></div>
+    </div>
+    <div class="viewer-footer">Explore the eight illustrated chapters. Zoom to read the titles, then close to return to your campaign.</div>
+  </div>
+</dialog>
+<script>
+const storyChapters=['The Misty Ford','The Sunlit Ridge','Hold the Timber Span','Crimson Banners at Dusk','The Lantern Harbor','Harbor in Flames','The Frozen Pass','Siege of the Iron Peak'];
+const classicMissions=['Dawn at the Bridge','Orchard Crossroads','Night Harbour','Winter Ridge'];
+const chapterList=document.getElementById('chapters');
+const folioCard=document.querySelector('.folio-card'),switchButton=document.querySelector('.switch'),listTitle=document.querySelector('.list-head strong'),listCount=document.querySelector('.list-head span');
+let storyMode=true;
+function renderChapterList(){
+  const items=storyMode?storyChapters:classicMissions;
+  chapterList.replaceChildren();
+  items.forEach((name,index)=>{
+    const button=document.createElement('button');button.type='button';button.className='chapter';button.disabled=index>0;
+    const number=document.createElement('span');number.className='number';number.textContent=String(index+1).padStart(2,'0');
+    const title=document.createElement('span');title.className='chapter-name';title.textContent=name;
+    const state=document.createElement('span');state.className='chapter-state';state.textContent=index===0?'READY':'LOCKED';
+    button.append(number,title,state);chapterList.append(button);
+  });
+  folioCard.hidden=!storyMode;
+  listTitle.textContent=storyMode?'Story chapters':'Classic missions';
+  listCount.textContent=storyMode?'0 of 8 won':'0 of 4 won';
+  switchButton.textContent=storyMode?'Switch to Classic · 4 missions':'Switch to Story · 8 chapters';
+}
+switchButton.addEventListener('click',()=>{storyMode=!storyMode;renderChapterList();});
+renderChapterList();
+const dialog=document.getElementById('folioDialog'),openButton=document.getElementById('openFolio'),closeButton=document.getElementById('closeFolio'),zoomButton=document.getElementById('zoomButton'),viewport=document.getElementById('imageViewport'),image=document.getElementById('folioImage'),error=document.getElementById('imageError'),hint=document.getElementById('viewHint'),assetPicker=document.getElementById('assetPicker');
+let zoomed=false;
+function setZoom(value){zoomed=value;viewport.classList.toggle('zoomed',zoomed);zoomButton.textContent=zoomed?'Fit to screen':'Zoom in';hint.textContent=zoomed?'Zoomed poster · Scroll or pan to explore':'Full poster · Fit to screen';if(!zoomed)viewport.scrollTo({top:0,left:0});}
+openButton.addEventListener('click',()=>{setZoom(false);if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');closeButton.focus();});
+closeButton.addEventListener('click',()=>dialog.close());
+zoomButton.addEventListener('click',()=>setZoom(!zoomed));
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+image.addEventListener('error',()=>{image.hidden=true;error.hidden=false;});
+assetPicker.addEventListener('change',()=>{const file=assetPicker.files&&assetPicker.files[0];if(file){image.src=URL.createObjectURL(file);}});
+image.addEventListener('load',()=>{image.hidden=false;error.hidden=true;});
+</script>
+</body>
+</html>
