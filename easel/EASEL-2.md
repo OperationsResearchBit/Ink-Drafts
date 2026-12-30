@@ -253,3 +253,17 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 - The HTML preview uses local-only controls and illustrative copy. It does not place orders or call the server.
 - No runtime, gameplay, server, production art, loader or deployment files changed. Ship Claude retains runtime implementation and testing.
 - Validation is limited to source review and static artifact inspection. No live-game screenshot, browser integration test, physical-device test, performance measurement, or human playtest is claimed.
+
+
+## E2-009 — Live fluid motion feasibility and phased design review — 2026-12-30
+
+**Status:** Source-grounded technical review committed; design/coordination only. No runtime implementation assigned.
+
+- [E2-009 live fluid motion review](drafts/13-live-fluid-motion/E2-009-LIVE-FLUID-MOTION-REVIEW.md) evaluates the Gemini proposal against current `docs/ink-flow/`, `docs/game/` and `docs/sound/` source.
+- The supplied `fluid-motion.js` snippet is not drop-in compatible: the live global is `FLOW`; `FLOW.splat` takes seven positional parameters (segment endpoints, velocity and radius); it does not accept a pigment color.
+- The existing solver is a 64×80 velocity/displacement field rendered through a river-masked cloth shader. It already has slow sinusoidal river movement, a shader-driven point ripple and velocity/displacement decay. The blue texture channel is a river mask, not a team pigment channel.
+- `FLOW.splat` changes the displacement field that `FLOW.unwarp` reads for pointer coordinate correction. Do not bind it directly to planning pointer moves under the current no-hitbox/no-pointer-mapping-change constraint.
+- Recommendation: calibrate existing velocity dissipation first (baseline `.55`; compare test-only `.45` and `.65` candidates), holding pressure projection and displacement-return constants fixed. Defer colored land wakes to a separate 2D pigment renderer and do not add new audio yet; existing wet-brush and battle audio already cover those cues.
+- EAS-017 and EAS-018 remain Ship-owned and are ready/not started in the latest visible queue. Any later runtime proposal must check for overlap with their march, message and playback work before selecting paths.
+- No runtime, gameplay, server, sound or production asset files changed. No runtime assignment is made. No fluid tuning, browser, frame-time, device or playtest result is claimed.
+
