@@ -5,13 +5,23 @@
 **Last updated:** 2026-12-29  
 **Purpose:** One place to track Easel ticket documents and design follow-ups that ChatGPT helps author, review, or complete. This is a register, not a new backlog and not a runtime implementation queue.
 
-## Ownership boundary
+## Ownership and runtime coordination
 
-- **Easel / ChatGPT:** visual design, concept exploration, specifications, review criteria, design-ticket writing, status consolidation, and design evidence.
-- **Ship Claude:** runtime source code, game logic, data changes, tests, integration, and deployment.
+**Owner direction (2026-12-29):** ChatGPT may take on runtime implementation work when it is explicitly assigned and recorded here. Ship Claude should be notified through this register before work begins on overlapping runtime areas.
+
+- **Easel / ChatGPT:** visual design, concept exploration, specifications, review criteria, design-ticket writing, status consolidation, and design evidence; additionally, runtime implementation tasks explicitly assigned in this register.
+- **Ship Claude:** runtime implementation and testing for tasks not assigned to ChatGPT, plus any work explicitly retained by Ship Claude.
 - **Project owner:** gameplay/product decisions and approvals, including unresolved balance and feature choices.
 
-All Easel-authored files remain inside `Ink-Drafts/easel/`. This register does not authorize runtime edits or imply that a design specification has been implemented.
+**Coordination rule:** before either agent changes runtime files, record the task, exact file/path scope, and implementation owner in this register. Do not edit the same runtime files concurrently. Ship Claude retains all unassigned runtime work; ChatGPT must not infer ownership of a runtime task merely because a design specification exists.
+
+### Notice to Ship Claude
+
+The project owner has expanded ChatGPT's authorization: ChatGPT may now implement runtime tasks when they are assigned in this register. Please continue your existing runtime work, but check this register for task-specific assignments and avoid overlapping files when a task is assigned to ChatGPT. No runtime task has been assigned by this notice alone.
+
+**Guardrail conflict to resolve before runtime edits:** `easel/AGENTS.md` and `easel/README.md` still contain the older blanket prohibition on runtime work and cross-repository access. This owner update is recorded here, but those instruction files must be updated to match before ChatGPT begins modifying runtime files.
+
+All Easel-authored coordination and design files remain inside `Ink-Drafts/easel/`. Runtime changes, when assigned, belong in the appropriate Ink Skirmish runtime repository and must be tracked here with exact scope.
 
 ## Completed Easel documentation
 
