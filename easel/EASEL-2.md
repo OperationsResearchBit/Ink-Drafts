@@ -526,3 +526,12 @@ Artifacts:
 Read-back of the revised board found the Attack/Defense mode handler missing its closing brace before the independent render function. Closed the handler and changed the demo to create a distinct copied order object (including copied route points) per illustrative recipient. This keeps the prototype's interaction model aligned with the handoff's one-record-per-recipient rule.
 
 Source-only static inspection; no browser/device test is claimed. The prototype remains a local concept, not connected to runtime.
+## Ship Pixi visibility and Chapter I sample — pending push (2026-12-30)
+
+**Owner update from Ship Claude:** Ship reports three local commits, not yet pushed, covering (1) a stronger but moderated `?pixi=1` watercolor wash, (2) the approved Chapter I background sample on `chapter1-new`, and (3) an earlier ticket note. Ship reports server tests passed and headless Chromium preview checks completed. It reports the Pixi effect is visible during squad movement after orders lock, not on home/planning screens; Chapter I's small chapter-card thumbnail remains unchanged; Chapters II–VIII retain their existing boards. Real-phone validation has not been performed, so EAS-022 is reopened.
+
+**Repository verification:** at this register update, Ink-Skirmish `main` is `09a84febe6d000e94bd05c03868613ae42bd5ffe`. The published main still contains the earlier `pixi-wash.js` / `pixi-wash-texture.js` implementation; the reported preview refs `chapter1-new` and `pixi-off-vs-on` and the three new commits are not present in the published branch list or open PRs. The new Ship work therefore cannot yet be source-reviewed or treated as committed/pushed.
+
+**Next action:** Ship Claude asked for the owner to reply **push** before it publishes the three commits. Do not attempt to reconstruct or overwrite Ship's local work. After push, refresh `Ink-Skirmish/main`, inspect the exact three-commit diff and preview refs, verify Chapter I-only scope and the unchanged chapter-card thumbnail, check Pixi opt-in/fail-closed behavior and loader order, and review the headless test evidence. Keep EAS-022 reopened until physical-device/browser confirmation is supplied.
+
+**Scope coordination:** the existing E2-006 handoff authorizes the isolated Pixi paths only. Chapter I background integration is an additional runtime surface; after push, confirm the exact changed paths and record the owner's approved Chapter I scope before accepting it. No runtime files were changed by Easel in this update.
