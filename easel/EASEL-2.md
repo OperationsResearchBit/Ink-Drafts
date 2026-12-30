@@ -299,3 +299,37 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 - The board shows only the player's own dot and reveals no enemy identity, count, type, path, coordinate or direction. No taps, buttons, prompts, sonar rings or motion are introduced.
 - Ship Claude retains all runtime, server-authority, payload, timing/scheduling, accessibility implementation, test and deployment work. This study authorizes no runtime edits.
 - Validation is static artifact/source inspection only. No browser automation, screen-reader, physical-device, live-server or human-playtest results are claimed.
+
+
+
+## E2-011 — EAS-033 mobile fluid-solver performance guardrails — 2026-12-30
+
+**Status:** Source-grounded measurement ticket committed; design-only, not runtime-authorized. **Proposed priority:** P2, subject to owner/Ship triage.
+
+- [EAS-033 mobile fluid-solver guardrails](drafts/16-mobile-fluid-guardrails/EAS-033-MOBILE-FLUID-SOLVER-GUARDRAILS.md) turns the art-team 60 FPS idea into an isolated, measurable experiment.
+- Source correction: Ink Flow is 64×80 (5,120 cells), not 64×96. Its grid arrays are already preallocated Float32Array buffers. The pressure solver defaults to 14 Jacobi passes, and step.js calls it with that default.
+- The existing step path already sleeps and clears the flow when its residual displacement/weighted velocity metric drops below .0015. There is no dye/pigment-density field and no measured .004 threshold.
+- EAS-031 already isolates .45 / .55 / .65 velocity-retention candidates while holding the 14-pass pressure solve fixed. EAS-033 keeps that work separate and tests 14 / 8 / 4 pressure passes as a second, one-variable experiment.
+- The 1.4 ms solver budget is an aspirational measurement target, not a verified result. The protocol requires device/browser details, solver-only and whole-frame p50/p95, divergence/quality measurements, repeated runs, and a pointer-mapping regression check.
+- Ship Claude owns any runtime experiment, tests and source changes. EAS-033 does not authorize a solver default change or any runtime edit.
+
+## E2-012 — EAS-034 ceramic inkwell Workshop — 2026-12-30
+
+**Status:** Source-grounded visual/integration ticket and responsive concept board committed; design-only, not runtime-authorized. **Proposed priority:** P3, subject to owner/Ship triage.
+
+- [EAS-034 ceramic inkwell Workshop ticket](drafts/17-ceramic-inkwell-workshop/EAS-034-CERAMIC-INKWELL-WORKSHOP.md) specifies four 52 px ceramic inkwells, a live vellum sample, and earned circular wax stamps.
+- [EAS-034 responsive inkwell tray board](drafts/17-ceramic-inkwell-workshop/EAS-034-INKWELL-TRAY-BOARD.html) is a static, locally interactive design preview with Ink / Crayon / Pencil / Powder, the gold active ring, a solid red Attack sample, a dashed blue Defend sample, and concept-only reward stamps.
+- Source correction: the current Banner skin selector is already a row of native buttons/chips, not an HTML select. The ticket replaces only the existing skin row and preserves BN.cfg.skin, offline persistence, and the online equip/buy wallet path.
+- The existing Skins.line renderer is the sample's intended source of texture. The preview must keep team color and solid/dashed order meaning intact, and must never place a battle order.
+- The proposed award names First Splat / Top Brush / Old Master are not verified IDs. Production stamps must map to existing server-owned earned awards; no new award criteria or unlock economy is included.
+- At 320 px, inkwells and 44 px stamps use separate rows rather than shrinking or clipping the controls. EAS-034 is separate from EAS-019's Attack / Ready / Defend command seals and does not add Tactics / Units / Map tabs.
+- Ship Claude owns all Banner, loader, helper and runtime integration. The supplied docs/game/inkwell-tray.js path is a candidate only; Ship must verify load order and the under-2-KB guard or locate the helper beside the Banner modules. No runtime implementation is assigned by this document.
+
+## Ship queue refresh — 2026-12-30
+
+Checked Ink-Skirmish main, the current ticket index, the latest concept-art ticket commit, open PRs/issues and visible branches before drafting EAS-033/034.
+
+- Latest inspected runtime ticket commit: [fc413147](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/fc413147f976ae5724fc7fd2d43f08cb9e5d3ed5), which added EAS-025 through EAS-032. EAS-031 remains the separate fade-calibration gate before squad wakes.
+- The live queue now marks EAS-018 done (Render redeploy required), EAS-024 plan in, EAS-019 ready, and EAS-021 built but awaiting a game check. Open PR #4 is repository maintenance; open issues #5–#8 remain Ship-owned.
+- No visible EAS-033 or EAS-034 implementation branch/PR was found. The visible branches include main and unrelated existing branches; this does not prove absence of Ship's uncommitted local work.
+- EAS-033 and EAS-034 are Easel design handoffs only. They have **not** been added to Ship's runtime queue and authorize no runtime edit. Ship/owner should review priorities and sequence before implementation.
