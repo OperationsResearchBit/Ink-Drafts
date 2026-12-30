@@ -23,6 +23,16 @@ The live customization UI is in the Banner modules:
 
 The existing selection also has important behavior to preserve: offline selection is saved in `BN.cfg`; online purchases/equips use the existing `sendFn` path; ownership and price/XP checks come from the wallet. The supplied minimal helper does not implement those account states, so it must not replace them with a second local-only selection model.
 
+## Reuse the existing material and line systems
+
+See the [Ink Tides / Ink Flow source integration note](EAS-034-SOURCE-INTEGRATION-NOTE.md).
+
+Use `Skins.line()` as the production line-texture renderer. Ink Tides may add a bounded, pre-rendered wet-paper wash behind the vellum sample, but its default 120×150 pixel renderer is not assumed to be free at 60 FPS; profile before continuous repaint. Do not repurpose the existing team-red/blue/violet palette as neutral water.
+
+Do not use Ink Flow for well hover, tap, ripple or menu hit testing. It changes the cloth displacement mapping; `FLOW.hand()` is defined but its invocation was not found. The live source's river mask gates the cloth shader rather than creating solver obstacles, and the current solver contains no vorticity-confinement pass.
+
+The pots, wax stamps and Workshop actions remain semantic DOM buttons. Canvas is limited to a decorative, pointer-transparent sample. Canvas does not contain live DOM widgets, and `drawElementImage()` is not a standard Canvas API.
+
 ## Visual direction
 
 Use the attached [responsive Workshop / inkwell board](EAS-034-INKWELL-TRAY-BOARD.html) as the design reference.
