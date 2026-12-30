@@ -240,3 +240,16 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 - UI direction: paper-ledger/chapter-seal navigation and ink-stamped actions instead of oversized HTML-like cards/buttons/dropdowns, while preserving semantic controls, focus, screen-reader support and 44px targets.
 - No runtime, campaign data, loader, save, gameplay or production image file changed. Ship Claude owns implementation and runtime tests. The handoff is a proposed sequence, not permission to edit runtime files before confirming the loader/asset contract and pilot.
 - No browser/device, performance or regression tests were run. EAS-003's spot-move decision and loader confirmation remain dependencies before final chapter paintings.
+
+
+## Sliding menu plan — source-aligned refinement — 2026-12-30
+
+**Status:** Design board and source review committed; design-only, not production-approved.
+
+- [Interactive Sliding Field Tray board](drafts/07-sliding-menu-and-layout/SLIDING-FIELD-TRAY-BOARD.html) — responsive phone / landscape / desktop preview with collapsed, peek and expanded tray states, Radio / My dots / Ability sections, pen-down duck / Peek restore, and separate playback rail.
+- [Source review and design brief](drafts/07-sliding-menu-and-layout/SLIDING-FIELD-TRAY-SOURCE-REVIEW.md) — exact current-main source SHAs, actual HUD hierarchy, design recommendations and runtime acceptance checklist.
+- [Original sliding-menu design tickets](drafts/07-sliding-menu-and-layout/DESIGN-TICKETS.md) now include a source-grounded correction: current runtime has one bottom field tray, a persistent action row, a read-only top status area and a separate playback drawer. The earlier two-drawer arrangement is not an implementation requirement.
+- Verified source includes hud.js, hud-drawer.js, hud-duck.js, menus.js, hud-render.js, drawers-playback.js and tray-now.js. Pen ducking is pointer-ID matched and restores at Peek if the tray had been open.
+- The HTML preview uses local-only controls and illustrative copy. It does not place orders or call the server.
+- No runtime, gameplay, server, production art, loader or deployment files changed. Ship Claude retains runtime implementation and testing.
+- Validation is limited to source review and static artifact inspection. No live-game screenshot, browser integration test, physical-device test, performance measurement, or human playtest is claimed.

@@ -251,3 +251,25 @@ The supplied pen-sim code review describes possible measurement, terrain, latenc
 - Reported dimensions and clipping observations are user/context-provided, not independently re-measured in this review.
 - No runtime code, tests, menu screens, or source files were inspected or modified for this commit.
 - Next validation: review the visual hierarchy against current menu screenshots at 320×568, 390×844, 844×390, and 1024×768, then refine the layout before implementation is considered.
+
+
+---
+
+## Source-grounded refinement — 2026-12-30
+
+A direct review of the current Ink Skirmish main branch found that the live HUD is not the two-primary-drawer arrangement sketched in the original concept. The current source has a read-only top status area, a persistent Attack / Ready / Defend / Units action row, one bottom field tray, and a separate left-edge playback drawer. Radio, My dots and conditional Ability live inside the field tray.
+
+The next source-aligned visual pass is the [Sliding Field Tray board](SLIDING-FIELD-TRAY-BOARD.html), supported by the [source review and design brief](SLIDING-FIELD-TRAY-SOURCE-REVIEW.md).
+
+**Design correction:** Treat the earlier top Command + bottom Radio dual-drawer composition as an unverified concept, not as a description of current runtime or an implementation requirement. Do not add a second command drawer without a separate product decision. Preserve the existing three-state field tray and pen-priority behavior.
+
+Verified source snapshots:
+- hud.js: 80f40a340cec12e6fc3345889589586ad589900b
+- hud-drawer.js: 4434d53b3916c1a87a6058cf321d12f2817e2f8e
+- hud-duck.js: 50d5764a49f7bfadb90dd021d35b085f82864e8c
+- menus.js: 5c0133dc7d4fb0fe8f82952b1268f0c232e46e1e
+- hud-render.js: cd02a2b15f22ae7c0839d448ff314c1d2f337726
+- drawers-playback.js: 49c6a35384d313f85b0a797af0a96cd0c4bb5f08
+- tray-now.js: 0f8128a934507def3103fd93ca28d230106e2661
+
+This remains a design-only refinement. Ship Claude owns any runtime implementation and all runtime testing. No source, gameplay, server, asset-loader or production files were changed.
