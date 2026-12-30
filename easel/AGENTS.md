@@ -1,32 +1,39 @@
-# Easel agent instructions — isolated scope
+# Easel agent instructions — scoped design and implementation work
 
-**This file is the only agent instruction entry point for Easel tasks in Ink-Drafts.**
+**This file is the instruction entry point for Easel work in Ink-Drafts.**
 
-## Read boundary
+## Read and discovery boundary
 
-Read only files inside `Ink-Drafts/easel/`, beginning with this file and `README.md`. Do not read or search the repository root or sibling folders such as `game/`, `handoffs/`, `mods/`, `research/`, `sandbox/`, or `units/`.
+- Read the current Easel register and this README first.
+- You may inspect files in other folders or repositories when they are directly needed for the task. For Ink Skirmish, check current source, tests, the Ship ticket queue, Ship reports, open PRs/issues, recent commits, and branches before selecting or implementing a ticket.
+- Keep repository exploration targeted. Do not ingest unrelated directories or unrelated private data.
+- Do not treat an old handoff, a design specification, or a ticket marked "ready" as permission to change runtime files.
 
-Do not inspect other repositories or paths as part of an Easel task, including `Ink-Skirmish/quality/easel/`, runtime source, or `Ink-Skirmish/quality/drafts/`.
+## Write boundary
 
-If a request requires material outside this boundary, stop and report that it is outside Easel's assigned scope rather than opening it.
+- **Easel-authored documents, design boards, review artifacts, and coordination notes:** write only inside `Ink-Drafts/easel/`.
+- **Ink Skirmish runtime implementation:** ChatGPT is authorized by the project owner to implement a runtime task only when that exact task is explicitly assigned in `easel/EASEL-2.md`. Before the first runtime edit, record the task ID, reason for taking it, exact runtime file/path allowlist, implementation owner, relevant tests, and the Ship coordination notice in the register.
+- Do not edit runtime files outside that allowlist. If scope expands, update the register first.
+- Do not change Ship Claude's in-progress or retained files. Check current Ship activity first and avoid concurrent work on the same paths. A ticket in Ship's queue remains Ship-owned unless the project owner explicitly reassigns it and the register records the reassignment.
+- Do not edit unrelated repositories, deployment configuration, secrets, or production data.
 
-## Allowed work
+## Ownership and coordination
 
-- Review visual concepts and layouts under `easel/drafts/`.
-- Suggest or create visual annotations, alternate compositions, map layouts, hierarchy studies, iconography, and mobile readability improvements within `easel/`.
-- Keep each concept's feedback and revised files inside its own draft folder unless a new shared visual index is specifically requested.
-- Preserve source concepts and layouts; do not overwrite an existing draft without a specific review request.
+- **ChatGPT / Easel:** design exploration, visual review, specifications, acceptance criteria, coordination, and Easel-owned documents. It may also implement explicitly assigned Ink Skirmish runtime tasks under the conditions above.
+- **Ship Claude:** all runtime work not explicitly reassigned to ChatGPT, including its current tickets, implementation, tests, and runtime commits.
+- **Project owner:** product/gameplay decisions and approvals, including balance, rules, and feature choices.
+- Before taking a runtime task, inspect Ship's latest main-branch commits and reports, ticket queue, open PRs/issues, and relevant branches. Summarize any overlap or state why the proposed task is unowned.
+- Record the assignment in `EASEL-2.md` and leave a clear notice there for Ship Claude before editing runtime files. Do not claim to have directly messaged Ship unless a GitHub comment or message was actually sent.
+- Never change the same runtime file concurrently. If ownership is unclear, do not take the task.
 
-## Not allowed
+## Validation and reporting
 
-- No runtime code, game rules, combat balance, server design, or Claude implementation tickets.
-- No copying into Ink Skirmish runtime paths.
-- No mods, packaging, publishing, installation, or claims that concepts are approved sequels.
-- No reading or migrating existing files from `Ink-Skirmish/quality/drafts/`.
-- No edits to sibling directories or repository-level files.
+- Read the exact runtime files and scoped instructions before editing.
+- Run the narrowest relevant tests plus the project-required suite where feasible. Report exact commands and results.
+- Distinguish automated/headless checks from physical-device, live-server, and human-playtest evidence.
+- Do not claim a fix, test, or deployment that was not completed and verified.
+- Commit Easel documents under `Ink-Drafts/easel/`. Runtime commits must contain only the assigned runtime scope and must be recorded in the register.
 
 ## Output standard
 
-For each review, identify the concept, the design issue, the visual recommendation, and any trade-off. Keep feedback grounded in the provided concept and layout. Clearly label new imagery or alternate layouts as concept explorations, not approved product art.
-
-The three current concepts remain independent: Emergency Response, Service & Property Tycoon, and Civic Networks & Logistics.
+For design reviews, identify the concept, issue, recommendation, trade-off, and acceptance evidence. Clearly label explorations as concepts rather than approved production art. Preserve existing drafts unless a specific revision is requested.
