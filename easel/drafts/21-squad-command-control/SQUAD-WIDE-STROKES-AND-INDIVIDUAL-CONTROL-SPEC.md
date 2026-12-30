@@ -1,0 +1,163 @@
+# Squad-wide strokes and individual squad command — design and implementation handoff
+
+**Status:** Proposed architecture; owner approval required for command semantics and Ship coordination required before runtime work.
+
+## Product direction
+
+Build two command layers, in this order:
+
+1. **Squad-wide stroke (default):** one attack stroke distributes a meaningful order to every eligible friendly attacking squad; one defense stroke does the same for every eligible friendly defending squad.
+2. **Individual / selected-squad mode (opt-in):** tap one or more friendly squad dots, then draw a route to override the distributed order for only those selected squads.
+
+A squad-wide command must be just as powerful as an individual order. It must preserve the full command vocabulary: target, approach/side, movement style, and later formation / behavior parameters. It is not a weak auto-follow shortcut.
+
+## Command semantics
+
+### Default squad-wide mode
+- Attack stroke distributes an attack order to all eligible friendly attacking squads.
+- Defense stroke distributes a defense order to all eligible friendly defending squads.
+- Derive target and tactical meaning using canonical rules, then create an order record for each squad with stable identity.
+- Personality may change execution style, but not the shared command intent.
+- Preview shows recipient count and which squads are assigned.
+
+### Individual / multi-select mode
+- Tap a friendly squad token to select it. Tap additional friendly tokens to add them to a multi-selection.
+- Provide explicit deselect and clear-selection actions.
+- Draw an order to affect only the selected set.
+- Individual orders are overrides of the current squad-wide order, not a separate command system.
+- A later global stroke must not silently erase individual overrides. Retain them and show their count; provide an explicit “apply to all / clear overrides” action.
+- If selection is empty, a stroke uses squad-wide mode. Never silently reinterpret a missed tap as an individual order.
+
+### Independent routes and formations
+- Selected squads can receive distinct routes and objectives.
+- Multi-selected squads can receive a shared route or destination while retaining individual IDs.
+- Formation is a movement / spacing parameter: tight, spread, or paired.
+- Formation must not change target, objective ownership, or attack/defense role.
+- Reuse existing pair-link semantics where possible; do not create a second pair mechanic.
+
+### Targeting vocabulary
+Support these once the resolver can validate them:
+- **Hunt:** pursue a selected visible enemy squad.
+- **Intercept:** cut off an enemy route / approach.
+- **Defend:** protect an objective or hold a selected defensive line.
+
+Do not expose commands the server cannot resolve deterministically. Do not leak hidden enemy position or route data to clients.
+
+## Personality model
+
+Personality changes how a squad executes an order, not whether it obeys the order. Every personality must be useful and balanced under both global and individual commands.
+
+| Personality | Execution tendency | Team interaction |
+|---|---|---|
+| Leader | Takes initiative, advances early, creates a route others can follow | Rally point / leads a paired push |
+| Follower | Maintains cohesion and follows a leader or group route | Supports, pairs, avoids unnecessary separation |
+| Aggressive | Prefers direct engagement and faster commitment | Presses openings, accepts greater exposure |
+| Cautious | Preserves spacing, avoids unsupported engagement, prefers safer approaches | Screens, reinforces, holds when route becomes dangerous |
+
+Rules:
+- Traits must be inspectable and legible, not hidden random penalties.
+- No personality ignores a valid player order or silently changes its target.
+- Global and individual orders carry the same intent and tactical parameters; personality modifies execution within bounded rules.
+- Leadership must be contextual and limited; followers need deterministic leader selection and reassignment.
+- Cautious behavior must be proactive and useful, not simply slow or passive.
+- Aggressive behavior must not become a free strength multiplier.
+- Show interactions such as following, leading, supporting, screening, pairing, or holding.
+- Preserve deterministic replay using stable match seed, squad identity and match state, not wall-clock randomness.
+
+## Runtime architecture required
+
+The current client stroke code in docs/game/tap.js replaces the previous order of the active role (tool) and pushes one pen object. docs/game/paths.js sends one order payload with tx({t:'order', k, pts, style, done}). The current server resolver in server/lib/rules.js flattens seat.orders as one order per role; server/lib/link.js likewise assumes one attack order per seat. Therefore this is an end-to-end change, not a drawing-loop tweak.
+
+Conceptual order record (exact wire shape belongs to Ship review):
+
+    {
+      squadId: "stable-id",
+      role: "atk" | "def",
+      scope: "all" | "selected",
+      route: [[x, y], ...],
+      target: { kind: "spot" | "squad", id: "..." },
+      intent: "attack" | "defend" | "hunt" | "intercept",
+      formation: "tight" | "spread" | "paired",
+      style: "charge" | "sneak" | "loop" | null,
+      override: false
+    }
+
+Do not assume current NAMES are permanent unique squad IDs. Confirm the actual army / dot identity lifecycle before using them as keys.
+
+Required layers:
+1. Client input / selection state distinguishes role-wide strokes from selected-squad strokes.
+2. Client preview shows recipients, routes, selection and override state.
+3. Wire protocol sends stable squad IDs and validated command intent.
+4. Server validates ownership, membership, order count, route bounds, target visibility / legality, and role.
+5. Resolver executes each squad order while preserving existing spot/side/crossing/clean-stroke behavior where compatible.
+6. Bot / teammate orders migrate to the same per-squad representation.
+7. Replay / serialization stores all squad orders and deterministic personality decisions.
+8. UI / accessibility communicates selection, assignment, personality and formation without relying on color alone.
+
+## Migration and compatibility
+
+- Preserve atk / def stroke vocabulary and current attack-tip / defense-midpoint target semantics as the first migration baseline.
+- Preserve clean-stroke calculation, side / flank rules, defender blocking, rally / guard / splash abilities, and current link pairing unless separately approved.
+- Normalize old single-order clients at the server boundary or explicitly bump the protocol version. Do not silently break older clients.
+- Enforce per-player order limits. Global stroke fan-out should be server-derived rather than trusting arbitrary client squad IDs.
+- Keep server authority over squad identities and hidden information.
+
+## Phased delivery
+
+### Phase 1 — squad-wide stroke fan-out
+- One attack stroke creates an order for every eligible friendly attacker.
+- One defense stroke creates an order for every eligible friendly defender.
+- Each generated order preserves stroke intent, target, route/style parameters and squad identity.
+- Preview indicates recipient count and distribution.
+- Bots / teammates use normalized per-squad records.
+- Tests cover 1, 2, 3+ squads; both roles; missing / inactive squad; route edges; clean / unclean paths; and order replacement.
+
+### Phase 2 — optional individual and multi-selection
+- Tap to select; tap more to multi-select; explicit clear selection.
+- Selected stroke affects only selected squads.
+- Show override badges and recipient count.
+- Support independent routes and objectives.
+- Add selection, serialization and replay tests.
+
+### Phase 3 — formations and target intents
+- Tight / spread / paired formation.
+- Hunt / intercept / defend target intents with server-side legality.
+- Test hidden-information boundaries, route conflicts and balance.
+
+### Phase 4 — personality and team behavior
+- Stable personality traits and deterministic behavior.
+- Leadership / follower cohesion and reassignment.
+- Aggressive pressure and cautious screening / support.
+- Personality operates identically under global and individual orders.
+- Replay parity and counterplay tests.
+
+## Acceptance criteria
+
+- A single attack stroke mechanically and visibly commands every eligible friendly attacker.
+- A single defense stroke mechanically and visibly commands every eligible friendly defender.
+- Global commands have the same command strength and available intent parameters as individual commands.
+- No squad is silently omitted; ineligible squads are explained in preview / result.
+- Individual and multi-selected strokes affect exactly the selected squads.
+- Squad-wide and individual orders coexist with clear override semantics.
+- Personality creates readable differences without disobeying player intent.
+- Leader / follower / aggressive / cautious interactions are deterministic, balanced and visible.
+- Replay, pause, speed changes, reconnect and serialization preserve orders and behavior.
+- No hidden enemy information is exposed through targeting previews or client state.
+- Keyboard and touch can select, multi-select, issue and cancel orders; touch sizing and focus requirements are met.
+- Server validation and resolver tests pass; browser evidence covers 320px and 390px portrait plus landscape.
+
+## Coordination / ownership
+
+The current Easel register identifies Ink Skirmish issue #5 (“Cautious vs. bold units on the same route”) as Ship Claude-owned. This larger command architecture includes personality but must not overwrite or duplicate that task. Ship should retain issue #5 and confirm whether it can be extended to the personality phase. The squad-wide / per-squad order model is a separate cross-cutting runtime project and needs explicit owner / file-level assignment before implementation.
+
+Relevant inspected sources:
+- docs/game/tap.js: active-role stroke creation and replacement.
+- docs/game/paths.js: single order send and stroke style derivation.
+- docs/game/strokes.js: plan / battle drawing and previews.
+- docs/game/pick.js: screen-to-sheet pointer coordinate conversion.
+- server/lib/rules.js: one order per role per seat; attack / defense resolution.
+- server/lib/link.js: current pair linking assumes one attack order per seat.
+- server/lib/clean.js: canonical clean-stroke calculation.
+- server/lib/config.js: current spot and squad name constants.
+
+**Evidence boundary:** source-grounded design handoff only. No runtime files were changed and no browser/device test was run.
