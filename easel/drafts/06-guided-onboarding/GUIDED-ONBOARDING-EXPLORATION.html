@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#27251f">
+<title>Easel — Guided Onboarding Journey</title>
+<style>
+:root{--ink:#29271f;--muted:#6b6659;--paper:#f7f3e8;--paper2:#eee7d8;--edge:#cfc4ad;--gold:#a98548;--green:#647b5f;--red:#a14a3e;--blue:#4c7188;--shadow:0 12px 32px #30271920}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d1c0;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #bc974d;outline-offset:3px}
+.top{background:#27251f;color:#f4eddd;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 10px system-ui,sans-serif;letter-spacing:.15em}
+.top strong{font:small-caps 22px Georgia,serif;letter-spacing:.04em;color:#e2d1a7}
+.top span{color:#c9bea6}
+.wrap{width:min(100% - 20px,1020px);margin:24px auto 38px}
+.shell{background:var(--paper);border:1px solid #b6aa92;box-shadow:var(--shadow)}
+.hero{padding:23px 24px 18px;background:linear-gradient(#fffaf0,#f2ebdc);border-bottom:1px solid var(--edge)}
+.eyebrow{font:800 9px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#887249}
+h1{font-size:clamp(30px,5vw,43px);font-weight:500;line-height:1;margin:8px 0 8px}
+.sub{font:13px/1.5 system-ui,sans-serif;color:var(--muted);max-width:650px;margin:0}
+.mantra{display:flex;align-items:center;gap:8px;margin-top:15px;padding:10px 12px;background:#e9e1d1;border-left:3px solid var(--gold);font:800 10px system-ui,sans-serif;letter-spacing:.08em;color:#554c3b}
+.mantra b{color:#8a6a37}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:15px;padding:17px 18px 20px}
+.path{display:grid;gap:9px;align-content:start}
+.stage{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px;border:1px solid #c9bea8;border-radius:9px;background:#fffdf8;min-height:104px}
+.stage.recommended{border:2px solid #9a7844;background:#fbf4e3;padding:11px}
+.stage.done{border-color:#aab99f;background:#f3f6ef}
+.stage-number{width:36px;height:36px;border:1px solid #c7b58d;border-radius:50%;display:grid;place-items:center;color:#81683c;font:800 11px system-ui,sans-serif;background:#f0e7d5}
+.stage.done .stage-number{background:#dfe8d8;border-color:#9aaa90;color:#4f6b4a}
+.stage-copy{min-width:0}
+.stage-label{font:800 8px system-ui,sans-serif;letter-spacing:.13em;color:#887249;text-transform:uppercase;margin-bottom:4px}
+.stage h2{font-size:18px;font-weight:500;line-height:1.1;margin:0 0 4px}
+.stage p{font:10px/1.4 system-ui,sans-serif;color:var(--muted);margin:0}
+.stage-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{padding:3px 6px;border:1px solid #d8ccb5;border-radius:99px;font:800 8px system-ui,sans-serif;color:#776747;background:#f3eddf}
+.stage-button{min-width:75px;min-height:42px;padding:8px 10px;border:1px solid #beb199;border-radius:7px;background:#eee6d6;color:#514938;font:800 9px system-ui,sans-serif}
+.stage.recommended .stage-button{background:#302d26;color:#fff8e9;border-color:#302d26}
+.stage.done .stage-button{background:#e1eadb;color:#45613e;border-color:#adbea2}
+.connector{height:9px;position:relative;margin-left:29px;border-left:2px solid #bcae91}
+.connector:after{content:"";position:absolute;left:-5px;bottom:-1px;width:7px;height:7px;border-right:2px solid #bcae91;border-bottom:2px solid #bcae91;transform:rotate(45deg)}
+.side{align-self:start;position:sticky;top:12px;background:#eee7d9;border:1px solid #c8bda7;border-radius:9px;padding:14px}
+.side-kicker{font:800 9px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#866f48}
+.side h3{font-size:23px;font-weight:500;line-height:1.06;margin:7px 0}
+.side p{font:11px/1.45 system-ui,sans-serif;color:#5f584b;margin:0 0 11px}
+.next-label{font:800 8px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#84714e;margin-bottom:5px}
+.primary{width:100%;min-height:46px;border:1px solid #5b4e37;border-radius:7px;background:#302d26;color:#fff9eb;font:800 10px system-ui,sans-serif;letter-spacing:.04em}
+.secondary{width:100%;min-height:42px;margin-top:7px;border:1px solid #c6baa2;border-radius:7px;background:#faf6ec;color:#514938;font:800 9px system-ui,sans-serif}
+.note{margin:9px 0 0!important;font-size:9px!important;color:#77705f!important}
+.advanced{margin:0 18px 16px;border:1px dashed #bbaa8c;border-radius:9px;padding:12px 13px;background:#f4efe4;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.advanced-copy{min-width:0}
+.advanced-kicker{font:800 8px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8a7249}
+.advanced h3{font-size:17px;font-weight:500;margin:4px 0}
+.advanced p{font:10px/1.4 system-ui,sans-serif;color:var(--muted);margin:0}
+.advanced button{min-height:42px;padding:8px 12px;border:1px solid #ad9a75;border-radius:7px;background:#eee5d3;color:#51432a;font:800 9px system-ui,sans-serif}
+.freeplay{margin:0 18px 17px;padding:11px 13px;background:#e8e2d5;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.freeplay p{font:10px/1.35 system-ui,sans-serif;color:#625b4e;margin:0}
+.freeplay button{min-height:40px;border:1px solid #c6b99f;border-radius:7px;background:#f8f3e8;color:#504939;padding:8px 12px;font:800 9px system-ui,sans-serif;white-space:nowrap}
+.footer{border-top:1px solid var(--edge);padding:10px 16px;text-align:center;color:#827863;font:9px/1.4 system-ui,sans-serif}
+dialog{width:min(92vw,510px);padding:0;border:1px solid #b8a783;border-radius:10px;background:#f7f2e6;color:var(--ink);box-shadow:0 18px 60px #0008}
+dialog::backdrop{background:#171510bb;backdrop-filter:blur(2px)}
+.modal{padding:18px}
+.modal-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.modal-kicker{font:800 8px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a7249}
+.modal-close{width:42px;height:42px;border:1px solid #c5b99f;border-radius:7px;background:#eee6d6;color:#514938;font:800 20px system-ui,sans-serif}
+.modal h2{font-size:26px;font-weight:500;margin:7px 0}
+.modal p{font:12px/1.5 system-ui,sans-serif;color:#5e584b}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.modal-actions button{min-height:44px;border-radius:7px;font:800 9px system-ui,sans-serif}
+.done-action{background:#302d26;color:#fff9e9;border:1px solid #302d26}
+.close-action{background:#eee6d6;color:#514938;border:1px solid #c5b99f}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 12px);margin:10px auto 20px}
+ .hero{padding:18px 14px 13px}
+ .main{grid-template-columns:1fr;padding:12px 9px 13px;gap:10px}
+ .stage{grid-template-columns:34px minmax(0,1fr);gap:9px;padding:10px;min-height:96px}
+ .stage.recommended{padding:9px}
+ .stage-number{width:32px;height:32px}
+ .stage-button{grid-column:2;width:100%;min-height:40px}
+ .side{position:static}
+ .advanced{margin:0 9px 10px;grid-template-columns:1fr}
+ .advanced button{width:100%}
+ .freeplay{margin:0 9px 12px;align-items:flex-start;flex-direction:column}
+ .freeplay button{width:100%}
+}
+@media(max-width:360px){
+ .hero{padding:16px 11px 12px}
+ .main{padding-inline:7px}
+ .stage{grid-template-columns:30px minmax(0,1fr);gap:7px}
+ .stage-number{width:29px;height:29px}
+ .stage h2{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:500px){
+ .wrap{margin:10px auto}
+ .hero{padding:14px 18px 12px}
+ .main{grid-template-columns:minmax(0,1.1fr) minmax(245px,.9fr);padding:10px;gap:10px}
+ .stage{min-height:78px;padding:8px}
+ .connector{height:6px}
+ .advanced{margin:0 10px 10px;padding:8px}
+ .freeplay{margin:0 10px 10px;padding:8px}
+}
+</style>
+</head>
+<body>
+<header class="top"><strong>INK SKIRMISH</strong><span>EASEL · PLAYER JOURNEY STUDY</span></header>
+<main class="wrap">
+<section class="shell" aria-label="Guided player onboarding concept">
+ <header class="hero">
+  <div class="eyebrow">Your first command · A suggested route</div>
+  <h1>Understand. Practice. Apply.</h1>
+  <p class="sub">Learn the basics, get comfortable drawing orders, then test your decisions in the Campaign. You can explore other modes at any time.</p>
+  <div class="mantra"><b>THE LEARNING LOOP</b><span>Understand → Practice → Apply</span></div>
+ </header>
+ <section class="main">
+  <div class="path" id="path" aria-label="Recommended learning path">
+   <article class="stage recommended" data-step="0">
+    <div class="stage-number">01</div><div class="stage-copy"><div class="stage-label">Start here · Foundations</div><h2>Learn to Play</h2><p>Understand movement, objectives, Attack and Defend orders.</p><div class="stage-meta"><span class="chip">Basics</span><span class="chip">Recommended first</span></div></div>
+    <button class="stage-button" type="button" data-open="0">Open lesson</button>
+   </article>
+   <div class="connector" aria-hidden="true"></div>
+   <article class="stage" data-step="1">
+    <div class="stage-number">02</div><div class="stage-copy"><div class="stage-label">Practice next · Build confidence</div><h2>Drawing Drills</h2><p>Practice making clear Attack, Guard and movement orders.</p><div class="stage-meta"><span class="chip">8 drills</span><span class="chip">Hands-on practice</span></div></div>
+    <button class="stage-button" type="button" data-open="1">View drills</button>
+   </article>
+   <div class="connector" aria-hidden="true"></div>
+   <article class="stage" data-step="2">
+    <div class="stage-number">03</div><div class="stage-copy"><div class="stage-label">Then apply · Test your decisions</div><h2>Campaign</h2><p>Take what you learned into the eight-chapter Story Campaign.</p><div class="stage-meta"><span class="chip">8 chapters</span><span class="chip">Apply your skills</span></div></div>
+    <button class="stage-button" type="button" data-open="2">Explore Campaign</button>
+   </article>
+  </div>
+  <aside class="side" aria-live="polite">
+   <div class="side-kicker" id="sideKicker">RECOMMENDED NEXT STEP</div>
+   <h3 id="sideTitle">Start with Learn to Play</h3>
+   <p id="sideText">Get familiar with the board, objectives and the language of orders. When the basics make sense, the Drawing Drills are waiting next.</p>
+   <div class="next-label" id="nextLabel">YOUR NEXT STEP</div>
+   <button class="primary" id="continue">Continue to Learn to Play</button>
+   <button class="secondary" id="mark">Mark this step complete · demo</button>
+   <p class="note">Progress buttons are for this concept preview only. Nothing is saved to the game.</p>
+  </aside>
+ </section>
+ <section class="advanced">
+  <div class="advanced-copy"><div class="advanced-kicker">Advanced · Optional</div><h3>Personality School</h3><p>Six proposed scenarios for comparing command-style trade-offs. This is an advanced learning idea, not a requirement for Campaign access or a claim about existing AI behavior.</p></div>
+  <button type="button" id="personality">Preview 6 scenarios</button>
+ </section>
+ <section class="freeplay">
+  <p><strong>Prefer to explore on your own?</strong><br>Campaign and other modes remain available. The suggested route is guidance, not a lock.</p>
+  <button type="button" id="explore">Explore all modes</button>
+ </section>
+ <footer class="footer">EASEL VISUAL CONCEPT · Recommended sequence only · No progression gates or rewards are implemented</footer>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="modal">
+  <div class="modal-top"><div class="modal-kicker" id="modalKicker">LEARNING STEP</div><button class="modal-close" id="close" aria-label="Close">×</button></div>
+  <h2 id="modalTitle">Learn to Play</h2>
+  <p id="modalText"></p>
+  <div class="modal-actions"><button class="done-action" id="complete">Complete demo step</button><button class="close-action" id="later">Back to path</button></div>
+ </div>
+</dialog>
+<script>
+const names=["Learn to Play","Drawing Drills","Campaign"];
+const descriptions=[
+ "Build a basic mental model of the board, objectives and the two core order types. The aim is to understand what an order communicates before practicing it.",
+ "Practice expressing intent with drawn orders. The current Drawing Drills set is eight exercises; this concept places them after the basic lesson so the player has context before drawing.",
+ "Use the Story Campaign to apply the skills in a sequence of missions. Campaign remains accessible even when the recommended lessons are incomplete."
+];
+const ctas=["Continue to Learn to Play","Continue to Drawing Drills","Continue to Campaign"];
+let completed=[false,false,false],active=0,modalStep=0,exploring=false;
+const modal=document.getElementById("modal");
+const stages=[...document.querySelectorAll(".stage")];
+function nextStep(){const i=completed.findIndex(x=>!x);return i<0?2:i;}
+function update(){
+ active=nextStep();
+ stages.forEach((el,i)=>{
+  el.classList.toggle("done",completed[i]);
+  el.classList.toggle("recommended",i===active&&!completed[i]);
+  const button=el.querySelector("button");
+  button.textContent=completed[i]?(i===2?"Revisit Campaign":"Review"):(i===active?"Open next step":i===2?"Explore Campaign":i===1?"View drills":"Open lesson");
+  el.querySelector(".stage-label").textContent=completed[i]?"COMPLETED · REVISIT ANYTIME":i===active?["START HERE · FOUNDATIONS","PRACTICE NEXT · BUILD CONFIDENCE","THEN APPLY · TEST YOUR DECISIONS"][i]:"AVAILABLE · NOT LOCKED";
+ });
+ document.getElementById("sideKicker").textContent=completed.every(Boolean)?"CORE PATH COMPLETE":"RECOMMENDED NEXT STEP";
+ document.getElementById("sideTitle").textContent=completed.every(Boolean)?"Ready for open play":"Start with "+names[active];
+ document.getElementById("sideText").textContent=completed.every(Boolean)?"You have completed the three demo steps. Explore the modes freely, or try the optional Personality School scenarios.":descriptions[active];
+ document.getElementById("continue").textContent=exploring?"Back to recommended path":completed.every(Boolean)?"Explore all modes":ctas[active];
+ document.getElementById("mark").hidden=completed.every(Boolean)||exploring;
+}
+function openStep(i){
+ modalStep=i;
+ document.getElementById("modalKicker").textContent=i===2?"APPLY YOUR SKILLS":i===1?"HANDS-ON PRACTICE":"FOUNDATIONS";
+ document.getElementById("modalTitle").textContent=names[i];
+ document.getElementById("modalText").textContent=descriptions[i]+" This preview does not launch the live lesson or change game progress.";
+ document.getElementById("complete").textContent=completed[i]?"Close preview":"Complete demo step";
+ document.getElementById("complete").hidden=completed[i];
+ modal.showModal();document.getElementById("close").focus();
+}
+stages.forEach((el,i)=>el.querySelector("button").addEventListener("click",()=>openStep(i)));
+document.getElementById("continue").addEventListener("click",()=>{
+ if(exploring){exploring=false;update();return;}
+ if(completed.every(Boolean)){exploring=true;document.getElementById("sideKicker").textContent="FREE EXPLORATION";document.getElementById("sideTitle").textContent="Choose your own route";document.getElementById("sideText").textContent="The recommended path is complete. Campaign and other modes remain open to explore.";document.getElementById("continue").textContent="Back to recommended path";document.getElementById("mark").hidden=true;return;}
+ openStep(active);
+});
+document.getElementById("mark").addEventListener("click",()=>openStep(active));
+document.getElementById("complete").addEventListener("click",()=>{
+ if(modalStep<3)completed[modalStep]=true;
+ modal.close();update();
+});
+document.getElementById("close").addEventListener("click",()=>modal.close());
+document.getElementById("later").addEventListener("click",()=>modal.close());
+document.getElementById("explore").addEventListener("click",()=>{
+ exploring=true;
+ document.getElementById("sideKicker").textContent="FREE EXPLORATION";
+ document.getElementById("sideTitle").textContent="Choose your own route";
+ document.getElementById("sideText").textContent="The suggested order remains visible, but every mode can be explored whenever you are ready. Campaign is never locked behind the lessons.";
+ document.getElementById("continue").textContent="Back to recommended path";
+ document.getElementById("mark").hidden=true;
+});
+document.getElementById("personality").addEventListener("click",()=>{
+ document.getElementById("modalKicker").textContent="ADVANCED · OPTIONAL";
+ document.getElementById("modalTitle").textContent="Personality School · 6 scenarios";
+ document.getElementById("modalText").textContent="Cautious vs Bold; Aggressive vs Patient; Independent vs Cooperative; Steady vs Reactive; Opportunistic vs Disciplined; Experienced vs Unseasoned. These are proposed teaching contrasts, not confirmed live AI behaviors. You can explore them without completing the core path.";
+ document.getElementById("complete").hidden=true;
+ modal.showModal();document.getElementById("close").focus();
+});
+modal.addEventListener("close",()=>{document.getElementById("continue").focus();});
+update();
+</script>
+</body>
+</html>
