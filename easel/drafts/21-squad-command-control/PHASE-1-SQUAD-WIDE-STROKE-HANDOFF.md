@@ -6,9 +6,36 @@
 **Prototype:** [Squad command control board](SQUAD-COMMAND-CONTROL-BOARD.html)  
 **Parent specification:** [Squad-wide strokes and individual control](SQUAD-WIDE-STROKES-AND-INDIVIDUAL-CONTROL-SPEC.md)
 
+
+## Owner clarification — role pools come from Units Selection (2026-12-30)
+
+This clarification supersedes any reading of Phase 1 as “all same-team seats” or as requiring the player to tap-select battlefield tokens.
+
+- **Squad Attack:** draw one stroke; every friendly squad/unit assigned to the **Attack / Attacker** role in Units Selection receives an Attack order.
+- **Squad Defense:** draw one stroke; every friendly squad/unit assigned to the **Defense / Defender / Guard** role in Units Selection receives a Defense order.
+- The recipient set is the role-assigned pool. Switching the active drawing tool changes which pool receives the stroke; it does not change the unit's role assignment.
+- No battlefield token tap-selection is required for Phase 1. Individual selection / overrides remain a later opt-in feature and must not be conflated with role assignment.
+- A group stroke creates one authoritative order per eligible member of its role pool. Each generated order preserves the same route, target semantics, style and tactical power as an individual order.
+- The Attack and Defense pools are separate. An Attack stroke never orders the Defense pool, and a Defense stroke never orders the Attack pool.
+
+### Existing Units Selection source contract
+
+The current runtime source was refreshed at Ink-Skirmish main `71b57847a37cbfd7d09e39a697e3a6a28dc858ae`:
+
+- `docs/units/army-data.js` defines `army.atk` and `army.def`, loaded from localStorage key `inkArmy`; `unitFor(k)` resolves the active unit type for each role.
+- `docs/units/army-fields.js` presents the **Attacker** and **Defender** choices and updates the corresponding role.
+- `docs/units/army-shelf.js` exposes **Field as attacker** / **Field as defender** for unlocked unit types.
+- `docs/units/vault-card.js` exposes **Attack** / **Guard** assignment; `docs/units/army-ribbon.js` marks the active role-selected unit type.
+
+Important distinction: today's visible Units Selection state stores one selected unit *type/index* for each role in client localStorage. It does not yet expose a server-authoritative array of individual squad IDs assigned to each role. The existing order message remains `{t:'order', k, pts, style, done}`, and the server stores one `p.orders.atk` / `p.orders.def` per seat. Therefore the intended group fan-out needs a canonical roster mapping from the selected Attack/Defense role pools to actual recipient squad identities. Do not pretend the localStorage selection alone is server authority, and do not infer that all other human seats are automatically recipients.
+
+**Cross-seat guardrail:** only units in the role pool that the server authoritatively associates with the issuing player's commandable friendly roster are recipients by default. Do not overwrite a different human teammate's separate orders unless the owner explicitly approves a shared-team command model. This replaces the earlier open question framed as whether the stroke should blanket-overwrite every same-team seat.
+
+The prototype illustrates three recipients in each role purely to demonstrate role-pool fan-out; those counts and names are not a claim about the current runtime roster.
+
 ## Goal
 
-The first milestone is deliberately small: one Attack stroke commands every eligible friendly attacking squad; one Defend stroke commands every eligible friendly defending squad. The stroke should no longer feel like it controls only one dot.
+The first milestone is deliberately small: one Attack stroke commands every friendly unit in the Units Selection Attack role pool; one Defense stroke commands every friendly unit in the Units Selection Defense role pool. The stroke should no longer feel like it controls only one dot.
 
 One player gesture must fan out into a distinct, authoritative order record for each recipient. This is not merely a visual effect in which several tokens follow a shared line. Every recipient must participate in the existing resolution, replay, squad history and result systems as an actual order.
 
@@ -46,12 +73,12 @@ The player request is interpreted here as **team-wide role fan-out to every elig
 
 Before runtime implementation, Ship and the project owner must settle and record these cases:
 
-- Does a group stroke replace the same-role order of every same-team seat, including a human teammate's order, or only the issuing player's commandable units?
-- Are bots included in the recipient set, and does a player stroke replace their current bot order?
+- How does the server map the Units Selection role pool to stable recipient squad identities, including bot-controlled units?
+- Which role-assigned units are commandable by the issuing player, and which belong to separate human seats?
 - How are already-ready / locked seats handled: excluded with a visible reason, or does an authorized group command unlock them?
 - What is the authoritative squad identity when a seat has both an Attack and a Defend role?
 
-The default safe technical rule is: **the server computes the complete eligible recipient set; client fan-out is never authoritative; locked orders are not silently overwritten.** Any exception needs explicit product approval and tests. This preserves the requested “all eligible friendly squads” behavior without inventing a cross-seat override rule.
+The default safe technical rule is: **the server computes the complete eligible recipient set from the authoritative Units Selection role mapping; client fan-out is never authoritative; locked orders are not silently overwritten.** Any cross-seat exception needs explicit product approval and tests.
 
 ## Required tests for the first runtime slice
 
@@ -77,6 +104,6 @@ Do not fold these into the first runtime slice. In particular, existing issue #5
 
 ## Ownership and validation boundary
 
-The current Easel register still marks the command-control architecture as a design handoff with no runtime assignment. The visible Ship queue has no separate squad-fan-out task; issue #5 is specifically a Ship-owned personality tutorial. This handoff does not assign paths to ChatGPT or Ship, and it does not authorize runtime changes.
+The current Easel register still marks the command-control architecture as a design handoff with no runtime assignment. The visible Ship queue has no separate squad-fan-out task; issue #5 is specifically a Ship-owned personality tutorial. The refreshed Units Selection source confirms Attack/Defender role assignment is already present, but current client storage is one selected unit type per role rather than a server-side list of individual squad IDs. This handoff does not assign paths to ChatGPT or Ship, and it does not authorize runtime changes.
 
 **Evidence:** source inspection only. No runtime files, server behavior, tests, assets, deployment or production data were changed. The HTML board is a local-only interaction concept; it does not send orders or connect to the live game. No browser/device/human-playtest acceptance is claimed.
