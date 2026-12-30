@@ -485,3 +485,20 @@ The project owner requested that stroke control first command all friendly squad
 - Existing [issue #5 — Cautious vs. bold units on the same route](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/5) remains Ship Claude-owned and is reserved for the later personality phase. Its latest comments add a contextual execution cue near the arrow and a six-drill Personality School design proposal; do not duplicate or absorb that ticket into Phase 1.
 - No separate squad-fan-out implementation ticket was found in the visible Ship queue. The command architecture remains a design handoff only; no runtime files or tests were changed, and no browser/device/playtest acceptance is claimed.
 - Artifact commits: board created in 05c00feb and aligned to the exact Defense midpoint rule in 0b6ac2b; Phase 1 handoff created in 6b3c9eb and aligned in 57491ac. These are Easel-document commits only.
+
+
+## Squad command role-pool clarification — 2026-12-30
+
+**Owner direction:** Attack and Defense recipients are determined by the roles chosen in Units Selection, not by tapping battlefield tokens.
+
+- **Squad Attack:** one stroke gives an Attack order to every friendly unit in the Units Selection **Attack / Attacker** pool.
+- **Squad Defense:** one stroke gives a Defense order to every friendly unit in the Units Selection **Defense / Defender / Guard** pool.
+- These are separate pools. The active Attack/Defense drawing tool chooses the matching preassigned pool. No in-battle tap-selection is required for Phase 1.
+- The [interactive command board](drafts/21-squad-command-control/SQUAD-COMMAND-CONTROL-BOARD.html) has been revised: it now shows illustrative Attack and Defense groups, highlights the active role pool, and distributes each stroke only to that pool. It no longer presents tap-to-select as the default recipient mechanism.
+- The [Phase 1 handoff](drafts/21-squad-command-control/PHASE-1-SQUAD-WIDE-STROKE-HANDOFF.md) and [parent spec](drafts/21-squad-command-control/SQUAD-WIDE-STROKES-AND-INDIVIDUAL-CONTROL-SPEC.md) now encode the role-pool rule. Individual / multi-select remains a later opt-in override feature.
+
+**Source check:** refreshed Ink-Skirmish `main` at `71b57847a37cbfd7d09e39a697e3a6a28dc858ae`. `docs/units/army-data.js` stores `army.atk` and `army.def` (localStorage key `inkArmy`); `docs/units/army-fields.js` provides Attacker and Defender choices; `docs/units/army-shelf.js` provides Field as attacker / defender; `docs/units/vault-card.js` provides Attack / Guard assignment. Current code stores one selected unit type/index per role in client localStorage, not a server-authoritative array of squad IDs. The order message still carries only role, points, style and lock state; server order storage remains one `atk` / `def` record per seat.
+
+**Implementation consequence:** Phase 1 needs a canonical server-side mapping from the Units Selection Attack/Defense role pools to stable recipient squad identities. The client cannot declare arbitrary recipients or use localStorage as server authority. Default scope is the issuing player's server-authoritative commandable friendly role pool; do not overwrite another human teammate's separate order unless the owner explicitly approves a shared-team command model. The three illustrative units per role in the board are not a claim about live roster size.
+
+**Coordination:** current visible Ship queue still has no squad role-pool fan-out implementation ticket; Mission 2 briefing remains Ship's next task and issue #5 remains Ship-owned personality work. No runtime task is assigned to ChatGPT by this design clarification. No Ink-Skirmish runtime files were changed.
