@@ -1,6 +1,6 @@
 # EAS-039 — Put the missing drawings back on all eight campaign maps
 
-**Priority:** P1 · **Status:** Eight-map visual concept atlas committed; runtime implementation retained by Ship Claude.  
+**Priority:** P1 · **Status:** Eight-map visual atlas, standalone SVG masters and renderer integration note committed; runtime implementation retained by Ship Claude.  
 **Design owner:** Easel / ChatGPT. **Runtime owner:** Ship Claude.  
 **Related:** EAS-003 campaign production art, EAS-016 flowing water and tactile interface, EAS-035 water material, EAS-038 calm / contrast modes.
 
@@ -105,3 +105,18 @@ No runtime files, production art, tests or deployment settings were changed by t
 ## Current-main refresh — 2026-12-30
 
 Rechecked the current Ink-Skirmish `main` head `e94dfa1cea03d8a3829af7c1d1e3e168e2bd89b6`. The eight Story records in `camp-c.js` / `camp-d.js` and `camp-art.js` remain at the same source blob SHAs listed above; all eight still have `art: []`, and the renderer still consumes those arrays. The current Ship ticket index and queue do not list EAS-039, and no EAS-039 issue or PR is visible. This atlas is ready for Ship / owner triage; it is not an implementation authorization and no runtime paths were changed.
+
+## Renderer integration handoff — 2026-12-30
+
+See [EAS-039 Renderer Integration Note](EAS-039-RENDERER-INTEGRATION-NOTE.md). This source review checks the live canvas path instead of assuming that the concept SVGs can be placed into the current `art` arrays.
+
+- The campaign canvas is 600×380. `campFrame()` runs the 1.8-second map drawing sequence, calls `drawMap()`, and only then paints the objective/label/order layer.
+- `drawMap()` consumes the existing `r/p/h/t` stroke records or the `b` / `drawBoard()` Path2D path. `drawBoard()` has flat fills and strokes; the atlas's gradients, filters and grain require a separate background-image path.
+- `drawSpots()` uses the `sc.art[0] === 'b'` sentinel for label styling. Background-image identity must be kept separate from `sc.art`.
+- The eight SVG masters now exist as individual 1200×760 output / 600×380 viewBox files under [maps/](maps/). The atlas preview links directly to each master.
+- Recommended integration: one static same-origin background per chapter, resolved/cached outside the frame loop and drawn beneath tactical overlays; retain non-empty supported vector strokes for fallback and progressive brush detail. Ship must choose SVG-vs-WebP after browser/device validation and confirm loader/failure behavior.
+- No image hook currently exists in `extra-files.js`; Ship owns any new loader, runtime module, campaign data references and tests.
+
+**Updated runtime main:** `ed6c3d6639ecbf7f039a05fc8b7b60edfd53ccf7`. It is an Easel review commit; campaign source blobs remain as recorded in the integration note. EAS-039 is still absent from Ship's live queue and there is no campaign-art PR/issue. Owner / Ship triage is required before runtime implementation.
+
+**Validation performed on this design package:** eight standalone SVG roots checked for 600×380 viewBox, 1200×760 output, title and description, no scripts / foreignObject / external hrefs; atlas has eight linked cards. Structural checks only; browser rendering, raster export, canvas integration, device performance and live-game tests have not been run.

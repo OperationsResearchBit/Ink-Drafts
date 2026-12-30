@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 600 380" role="img" aria-labelledby="m1t m1d">
+<title id="m1t">The Misty Ford</title><desc id="m1d">A wide blue-green river crossing with pale ford stones, soft banks, reeds and mist.</desc>
+<defs>
+<linearGradient id="m1paper" x2="0" y2="1"><stop stop-color="#f0eadb"/><stop offset="1" stop-color="#e6e0d0"/></linearGradient>
+<linearGradient id="m1water" x2=".1" y2="1"><stop stop-color="#b6cdca"/><stop offset=".5" stop-color="#92b5b7"/><stop offset="1" stop-color="#789da3"/></linearGradient>
+<filter id="m1soft"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="m1grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0"/></filter>
+</defs>
+<rect width="600" height="380" fill="url(#m1paper)"/>
+<path d="M0 0H600V90C515 108 468 82 403 103S270 126 207 103 76 82 0 110Z" fill="#bac2a4" opacity=".8"/>
+<path d="M0 0H600V48C522 71 459 45 388 65S245 86 183 62 68 54 0 78Z" fill="#8fa48e" opacity=".43"/>
+<path d="M0 281C79 253 151 279 219 298S353 309 425 286 532 276 600 297V380H0Z" fill="#b6b899"/>
+<path d="M-18 125C67 141 110 177 180 164S302 145 364 170 490 188 620 157L620 279C522 301 466 270 390 284S247 305 178 277 61 269-18 251Z" fill="url(#m1water)"/>
+<path d="M-10 143C75 162 116 190 183 177S302 159 365 184 489 201 612 174" fill="none" stroke="#e5e8d9" stroke-width="15" opacity=".48" stroke-linecap="round"/>
+<path d="M-8 235C74 247 120 269 187 257S303 242 370 264 493 281 610 250" fill="none" stroke="#587f87" stroke-width="6" opacity=".34" stroke-linecap="round"/>
+<path d="M22 192C94 205 131 220 193 208S309 194 368 214 491 228 582 205" fill="none" stroke="#e1e9df" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+<g fill="#c8c4af" stroke="#8d9a8d" stroke-width="2" opacity=".86">
+<path d="M379 229q13-10 25 0l7 8q-9 10-25 6l-9-7z"/><path d="M410 245q12-8 24 0l5 8q-11 8-25 3l-7-5z"/><path d="M441 228q11-8 21 0l6 7q-8 9-22 5l-8-6z"/>
+</g>
+<g fill="#f8f5e9" opacity=".52" filter="url(#m1soft)"><path d="M-20 81C88 48 171 108 267 83S456 69 620 89v34C476 101 388 132 277 118S91 107-20 132Z"/><path d="M-20 275C88 249 166 286 258 265S453 248 620 267v25C472 274 377 307 270 294S91 285-20 304Z"/></g>
+<g fill="none" stroke="#687d63" stroke-linecap="round" opacity=".72"><path d="M34 301q-5-35 5-61m-4 45q-13-19-22-18m28 9q10-18 18-20M548 298q6-33-1-58m3 42q15-16 25-13m-27 0q-10-18-17-20" stroke-width="3"/><path d="M67 88l-7-28m7 28 12-25m-12 25-18-18M518 89l-6-30m6 30 13-25m-13 25-18-18" stroke-width="4"/></g>
+<g fill="#71846b" opacity=".68"><path d="M43 66l17-30 17 30zM492 68l18-34 18 34zM535 78l13-25 13 25z"/></g>
+<g fill="none" stroke="#667e70" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M0 119q62 16 110 25t101 3m201 1q76 24 126 10t62-14"/><path d="M0 277q66-15 116 0t105 20m191-2q75-18 124-11t64 14"/></g>
+<rect width="600" height="380" filter="url(#m1grain)" opacity=".19"/>
+</svg>

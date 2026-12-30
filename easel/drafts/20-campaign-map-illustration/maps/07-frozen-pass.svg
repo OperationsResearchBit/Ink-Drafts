@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 600 380" role="img" aria-labelledby="m7t m7d">
+<title id="m7t">The Frozen Pass</title><desc id="m7d">A snow-bound mountain saddle with blue-grey ice, exposed graphite ridges and a narrow pass trail.</desc>
+<defs><linearGradient id="m7paper" x2="0" y2="1"><stop stop-color="#e8edf0"/><stop offset="1" stop-color="#d7e0e1"/></linearGradient><linearGradient id="m7ice" x2="0" y2="1"><stop stop-color="#b8d0d5"/><stop offset="1" stop-color="#829fa9"/></linearGradient><filter id="m7grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="31"/><feColorMatrix values="0 0 0 0 .31 0 0 0 0 .36 0 0 0 0 .39 0 0 0 .09 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m7paper)"/>
+<path d="M0 0H600V116L551 90 510 121 466 70 425 125 370 77 323 141 270 92 228 150 176 108 125 166 75 124 34 167 0 147Z" fill="#8396a0" opacity=".55"/>
+<path d="M0 0H600V91L554 61 511 96 467 39 424 94 369 45 326 112 269 61 229 118 176 76 127 130 76 91 35 133 0 112Z" fill="#f3f5f0" opacity=".88"/>
+<path d="M-10 195C70 159 132 182 194 203S287 226 346 192 460 150 520 177 585 190 620 172V380H-10Z" fill="#b8c4bf"/>
+<path d="M-10 230C66 201 126 217 190 237S288 249 352 220 468 187 528 211 585 229 620 210V380H-10Z" fill="#d9e1dc"/>
+<path d="M-10 254C74 233 131 248 197 264S292 276 356 249 465 222 530 243 588 260 620 243V380H-10Z" fill="url(#m7ice)"/>
+<path d="M-12 285C86 262 146 279 206 293S306 303 367 277 472 255 535 273 590 288 618 275" fill="none" stroke="#f1f4ed" stroke-width="15" opacity=".7" stroke-linecap="round"/>
+<path d="M20 333C104 302 163 319 228 328S345 336 410 310 522 302 593 320" fill="none" stroke="#668793" stroke-width="4" opacity=".43" stroke-linecap="round"/>
+<path d="M-5 181L76 121 135 166 187 123 248 177" fill="none" stroke="#6d7d80" stroke-width="4" opacity=".5"/>
+<path d="M355 188L410 128 462 167 508 119 610 183" fill="none" stroke="#6d7d80" stroke-width="4" opacity=".5"/>
+<g fill="#758b8b" opacity=".77"><path d="M39 169l38-55 35 53zM116 178l32-46 31 43zM424 162l39-62 42 64zM507 163l29-44 36 48z"/></g>
+<g fill="#f5f6f0" opacity=".87"><path d="M61 136l16-22 15 24zM444 130l19-30 20 31zM523 143l13-24 14 26z"/></g>
+<path d="M265 176C244 203 273 223 257 244S264 281 245 306" fill="none" stroke="#80979d" stroke-width="22" opacity=".44" stroke-linecap="round"/>
+<path d="M265 176C244 203 273 223 257 244S264 281 245 306" fill="none" stroke="#f1f3ed" stroke-width="9" opacity=".8" stroke-linecap="round"/>
+<g fill="none" stroke="#d5e0e1" stroke-width="3" opacity=".7"><path d="M74 46q56 18 102-2m217 20q65-15 120 8M55 351q65-18 121-3"/></g>
+<rect width="600" height="380" filter="url(#m7grain)" opacity=".19"/>
+</svg>

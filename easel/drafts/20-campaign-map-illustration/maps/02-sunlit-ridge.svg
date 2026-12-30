@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 600 380" role="img" aria-labelledby="m2t m2d">
+<title id="m2t">The Sunlit Ridge</title><desc id="m2d">A long ochre ridge with layered grassy slopes, a winding lower trail and scattered woodland.</desc>
+<defs><linearGradient id="m2paper" x2="0" y2="1"><stop stop-color="#f2ead6"/><stop offset="1" stop-color="#e7dfc9"/></linearGradient><linearGradient id="m2hill" x2="0" y2="1"><stop stop-color="#c8be91"/><stop offset="1" stop-color="#9da77f"/></linearGradient><filter id="m2grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .1 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m2paper)"/>
+<path d="M0 90C88 71 141 95 211 77S335 52 402 78 518 92 600 63V0H0Z" fill="#d5c99e" opacity=".65"/>
+<path d="M-20 225C64 196 111 164 176 152S278 109 340 96 457 100 510 141 572 170 620 160V380H-20Z" fill="url(#m2hill)"/>
+<path d="M-20 249C79 218 119 193 184 183S285 141 345 128 454 127 514 164 576 192 620 183" fill="none" stroke="#e8d8ad" stroke-width="22" opacity=".5" stroke-linecap="round"/>
+<path d="M-15 302C70 270 129 255 205 243S333 194 400 192 523 215 617 235V380H-15Z" fill="#bec097" opacity=".8"/>
+<path d="M-10 330C86 296 139 290 220 274S351 230 421 231 542 251 610 278" fill="none" stroke="#8b9874" stroke-width="4" opacity=".48"/>
+<path d="M40 351C105 314 173 320 226 292S314 258 376 263 489 299 556 286" fill="none" stroke="#a18d69" stroke-width="6" opacity=".6" stroke-linecap="round"/>
+<path d="M55 353C121 324 174 327 229 301S318 271 376 277 476 307 546 298" fill="none" stroke="#ead9b4" stroke-width="2.5" opacity=".8" stroke-linecap="round"/>
+<g fill="#758365" opacity=".76"><path d="M33 184l18-33 18 33zM58 192l14-26 14 26zM104 166l20-37 20 37zM150 146l17-31 17 31zM208 124l15-27 15 27zM472 149l17-31 17 31zM510 171l20-36 20 36zM548 181l16-29 16 29z"/></g>
+<g fill="none" stroke="#65785c" stroke-width="4" stroke-linecap="round" opacity=".62"><path d="M48 182l2-30m0 30-13-18m13 18 14-19M122 163l1-37m0 37-15-22m15 22 17-24M493 151l1-31m0 31-14-20m14 20 15-21M541 177l2-34m-2 34-15-20m15 20 17-21"/></g>
+<g fill="#d5c99f" opacity=".65"><path d="M244 197q24-13 40 0t34 0q-19 16-43 12t-31-12zM389 164q22-12 39 0t29-1q-17 15-41 11t-27-10z"/></g>
+<path d="M302 40q58 22 112 5t108 18" fill="none" stroke="#fff7e6" stroke-width="18" opacity=".32" stroke-linecap="round"/>
+<rect width="600" height="380" filter="url(#m2grain)" opacity=".18"/>
+</svg>

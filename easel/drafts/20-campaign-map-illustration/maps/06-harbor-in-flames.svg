@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 600 380" role="img" aria-labelledby="m6t m6d">
+<title id="m6t">Harbor in Flames</title><desc id="m6d">The same harbor shoreline and pier layout as Chapter Five, now with damaged timber, smoke and scorched quay.</desc>
+<defs><linearGradient id="m6paper" x2="0" y2="1"><stop stop-color="#e7e0d5"/><stop offset="1" stop-color="#d8d2c6"/></linearGradient><linearGradient id="m6water" x2="0" y2="1"><stop stop-color="#8faaaF"/><stop offset="1" stop-color="#667e88"/></linearGradient><filter id="m6grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="2" seed="23"/><feColorMatrix values="0 0 0 0 .31 0 0 0 0 .31 0 0 0 0 .3 0 0 0 .1 0"/></filter><filter id="m6smoke"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<rect width="600" height="380" fill="url(#m6paper)"/>
+<path d="M0 0H600V118C548 128 516 113 477 123S421 154 370 151 294 120 251 129 167 165 123 155 46 138 0 156Z" fill="#918f82" opacity=".72"/>
+<path d="M0 0H600V57C540 70 494 54 449 71S379 101 326 88 230 78 192 104 91 109 0 119Z" fill="#777d75" opacity=".42"/>
+<path d="M-10 174C67 160 117 171 159 199S233 224 278 199 364 158 408 179 501 214 617 184V390H-10Z" fill="url(#m6water)"/>
+<path d="M-5 184C79 172 115 182 161 211S232 234 280 210 362 174 410 194 508 229 610 201" fill="none" stroke="#cbd8d0" stroke-width="12" opacity=".36" stroke-linecap="round"/>
+<path d="M30 285C102 263 159 289 214 270S322 248 377 271 502 302 581 272" fill="none" stroke="#3f626d" stroke-width="5" opacity=".48" stroke-linecap="round"/>
+<path d="M95 105L123 180 138 232M240 85L260 143 276 202M403 184L430 239 449 292" fill="none" stroke="#5f5548" stroke-width="19" stroke-linecap="round" opacity=".9"/>
+<path d="M80 105L108 180 123 232M240 85L260 143 276 202M403 184L430 239 449 292" fill="none" stroke="#997c5e" stroke-width="9" stroke-linecap="round"/>
+<path d="M91 155l22 8-8 16-22-7zM246 137l18-6 8 17-18 8zM419 234l23 8-11 14-23-7z" fill="#403e38" opacity=".8"/>
+<path d="M238 206l25-10 22 9-10 15-25-2zM112 214l22-7 16 11-13 15-25-5z" fill="#4c4942" opacity=".72"/>
+<g fill="#77786f" opacity=".45" filter="url(#m6smoke)"><path d="M74 30q-12-28 15-30 23-5 29 23 30-10 38 18 11 26-14 40-35 13-53-7-33 5-40-22-4-19 25-22z"/><path d="M274 8q-10-26 19-31 27-3 31 24 33-3 35 24 4 27-25 34-31 9-49-12-31 3-36-20-3-13 25-19z"/></g>
+<g fill="none" stroke="#5b5750" stroke-width="4" opacity=".65"><path d="M100 36q-18 29-4 55m0-22q21-19 32-15M305 18q-19 28-3 57m0-21q21-17 33-13"/></g>
+<g fill="#d38a53" opacity=".74"><path d="M106 168q-15-25 1-44 17 16 8 44zM264 169q-15-29 4-48 19 17 8 48zM434 243q-13-22 2-39 17 13 8 39z"/></g>
+<g fill="#f1c17b" opacity=".58"><path d="M111 165q-7-17 1-27 9 12 3 27zM270 167q-7-17 1-27 9 12 3 27zM440 242q-6-15 1-24 8 10 3 24z"/></g>
+<path d="M470 57h27v66h-27zM514 39h22v83h-22zM543 70h25v54h-25z" fill="#716d62" opacity=".65"/>
+<g fill="none" stroke="#e1d0b5" stroke-width="3" opacity=".38"><path d="M250 221q25 8 45 0m-24 14q27 7 50-1M421 306q29 9 53 0"/></g>
+<rect width="600" height="380" filter="url(#m6grain)" opacity=".2"/>
+</svg>

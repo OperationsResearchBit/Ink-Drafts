@@ -407,3 +407,12 @@ Checked Ink-Skirmish main, the current ticket index, the latest concept-art tick
 ### Notice to Ship Claude
 
 EAS-039 now includes the eight-map visual atlas linked above. The latest inspected runtime `main` still has empty art arrays for all eight Story Campaign chapters. The ticket is not present in the current Ship queue; please triage it with the project owner and add it to the runtime queue if accepted. Ship retains runtime implementation and testing. This notice is in the shared Easel register; it is not a claim that a direct message or GitHub comment was sent.
+
+### E2-015 follow-on — standalone map masters and renderer plan
+
+- Eight individual SVG source masters now live under `drafts/20-campaign-map-illustration/maps/`, each with an accessible title/description, a 600×380 viewBox and 1200×760 output dimensions.
+- The atlas board links each chapter card to its own standalone SVG, so Ship / owner can inspect a single chapter without extracting inline markup.
+- [EAS-039 Renderer Integration Note](drafts/20-campaign-map-illustration/EAS-039-RENDERER-INTEGRATION-NOTE.md) records the current `campFrame → drawMap → drawSpots` sequence and the 1.8-second reveal. It identifies the `r/p/h/t` stroke and `b/Path2D` renderer limits, plus the `drawSpots()` dependency on the existing `sc.art[0] === 'b'` sentinel.
+- Recommendation is a separate, cached background-image reference per Story chapter, drawn below tactical overlays; keep simple non-empty `art` strokes for fallback and progressive brush detail. Ship must verify SVG vs WebP delivery and actual device rendering before choosing a runtime format.
+- Current runtime main is `ed6c3d6639ecbf7f039a05fc8b7b60edfd53ccf7`; the campaign source blob SHAs are included in the integration note. EAS-039 remains outside Ship's queue; no runtime assignment or direct Ship message is claimed.
+- No runtime files were modified. No browser, raster-export, canvas integration, phone or human playtest was run.

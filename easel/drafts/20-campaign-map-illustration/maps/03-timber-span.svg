@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 600 380" role="img" aria-labelledby="m3t m3d">
+<title id="m3t">Hold the Timber Span</title><desc id="m3d">A narrow river divides wooded banks, crossed by a timber bridge and a shallow southern ford.</desc>
+<defs><linearGradient id="m3paper" x2="0" y2="1"><stop stop-color="#eee8d8"/><stop offset="1" stop-color="#e4dfd0"/></linearGradient><linearGradient id="m3water" x2="0" y2="1"><stop stop-color="#b4cbca"/><stop offset="1" stop-color="#789da4"/></linearGradient><filter id="m3grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="13"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .1 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m3paper)"/>
+<path d="M0 0H600V128C499 141 430 132 361 145S211 144 145 133 47 139 0 150Z" fill="#adb89c" opacity=".68"/>
+<path d="M0 237C86 221 144 241 209 251S352 253 418 235 532 222 600 238V380H0Z" fill="#b8b99b" opacity=".8"/>
+<path d="M-15 151C88 138 150 154 220 164S364 162 430 148 533 143 615 159L615 228C532 213 477 226 405 239S260 233 195 222 76 215-15 229Z" fill="url(#m3water)"/>
+<path d="M-10 163C84 151 149 170 218 177S365 176 431 163 534 158 610 172" fill="none" stroke="#e3e9dc" stroke-width="12" opacity=".56" stroke-linecap="round"/>
+<path d="M-6 213C91 204 151 216 221 222S364 220 431 205 532 205 611 217" fill="none" stroke="#587e84" stroke-width="4" opacity=".4" stroke-linecap="round"/>
+<path d="M259 126C255 157 258 209 263 250L302 251C299 214 303 161 301 126Z" fill="#907c61" opacity=".25"/>
+<g fill="#b68e64" stroke="#755b43" stroke-width="2.3" stroke-linejoin="round">
+<path d="M243 131L310 131 313 244 240 244Z" opacity=".84"/>
+<path d="M235 142L318 142 315 154 238 154ZM237 174L316 174 314 185 239 185ZM239 206L315 206 313 217 241 217ZM240 237L312 237 311 247 241 247Z"/>
+</g>
+<g stroke="#ede0c3" stroke-width="3" opacity=".8"><path d="M247 157L307 157M247 190L308 190M249 222L307 222"/></g>
+<g fill="none" stroke="#6b745c" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M40 129l-4-36m4 36-15-21m15 21 15-24M88 130l1-32m-1 32-14-20m14 20 15-22M493 131l-1-35m1 35-14-19m14 19 15-22M548 126l3-35m-3 35-15-20m15 20 16-22"/></g>
+<g fill="#71836a" opacity=".73"><path d="M25 96l15-29 17 29zM73 99l16-31 17 31zM479 98l16-30 16 30zM532 94l18-33 18 33z"/></g>
+<g fill="#c8c3a8" stroke="#8e9a8d" stroke-width="1.5"><path d="M253 294q16-9 29 0l5 7q-16 9-31 3zM285 310q13-9 23 0l4 7q-12 8-27 2zM317 294q14-8 25 0l4 7q-13 9-27 3z"/></g>
+<path d="M0 266q70-19 135 5m321-3q64-21 144 0" fill="none" stroke="#81906e" stroke-width="3" opacity=".5"/>
+<rect width="600" height="380" filter="url(#m3grain)" opacity=".18"/>
+</svg>

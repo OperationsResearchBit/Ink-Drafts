@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 600 380" role="img" aria-labelledby="m5t m5d">
+<title id="m5t">The Lantern Harbor</title><desc id="m5d">A sheltered moonlit harbor with a hooked shoreline, timber piers, customs shore and blue-grey water.</desc>
+<defs><linearGradient id="m5paper" x2="0" y2="1"><stop stop-color="#e9e7dd"/><stop offset="1" stop-color="#d8d9d0"/></linearGradient><linearGradient id="m5water" x2="0" y2="1"><stop stop-color="#9fb6bb"/><stop offset="1" stop-color="#718b96"/></linearGradient><filter id="m5grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="2" seed="23"/><feColorMatrix values="0 0 0 0 .31 0 0 0 0 .34 0 0 0 0 .34 0 0 0 .1 0"/></filter><filter id="m5glow"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<rect width="600" height="380" fill="url(#m5paper)"/>
+<path d="M0 0H600V118C548 128 516 113 477 123S421 154 370 151 294 120 251 129 167 165 123 155 46 138 0 156Z" fill="#b8b9a7" opacity=".72"/>
+<path d="M0 0H600V57C540 70 494 54 449 71S379 101 326 88 230 78 192 104 91 109 0 119Z" fill="#98a18f" opacity=".4"/>
+<path d="M-10 174C67 160 117 171 159 199S233 224 278 199 364 158 408 179 501 214 617 184V390H-10Z" fill="url(#m5water)"/>
+<path d="M-5 184C79 172 115 182 161 211S232 234 280 210 362 174 410 194 508 229 610 201" fill="none" stroke="#dce3d8" stroke-width="12" opacity=".44" stroke-linecap="round"/>
+<path d="M30 285C102 263 159 289 214 270S322 248 377 271 502 302 581 272" fill="none" stroke="#567d88" stroke-width="4" opacity=".45" stroke-linecap="round"/>
+<path d="M95 105L123 180 138 232" fill="none" stroke="#8a755d" stroke-width="18" opacity=".88" stroke-linecap="round"/>
+<path d="M80 105L108 180 123 232" fill="none" stroke="#c1a57b" stroke-width="9" opacity=".9" stroke-linecap="round"/>
+<path d="M240 85L260 143 276 202" fill="none" stroke="#8a755d" stroke-width="20" stroke-linecap="round"/>
+<path d="M240 85L260 143 276 202" fill="none" stroke="#c5a77c" stroke-width="11" stroke-linecap="round"/>
+<path d="M403 184L430 239 449 292" fill="none" stroke="#8a755d" stroke-width="20" stroke-linecap="round"/>
+<path d="M403 184L430 239 449 292" fill="none" stroke="#c5a77c" stroke-width="11" stroke-linecap="round"/>
+<g stroke="#78654f" stroke-width="3" opacity=".8"><path d="M93 139l38-8M101 164l39-8M111 190l38-8M247 118l39-6M254 147l39-6M264 175l39-6M417 214l37-9M427 241l38-9M438 267l37-9"/></g>
+<g fill="#807e70" opacity=".75"><path d="M480 57h27v66h-27zM514 39h22v83h-22zM543 70h25v54h-25z"/><path d="M470 54l22-21 22 21zM509 39l16-19 18 19zM538 69l18-17 17 17z"/></g>
+<g fill="#d2b985"><circle cx="492" cy="87" r="4"/><circle cx="525" cy="74" r="4"/><circle cx="555" cy="98" r="4"/></g>
+<g fill="#f1d59a" opacity=".45" filter="url(#m5glow)"><circle cx="492" cy="87" r="15"/><circle cx="525" cy="74" r="14"/><circle cx="555" cy="98" r="13"/></g>
+<g fill="none" stroke="#e7d9b6" stroke-width="3" opacity=".52"><path d="M250 221q25 8 45 0m-24 14q27 7 50-1M421 306q29 9 53 0"/></g>
+<rect width="600" height="380" filter="url(#m5grain)" opacity=".18"/>
+</svg>

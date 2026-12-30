@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 600 380" role="img" aria-labelledby="m4t m4d">
+<title id="m4t">Crimson Banners at Dusk</title><desc id="m4d">A stone causeway crosses a river toward a distant court, under a violet dusk wash.</desc>
+<defs><linearGradient id="m4paper" x2="0" y2="1"><stop stop-color="#e9e0d7"/><stop offset="1" stop-color="#d9d2c9"/></linearGradient><linearGradient id="m4water" x2="0" y2="1"><stop stop-color="#91a6ad"/><stop offset="1" stop-color="#6f8793"/></linearGradient><linearGradient id="m4dusk" x2="1" y2="1"><stop stop-color="#a99cab" stop-opacity=".05"/><stop offset="1" stop-color="#8b8298" stop-opacity=".42"/></linearGradient><filter id="m4grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="19"/><feColorMatrix values="0 0 0 0 .34 0 0 0 0 .31 0 0 0 0 .32 0 0 0 .1 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m4paper)"/>
+<path d="M0 0H600V108C508 125 456 106 386 120S250 130 188 110 64 99 0 126Z" fill="#b5aa9e" opacity=".5"/>
+<path d="M0 228C94 214 147 231 222 244S352 250 419 230 533 213 600 231V380H0Z" fill="#b2b09d"/>
+<path d="M-20 145C69 167 125 152 196 164S326 206 389 219 508 236 620 207V305C511 326 443 297 370 285S240 245 172 246 58 267-20 251Z" fill="url(#m4water)"/>
+<path d="M-8 158C79 180 124 169 197 181S327 220 389 234 512 248 610 225" fill="none" stroke="#d9d9d0" stroke-width="12" opacity=".42" stroke-linecap="round"/>
+<path d="M-15 241C60 254 119 233 176 236S300 276 373 292 520 313 610 285" fill="none" stroke="#526f7a" stroke-width="4" opacity=".45" stroke-linecap="round"/>
+<path d="M-8 256L110 223 247 205 385 151 479 105" fill="none" stroke="#8e816f" stroke-width="29" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 250L110 217 247 198 385 145 479 98" fill="none" stroke="#c8b99f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 244L112 211 248 191 389 137 475 92" fill="none" stroke="#e3d5b9" stroke-width="3" opacity=".82"/>
+<path d="M449 43l33-19 34 17 34-5 50 26v69l-151-2Z" fill="#8e887f" opacity=".57"/>
+<g fill="#77766f" opacity=".75"><path d="M478 72v-37h25v37zM514 72V23h20v49zM543 76V45h18v31z"/></g>
+<g fill="#c3b29d" opacity=".65"><path d="M480 85h25v17h-25zM516 83h18v20h-18zM546 86h16v18h-16z"/></g>
+<path d="M0 0H600V380H0Z" fill="url(#m4dusk)"/>
+<g fill="none" stroke="#f0ddd0" stroke-width="3" opacity=".35"><path d="M22 70q110-34 208 3m158 4q88-23 175-2M22 340q109-30 190-3"/></g>
+<g fill="none" stroke="#6a7562" stroke-width="3" opacity=".5"><path d="M70 285l-3-38m3 38-14-21m14 21 14-20M544 297l2-40m-2 40-15-21m15 21 15-22"/></g>
+<rect width="600" height="380" filter="url(#m4grain)" opacity=".18"/>
+</svg>

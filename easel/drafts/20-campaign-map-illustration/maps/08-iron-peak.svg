@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 600 380" role="img" aria-labelledby="m8t m8d">
+<title id="m8t">Siege of the Iron Peak</title><desc id="m8d">A high fortress crowns a dark mountain above a stone bridge, lower gate and outer approaches.</desc>
+<defs><linearGradient id="m8paper" x2="0" y2="1"><stop stop-color="#e9e5d9"/><stop offset="1" stop-color="#d9d8cf"/></linearGradient><linearGradient id="m8rock" x2="0" y2="1"><stop stop-color="#888c84"/><stop offset="1" stop-color="#565e5a"/></linearGradient><filter id="m8grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="37"/><feColorMatrix values="0 0 0 0 .32 0 0 0 0 .33 0 0 0 0 .3 0 0 0 .1 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m8paper)"/>
+<path d="M0 0H600V161C525 156 487 127 433 139S334 180 272 164 160 142 103 166 32 182 0 170Z" fill="#bbc0b3" opacity=".62"/>
+<path d="M45 380L63 308 108 264 148 246 179 202 225 180 270 141 309 118 344 102 379 114 410 84 443 65 476 84 512 48 548 79 585 148 620 380Z" fill="url(#m8rock)"/>
+<path d="M95 380L123 312 169 268 209 236 250 203 294 171 336 146 377 157 416 127 459 109 500 126 545 92 588 166" fill="none" stroke="#d0cdc0" stroke-width="11" opacity=".47"/>
+<path d="M192 224L234 187 273 159 319 139 364 149 401 117 443 94 482 108 520 77 551 111" fill="none" stroke="#414a49" stroke-width="5" opacity=".65"/>
+<path d="M452 60v-28h34v28h19V43h31v39h23v43H421V72Z" fill="#555b56" stroke="#434946" stroke-width="3"/>
+<path d="M464 34l5-15 5 15M501 45l5-14 5 14M536 82l5-13 5 13" fill="none" stroke="#d7d4c7" stroke-width="3"/>
+<path d="M220 224L278 192 341 137 391 112" fill="none" stroke="#9a8b72" stroke-width="22" opacity=".9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 224L278 192 341 137 391 112" fill="none" stroke="#d4c4a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M308 169l36-22 32 17-34 21z" fill="#777b72" stroke="#4d5551" stroke-width="3"/>
+<path d="M198 250l26-30 48-20 35 15-8 32-39 15-45 11z" fill="#777c73" stroke="#505650" stroke-width="3"/>
+<path d="M230 236v-27h31v27" fill="#555d59"/><path d="M230 209l15-15 16 15" fill="#555d59"/>
+<path d="M26 304C93 273 130 287 173 271S240 250 286 259" fill="none" stroke="#9d9d88" stroke-width="15" opacity=".6" stroke-linecap="round"/>
+<path d="M30 304C93 277 130 292 173 276S240 256 282 265" fill="none" stroke="#e0d7c1" stroke-width="4" opacity=".75" stroke-linecap="round"/>
+<path d="M416 244C458 224 500 236 540 217S578 208 610 217" fill="none" stroke="#a5a38d" stroke-width="14" opacity=".56" stroke-linecap="round"/>
+<g fill="#eef0e9" opacity=".83"><path d="M306 119l37-17 33 11-19 13-35 7zM432 72l26-13 23 11-15 10-25 0zM511 55l20-11 17 12-12 8z"/></g>
+<path d="M0 0H600V380H0Z" fill="#b7b3a4" opacity=".08"/>
+<rect width="600" height="380" filter="url(#m8grain)" opacity=".19"/>
+</svg>
