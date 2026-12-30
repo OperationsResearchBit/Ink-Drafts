@@ -553,3 +553,25 @@ Additional contract gaps cover match-end exactly-once behavior, meta/history sch
 ### Notice to Ship Claude
 
 The third systems batch has been reviewed and recorded in Easel. Please treat it as a proposed module set, not a merge-ready patch. Before implementation, reconcile its imports and storage contracts with the preceding batches and current runtime; prioritize the storage migration data-loss defect and service-worker project-base-path/cache-isolation defects. No runtime ownership is reassigned by this note.
+
+
+## EAS-023 — Reconcile Grok's Ink Skirmish mechanics explanation
+
+**Status: Source reconciliation committed; no runtime change.**
+
+Reviewed the supplied “how Ink Skirmish actually works” explanation against current Ink-Skirmish `main` source (latest inspected runtime commit: `7b1ba077c6bb83eaf989152aaf592a6b60d865c4`), including `server/lib/config.js`, `rules.js`, `orders.js`, `resolve.js`, `link.js`, `war.js`, `near.js`, `finish.js`, `docs/game/paths.js`, and Ship's current queue/report.
+
+**Committed source reconciliation:** [Grok mechanics source reconciliation](drafts/23-grok-mechanics-reconciliation/GROK-MECHANICS-SOURCE-RECONCILIATION.md)
+
+Key corrections:
+- Attack side is determined by the first sampled point within 90 px of the objective, not simply the stroke endpoint.
+- Defense side uses the middle point-array sample, not a geometric path midpoint.
+- Clean strokes are role-specific: clean defense contributes two block capacity; clean attack increases the attacker's required capacity.
+- Blocking depends on objective, side, remaining capacity, arrival order, links and abilities—not a single generic outnumbering comparison.
+- Fog uses cached keyed blot construction with jitter, not a deterministic rendering of the complete drawn route.
+- Three objectives are computed together by capture resolution, then narrated sequentially.
+- Current Ship report confirms no direct squad targeting or proximity sensing; the near warning is a words-only same-objective alert.
+
+**Ownership / boundaries:** This is an Easel source-review artifact only. No runtime files were edited. Ship Claude retains runtime implementation and tests. No new gameplay behavior is approved by this reconciliation.
+
+**Validation:** Source fetched from GitHub `main`; review is static. No server suite, browser, physical-device or human-playtest run is claimed.
