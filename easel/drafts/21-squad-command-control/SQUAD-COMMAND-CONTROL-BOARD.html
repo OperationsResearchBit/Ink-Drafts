@@ -193,7 +193,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
   byId('recipientCaption').textContent='Every friendly squad assigned to '+(mode==='atk'?'Attack':'Defense')+' in Units Selection receives this order.';
   byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFENSE')+' · UNITS SELECTION GROUP';
   document.querySelectorAll('.friendly').forEach(g=>{const active=g.dataset.role===mode;g.style.opacity=active?'1':'.28';g.style.filter=active?'none':'grayscale(1)';});
-  document.querySelectorAll('.squad-row').forEach(row=>{const s=squads.find(x=>x.id===row.dataset.row),o=orders[s.id][mode];row.querySelector('.squad-status').textContent=o?'Ordered':'Assigned';row.querySelector('.squad-detail').textContent=o?(o.role==='atk'?'Attack → ':'Defense → ')+o.target:'Awaiting '+(mode==='atk'?'Attack':'Defense')+' stroke';});
+  document.querySelectorAll('.squad-row').forEach(row=>{const s=squads.find(x=>x.id===row.dataset.row),o=orders[s.id][mode],sameRole=s.role===mode;row.querySelector('.squad-status').textContent=!sameRole?'Other role':o?'Ordered':'Assigned';row.querySelector('.squad-detail').textContent=!sameRole?'Assigned to '+(s.role==='atk'?'Attack':'Defense'):o?(o.role==='atk'?'Attack → ':'Defense → ')+o.target:'Awaiting '+(mode==='atk'?'Attack':'Defense')+' stroke';});
  }
  byId('attackMode').addEventListener('click',()=>setMode('atk'));
  byId('defendMode').addEventListener('click',()=>setMode('def'));
