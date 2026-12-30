@@ -81,3 +81,9 @@ Design-only. Ship Claude owns Banner/CSS/loader/runtime edits and tests. No cont
 | `docs/ink-tides/pixel.js` | `20a300c768d4e817dcdbb8bbac627bf63b33f1f5` |
 
 No runtime files, tests or production art are included.
+
+## Platform clarification — HTML-in-Canvas (2026-12-30)
+
+HTML-in-Canvas is no longer merely an unshipped proposal in every browser: Chrome 157 shipped the API in stable. It remains browser-specific rather than a cross-browser baseline. See [Chrome Developers: HTML-in-Canvas in Chrome 157](https://developer.chrome.com/blog/html-in-canvas) and the [WICG explainer](https://wicg.github.io/html-in-canvas/).
+
+The earlier rule against treating drawElementImage() / canvas.onpaint as existing general-purpose Canvas APIs still stands for this codebase: there is no current Ink Skirmish HTML-in-Canvas integration, and its DOM structure is not prepared for one. Any future pilot must use a real drawable subtree inside the opted-in canvas and retain the ordinary semantic DOM fallback. This clarification does not authorize a runtime change.

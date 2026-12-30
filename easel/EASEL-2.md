@@ -416,3 +416,18 @@ EAS-039 now includes the eight-map visual atlas linked above. The latest inspect
 - Recommendation is a separate, cached background-image reference per Story chapter, drawn below tactical overlays; keep simple non-empty `art` strokes for fallback and progressive brush detail. Ship must verify SVG vs WebP delivery and actual device rendering before choosing a runtime format.
 - Current runtime main is `ed6c3d6639ecbf7f039a05fc8b7b60edfd53ccf7`; the campaign source blob SHAs are included in the integration note. EAS-039 remains outside Ship's queue; no runtime assignment or direct Ship message is claimed.
 - No runtime files were modified. No browser, raster-export, canvas integration, phone or human playtest was run.
+
+## E2-016 — Review of supplied Waterline implementation modules — 2026-12-30
+
+**Status:** Source-aligned code review committed. The supplied snippets are not safe to drop directly into the runtime; no runtime assignment is made.
+
+- [EAS-035–038 supplied code review](drafts/19-water-engagement-system/EAS-035-038-SUPPLIED-CODE-REVIEW.md) audits the palette, theme objects, controls canvas, Tides / Flow calls, audio, micro-interactions, reduced motion and Banner wiring against current Ink-Skirmish main.
+- Correct contracts: the runtime loads classic scripts through document.write(); exposes window.TIDE, window.InkTides, window.FLOW, window.BN and window.Banner; calls Banner.mount($('#opts'), ...); and owns Flow's mount / frame loop centrally.
+- Specific incompatibilities: the provided ESM imports do not resolve; TIDE.pixel requires nine arguments and is not a neutral-water painter; FLOW.step(dt), FLOW.splat(ax,ay,bx,by,vx,vy,r), and FLOW.unwarp([x,y]) have different contracts from the snippets; the proposed Banner selectors are absent; and a second AudioContext bypasses the current SND.master / inkMuted.
+- Contrast calculation: Tide's proposed textMuted is 4.20:1, Rain's is 3.67:1, and textFaint ranges 2.07:1–2.76:1 on the theme surfaces. The snippet audits textMuted at only 3:1 and omits textFaint; revise the palette before treating it as accessible text.
+- **Platform correction:** Chrome 157 shipped HTML-in-Canvas in stable. The code still does not satisfy the API's drawable-descendant structure: it marks an external container, not every rendered child inside an opted-in canvas. The review links Chrome Developers and the WICG explainer.
+- Recommended sequence is palette/contrast audit → native DOM material states → isolated HTML-in-Canvas spike only if justified → motion reconciliation → shared-SND review. Keep Flow out of control hit-testing and do not add hover/focus sound.
+- Updated EAS-035 with a platform clarification so its earlier warning is not mistaken for a claim that Chrome 157 lacks the API.
+- No snippets were installed or executed. No runtime code, tests, Banner, loader, sound, settings, deployment or production configuration changed. Ship Claude retains all runtime implementation and validation; no task is assigned to ChatGPT by this review.
+
+**Validation:** source snapshots checked against Ink-Skirmish main ed6c3d6639ecbf7f039a05fc8b7b60edfd53ccf7; contrast ratios calculated for the supplied theme colors; no browser/device/runtime test performed.
