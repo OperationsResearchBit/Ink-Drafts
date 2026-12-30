@@ -28,7 +28,11 @@ def check(condition: bool, message: str) -> None:
 async def main() -> None:
     html = HTML_PATH.read_text(encoding="utf-8")
     image64 = base64.b64encode(IMAGE_PATH.read_bytes()).decode("ascii")
-    html = html.replace('src="./campaign-folio.webp"', f'src="data:image/webp;base64,{image64}"')
+    html = html.replace('src="./campaign-folio.webp"', f'src="data:image/webp;base64,{image64}')
+    for art_index in range(1, 9):
+        art_bytes = (HERE / "art" / f"ch{art_index}.webp").read_bytes()
+        art64 = base64.b64encode(art_bytes).decode("ascii")
+        html = html.replace(f'src="./art/ch{art_index}.webp"', f'src="data:image/webp;base64,{art64}"')
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         launch_options = {"headless": True, "args": ["--no-sandbox"]}
@@ -39,22 +43,23 @@ async def main() -> None:
         page_errors: list[str] = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
         await page.set_content(html, wait_until="load")
-        await page.wait_for_function("document.querySelectorAll('.chapter').length === 8 && document.getElementById('folioImage').naturalWidth === 1536")
+        await page.wait_for_function("document.querySelectorAll('.chapter').length === 8 && document.querySelectorAll('.chapter img').length === 8 && [...document.querySelectorAll('.chapter img')].every(img => img.complete && img.naturalWidth > 0) && document.getElementById('folioImage').naturalWidth === 1536")
 
         for width, height in [(320,568),(390,844),(844,390),(1024,768)]:
             await page.set_viewport_size({"width":width,"height":height})
             await page.wait_for_timeout(60)
             story = await page.evaluate("""() => ({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
               cards:document.querySelectorAll('.chapter').length,folioHidden:document.querySelector('.folio-card').hidden,
-              heading:document.getElementById('campaignTitle').textContent,switch:document.querySelector('.switch').textContent})""")
-            check(story["width"]==width and story["scrollWidth"]<=width and story["cards"]==8 and not story["folioHidden"] and story["heading"]=="Story Campaign: 8 chapters" and story["switch"]=="Switch to Classic (4 missions)", f"{width}px Story menu: eight chapters, Folio visible, correct copy, no overflow")
+              heading:document.getElementById('campaignTitle').textContent,switch:document.querySelector('.switch').textContent,
+              paintings:[...document.querySelectorAll('.chapter img')].map(img=>img.dataset.art)})""")
+            check(story["width"]==width and story["scrollWidth"]<=width and story["cards"]==8 and not story["folioHidden"] and story["heading"]=="Story Campaign — 8 chapters." and story["switch"]=="Switch to Classic Campaign — 4 missions" and story["paintings"]==[f"ch{i}.webp" for i in range(1,9)], f"{width}px Story menu: eight chapters, Folio visible, correct copy, no overflow")
             if width==320:
                 await page.screenshot(path=str(EVIDENCE/"01-menu-320.png"), full_page=True)
 
             await page.locator(".switch").click()
-            classic=await page.evaluate("""() => ({cards:document.querySelectorAll('.chapter').length,folioHidden:document.querySelector('.folio-card').hidden,
+            classic=await page.evaluate("""() => ({cards:document.querySelectorAll('.chapter').length,paintingCount:document.querySelectorAll('.chapter img').length,folioHidden:document.querySelector('.folio-card').hidden,
               heading:document.getElementById('campaignTitle').textContent,names:[...document.querySelectorAll('.chapter-name')].map(x=>x.textContent),switch:document.querySelector('.switch').textContent})""")
-            check(classic["cards"]==4 and classic["folioHidden"] and classic["heading"]=="Classic: 4 missions" and classic["names"]==["Dawn at the Bridge","Orchard Crossroads","Night Harbour","Winter Ridge"] and classic["switch"]=="Switch to Story (8 chapters)", f"{width}px Classic: four distinct missions, Story Folio hidden")
+            check(classic["cards"]==4 and classic["paintingCount"]==0 and classic["folioHidden"] and classic["heading"]=="Classic Campaign — 4 missions." and classic["names"]==["Dawn at the Bridge","Orchard Crossroads","Night Harbour","Winter Ridge"] and classic["switch"]=="Switch to Story Campaign — 8 chapters", f"{width}px Classic: four distinct missions, Story Folio hidden")
             await page.locator(".switch").click()
             await page.locator("#openFolio").click()
             image=await page.evaluate("""() => ({width:folioImage.naturalWidth,height:folioImage.naturalHeight,open:folioDialog.open,
