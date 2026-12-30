@@ -129,7 +129,7 @@ Relevant current source blob SHAs:
 - `docs/game/burst.js`: `ac4b93d8065df0bd0a10f5bcd0f394bc58b4582c`
 - `docs/game/fronts.js`: inspected on the same runtime `main` baseline.
 - `docs/game/battle-crumple.js`: `6a3d613031398e61f0783e6add0d6af6300acc56`
-- `docs/sound/fx.js`: `9c73f95fb2ffbc6644ecd4e32cdbdab153e39179` (current `SND` effects)
+- `docs/sound/fx.js`: `1287f2edbc920a439406b78716dae541d051f38f` (current `SND` effects)
 - `docs/banner/data.js`: `041599b62c00e9d64587ce8fe69f2b8038cf89fb`
 - `docs/banner/wallet.js`: `0f570593e3b7bfc8194ffd843258f59898aab6ea`
 - `docs/game/tap.js`: `3eaf9626c33322ce5ad4f2ffe7bcd11addec599d`
