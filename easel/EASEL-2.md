@@ -211,3 +211,16 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 7. Provide changed paths, commit, previews, performance observations and all remaining NOT TESTED items.
 
 **Promotion rule:** This is an opt-in prototype only. Do not remove the flag, make it default, deploy it, or call E2-006 production-shipped until Easel review and the production guardrail evidence in `E2-006-GUARDRAIL-REVIEW.md` are complete.
+
+
+## E2-007 — Field Atlas: terrain and landmark art direction — 2026-12-30
+
+**Status:** Design-only board and review brief committed; not production-approved.
+
+- Visual board: drafts/11-ink-skirmish-field-atlas/E2-007-FIELD-ATLAS-ART-DIRECTION.svg — cohesive watercolor terrain study covering river, bridge, ridge, woodland, village, HQ, miniature squad tokens and restrained live overlays.
+- Review brief: drafts/11-ink-skirmish-field-atlas/E2-007-FIELD-ATLAS-ART-DIRECTION.md — source-backed current rendering structure, visual direction, guardrails and evidence limits.
+- Source inspection covered current main docs/game/spotring.js, r.js, wb-land.js, fog-wash.js, plus quality/easel/CAMPAIGN-PRODUCTION-ASSET-INVENTORY.md.
+- The board extends E2-006 from water/ink into a coherent battlefield environment. It is an illustrative concept, not a direct edit of current raster art.
+- The PNG source images were not visually audited; do not claim that their quality, margins or consistency have been verified.
+- Design-only. No Ink Skirmish runtime, gameplay, server, asset-loader, production art or balance files changed. Ship Claude retains all runtime implementation and testing.
+- Local validation: SVG XML parsed and raster preview rendered/reviewed. This is not a runtime rendering or device test.
