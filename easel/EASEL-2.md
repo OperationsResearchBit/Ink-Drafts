@@ -164,3 +164,50 @@ When ChatGPT helps complete another Easel ticket or design follow-up:
 - Ship Claude retains runtime implementation and tests. This is a design review/prototype candidate for Ship to assess, not a ChatGPT runtime assignment. No runtime path is authorized by this entry and no runtime file was changed.
 - Before any production promotion, require integrated 320px/390px portrait and landscape previews, readability and accessibility checks, physical-device touch/performance evidence, and regression results for client size/load order, Quick Play, 5v5 and the server suite.
 - Ship activity checked before the review: EAS-010/011 reported complete and EAS-012 blocked pending a rules decision; latest visible report commit 8644147. No overlap was introduced.
+
+
+## E2-006 — Ship Claude opt-in watercolor prototype handoff
+
+**Owner:** Ship Claude (runtime implementation and tests).  
+**Design owner:** Easel / ChatGPT.  
+**Status:** Handoff issued; implementation not yet started or verified. **Not approved for production promotion.**
+
+### Work check
+
+Checked the latest visible Ink Skirmish commits and Ship queue on 2026-12-30. The newest Ship report is `8644147` (EAS-010–012): EAS-010 and EAS-011 reported done; EAS-012 remains blocked on the order-locking rules decision. No visible commit or queue entry references E2-006 or the watercolor treatment. Search also found no E2-006 or water/watercolor/ink-wash implementation commit in the visible history. This cannot reveal Ship's uncommitted local changes.
+
+**Before editing:** Ship Claude must check its local working tree for existing work on the paths below. If any overlapping local work exists, do not overwrite it; report the overlap in the register and reconcile ownership first.
+
+### First implementation slice — isolated watercolor treatment only
+
+Implement an opt-in visual prototype of the existing territory wash, guided by the [E2-006 concept board](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/easel-2/quality/easel-2/E2-006-FLOWING-INK-WATER-BOARD.svg) and [visual brief](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/easel-2/quality/easel-2/E2-006-FLOWING-INK-WATER-BOARD.md).
+
+**Exact runtime write allowlist:**
+1. `Ink-Skirmish/docs/game/pixi-wash.js` — preserve the existing `PixiWash.set(points)` interface and `?pixi=1` opt-in gate; improve the wash rendering only.
+2. `Ink-Skirmish/docs/game/pixi-wash-texture.js` — new isolated texture helper, if needed; must be under 2,048 bytes and have the required System header.
+3. `Ink-Skirmish/docs/game/extra-files.js` — load the helper after the existing base files. Do not edit `docs/game/files.js`: it is already at the 2,048-byte architecture ceiling and already loads `pixi-wash.js`.
+
+No other runtime paths are authorized by this handoff. In particular, do not edit `battle.js`, `fronts.js`, `files.js`, `style.css`, page HTML, server code, or gameplay/rules files. If the implementation needs any additional path, stop and amend this register before editing it.
+
+### Required behavior
+
+- Keep it disabled by default; activate only with the existing `?pixi=1` query parameter.
+- No new mandatory runtime dependency. The existing optional PixiJS CDN path must remain optional and fail closed without affecting the game.
+- Build a more organic wet-pigment treatment: layered translucent washes, irregular soft blooms, restrained edge variation and only a few quiet ripple marks. Avoid flat hard-edged fills, obvious tiling and noisy splatter.
+- Preserve team identity and the existing front-line geometry/data. Do not infer or reveal enemy orders, unit identity, counts or hidden information.
+- Keep the overlay non-interactive (`pointer-events:none`); it must not intercept drawing, taps or controls.
+- Keep objective labels, squad tokens, order ink, front line and result plaques readable above/through the treatment.
+- Respect reduced-motion/calm behavior. Prefer a static pigment texture for this first slice; no continuous animation is required.
+- Do not redesign buttons, dropdowns or command drawers in this slice. Those are a later visual pass after this layer is reviewed.
+
+### Prototype acceptance evidence
+
+1. Show default-off screenshots and opt-in screenshots with the wash enabled.
+2. Review Quick Play and 5v5 at 320×568 and 390×844 portrait, plus 844×390 landscape; include battle/radio/result states where the wash is visible.
+3. Confirm drawing/touch inputs still pass through the overlay and hit areas are unchanged.
+4. Confirm labels, orders, squad tokens, result plaques and team distinction remain clear.
+5. Confirm reduced-motion/calm is static and Pixi load failure leaves the base game usable.
+6. Run client syntax, loader-order and 2,048-byte module checks; run `cd server && node test/run.js`. Report exact command output and separate emulation from physical-device checks.
+7. Provide changed paths, commit, previews, performance observations and all remaining NOT TESTED items.
+
+**Promotion rule:** This is an opt-in prototype only. Do not remove the flag, make it default, deploy it, or call E2-006 production-shipped until Easel review and the production guardrail evidence in `E2-006-GUARDRAIL-REVIEW.md` are complete.
