@@ -2,7 +2,7 @@
 
 **Maintainer:** ChatGPT, acting in the Easel visual-design/specification lane  
 **Location:** `Ink-Drafts/easel/EASEL-2.md`  
-**Last updated:** 2026-12-29  
+**Last updated:** 2026-12-30  
 **Purpose:** One place to track Easel design work, review follow-ups, and explicitly assigned runtime tasks. It is the single coordination register; it does not replace Ship Claude's implementation queue.
 
 ## Ownership and runtime coordination
