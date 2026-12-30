@@ -82,7 +82,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
 <body>
 <div class="shell">
 <header>
- <div><div class="eyebrow">Ink Skirmish / Easel design study</div><h1>One stroke. Every squad.</h1><p class="sub">A group command should feel as intentional as drawing for one dot. The first stroke fans out into a real order for every eligible friendly squad.</p></div>
+ <div><div class="eyebrow">Ink Skirmish / Easel design study</div><h1>One stroke. Every friendly squad.</h1><p class="sub">An Attack or Defense stroke is a team-wide command: one gesture creates a separate order for each eligible friendly squad in that role.</p></div>
  <div class="concept">Interactive concept · not connected to the game</div>
 </header>
 <section class="toolbar" aria-label="Command controls">
@@ -92,7 +92,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
   <button class="mode" id="defendMode" data-mode="def" aria-pressed="false">Defend</button>
  </div>
  <div class="group">
-  <span class="group-label">Unit assignment</span><span class="scope" id="scopeText" aria-live="polite">Attack role · 3 assigned</span>
+  <span class="group-label">Command role</span><span class="scope" id="scopeText" aria-live="polite">Attack role · 3 demo recipients</span>
  </div>
 </section>
 <div class="layout">
@@ -154,7 +154,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
    <div class="order-note" id="orderDetail">Choose Attack or Defend, then draw on the field.</div>
   </section>
   <section class="panel">
-   <div class="panel-head"><h2>Units Selection groups</h2><span class="mini">Role assigned before battle</span></div>
+   <div class="panel-head"><h2>Units Selection groups</h2><span class="mini">Same-team role recipients</span></div>
    <div class="squad-list" id="squadList">
     <div class="squad-row" data-row="alpha"><div class="squad-icon">A</div><div><div class="squad-name">Alpha · Attack</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Attack</span></div>
     <div class="squad-row" data-row="bravo"><div class="squad-icon">B</div><div><div class="squad-name">Bravo · Attack</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Attack</span></div>
@@ -163,11 +163,11 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
     <div class="squad-row" data-row="echo"><div class="squad-icon">E</div><div><div class="squad-name">Echo · Defense</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Defense</span></div>
     <div class="squad-row" data-row="foxtrot"><div class="squad-icon">F</div><div><div class="squad-name">Foxtrot · Defense</div><div class="squad-detail">Assigned in Units Selection</div></div><span class="squad-status">Defense</span></div>
    </div>
-   <div class="note"><strong>Role assignment sets recipients.</strong> An Attack stroke reaches every friendly Attack-assigned squad; a Defense stroke reaches every friendly Defense-assigned squad. No battlefield tap-selection is required.</div>
+   <div class="note"><strong>One team-wide role command.</strong> An Attack stroke reaches every eligible friendly Attack-role squad on the issuing team; Defense reaches the Defense role. No battlefield tap-selection is required. The three recipients shown here are illustrative; live matches have five seats per team, and bot eligibility follows server role state.</div>
   </section>
  </aside>
 </div>
-<div class="footer"><span>Concept only · three illustrative units per role · not a live roster or game connection.</span><button class="reset" id="resetDemo" type="button">Reset preview</button></div>
+<div class="footer"><span>Concept only · three illustrative recipients per role. Live matches have five seats per team; active role membership is server-derived. Not connected to the game.</span><button class="reset" id="resetDemo" type="button">Reset preview</button></div>
 </div>
 <script>
 (function(){
@@ -185,12 +185,12 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
  function length(ps){let n=0;for(let i=1;i<ps.length;i++)n+=Math.hypot(ps[i].x-ps[i-1].x,ps[i].y-ps[i-1].y);return n}
  function nearest(p){return objectives.reduce((best,o)=>Math.hypot(o.x-p.x,o.y-p.y)<Math.hypot(best.x-p.x,best.y-p.y)?o:best,objectives[0])}
  function recipients(){return squads.filter(s=>s.role===mode)}
- function setMode(next){mode=next;byId('attackMode').setAttribute('aria-pressed',String(mode==='atk'));byId('defendMode').setAttribute('aria-pressed',String(mode==='def'));byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFENSE')+' · UNITS SELECTION GROUP';byId('drawHint').textContent=mode==='atk'?'Draw one Attack stroke for every friendly squad assigned to Attack in Units Selection.':'Draw one Defense stroke for every friendly squad assigned to Defense in Units Selection.';byId('orderDetail').textContent=mode==='atk'?'Recipients come from the Attack assignment in Units Selection.':'Recipients come from the Defense assignment in Units Selection.';byId('orderTitle').textContent='No '+(mode==='atk'?'Attack':'Defense')+' stroke placed yet';pathEl.setAttribute('class',mode==='def'?'def':'')
+ function setMode(next){mode=next;byId('attackMode').setAttribute('aria-pressed',String(mode==='atk'));byId('defendMode').setAttribute('aria-pressed',String(mode==='def'));byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFENSE')+' · SAME-TEAM GROUP';byId('drawHint').textContent=mode==='atk'?'Draw one Attack stroke for every eligible friendly Attack-role squad on your team.':'Draw one Defense stroke for every eligible friendly Defense-role squad on your team.';byId('orderDetail').textContent=mode==='atk'?'Recipients are eligible friendly Attack-role squads on your team.':'Recipients are eligible friendly Defense-role squads on your team.';byId('orderTitle').textContent='No '+(mode==='atk'?'Attack':'Defense')+' stroke placed yet';pathEl.setAttribute('class',mode==='def'?'def':'')
  function render(){
   const rs=recipients();
-  byId('scopeText').textContent=(mode==='atk'?'Attack':'Defense')+' role · '+rs.length+' assigned';
+  byId('scopeText').textContent=(mode==='atk'?'Attack':'Defense')+' role · '+rs.length+' demo recipients';
   byId('recipientCount').textContent=rs.length+' / '+rs.length;
-  byId('recipientCaption').textContent='Every friendly squad assigned to '+(mode==='atk'?'Attack':'Defense')+' in Units Selection receives this order.';
+  byId('recipientCaption').textContent='Demo: every eligible friendly '+(mode==='atk'?'Attack':'Defense')+'-role squad on the issuing team receives this order.';
   byId('fieldMode').textContent=(mode==='atk'?'ATTACK':'DEFENSE')+' · UNITS SELECTION GROUP';
   document.querySelectorAll('.friendly').forEach(g=>{const active=g.dataset.role===mode;g.style.opacity=active?'1':'.28';g.style.filter=active?'none':'grayscale(1)';});
   document.querySelectorAll('.squad-row').forEach(row=>{const s=squads.find(x=>x.id===row.dataset.row),o=orders[s.id][mode],sameRole=s.role===mode;row.querySelector('.squad-status').textContent=!sameRole?'Other role':o?'Ordered':'Assigned';row.querySelector('.squad-detail').textContent=!sameRole?'Assigned to '+(s.role==='atk'?'Attack':'Defense'):o?(o.role==='atk'?'Attack → ':'Defense → ')+o.target:'Awaiting '+(mode==='atk'?'Attack':'Defense')+' stroke';});
@@ -217,7 +217,7 @@ svg#field{display:block;width:100%;height:auto;border-radius:11px;background:#e4
   pinLayer.innerHTML='';
   rs.forEach((s,i)=>{const el=document.createElementNS('http://www.w3.org/2000/svg','circle');el.setAttribute('cx',s.x+(i-1)*7);el.setAttribute('cy',s.y-24);el.setAttribute('r','7');el.setAttribute('class','order-pin'+(mode==='def'?' def':''));pinLayer.appendChild(el)});
   byId('orderTitle').textContent=(mode==='atk'?'Attack':'Defend')+' → '+target.name;
-  byId('orderDetail').textContent='One stroke created '+rs.length+' separate '+(mode==='atk'?'Attack':'Defense')+' orders for the Units Selection role group.';
+  byId('orderDetail').textContent='One stroke created '+rs.length+' separate '+(mode==='atk'?'Attack':'Defense')+' orders for the same-team role group.';
   render();
  }
  setMode('atk');render();

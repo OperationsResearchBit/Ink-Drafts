@@ -502,3 +502,22 @@ The project owner requested that stroke control first command all friendly squad
 **Implementation consequence:** Phase 1 needs a canonical server-side mapping from the Units Selection Attack/Defense role pools to stable recipient squad identities. The client cannot declare arbitrary recipients or use localStorage as server authority. The server-authoritative friendly role pool must be defined without assuming either a one-seat or all-same-team scope; do not overwrite another human teammate's separate order unless the owner explicitly approves a shared-team command model. The three illustrative units per role in the board are not a claim about live roster size.
 
 **Coordination:** current visible Ship queue still has no squad role-pool fan-out implementation ticket; Mission 2 briefing remains Ship's next task and issue #5 remains Ship-owned personality work. No runtime task is assigned to ChatGPT by this design clarification. No Ink-Skirmish runtime files were changed.
+
+
+## Squad command team-wide recipient model and source reconciliation — 2026-12-30
+
+**Owner direction clarified:** Squad Attack and Squad Defense are team-wide commands. One Attack stroke reaches every eligible friendly Attack-role squad on the issuing team; one Defense stroke reaches every eligible friendly Defense-role squad on that team. Eligible human and bot seats are included; the opposing team is excluded. Phase 1 needs no battlefield tap-selection.
+
+**Important source correction:** refreshed Ink-Skirmish main at 4c3d3f9a1dbc8a205ac9dff3cf9a74b862750a79. Units Selection currently chooses unit types for each role using localStorage indexes army.atk and army.def; the Army data source describes this as “Looks only”. It does not send a server-authoritative recipient list. The live match model is seat/role-based: five seats per team, per-seat orders.atk / orders.def, human role history in wallet squad state, and one role order chosen per bot seat at match start.
+
+**Implementation model:** the server derives eligible same-team recipient seats from authoritative active role membership and writes one distinct order per seat+role. Keep the one-stroke client message; do not accept arbitrary recipient IDs or treat localStorage as server authority. Respect bot role membership rather than creating a second bot role. Identical routes from one fan-out must not trigger accidental link-pair bonuses.
+
+**Two remaining runtime contract decisions:** (1) how the server represents active Attack/Defense membership, especially for bot seats; (2) whether a team-wide order may replace a teammate's pen-lift-locked role order while that seat has not pressed Ready. The handoff recommends replacing pending same-role orders on non-Ready seats and leaving Ready seats immutable, but that precedence still needs owner approval.
+
+Artifacts:
+- [Phase 1 team-wide fan-out source reconciliation](drafts/21-squad-command-control/PHASE-1-TEAM-WIDE-FANOUT-SOURCE-RECONCILIATION.md)
+- [Updated Phase 1 handoff](drafts/21-squad-command-control/PHASE-1-SQUAD-WIDE-STROKE-HANDOFF.md)
+- [Updated parent specification](drafts/21-squad-command-control/SQUAD-WIDE-STROKES-AND-INDIVIDUAL-CONTROL-SPEC.md)
+- [Updated command board](drafts/21-squad-command-control/SQUAD-COMMAND-CONTROL-BOARD.html)
+
+**Ship coordination:** latest visible Ship queue has no team-wide squad-fan-out implementation ticket; issue #5 remains the separate Ship-owned Cautious-vs-Bold tutorial. No runtime assignment is made here. No Ink-Skirmish runtime files changed and no tests were run.

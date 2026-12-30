@@ -1,5 +1,8 @@
 # Squad-wide strokes and individual squad command — design and implementation handoff
 
+> **Phase 1 clarification (2026-12-30):** team-wide same-team Attack/Defense fan-out is the owner-confirmed scope. The final section “Phase 1 recipient model — current-source correction” supersedes earlier wording that treated Units Selection as the server-authoritative recipient roster.
+
+
 **Status:** Proposed architecture; owner approval required for command semantics and Ship coordination required before runtime work.
 
 ## Product direction
@@ -166,3 +169,40 @@ Relevant inspected sources:
 - server/lib/config.js: current spot and squad name constants.
 
 **Evidence boundary:** source-grounded design handoff only. No runtime files were changed and no browser/device test was run.
+
+
+---
+
+## Phase 1 recipient model — current-source correction (2026-12-30)
+
+This section supersedes earlier wording that described Units Selection as a server-authoritative list of squad recipients or left the Attack/Defense team boundary undecided.
+
+### Owner-confirmed team scope
+
+- One Attack stroke commands every eligible friendly Attack-role squad on the issuing team.
+- One Defense stroke commands every eligible friendly Defense-role squad on that team.
+- The fan-out includes eligible human and bot seats where that role is active. It never includes the opposing team.
+- Attack and Defense remain separate; a stroke affects only its matching role.
+- Phase 1 uses no battlefield tap-selection. Individual and multi-select commands remain later opt-in features.
+
+### What the live Units Selection currently means
+
+The Army UI stores an Attack and Defense unit-type index in browser localStorage. The source labels this choice “Looks only”; it does not send a server-authoritative list of recipient squad IDs. The match has five seats per team, with per-seat role-keyed order storage. Bots currently choose one role order per seat at match start. The server must derive eligible recipients from authoritative match/seat role membership, not localStorage, and must not assume every bot seat has both roles active.
+
+For Phase 1, use **match seat + role** as the per-match recipient key. Write an independent order record for each eligible recipient. Do not invent persistent squad IDs that the current resolver and wallet history do not have. A later individual-dot feature may require a separate identity model.
+
+### Order precedence proposal — owner approval required before runtime
+
+The current handler blocks a seat after Ready and blocks replacement of a role order after that role is locked. A team-wide command needs an explicit cross-seat precedence rule.
+
+Recommended behavior for review: the latest team-wide stroke replaces pending orders for the matching role on same-team seats that have not pressed Ready; Ready seats remain immutable. The server returns applied/skipped counts and reasons. This recommendation is not an approved gameplay rule.
+
+### Resolver constraints
+
+- Preserve per-seat/per-role order records so the existing resolver, march messages, wallet progression and result history identify recipients.
+- Bots receive the group order only when their server-owned active role matches; do not silently create a second bot role.
+- Identical paths from one fan-out must not trigger link.pairs as though they were independently drawn linked strokes.
+- Test the additional same-target Attack orders under existing combat rules; do not weaken group orders to hide the balance effect.
+- Generate fog and teammate confirmation from server-side recipient decisions; never expose enemy IDs, paths or hidden information.
+
+See [Phase 1 team-wide fan-out source reconciliation](PHASE-1-TEAM-WIDE-FANOUT-SOURCE-RECONCILIATION.md) for exact source contracts and test matrix.
