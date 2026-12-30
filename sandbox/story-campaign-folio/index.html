@@ -2,7 +2,7 @@
 PURPOSE: Responsive, isolated preview of the proposed Story Campaign Folio entry point and viewer.
 AUDIENCE / EVENTUAL RUNTIME OWNER: Project owner for review; Ship Claude owns any runtime implementation.
 STATUS: Prototype-tested locally at 320x568, 390x844, and 1024x768 using headless Chromium. This is not a live-game or physical-device test.
-SOURCE BASIS: Current Ink-Skirmish main at runtime commit 4be0a67ea0bc4abe3e935bbe3c5bd8d9a7b0e178; campaign data in docs/game/camp-c.js, camp-d.js, camp-a.js, and camp-b.js; menu in docs/game/camp-menu.js.
+SOURCE BASIS: Current Ink-Skirmish main at runtime commit 1a0d8c9c1ecdf9adc54c5c074b5bbf96928e0bef (includes the Campaign wording correction and Easel landscape-fit follow-up); campaign data in docs/game/camp-c.js, camp-d.js, camp-a.js, and camp-b.js; menu in docs/game/camp-menu.js.
 ASSET: Put the original uploaded 1536x1152 WebP beside this file as campaign-folio.webp. A file picker fallback is available if it is absent.
 NON-GOALS: This prototype is not loaded by the game, does not access game APIs, does not store or mutate progress, and does not replace playable maps/cards.
 NEXT VALIDATION: Ship Claude's mockup/integration review; test the deployed build and a physical phone before calling the feature integrated or validated.
@@ -64,7 +64,7 @@ dialog::backdrop{background:#171510d9;backdrop-filter:blur(3px)}
 .viewer-heading{min-width:0;flex:1;font:700 12px system-ui,sans-serif;letter-spacing:.06em}
 .viewer-hint{font:10px system-ui,sans-serif;color:#d4c7a5;margin-top:2px}
 .viewer-action{min-height:40px;padding:8px 12px;border:1px solid #88764d;border-radius:7px;background:#f0e5c9;color:#30291d;font:700 11px system-ui,sans-serif}
-.viewer-close{min-width:42px;min-height:42px;padding:8px;border:1px solid #94896f;border-radius:7px;background:transparent;color:white;font:700 20px system-ui,sans-serif}
+.viewer-close{min-width:44px;min-height:44px;padding:8px;border:1px solid #94896f;border-radius:7px;background:transparent;color:white;font:700 20px system-ui,sans-serif}
 .viewer-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;align-items:center;justify-content:center;padding:12px;background:radial-gradient(ellipse,#ede1c8,#d7c9ac)}
 .viewer-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 8px 26px #40331e4d;border:1px solid #b6a477}
 .viewer-scroll.zoomed{display:block;text-align:center}
@@ -82,8 +82,8 @@ dialog::backdrop{background:#171510d9;backdrop-filter:blur(3px)}
 <section class="panel" aria-label="Story Campaign menu mockup">
   <div class="panel-head">
     <div class="eyebrow">The Story Campaign</div>
-    <h1>Eight chapters.<br>One unfolding war.</h1>
-    <p class="sub">Choose your next campaign chapter. Your orders decide what happens next.</p>
+    <h1 id="campaignTitle">Story Campaign: 8 chapters</h1>
+    <p class="sub" id="campaignSummary">0 of 8 won. Take more spots than your rival.</p>
     <div class="progress" aria-label="Campaign progress: zero of eight chapters won"><span></span></div>
   </div>
   <div class="folio-card">
@@ -92,10 +92,10 @@ dialog::backdrop{background:#171510d9;backdrop-filter:blur(3px)}
     <button class="folio-button" id="openFolio">VIEW FOLIO</button>
   </div>
   <div class="tools">
-    <button class="tool" type="button">Drawing Drills · 0/8</button>
+    <button class="tool" type="button">Drawing drills (0 of 8)</button>
     <button class="tool" type="button">Field Lab</button>
   </div>
-  <button class="switch" type="button">Switch to Classic · 4 missions</button>
+  <button class="switch" type="button">Switch to Classic (4 missions)</button>
   <div class="list-head"><strong>Story chapters</strong><span>0 of 8 won</span></div>
   <div class="chapters" id="chapters"></div>
   <div class="footnote">SANDBOX MOCKUP · Illustrative chapter cards only; not connected to live game progress.</div>
@@ -119,7 +119,7 @@ dialog::backdrop{background:#171510d9;backdrop-filter:blur(3px)}
 const storyChapters=['The Misty Ford','The Sunlit Ridge','Hold the Timber Span','Crimson Banners at Dusk','The Lantern Harbor','Harbor in Flames','The Frozen Pass','Siege of the Iron Peak'];
 const classicMissions=['Dawn at the Bridge','Orchard Crossroads','Night Harbour','Winter Ridge'];
 const chapterList=document.getElementById('chapters');
-const folioCard=document.querySelector('.folio-card'),switchButton=document.querySelector('.switch'),listTitle=document.querySelector('.list-head strong'),listCount=document.querySelector('.list-head span');
+const folioCard=document.querySelector('.folio-card'),switchButton=document.querySelector('.switch'),listTitle=document.querySelector('.list-head strong'),listCount=document.querySelector('.list-head span'),campaignTitle=document.getElementById('campaignTitle'),campaignSummary=document.getElementById('campaignSummary');
 let storyMode=true;
 function renderChapterList(){
   const items=storyMode?storyChapters:classicMissions;
@@ -132,9 +132,11 @@ function renderChapterList(){
     button.append(number,title,state);chapterList.append(button);
   });
   folioCard.hidden=!storyMode;
+  campaignTitle.textContent=storyMode?'Story Campaign: 8 chapters':'Classic: 4 missions';
+  campaignSummary.textContent=storyMode?'0 of 8 won. Take more spots than your rival.':'0 of 4 won. Take more spots than your rival.';
   listTitle.textContent=storyMode?'Story chapters':'Classic missions';
   listCount.textContent=storyMode?'0 of 8 won':'0 of 4 won';
-  switchButton.textContent=storyMode?'Switch to Classic · 4 missions':'Switch to Story · 8 chapters';
+  switchButton.textContent=storyMode?'Switch to Classic (4 missions)':'Switch to Story (8 chapters)';
 }
 switchButton.addEventListener('click',()=>{storyMode=!storyMode;renderChapterList();});
 renderChapterList();
