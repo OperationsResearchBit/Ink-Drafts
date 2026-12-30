@@ -267,3 +267,17 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 - EAS-017 and EAS-018 remain Ship-owned and are ready/not started in the latest visible queue. Any later runtime proposal must check for overlap with their march, message and playback work before selecting paths.
 - No runtime, gameplay, server, sound or production asset files changed. No runtime assignment is made. No fluid tuning, browser, frame-time, device or playtest result is claimed.
 
+
+
+## E2-010 — EAS-019 live-HUD wax-seal review — 2026-12-30
+
+**Status:** Source-grounded design review and responsive concept board committed; owner approval still required. No runtime assignment.
+
+- [EAS-019 source review](drafts/14-eas-019-live-hud-seals/EAS-019-SOURCE-REVIEW.md) evaluates the new seal proposal against the actual HUD row, current state semantics, existing action palette, responsive space, accessibility, module loading and the 2KB file ceiling.
+- [Live-HUD seal integration board](drafts/14-eas-019-live-hud-seals/EAS-019-LIVE-HUD-SEAL-BOARD.html) previews Attack / Ready / Defend seals inside the current Units → Attack → Ready → Defend → Options bottom row. It preserves the bottom dock in landscape and is a static concept, not a game-connected preview.
+- Recommendation: keep EAS-019 seal-only. Defer Tactics / Units / Map tabs and the 92px landscape rail; Map behavior is undefined and the queued runtime ticket excludes both.
+- Attack and Defend are selected tools and should expose aria-pressed from their real selected state. Ready sends the existing Ready message and must remain an action, not a pressed/toggle tool.
+- At 320px, the current dock leaves 304px for its row. With Units and Options unchanged at 48px, 64px seal controls fit only with 4px row gaps; the board demonstrates that responsive adjustment and a 72–74px vertical seal target.
+- Source review found docs/game/files.js at 2,046 bytes, just below the 2KB module ceiling. The current extra-files.js is loaded after the main HUD, so it is not automatically an early dependency path. Ship must verify a size-safe pre-HUD integration.
+- Latest visible Ship queue leaves EAS-017 and EAS-018 ahead of EAS-019; the seal ticket is still waiting for the owner to approve the look. Ship retains runtime implementation.
+- No runtime, server, loader, production asset or deployment file changed. No browser/device/physical-phone/playtest test was run. No runtime assignment or production-art approval is made.
