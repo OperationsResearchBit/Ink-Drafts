@@ -454,3 +454,20 @@ The review covers juice/hit-stop, cues, adaptive music stems, meta progression, 
 - Source baseline refreshed to Ink-Skirmish `main` at `b787b2092951d570f99e90f0c4c2383868432eb3`. Ship's immediately preceding commit is limited to the PIXI wash result-state display and Units `aria-expanded` state; no file overlap with this source-map note. The current Ship queue does not list this Waterline module batch; the only visible open PR is #4 (contributor/safety entry points). The old `spotlight-resolving-spot` branch is an ancestor of current `main` and has no commits ahead.
 - A specific visual review is still required for hold, one-side capture, contested, three-objective playback, calm mode, pause/speed changes, and 320×568 / 390×844 portrait plus landscape. `b0.js` and `sfc.js` both contain capture/flag drawing; the note marks their visual relationship as a review target, not a confirmed defect.
 - **Boundary:** Easel-only documentation changed. No runtime or server files, tests, assets, settings, production data or deployment were modified. No browser/device/screen-reader/human-playtest acceptance is claimed.
+
+
+## Squad-wide strokes and individual squad control — 2026-12-30
+
+**Status: Design handoff committed; runtime not assigned.**
+
+The project owner requested that stroke control first command all friendly squads in Attack or Defense mode, followed by optional individual-dot and multi-selection control. The requested longer-term capabilities include independent routes/objectives, formations (tight / spread / paired), Hunt / Intercept / Defend targeting, and stronger leader / follower / aggressive / cautious personality interactions. The core rule is that squad-wide commands must be just as capable as individual orders.
+
+**Easel artifact:** [Squad-wide strokes and individual control specification](drafts/21-squad-command-control/SQUAD-WIDE-STROKES-AND-INDIVIDUAL-CONTROL-SPEC.md).
+
+**Source findings:** current `docs/game/tap.js` replaces one order for the active role; `docs/game/paths.js` sends one order payload; `server/lib/rules.js` resolves one attack and one defense order per seat; `server/lib/link.js` assumes one attack order per seat. This requires a client / protocol / server / replay migration, not merely changing stroke rendering.
+
+**Ownership and overlap:** existing issue #5 (“Cautious vs. bold units on the same route”) is explicitly Ship Claude-owned in the prior register. It remains Ship-owned. The new per-squad command architecture is not assigned to ChatGPT or Ship by this design entry; the project owner / Ship must agree on the implementation owner and file-level scope before runtime edits. Do not overlap issue #5.
+
+**Recommended delivery:** Phase 1 squad-wide order fan-out; Phase 2 optional individual and multi-selection; Phase 3 formations and target intents; Phase 4 deterministic personality and team interactions. Preserve existing attack-tip / defense-midpoint targeting, clean-stroke, side / flank, blocking, abilities, linking, hidden-information rules and replay semantics where compatible.
+
+**Validation:** read-only source inspection. No Ink-Skirmish runtime files, tests, server behavior, deployment or production data were changed. No browser, device or human-playtest acceptance is claimed.
