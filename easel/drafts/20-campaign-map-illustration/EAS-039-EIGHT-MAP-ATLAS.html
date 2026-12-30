@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EAS-039 · Eight Chapter Map Atlas</title>
+<style>
+:root{color-scheme:light;--paper:#eee8d9;--ink:#373c35;--muted:#77796d;--rule:#c9c0ab}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}
+main{max-width:1440px;margin:auto;padding:clamp(18px,3vw,42px)}
+header{max-width:850px;margin:0 auto 30px;text-align:center}
+.kicker{font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#777b69}
+h1{font:normal clamp(29px,4vw,48px)/1.08 Georgia,serif;margin:12px 0 9px;letter-spacing:-.025em}
+header p{margin:0;color:#686c61;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+figure{margin:0;padding:12px 12px 14px;background:#f7f2e7;border:1px solid #d7ceba;border-radius:7px;box-shadow:0 4px 13px #443b2910}
+figure svg{display:block;width:100%;height:auto;aspect-ratio:600/380;background:#e9e3d2;border-radius:3px}
+figcaption{display:flex;align-items:baseline;gap:10px;padding:12px 4px 0}
+.num{font:700 11px/1 system-ui,sans-serif;letter-spacing:.12em;color:#8d8066}
+.name{font-size:19px;font-weight:normal}
+.note{margin:3px 4px 0;color:#77796d;font:12px/1.4 system-ui,sans-serif}
+footer{max-width:900px;margin:28px auto 0;padding-top:17px;border-top:1px solid var(--rule);color:#686c61;font:13px/1.55 system-ui,sans-serif}
+@media(max-width:760px){main{padding:16px}.grid{grid-template-columns:1fr;gap:15px}figure{padding:8px 8px 12px}figcaption{padding-top:9px}.name{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Easel design study · EAS-039 · 30 December 2026</div>
+<h1>The Story Campaign Field Atlas</h1>
+<p>Eight hand-painted map directions for the eight chapters. Each landscape is drawn beneath the live tactical layer; these studies contain no objective labels, team marks, paths, counters or controls.</p>
+</header>
+<section class="grid" aria-label="Eight illustrated campaign map concepts">
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-labelledby="m1t m1d">
+<title id="m1t">The Misty Ford</title><desc id="m1d">A wide blue-green river crossing with pale ford stones, soft banks, reeds and mist.</desc>
+<defs>
+<linearGradient id="m1paper" x2="0" y2="1"><stop stop-color="#f0eadb"/><stop offset="1" stop-color="#e6e0d0"/></linearGradient>
+<linearGradient id="m1water" x2=".1" y2="1"><stop stop-color="#b6cdca"/><stop offset=".5" stop-color="#92b5b7"/><stop offset="1" stop-color="#789da3"/></linearGradient>
+<filter id="m1soft"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="m1grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0"/></filter>
+</defs>
+<rect width="600" height="380" fill="url(#m1paper)"/>
+<path d="M0 0H600V90C515 108 468 82 403 103S270 126 207 103 76 82 0 110Z" fill="#bac2a4" opacity=".8"/>
+<path d="M0 0H600V48C522 71 459 45 388 65S245 86 183 62 68 54 0 78Z" fill="#8fa48e" opacity=".43"/>
+<path d="M0 281C79 253 151 279 219 298S353 309 425 286 532 276 600 297V380H0Z" fill="#b6b899"/>
+<path d="M-18 125C67 141 110 177 180 164S302 145 364 170 490 188 620 157L620 279C522 301 466 270 390 284S247 305 178 277 61 269-18 251Z" fill="url(#m1water)"/>
+<path d="M-10 143C75 162 116 190 183 177S302 159 365 184 489 201 612 174" fill="none" stroke="#e5e8d9" stroke-width="15" opacity=".48" stroke-linecap="round"/>
+<path d="M-8 235C74 247 120 269 187 257S303 242 370 264 493 281 610 250" fill="none" stroke="#587f87" stroke-width="6" opacity=".34" stroke-linecap="round"/>
+<path d="M22 192C94 205 131 220 193 208S309 194 368 214 491 228 582 205" fill="none" stroke="#e1e9df" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+<g fill="#c8c4af" stroke="#8d9a8d" stroke-width="2" opacity=".86">
+<path d="M379 229q13-10 25 0l7 8q-9 10-25 6l-9-7z"/><path d="M410 245q12-8 24 0l5 8q-11 8-25 3l-7-5z"/><path d="M441 228q11-8 21 0l6 7q-8 9-22 5l-8-6z"/>
+</g>
+<g fill="#f8f5e9" opacity=".52" filter="url(#m1soft)"><path d="M-20 81C88 48 171 108 267 83S456 69 620 89v34C476 101 388 132 277 118S91 107-20 132Z"/><path d="M-20 275C88 249 166 286 258 265S453 248 620 267v25C472 274 377 307 270 294S91 285-20 304Z"/></g>
+<g fill="none" stroke="#687d63" stroke-linecap="round" opacity=".72"><path d="M34 301q-5-35 5-61m-4 45q-13-19-22-18m28 9q10-18 18-20M548 298q6-33-1-58m3 42q15-16 25-13m-27 0q-10-18-17-20" stroke-width="3"/><path d="M67 88l-7-28m7 28 12-25m-12 25-18-18M518 89l-6-30m6 30 13-25m-13 25-18-18" stroke-width="4"/></g>
+<g fill="#71846b" opacity=".68"><path d="M43 66l17-30 17 30zM492 68l18-34 18 34zM535 78l13-25 13 25z"/></g>
+<g fill="none" stroke="#667e70" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M0 119q62 16 110 25t101 3m201 1q76 24 126 10t62-14"/><path d="M0 277q66-15 116 0t105 20m191-2q75-18 124-11t64 14"/></g>
+<rect width="600" height="380" filter="url(#m1grain)" opacity=".19"/>
+</svg>
+<figcaption><span class="num">I</span><span class="name">The Misty Ford</span></figcaption><p class="note">A broad, readable crossing; shallow stones and mist establish the geography.</p>
+</figure>
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-labelledby="m2t m2d">
+<title id="m2t">The Sunlit Ridge</title><desc id="m2d">A long ochre ridge with layered grassy slopes, a winding lower trail and scattered woodland.</desc>
+<defs><linearGradient id="m2paper" x2="0" y2="1"><stop stop-color="#f2ead6"/><stop offset="1" stop-color="#e7dfc9"/></linearGradient><linearGradient id="m2hill" x2="0" y2="1"><stop stop-color="#c8be91"/><stop offset="1" stop-color="#9da77f"/></linearGradient><filter id="m2grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .1 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m2paper)"/>
+<path d="M0 90C88 71 141 95 211 77S335 52 402 78 518 92 600 63V0H0Z" fill="#d5c99e" opacity=".65"/>
+<path d="M-20 225C64 196 111 164 176 152S278 109 340 96 457 100 510 141 572 170 620 160V380H-20Z" fill="url(#m2hill)"/>
+<path d="M-20 249C79 218 119 193 184 183S285 141 345 128 454 127 514 164 576 192 620 183" fill="none" stroke="#e8d8ad" stroke-width="22" opacity=".5" stroke-linecap="round"/>
+<path d="M-15 302C70 270 129 255 205 243S333 194 400 192 523 215 617 235V380H-15Z" fill="#bec097" opacity=".8"/>
+<path d="M-10 330C86 296 139 290 220 274S351 230 421 231 542 251 610 278" fill="none" stroke="#8b9874" stroke-width="4" opacity=".48"/>
+<path d="M40 351C105 314 173 320 226 292S314 258 376 263 489 299 556 286" fill="none" stroke="#a18d69" stroke-width="6" opacity=".6" stroke-linecap="round"/>
+<path d="M55 353C121 324 174 327 229 301S318 271 376 277 476 307 546 298" fill="none" stroke="#ead9b4" stroke-width="2.5" opacity=".8" stroke-linecap="round"/>
+<g fill="#758365" opacity=".76"><path d="M33 184l18-33 18 33zM58 192l14-26 14 26zM104 166l20-37 20 37zM150 146l17-31 17 31zM208 124l15-27 15 27zM472 149l17-31 17 31zM510 171l20-36 20 36zM548 181l16-29 16 29z"/></g>
+<g fill="none" stroke="#65785c" stroke-width="4" stroke-linecap="round" opacity=".62"><path d="M48 182l2-30m0 30-13-18m13 18 14-19M122 163l1-37m0 37-15-22m15 22 17-24M493 151l1-31m0 31-14-20m14 20 15-21M541 177l2-34m-2 34-15-20m15 20 17-21"/></g>
+<g fill="#d5c99f" opacity=".65"><path d="M244 197q24-13 40 0t34 0q-19 16-43 12t-31-12zM389 164q22-12 39 0t29-1q-17 15-41 11t-27-10z"/></g>
+<path d="M302 40q58 22 112 5t108 18" fill="none" stroke="#fff7e6" stroke-width="18" opacity=".32" stroke-linecap="round"/>
+<rect width="600" height="380" filter="url(#m2grain)" opacity=".18"/>
+</svg>
+<figcaption><span class="num">II</span><span class="name">The Sunlit Ridge</span></figcaption><p class="note">A warm ridge spine, woodland edge and trail read as one continuous high-ground landscape.</p>
+</figure>
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-labelledby="m3t m3d">
+<title id="m3t">Hold the Timber Span</title><desc id="m3d">A narrow river divides wooded banks, crossed by a timber bridge and a shallow southern ford.</desc>
+<defs><linearGradient id="m3paper" x2="0" y2="1"><stop stop-color="#eee8d8"/><stop offset="1" stop-color="#e4dfd0"/></linearGradient><linearGradient id="m3water" x2="0" y2="1"><stop stop-color="#b4cbca"/><stop offset="1" stop-color="#789da4"/></linearGradient><filter id="m3grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="13"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .1 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m3paper)"/>
+<path d="M0 0H600V128C499 141 430 132 361 145S211 144 145 133 47 139 0 150Z" fill="#adb89c" opacity=".68"/>
+<path d="M0 237C86 221 144 241 209 251S352 253 418 235 532 222 600 238V380H0Z" fill="#b8b99b" opacity=".8"/>
+<path d="M-15 151C88 138 150 154 220 164S364 162 430 148 533 143 615 159L615 228C532 213 477 226 405 239S260 233 195 222 76 215-15 229Z" fill="url(#m3water)"/>
+<path d="M-10 163C84 151 149 170 218 177S365 176 431 163 534 158 610 172" fill="none" stroke="#e3e9dc" stroke-width="12" opacity=".56" stroke-linecap="round"/>
+<path d="M-6 213C91 204 151 216 221 222S364 220 431 205 532 205 611 217" fill="none" stroke="#587e84" stroke-width="4" opacity=".4" stroke-linecap="round"/>
+<path d="M259 126C255 157 258 209 263 250L302 251C299 214 303 161 301 126Z" fill="#907c61" opacity=".25"/>
+<g fill="#b68e64" stroke="#755b43" stroke-width="2.3" stroke-linejoin="round">
+<path d="M243 131L310 131 313 244 240 244Z" opacity=".84"/>
+<path d="M235 142L318 142 315 154 238 154ZM237 174L316 174 314 185 239 185ZM239 206L315 206 313 217 241 217ZM240 237L312 237 311 247 241 247Z"/>
+</g>
+<g stroke="#ede0c3" stroke-width="3" opacity=".8"><path d="M247 157L307 157M247 190L308 190M249 222L307 222"/></g>
+<g fill="none" stroke="#6b745c" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M40 129l-4-36m4 36-15-21m15 21 15-24M88 130l1-32m-1 32-14-20m14 20 15-22M493 131l-1-35m1 35-14-19m14 19 15-22M548 126l3-35m-3 35-15-20m15 20 16-22"/></g>
+<g fill="#71836a" opacity=".73"><path d="M25 96l15-29 17 29zM73 99l16-31 17 31zM479 98l16-30 16 30zM532 94l18-33 18 33z"/></g>
+<g fill="#c8c3a8" stroke="#8e9a8d" stroke-width="1.5"><path d="M253 294q16-9 29 0l5 7q-16 9-31 3zM285 310q13-9 23 0l4 7q-12 8-27 2zM317 294q14-8 25 0l4 7q-13 9-27 3z"/></g>
+<path d="M0 266q70-19 135 5m321-3q64-21 144 0" fill="none" stroke="#81906e" stroke-width="3" opacity=".5"/>
+<rect width="600" height="380" filter="url(#m3grain)" opacity=".18"/>
+</svg>
+<figcaption><span class="num">III</span><span class="name">Hold the Timber Span</span></figcaption><p class="note">The bridge is the single strong landmark; the ford remains a quieter secondary crossing.</p>
+</figure>
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-labelledby="m4t m4d">
+<title id="m4t">Crimson Banners at Dusk</title><desc id="m4d">A stone causeway crosses a river toward a distant court, under a violet dusk wash.</desc>
+<defs><linearGradient id="m4paper" x2="0" y2="1"><stop stop-color="#e9e0d7"/><stop offset="1" stop-color="#d9d2c9"/></linearGradient><linearGradient id="m4water" x2="0" y2="1"><stop stop-color="#91a6ad"/><stop offset="1" stop-color="#6f8793"/></linearGradient><linearGradient id="m4dusk" x2="1" y2="1"><stop stop-color="#a99cab" stop-opacity=".05"/><stop offset="1" stop-color="#8b8298" stop-opacity=".42"/></linearGradient><filter id="m4grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="19"/><feColorMatrix values="0 0 0 0 .34 0 0 0 0 .31 0 0 0 0 .32 0 0 0 .1 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m4paper)"/>
+<path d="M0 0H600V108C508 125 456 106 386 120S250 130 188 110 64 99 0 126Z" fill="#b5aa9e" opacity=".5"/>
+<path d="M0 228C94 214 147 231 222 244S352 250 419 230 533 213 600 231V380H0Z" fill="#b2b09d"/>
+<path d="M-20 145C69 167 125 152 196 164S326 206 389 219 508 236 620 207V305C511 326 443 297 370 285S240 245 172 246 58 267-20 251Z" fill="url(#m4water)"/>
+<path d="M-8 158C79 180 124 169 197 181S327 220 389 234 512 248 610 225" fill="none" stroke="#d9d9d0" stroke-width="12" opacity=".42" stroke-linecap="round"/>
+<path d="M-15 241C60 254 119 233 176 236S300 276 373 292 520 313 610 285" fill="none" stroke="#526f7a" stroke-width="4" opacity=".45" stroke-linecap="round"/>
+<path d="M-8 256L110 223 247 205 385 151 479 105" fill="none" stroke="#8e816f" stroke-width="29" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 250L110 217 247 198 385 145 479 98" fill="none" stroke="#c8b99f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 244L112 211 248 191 389 137 475 92" fill="none" stroke="#e3d5b9" stroke-width="3" opacity=".82"/>
+<path d="M449 43l33-19 34 17 34-5 50 26v69l-151-2Z" fill="#8e887f" opacity=".57"/>
+<g fill="#77766f" opacity=".75"><path d="M478 72v-37h25v37zM514 72V23h20v49zM543 76V45h18v31z"/></g>
+<g fill="#c3b29d" opacity=".65"><path d="M480 85h25v17h-25zM516 83h18v20h-18zM546 86h16v18h-16z"/></g>
+<path d="M0 0H600V380H0Z" fill="url(#m4dusk)"/>
+<g fill="none" stroke="#f0ddd0" stroke-width="3" opacity=".35"><path d="M22 70q110-34 208 3m158 4q88-23 175-2M22 340q109-30 190-3"/></g>
+<g fill="none" stroke="#6a7562" stroke-width="3" opacity=".5"><path d="M70 285l-3-38m3 38-14-21m14 21 14-20M544 297l2-40m-2 40-15-21m15 21 15-22"/></g>
+<rect width="600" height="380" filter="url(#m4grain)" opacity=".18"/>
+</svg>
+<figcaption><span class="num">IV</span><span class="name">Crimson Banners at Dusk</span></figcaption><p class="note">Stone causeway, river edge and court architecture; no baked-in team-color banners.</p>
+</figure>
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-labelledby="m5t m5d">
+<title id="m5t">The Lantern Harbor</title><desc id="m5d">A sheltered moonlit harbor with a hooked shoreline, timber piers, customs shore and blue-grey water.</desc>
+<defs><linearGradient id="m5paper" x2="0" y2="1"><stop stop-color="#e9e7dd"/><stop offset="1" stop-color="#d8d9d0"/></linearGradient><linearGradient id="m5water" x2="0" y2="1"><stop stop-color="#9fb6bb"/><stop offset="1" stop-color="#718b96"/></linearGradient><filter id="m5grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="2" seed="23"/><feColorMatrix values="0 0 0 0 .31 0 0 0 0 .34 0 0 0 0 .34 0 0 0 .1 0"/></filter><filter id="m5glow"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<rect width="600" height="380" fill="url(#m5paper)"/>
+<path d="M0 0H600V118C548 128 516 113 477 123S421 154 370 151 294 120 251 129 167 165 123 155 46 138 0 156Z" fill="#b8b9a7" opacity=".72"/>
+<path d="M0 0H600V57C540 70 494 54 449 71S379 101 326 88 230 78 192 104 91 109 0 119Z" fill="#98a18f" opacity=".4"/>
+<path d="M-10 174C67 160 117 171 159 199S233 224 278 199 364 158 408 179 501 214 617 184V390H-10Z" fill="url(#m5water)"/>
+<path d="M-5 184C79 172 115 182 161 211S232 234 280 210 362 174 410 194 508 229 610 201" fill="none" stroke="#dce3d8" stroke-width="12" opacity=".44" stroke-linecap="round"/>
+<path d="M30 285C102 263 159 289 214 270S322 248 377 271 502 302 581 272" fill="none" stroke="#567d88" stroke-width="4" opacity=".45" stroke-linecap="round"/>
+<path d="M95 105L123 180 138 232" fill="none" stroke="#8a755d" stroke-width="18" opacity=".88" stroke-linecap="round"/>
+<path d="M80 105L108 180 123 232" fill="none" stroke="#c1a57b" stroke-width="9" opacity=".9" stroke-linecap="round"/>
+<path d="M240 85L260 143 276 202" fill="none" stroke="#8a755d" stroke-width="20" stroke-linecap="round"/>
+<path d="M240 85L260 143 276 202" fill="none" stroke="#c5a77c" stroke-width="11" stroke-linecap="round"/>
+<path d="M403 184L430 239 449 292" fill="none" stroke="#8a755d" stroke-width="20" stroke-linecap="round"/>
+<path d="M403 184L430 239 449 292" fill="none" stroke="#c5a77c" stroke-width="11" stroke-linecap="round"/>
+<g stroke="#78654f" stroke-width="3" opacity=".8"><path d="M93 139l38-8M101 164l39-8M111 190l38-8M247 118l39-6M254 147l39-6M264 175l39-6M417 214l37-9M427 241l38-9M438 267l37-9"/></g>
+<g fill="#807e70" opacity=".75"><path d="M480 57h27v66h-27zM514 39h22v83h-22zM543 70h25v54h-25z"/><path d="M470 54l22-21 22 21zM509 39l16-19 18 19zM538 69l18-17 17 17z"/></g>
+<g fill="#d2b985"><circle cx="492" cy="87" r="4"/><circle cx="525" cy="74" r="4"/><circle cx="555" cy="98" r="4"/></g>
+<g fill="#f1d59a" opacity=".45" filter="url(#m5glow)"><circle cx="492" cy="87" r="15"/><circle cx="525" cy="74" r="14"/><circle cx="555" cy="98" r="13"/></g>
+<g fill="none" stroke="#e7d9b6" stroke-width="3" opacity=".52"><path d="M250 221q25 8 45 0m-24 14q27 7 50-1M421 306q29 9 53 0"/></g>
+<rect width="600" height="380" filter="url(#m5grain)" opacity=".18"/>
+</svg>
+<figcaption><span class="num">V</span><span class="name">The Lantern Harbor</span></figcaption><p class="note">Sheltered water, timber piers and a recognizable hooked shoreline establish the harbor plan.</p>
+</figure>
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-labelledby="m6t m6d">
+<title id="m6t">Harbor in Flames</title><desc id="m6d">The same harbor shoreline and pier layout as Chapter Five, now with damaged timber, smoke and scorched quay.</desc>
+<defs><linearGradient id="m6paper" x2="0" y2="1"><stop stop-color="#e7e0d5"/><stop offset="1" stop-color="#d8d2c6"/></linearGradient><linearGradient id="m6water" x2="0" y2="1"><stop stop-color="#8faaaF"/><stop offset="1" stop-color="#667e88"/></linearGradient><filter id="m6grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="2" seed="23"/><feColorMatrix values="0 0 0 0 .31 0 0 0 0 .31 0 0 0 0 .3 0 0 0 .1 0"/></filter><filter id="m6smoke"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<rect width="600" height="380" fill="url(#m6paper)"/>
+<path d="M0 0H600V118C548 128 516 113 477 123S421 154 370 151 294 120 251 129 167 165 123 155 46 138 0 156Z" fill="#918f82" opacity=".72"/>
+<path d="M0 0H600V57C540 70 494 54 449 71S379 101 326 88 230 78 192 104 91 109 0 119Z" fill="#777d75" opacity=".42"/>
+<path d="M-10 174C67 160 117 171 159 199S233 224 278 199 364 158 408 179 501 214 617 184V390H-10Z" fill="url(#m6water)"/>
+<path d="M-5 184C79 172 115 182 161 211S232 234 280 210 362 174 410 194 508 229 610 201" fill="none" stroke="#cbd8d0" stroke-width="12" opacity=".36" stroke-linecap="round"/>
+<path d="M30 285C102 263 159 289 214 270S322 248 377 271 502 302 581 272" fill="none" stroke="#3f626d" stroke-width="5" opacity=".48" stroke-linecap="round"/>
+<path d="M95 105L123 180 138 232M240 85L260 143 276 202M403 184L430 239 449 292" fill="none" stroke="#5f5548" stroke-width="19" stroke-linecap="round" opacity=".9"/>
+<path d="M80 105L108 180 123 232M240 85L260 143 276 202M403 184L430 239 449 292" fill="none" stroke="#997c5e" stroke-width="9" stroke-linecap="round"/>
+<path d="M91 155l22 8-8 16-22-7zM246 137l18-6 8 17-18 8zM419 234l23 8-11 14-23-7z" fill="#403e38" opacity=".8"/>
+<path d="M238 206l25-10 22 9-10 15-25-2zM112 214l22-7 16 11-13 15-25-5z" fill="#4c4942" opacity=".72"/>
+<g fill="#77786f" opacity=".45" filter="url(#m6smoke)"><path d="M74 30q-12-28 15-30 23-5 29 23 30-10 38 18 11 26-14 40-35 13-53-7-33 5-40-22-4-19 25-22z"/><path d="M274 8q-10-26 19-31 27-3 31 24 33-3 35 24 4 27-25 34-31 9-49-12-31 3-36-20-3-13 25-19z"/></g>
+<g fill="none" stroke="#5b5750" stroke-width="4" opacity=".65"><path d="M100 36q-18 29-4 55m0-22q21-19 32-15M305 18q-19 28-3 57m0-21q21-17 33-13"/></g>
+<g fill="#d38a53" opacity=".74"><path d="M106 168q-15-25 1-44 17 16 8 44zM264 169q-15-29 4-48 19 17 8 48zM434 243q-13-22 2-39 17 13 8 39z"/></g>
+<g fill="#f1c17b" opacity=".58"><path d="M111 165q-7-17 1-27 9 12 3 27zM270 167q-7-17 1-27 9 12 3 27zM440 242q-6-15 1-24 8 10 3 24z"/></g>
+<path d="M470 57h27v66h-27zM514 39h22v83h-22zM543 70h25v54h-25z" fill="#716d62" opacity=".65"/>
+<g fill="none" stroke="#e1d0b5" stroke-width="3" opacity=".38"><path d="M250 221q25 8 45 0m-24 14q27 7 50-1M421 306q29 9 53 0"/></g>
+<rect width="600" height="380" filter="url(#m6grain)" opacity=".2"/>
+</svg>
+<figcaption><span class="num">VI</span><span class="name">Harbor in Flames</span></figcaption><p class="note">Same shoreline and pier geometry as Chapter V, altered by smoke, broken timber and ash.</p>
+</figure>
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-labelledby="m7t m7d">
+<title id="m7t">The Frozen Pass</title><desc id="m7d">A snow-bound mountain saddle with blue-grey ice, exposed graphite ridges and a narrow pass trail.</desc>
+<defs><linearGradient id="m7paper" x2="0" y2="1"><stop stop-color="#e8edf0"/><stop offset="1" stop-color="#d7e0e1"/></linearGradient><linearGradient id="m7ice" x2="0" y2="1"><stop stop-color="#b8d0d5"/><stop offset="1" stop-color="#829fa9"/></linearGradient><filter id="m7grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="31"/><feColorMatrix values="0 0 0 0 .31 0 0 0 0 .36 0 0 0 0 .39 0 0 0 .09 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m7paper)"/>
+<path d="M0 0H600V116L551 90 510 121 466 70 425 125 370 77 323 141 270 92 228 150 176 108 125 166 75 124 34 167 0 147Z" fill="#8396a0" opacity=".55"/>
+<path d="M0 0H600V91L554 61 511 96 467 39 424 94 369 45 326 112 269 61 229 118 176 76 127 130 76 91 35 133 0 112Z" fill="#f3f5f0" opacity=".88"/>
+<path d="M-10 195C70 159 132 182 194 203S287 226 346 192 460 150 520 177 585 190 620 172V380H-10Z" fill="#b8c4bf"/>
+<path d="M-10 230C66 201 126 217 190 237S288 249 352 220 468 187 528 211 585 229 620 210V380H-10Z" fill="#d9e1dc"/>
+<path d="M-10 254C74 233 131 248 197 264S292 276 356 249 465 222 530 243 588 260 620 243V380H-10Z" fill="url(#m7ice)"/>
+<path d="M-12 285C86 262 146 279 206 293S306 303 367 277 472 255 535 273 590 288 618 275" fill="none" stroke="#f1f4ed" stroke-width="15" opacity=".7" stroke-linecap="round"/>
+<path d="M20 333C104 302 163 319 228 328S345 336 410 310 522 302 593 320" fill="none" stroke="#668793" stroke-width="4" opacity=".43" stroke-linecap="round"/>
+<path d="M-5 181L76 121 135 166 187 123 248 177" fill="none" stroke="#6d7d80" stroke-width="4" opacity=".5"/>
+<path d="M355 188L410 128 462 167 508 119 610 183" fill="none" stroke="#6d7d80" stroke-width="4" opacity=".5"/>
+<g fill="#758b8b" opacity=".77"><path d="M39 169l38-55 35 53zM116 178l32-46 31 43zM424 162l39-62 42 64zM507 163l29-44 36 48z"/></g>
+<g fill="#f5f6f0" opacity=".87"><path d="M61 136l16-22 15 24zM444 130l19-30 20 31zM523 143l13-24 14 26z"/></g>
+<path d="M265 176C244 203 273 223 257 244S264 281 245 306" fill="none" stroke="#80979d" stroke-width="22" opacity=".44" stroke-linecap="round"/>
+<path d="M265 176C244 203 273 223 257 244S264 281 245 306" fill="none" stroke="#f1f3ed" stroke-width="9" opacity=".8" stroke-linecap="round"/>
+<g fill="none" stroke="#d5e0e1" stroke-width="3" opacity=".7"><path d="M74 46q56 18 102-2m217 20q65-15 120 8M55 351q65-18 121-3"/></g>
+<rect width="600" height="380" filter="url(#m7grain)" opacity=".19"/>
+</svg>
+<figcaption><span class="num">VII</span><span class="name">The Frozen Pass</span></figcaption><p class="note">A pale saddle through darker ridge walls; the snow trail leads toward the watch point.</p>
+</figure>
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-labelledby="m8t m8d">
+<title id="m8t">Siege of the Iron Peak</title><desc id="m8d">A high fortress crowns a dark mountain above a stone bridge, lower gate and outer approaches.</desc>
+<defs><linearGradient id="m8paper" x2="0" y2="1"><stop stop-color="#e9e5d9"/><stop offset="1" stop-color="#d9d8cf"/></linearGradient><linearGradient id="m8rock" x2="0" y2="1"><stop stop-color="#888c84"/><stop offset="1" stop-color="#565e5a"/></linearGradient><filter id="m8grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="37"/><feColorMatrix values="0 0 0 0 .32 0 0 0 0 .33 0 0 0 0 .3 0 0 0 .1 0"/></filter></defs>
+<rect width="600" height="380" fill="url(#m8paper)"/>
+<path d="M0 0H600V161C525 156 487 127 433 139S334 180 272 164 160 142 103 166 32 182 0 170Z" fill="#bbc0b3" opacity=".62"/>
+<path d="M45 380L63 308 108 264 148 246 179 202 225 180 270 141 309 118 344 102 379 114 410 84 443 65 476 84 512 48 548 79 585 148 620 380Z" fill="url(#m8rock)"/>
+<path d="M95 380L123 312 169 268 209 236 250 203 294 171 336 146 377 157 416 127 459 109 500 126 545 92 588 166" fill="none" stroke="#d0cdc0" stroke-width="11" opacity=".47"/>
+<path d="M192 224L234 187 273 159 319 139 364 149 401 117 443 94 482 108 520 77 551 111" fill="none" stroke="#414a49" stroke-width="5" opacity=".65"/>
+<path d="M452 60v-28h34v28h19V43h31v39h23v43H421V72Z" fill="#555b56" stroke="#434946" stroke-width="3"/>
+<path d="M464 34l5-15 5 15M501 45l5-14 5 14M536 82l5-13 5 13" fill="none" stroke="#d7d4c7" stroke-width="3"/>
+<path d="M220 224L278 192 341 137 391 112" fill="none" stroke="#9a8b72" stroke-width="22" opacity=".9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 224L278 192 341 137 391 112" fill="none" stroke="#d4c4a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M308 169l36-22 32 17-34 21z" fill="#777b72" stroke="#4d5551" stroke-width="3"/>
+<path d="M198 250l26-30 48-20 35 15-8 32-39 15-45 11z" fill="#777c73" stroke="#505650" stroke-width="3"/>
+<path d="M230 236v-27h31v27" fill="#555d59"/><path d="M230 209l15-15 16 15" fill="#555d59"/>
+<path d="M26 304C93 273 130 287 173 271S240 250 286 259" fill="none" stroke="#9d9d88" stroke-width="15" opacity=".6" stroke-linecap="round"/>
+<path d="M30 304C93 277 130 292 173 276S240 256 282 265" fill="none" stroke="#e0d7c1" stroke-width="4" opacity=".75" stroke-linecap="round"/>
+<path d="M416 244C458 224 500 236 540 217S578 208 610 217" fill="none" stroke="#a5a38d" stroke-width="14" opacity=".56" stroke-linecap="round"/>
+<g fill="#eef0e9" opacity=".83"><path d="M306 119l37-17 33 11-19 13-35 7zM432 72l26-13 23 11-15 10-25 0zM511 55l20-11 17 12-12 8z"/></g>
+<path d="M0 0H600V380H0Z" fill="#b7b3a4" opacity=".08"/>
+<rect width="600" height="380" filter="url(#m8grain)" opacity=".19"/>
+</svg>
+<figcaption><span class="num">VIII</span><span class="name">Siege of the Iron Peak</span></figcaption><p class="note">Summit keep, bridge, lower gate and outer slopes form one continuous vertical approach.</p>
+</figure>
+</section>
+<footer>
+<strong>Design status:</strong> visual concept atlas only—not production art, not connected to the game, and not yet approved for loader integration. Art is composed at the existing 600×380 logical map ratio. Current mission spot coordinates remain authoritative; these paintings must sit under the tactical layer. Chapter V and VI deliberately share the same harbor shoreline and pier geometry. Red and blue remain reserved for live team/order meaning.
+</footer>
+</main>
+</body>
+</html>
