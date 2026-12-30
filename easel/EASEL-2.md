@@ -435,7 +435,7 @@ EAS-039 now includes the eight-map visual atlas linked above. The latest inspect
 ## Second Waterline module batch review — 2026-12-30
 
 **Status:** Review committed; supplied modules are not ready for runtime integration.  
-**Artifact:** [EAS-035–039 — second-batch supplied-code review](drafts/19-water-engagement-system/EAS-039-SECOND-BATCH-SUPPLIED-CODE-REVIEW.md)  
+**Artifact:** [Waterline — second-batch supplied-code review](drafts/19-water-engagement-system/WATERLINE-SECOND-BATCH-SUPPLIED-CODE-REVIEW.md)  
 **Runtime baseline checked:** Ink-Skirmish `main` at `ed6c3d6639ecbf7f039a05fc8b7b60edfd53ccf7`.  
 **Coordination check:** Ship queue still has its existing items; visible open PR #4 is repository contributor/safety work. No runtime assignment for this module batch is recorded.
 
