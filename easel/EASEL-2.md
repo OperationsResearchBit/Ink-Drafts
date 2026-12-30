@@ -215,12 +215,14 @@ No other runtime paths are authorized by this handoff. In particular, do not edi
 
 ## E2-007 — Field Atlas: terrain and landmark art direction — 2026-12-30
 
-**Status:** Design-only board and review brief committed; not production-approved.
+**Status:** Design-only board, review brief and source-image audit committed; not production-approved.
 
-- Visual board: drafts/11-ink-skirmish-field-atlas/E2-007-FIELD-ATLAS-ART-DIRECTION.svg — cohesive watercolor terrain study covering river, bridge, ridge, woodland, village, HQ, miniature squad tokens and restrained live overlays.
-- Review brief: drafts/11-ink-skirmish-field-atlas/E2-007-FIELD-ATLAS-ART-DIRECTION.md — source-backed current rendering structure, visual direction, guardrails and evidence limits.
-- Source inspection covered current main docs/game/spotring.js, r.js, wb-land.js, fog-wash.js, plus quality/easel/CAMPAIGN-PRODUCTION-ASSET-INVENTORY.md.
-- The board extends E2-006 from water/ink into a coherent battlefield environment. It is an illustrative concept, not a direct edit of current raster art.
-- The PNG source images were not visually audited; do not claim that their quality, margins or consistency have been verified.
-- Design-only. No Ink Skirmish runtime, gameplay, server, asset-loader, production art or balance files changed. Ship Claude retains all runtime implementation and testing.
-- Local validation: SVG XML parsed and raster preview rendered/reviewed. This is not a runtime rendering or device test.
+- Visual board: [Field Atlas art-direction board](drafts/11-ink-skirmish-field-atlas/E2-007-FIELD-ATLAS-ART-DIRECTION.svg) — cohesive watercolor terrain study covering river, bridge, ridge, woodland, village, HQ, miniature squad tokens and restrained live overlays.
+- Review brief: [E2-007 art-direction brief](drafts/11-ink-skirmish-field-atlas/E2-007-FIELD-ATLAS-ART-DIRECTION.md) — source-backed current rendering structure, visual direction, guardrails and evidence limits.
+- Follow-up: [E2-007 current art-set visual audit](drafts/11-ink-skirmish-field-atlas/E2-007-ASSET-SET-AUDIT.md) — direct review of the existing PNG/JPG assets, native dimensions, source usage and contact images.
+- Source snapshot for the asset audit: Ink Skirmish main at `a2873180373d9c6cc85bd394adebb6af2cf2fd97`; relevant use traced through spotring.js, fallback.js, r.js, wb-land.js, spotfx.js, scribe.js and fog-wash.js.
+- Four standalone landmark illustrations (bridge, ridge, village and HQ) form a cohesive monochrome ink set; the audit recommends preserving them rather than commissioning a wholesale replacement.
+- Two design findings are recorded for future review: battlefield.jpg is 720×900 but is drawn into a 660×500 landscape rectangle in the fallback renderer; art-swirl.png is reused for both the red/blue contested-spot effect and the rotating woodland pond.
+- The small red/blue splat fragments are preloaded, but no MAPART.splat code use was found beyond the preload loop. Keep them as unverified inventory until Ship confirms intent.
+- No production art, runtime, gameplay, server, asset-loader or balance file changed. Ship Claude retains all implementation and testing. No implementation handoff or runtime assignment was issued.
+- Evidence remains design-only: no live runtime screenshot, device, performance, regression-suite or human-playtest pass is claimed. PNG alpha-boundary margins were not measured.
