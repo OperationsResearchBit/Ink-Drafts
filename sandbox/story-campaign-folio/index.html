@@ -2,7 +2,7 @@
 PURPOSE: Responsive, isolated preview of the proposed Story Campaign Folio entry point and viewer.
 AUDIENCE / EVENTUAL RUNTIME OWNER: Project owner for review; Ship Claude owns any runtime implementation.
 STATUS: Prototype-tested locally at 320x568, 390x844, and 1024x768 using headless Chromium. This is not a live-game or physical-device test.
-SOURCE BASIS: Current Ink-Skirmish main at runtime commit 1a0d8c9c1ecdf9adc54c5c074b5bbf96928e0bef (includes the Campaign wording correction and Easel landscape-fit follow-up); campaign data in docs/game/camp-c.js, camp-d.js, camp-a.js, and camp-b.js; menu in docs/game/camp-menu.js.
+SOURCE BASIS: Current Ink-Skirmish main at runtime commit 71e03c3ebdc931aa4d80fc1c47706c77b13d6a0c (includes current Campaign wording, landscape fit, and Story chapter painting thumbnails); campaign data in docs/game/camp-c.js, camp-d.js, camp-a.js, and camp-b.js; menu in docs/game/camp-menu.js.
 ASSET: Put the original uploaded 1536x1152 WebP beside this file as campaign-folio.webp. A file picker fallback is available if it is absent.
 NON-GOALS: This prototype is not loaded by the game, does not access game APIs, does not store or mutate progress, and does not replace playable maps/cards.
 NEXT VALIDATION: Ship Claude's mockup/integration review; test the deployed build and a physical phone before calling the feature integrated or validated.
@@ -48,7 +48,9 @@ h1{font-size:clamp(25px,7vw,34px);font-weight:500;line-height:1.05;margin:0 0 8p
 .list-head strong{font-size:17px;font-weight:normal}
 .list-head span{font:10px system-ui,sans-serif;color:var(--muted)}
 .chapters{padding:0 14px 16px;display:grid;gap:7px}
-.chapter{width:100%;text-align:left;min-height:48px;padding:9px 12px;border:1px solid #bfb39b;border-radius:8px;background:#fffdf7;color:var(--ink);display:flex;align-items:center;gap:10px}
+.chapter{width:100%;text-align:left;min-height:88px;padding:9px 12px;border:1px solid #bfb39b;border-radius:8px;background:#fffdf7;color:var(--ink);display:flex;align-items:center;gap:10px}
+.chapter img{width:72px;height:70px;flex:0 0 72px;object-fit:cover;border-radius:8px;border:1px solid #b7a987;background:#e6dece}
+.chapter:disabled img{filter:grayscale(1);opacity:.55}
 .chapter:disabled{background:#eee8dc;color:#8b8375;border-color:#ded6c8;cursor:default}
 .number{width:26px;height:26px;flex:0 0 26px;border:1px solid #c8b78f;border-radius:50%;display:grid;place-items:center;font:11px system-ui,sans-serif;color:#826b3b}
 .chapter-name{min-width:0;flex:1;font-size:14px;line-height:1.2}
@@ -82,7 +84,7 @@ dialog::backdrop{background:#171510d9;backdrop-filter:blur(3px)}
 <section class="panel" aria-label="Story Campaign menu mockup">
   <div class="panel-head">
     <div class="eyebrow">The Story Campaign</div>
-    <h1 id="campaignTitle">Story Campaign: 8 chapters</h1>
+    <h1 id="campaignTitle">Story Campaign — 8 chapters.</h1>
     <p class="sub" id="campaignSummary">0 of 8 won. Take more spots than your rival.</p>
     <div class="progress" aria-label="Campaign progress: zero of eight chapters won"><span></span></div>
   </div>
@@ -95,7 +97,7 @@ dialog::backdrop{background:#171510d9;backdrop-filter:blur(3px)}
     <button class="tool" type="button">Drawing drills (0 of 8)</button>
     <button class="tool" type="button">Field Lab</button>
   </div>
-  <button class="switch" type="button">Switch to Classic (4 missions)</button>
+  <button class="switch" type="button">Switch to Classic Campaign — 4 missions</button>
   <div class="list-head"><strong>Story chapters</strong><span>0 of 8 won</span></div>
   <div class="chapters" id="chapters"></div>
   <div class="footnote">SANDBOX MOCKUP · Illustrative chapter cards only; not connected to live game progress.</div>
@@ -126,17 +128,18 @@ function renderChapterList(){
   chapterList.replaceChildren();
   items.forEach((name,index)=>{
     const button=document.createElement('button');button.type='button';button.className='chapter';button.disabled=index>0;
+    if(storyMode){const painting=document.createElement('img');painting.src=`./art/ch${index+1}.webp`;painting.dataset.art=`ch${index+1}.webp`;painting.alt='';painting.loading='lazy';button.append(painting);}
     const number=document.createElement('span');number.className='number';number.textContent=String(index+1).padStart(2,'0');
     const title=document.createElement('span');title.className='chapter-name';title.textContent=name;
     const state=document.createElement('span');state.className='chapter-state';state.textContent=index===0?'READY':'LOCKED';
     button.append(number,title,state);chapterList.append(button);
   });
   folioCard.hidden=!storyMode;
-  campaignTitle.textContent=storyMode?'Story Campaign: 8 chapters':'Classic: 4 missions';
+  campaignTitle.textContent=storyMode?'Story Campaign — 8 chapters.':'Classic Campaign — 4 missions.';
   campaignSummary.textContent=storyMode?'0 of 8 won. Take more spots than your rival.':'0 of 4 won. Take more spots than your rival.';
   listTitle.textContent=storyMode?'Story chapters':'Classic missions';
   listCount.textContent=storyMode?'0 of 8 won':'0 of 4 won';
-  switchButton.textContent=storyMode?'Switch to Classic (4 missions)':'Switch to Story (8 chapters)';
+  switchButton.textContent=storyMode?'Switch to Classic Campaign — 4 missions':'Switch to Story Campaign — 8 chapters';
 }
 switchButton.addEventListener('click',()=>{storyMode=!storyMode;renderChapterList();});
 renderChapterList();
