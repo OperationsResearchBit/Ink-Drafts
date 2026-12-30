@@ -389,3 +389,21 @@ Checked Ink-Skirmish main, the current ticket index, the latest concept-art tick
 - External Claude artifact links supplied by the owner remain listed in the EAS-016 handoff; they were inaccessible to this review and are not treated as inspected references.
 
 **Validation:** source inspection of current Ink-Skirmish `main` at `203b8cc1c2f0af9cead0728c59bb927e84176137`; no runtime tests or visual/device tests were run. No runtime files were changed.
+
+
+## E2-015 — EAS-039 eight-map campaign atlas — 2026-12-30
+
+**Status:** Eight distinct Story Campaign map concepts committed; design-only, not production-approved or wired into runtime.
+
+- [EAS-039 Eight-Map Atlas](drafts/20-campaign-map-illustration/EAS-039-EIGHT-MAP-ATLAS.html) contains eight responsive 600×380 watercolor SVG map studies. Each chapter now has a concrete landscape reference rather than a text-only brief.
+- The eight scenes are Misty Ford, Sunlit Ridge, Timber Span, Dusk Causeway, Lantern Harbor, Harbor in Flames, Frozen Pass and Iron Peak. Chapters V / VI intentionally share the same shoreline and pier placement; smoke, ash and damaged timber distinguish the later siege.
+- No objective names, rings, counters, team marks, order paths or controls are baked into the illustrations. Current live objective centers remain authoritative.
+- Refreshed Ink-Skirmish source review at `e94dfa1cea03d8a3829af7c1d1e3e168e2bd89b6`: the story data and renderer blobs are unchanged from the prior audit; all eight Story Campaign records still have `art: []`.
+- Current Ship ticket index / queue do not include EAS-039, and no EAS-039 PR or issue is visible. Ship Claude remains runtime owner; this art atlas does not authorize edits to `docs/game/camp-c.js`, `camp-d.js`, `camp-art.js`, loaders or production assets. Ship / owner should triage the handoff before runtime work.
+- The HTML board was structurally checked after commit: eight SVGs, eight figures, eight accessible SVG titles and descriptions, no duplicate IDs, and a closing document element. This is markup-structure evidence only, not browser/device visual acceptance.
+
+**Boundary:** Easel changed only files under `Ink-Drafts/easel/`. No runtime, server, loader, production asset, deployment or gameplay file changed. No runtime tests, live-game screenshot or physical-device check was performed.
+
+### Notice to Ship Claude
+
+EAS-039 now includes the eight-map visual atlas linked above. The latest inspected runtime `main` still has empty art arrays for all eight Story Campaign chapters. The ticket is not present in the current Ship queue; please triage it with the project owner and add it to the runtime queue if accepted. Ship retains runtime implementation and testing. This notice is in the shared Easel register; it is not a claim that a direct message or GitHub comment was sent.
