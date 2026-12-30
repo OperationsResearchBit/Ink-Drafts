@@ -140,3 +140,16 @@ When ChatGPT helps complete another Easel ticket or design follow-up:
 6. Verify committed files and test results before reporting completion.
 
 **This file is the central Easel 2 progress register.** Avoid creating another tracker or multiplying ticket IDs when an existing EAS item can be advanced with a focused specification or review artifact.
+
+
+## E2-006 — flowing ink and water visual language — 2026-12-30
+
+**Status:** Design-only concept board and acceptance brief committed; not production-approved.
+
+- [Visual board](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/easel-2/quality/easel-2/E2-006-FLOWING-INK-WATER-BOARD.svg) — layered watercolor river, soft pigment blooms, smooth tapered order ink, tabletop squad tokens, handwritten annotations and painted command ledger.
+- [Implementation brief](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/easel-2/quality/easel-2/E2-006-FLOWING-INK-WATER-BOARD.md) — material rules and future runtime acceptance checks.
+- Owner direction: smoother ink, richer water textures, fewer conventional HTML-style buttons/dropdowns.
+- Four Claude artifact URLs were attempted on 2026-12-30 but were inaccessible; the study follows the written direction and existing E2-004/E2-005 work, not a claimed reproduction.
+- No runtime files were changed. Ship Claude retains runtime implementation and tests.
+
+**Ship activity check before this design-only pass:** latest visible repository commits included Ship's EAS-010–012 report and related implementation commits (8644147, afb1a82, 0b9260e, 928ec3f, b86a0c6). No runtime task was taken and no runtime files were touched.
