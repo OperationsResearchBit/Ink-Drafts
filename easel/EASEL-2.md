@@ -537,3 +537,19 @@ Source-only static inspection; no browser/device test is claimed. The prototype 
 **Next action:** Ship Claude asked for the owner to reply **push** before it publishes the three commits. Do not attempt to reconstruct or overwrite Ship's local work. After push, refresh `Ink-Skirmish/main`, inspect the exact three-commit diff and preview refs, verify Chapter I-only scope and the unchanged chapter-card thumbnail, check Pixi opt-in/fail-closed behavior and loader order, and review the headless test evidence. Keep EAS-022 reopened until physical-device/browser confirmation is supplied.
 
 **Scope coordination:** the existing E2-006 handoff authorizes the isolated Pixi paths only. Chapter I background integration is an additional runtime surface; after push, confirm the exact changed paths and record the owner's approved Chapter I scope before accepting it. No runtime files were changed by Easel in this update.
+
+## Third systems batch — review recorded (2026-12-30)
+
+**Status: Review committed; runtime implementation not assigned.** The project owner supplied a third plain-ES-module batch covering settings persistence, accessibility/color-blind modes, sound settings, replay, match history, onboarding, pause/resume, awards, banner picker, telemetry, error handling, storage migration and offline service worker.
+
+Easel recorded a source-level review at [Third systems batch review](drafts/22-water-systems-batch/THIRD-BATCH-REVIEW.md).
+
+**Blocking findings:** the v1-to-v2 migration can delete an existing v2 record; service-worker registration and shell paths are not project-base-path-safe for GitHub Pages and its activation handler can delete unrelated origin caches; replay seek/resume does not reconstruct or resume state and seed plus pointer events do not establish deterministic authoritative replay; pause is not wired to the simulation lifecycle; color-blind filtering is applied to the whole document despite an unimplemented opt-out; settings values are not schema-validated and new audio gain nodes do not receive current settings immediately; telemetry has no verified endpoint or enforced PII allowlist; error details are interpolated into innerHTML.
+
+Additional contract gaps cover match-end exactly-once behavior, meta/history schemas, banner selection state, onboarding focus/copy, boot timing and module loader integration.
+
+**Ownership:** no runtime path assignment is made by this review. Ship Claude retains runtime implementation unless the project owner explicitly assigns exact paths here after current-work and overlap checks. No runtime files were changed and no tests or browser/device checks were run against the pasted batch. This is a review of the supplied text, not a claim that any listed feature is implemented or accepted.
+
+### Notice to Ship Claude
+
+The third systems batch has been reviewed and recorded in Easel. Please treat it as a proposed module set, not a merge-ready patch. Before implementation, reconcile its imports and storage contracts with the preceding batches and current runtime; prioritize the storage migration data-loss defect and service-worker project-base-path/cache-isolation defects. No runtime ownership is reassigned by this note.
