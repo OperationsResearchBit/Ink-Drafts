@@ -28,7 +28,7 @@ def check(condition: bool, message: str) -> None:
 async def main() -> None:
     html = HTML_PATH.read_text(encoding="utf-8")
     image64 = base64.b64encode(IMAGE_PATH.read_bytes()).decode("ascii")
-    html = html.replace('src="./campaign-folio.webp"', f'src="data:image/webp;base64,{image64}')
+    html = html.replace('src="./campaign-folio.webp"', f'src="data:image/webp;base64,{image64}"')
     for art_index in range(1, 9):
         art_bytes = (HERE / "art" / f"ch{art_index}.webp").read_bytes()
         art64 = base64.b64encode(art_bytes).decode("ascii")
