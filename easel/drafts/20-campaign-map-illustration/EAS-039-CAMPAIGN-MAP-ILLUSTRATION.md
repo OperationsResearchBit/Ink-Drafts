@@ -1,6 +1,6 @@
 # EAS-039 — Put the missing drawings back on all eight campaign maps
 
-**Priority:** P1 · **Status:** Design handoff ready; runtime implementation retained by Ship Claude.  
+**Priority:** P1 · **Status:** Eight-map visual concept atlas committed; runtime implementation retained by Ship Claude.  
 **Design owner:** Easel / ChatGPT. **Runtime owner:** Ship Claude.  
 **Related:** EAS-003 campaign production art, EAS-016 flowing water and tactile interface, EAS-035 water material, EAS-038 calm / contrast modes.
 
@@ -18,6 +18,14 @@ Inspected Ink-Skirmish `main` at `203b8cc1c2f0af9cead0728c59bb927e84176137` on 2
 - The Story Campaign data is selected by `camp-sets.js`; preserve the separate `inkCamp8` save and all existing mission records, order counts and spot coordinates.
 
 This confirms the empty story-art arrays as the immediate cause of the missing terrain drawing in the inspected source. Ship should still verify the live rendering path in the actual campaign screen before closing the ticket.
+
+## Visual atlas delivery — 2026-12-30
+
+See [EAS-039 Eight-Map Atlas](EAS-039-EIGHT-MAP-ATLAS.html). It contains eight custom 600×380 SVG landscape studies, one per Story Campaign chapter, presented in a responsive field-atlas board. Each has a distinct geographic reading: ford, ridge, timber span, dusk causeway, moonlit harbor, damaged harbor, frozen pass and summit fortress.
+
+The Chapter V and VI illustrations deliberately share the same shoreline silhouette and pier placements; Chapter VI changes the conditions with damaged timber, smoke and ash rather than becoming a different harbor. The board keeps tactical labels, objective rings, counters, team colors, routes and controls out of the paintings. Chapter VIII's mountain approach visually connects the outer slopes, lower gate, bridge and summit keep.
+
+**Scope note:** this is a visual concept atlas, not production-ready raster export, not a runtime asset bundle, and not connected to the campaign screen. The map images remain design-only until Ship confirms the loader/layer contract and owner approves production treatment. It does not change the live `art: []` data.
 
 ## Direction: a hand-painted field atlas
 
@@ -92,3 +100,8 @@ This is a design handoff, not permission for Easel to edit runtime. Ship Claude 
 | `docs/game/camp-b.js` | `86a61ded319c5cce9f7ca8caac6b3e81a859f97e` |
 
 No runtime files, production art, tests or deployment settings were changed by this ticket.
+
+
+## Current-main refresh — 2026-12-30
+
+Rechecked the current Ink-Skirmish `main` head `e94dfa1cea03d8a3829af7c1d1e3e168e2bd89b6`. The eight Story records in `camp-c.js` / `camp-d.js` and `camp-art.js` remain at the same source blob SHAs listed above; all eight still have `art: []`, and the renderer still consumes those arrays. The current Ship ticket index and queue do not list EAS-039, and no EAS-039 issue or PR is visible. This atlas is ready for Ship / owner triage; it is not an implementation authorization and no runtime paths were changed.
