@@ -63,6 +63,7 @@ test('status markers shift CRT columns without changing SP', () => {
   assert.equal(formation.sp, 5);
   assert.equal(statusShift({}), 0);
   assert.throws(() => statusShift({}, { shaken: 0 }), /integer shaken and disrupted/);
+  assert.throws(() => statusShift({ shaken: 1 }), /shaken must be a boolean/);
 });
 
 test('CRT resolution applies status, assault, and battleworn modifiers sequentially', () => {
