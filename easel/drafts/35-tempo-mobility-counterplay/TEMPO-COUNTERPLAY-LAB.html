@@ -133,6 +133,15 @@
     directHeavy: { dash: 0.75, flank: 0.15, nimbleCutback: 0.10 },
     adaptive: { dash: 0.25, flank: 0.35, nimbleCutback: 0.40 }
   };
+  function isCaught(random, model, posture) {
+    const coverage = posture === 'layered' ? 2 / 3 : 1;
+    if (random() < coverage) return random() < model[posture];
+    return random() < 0.02;
+  }
+  function interceptRisk(model, posture) {
+    const coverage = posture === 'layered' ? 2 / 3 : 1;
+    return coverage * model[posture] + (1 - coverage) * 0.02;
+  }
   let action = 'dash';
   let defense = 'single';
   const byId = id => document.getElementById(id);
@@ -163,9 +172,9 @@
     byId('counter-line-2').setAttribute('opacity', defense === 'layered' ? '.9' : '0');
     const m = MODEL[action];
     byId('arrival').textContent = m.arrival.toFixed(2) + '×';
-    byId('risk').textContent = Math.round(100 * m[defense]) + '%';
+    byId('risk').textContent = Math.round(100 * interceptRisk(m, defense)) + '%';
     byId('convert').textContent = Math.round(100 * m.convert) + '%';
-    byId('explanation').textContent = m.text + (defense === 'layered' ? ' Layered cover catches more routes, but in the full game it must leave another lane less protected.' : ' A single line is precise, but a well-timed redirection can slip it.');
+    byId('explanation').textContent = m.text + (defense === 'layered' ? ' Layered cover protects two approach lanes and leaves the third mostly open.' : ' A single line is precise, but a well-timed redirection can slip it.');
   }
   function setPressed(container, key, value) {
     for (const button of container.querySelectorAll('button')) {
@@ -193,7 +202,7 @@
       const selected = choose(random, POLICIES[policy]);
       const model = MODEL[selected];
       time += model.arrival;
-      if (random() < model[posture]) stopped++;
+      if (isCaught(random, model, posture)) stopped++;
       else if (random() < model.convert) converted++;
     }
     return { stopped: 100 * stopped / trials, converted: 100 * converted / trials, arrival: time / trials };
@@ -204,7 +213,7 @@
     let stopped = 0, clear = 0, converted = 0;
     const current = MODEL[action];
     for (let i = 0; i < trials; i++) {
-      if (random() < current[defense]) stopped++;
+      if (isCaught(random, current, defense)) stopped++;
       else {
         clear++;
         if (random() < current.convert) converted++;
