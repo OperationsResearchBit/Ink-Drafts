@@ -1045,3 +1045,37 @@ Priority order:
 - The initial counterplay reward recommendation is feedback-only until simulation demonstrates a fair reason to add a capped progression reward. No new currency is proposed.
 
 **Commits:** [design brief `8ec7e3a`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/8ec7e3ab7a3d6658b01efc90d344a68fe926a224); [mission priorities `4e6ed68`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/4e6ed68c6b64a00df7cb617067714544df38dcb9).
+
+
+## E2-020 — Tempo / counterplay sandbox and first experiment — 2026-12-31
+
+**Status:** Disconnected design prototype committed; deterministic checks pass. No production combat rule is changed.  
+**Owner direction:** Start the nimble-movement and counterplay work immediately; the project owner also authorized edits outside Easel when required. This first implementation slice uses the authorized quality-document scope and isolated Easel code. The explicit 1.0 combat freeze remains in place until the remaining stabilization evidence is closed or the owner explicitly changes that release rule.
+
+**Artifacts:**
+- [Tempo & Counterplay interactive lab](drafts/35-tempo-mobility-counterplay/TEMPO-COUNTERPLAY-LAB.html)
+- [Sandbox engine](drafts/35-tempo-mobility-counterplay/TEMPO-COUNTERPLAY-SANDBOX.js)
+- [Sandbox tests](drafts/35-tempo-mobility-counterplay/TEMPO-COUNTERPLAY-SANDBOX.test.js)
+- [Round 0.1 experiment log](drafts/35-tempo-mobility-counterplay/TEMPO-COUNTERPLAY-EXPERIMENT-LOG.md)
+- [Parent gameplay design](drafts/35-tempo-mobility-counterplay/TEMPO-MOBILITY-COUNTERPLAY-DESIGN.md)
+
+**Model:** direct dash, wide flank, standard cutback and one bounded nimble cutback. Compared direct-heavy, balanced-baseline and balanced-nimble policies against focused single-line and layered two-of-three-lane defence assumptions. Counter mastery is capped at one credit per defender per match; the sandbox grants no XP or coins.
+
+**Evidence:** 20,000 match scenarios per cell, covering 2v2 / 5v5 and both defensive postures. Local Node checks passed for deterministic replay, bounded results, reward-credit cap, baseline-vs-nimble comparison and the defensive posture trade-off. The toy model is not the authoritative game balance harness and does not model the full resolver, commander abilities, terrain, links, fog or match scoring.
+
+**Design conclusion:** keep one bounded redirection as the first nimble candidate; do not reintroduce global arrival haste. Make predictable hard commits more vulnerable to a correctly placed counter-line. Let layered cover catch more varied movement but preserve an uncovered lane. Show counter-read feedback; do not add another permanent injury before the existing wound / rank loss is evaluated.
+
+**Commits:** [sandbox engine `ee12db9`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ee12db9448a1f83051bf4f59489988965558e239); [sandbox test `24e5836`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/24e5836e569743a5a985315ec18851630038ed4f); [interactive lab `d4813e3`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/d4813e3703c23fb83c36048e8b4684652302ebac); [posture model `a869dca`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/a869dcac9b3882d9b7a1d615376dc843ae3182e4); [policy comparison `f23ef5d`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/f23ef5db4de98360387624d12f3c60c8e52cf936); [test matrix `9c7578e`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9c7578ee1282d2c548712c7dcf0054f6a52679be); [experiment log `2f7d1e5`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/2f7d1e5f1564f7fa4699f068946bdf1dd8beba46); [design evidence update `94ac3f0`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/94ac3f01f6a8a6b79b0236973a1e81807904b805).
+
+## E2-021 — Release evidence refresh and mission queue status — 2026-12-31
+
+**Status:** Quality evidence and priority queue updated. The 1.0 release gate remains open.
+
+- Reconciled stale `quality/RELEASE.md` and `quality/RELEASE-GAPS.md` claims: the previous `b85c5fb` server-test failure is superseded by 33 passing tests reported on runtime baseline `940d666` and successful Server Tests CI [52947454286](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454286).
+- Recorded successful GitHub Pages [52947452500](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947452500) and itch.io [52947454349](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/52947454349) workflows on the same runtime baseline.
+- Kept the physical-phone, two-client 5v5, explicit same-SHA client-module guard and live full-match checks open. The combat freeze has not been lifted.
+- Updated the [post-1.0 mission-priority list](drafts/35-tempo-mobility-counterplay/POST-1.0-GAMEPLAY-MISSION-PRIORITIES.md) with the current state of Missions 0–7.
+
+**Ink-Skirmish documentation commits:** [Release checklist refresh `028aaa3`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/028aaa3253e466f21b38afb83f5e60c4425d808b); [release-gap refresh `c56d0b5`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/c56d0b555bc5872c788d8ce85cf8c9fd8742a523). No runtime code, game rules, root README or public Wiki were edited.
+
+**Next:** maintain the mission order; keep implementation within the release boundary while completing the actual Ship-owned behavior observation and release validation. After the release owner clears the freeze, request an exact runtime assignment and file allowlist for the bounded movement slice and counter resolution.
