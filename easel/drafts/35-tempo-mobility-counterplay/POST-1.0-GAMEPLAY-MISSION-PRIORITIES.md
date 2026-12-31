@@ -158,8 +158,8 @@ Make careless decisions costly and smart counters rewarding without turning ever
 ### Deliverables
 
 - Compare failure consequences: no added penalty, temporary recovery / stagger, and any alternative that stays within current wound / rank rules.
-- Compare counter reward options: feedback-only, one capped XP acknowledgement per match, and temporary next-match maneuver credit.
-- Start with feedback-only; add a numeric reward only if simulation shows a real mastery gap.
+- Surface the existing defender rank-up for a successful block in a clear counter-read event; the current resolver already raises defender rank when a successful defend is recorded and the opposing team does not take the objective. Each completed order also earns 25 role-dot XP.
+- Do not add extra XP or coins in the first pass. Only propose a separate once-per-defender counter reward if player tests show the existing rank / XP reward is not sufficiently visible and the owner approves it.
 - Prevent duplicate rewards across multiple defenders, copied orders, bot loops or repeated attempts against the same attacker.
 - Track win rate, objective conversion, intercept rate, attack success, arrival order, wounds, rank loss, recovery turns and counter-reward rate.
 - Simulate 2v2 and 5v5, both team directions, terrain layouts, solo / linked routes and all existing commander abilities. Extend the current balance harness because its own notes say those abilities are not simulated.
@@ -256,3 +256,13 @@ Do not bundle all of these into the initial maneuver experiment. Each new comman
 2. Ask Ship's existing issue #5 observation to establish actual route / personality behavior; the source review alone is not a runtime trace.
 3. When the freeze is lifted, translate only the bounded cutback into an isolated server-side branch of the movement model, then extend the authoritative balance tests to include commander abilities and hidden-information checks.
 4. Do not implement a numeric counter reward until the existing defender-rank reward is reviewed alongside the proposed once-per-match counter mastery event.
+
+
+## Ship-ready design handoff artifacts
+
+The first engineering handoff is now split into two independently testable tickets in [MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md](MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md):
+
+- **MOBILITY-001:** one bounded nimble cutback, dependent on Mission 2's authoritative recipient / identity contract.
+- **COUNTERPLAY-001:** sound-off counter-read feedback that makes the existing defender rank-up visible before considering any additional progression reward.
+
+Both remain held until the 1.0 release owner clears the combat freeze. The handoff identifies candidate source / test scopes but does not grant runtime write permission.
