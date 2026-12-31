@@ -857,3 +857,16 @@ The root README no longer says that attackers simply “outnumber” defenders. 
 - **Guardrails:** current Ink-Skirmish `quality/RELEASE.md` still prohibits parallel runtime changes during Quick Play stabilization; `quality/RELEASE-GAPS.md` reserves runtime folders to Ship. This Easel-only documentation commit is within scope.
 - **Validation:** the brief was committed as Markdown. No runtime behavior was executed or tested, no player-facing tutorial was authored, and no game/wiki runtime files were changed.
 
+
+## WIKI-001 — README completion and Easel editorial maintenance — 2026-12-31
+
+**Status:** Root README player-guide section completed; Easel wiki package and workspace navigation updated. Public Wiki article synchronization remains a separate editorial task and is not claimed complete.
+
+- **Game README:** [`README.md`](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/main/README.md) now has the canonical Wiki link near the play links, a concise capture summary grounded in the server rules, and a dedicated Player guide section. The stale roadmap list (including already-present features) was removed.
+- **Canonical link discipline:** README links only to the verified GitHub Wiki landing page. Guessed subpage URLs were removed; use Wiki navigation until each public page slug is confirmed.
+- **Easel workspace:** [`easel/README.md`](README.md) now links the public Wiki and the editorial source package.
+- **Draft package:** [`official wiki content package`](drafts/31-official-game-wiki/README.md) now distinguishes the original broad source review from the targeted current capture-path check. [`EDITORIAL-ACCURACY.md`](drafts/31-official-game-wiki/EDITORIAL-ACCURACY.md) records the targeted recheck against Ink-Skirmish `6e2d578` (`orders.js`, `resolve.js`, `rules.js`).
+- **Scope of verification:** the capture summary is source-grounded. The targeted follow-up did not re-audit reward, affinity, fog, ability-request, progression or ladder details. Public Wiki article text has not yet been compared page-by-page with the Easel drafts.
+- **Guardrails:** root README and Ink-Drafts Easel Markdown changes are within the current documentation boundary. No `docs/`, `server/`, deployment, Pages, or public Wiki article content was changed. Ship Claude retains runtime ownership.
+- **Next editorial gate:** fetch the actual public Wiki pages and compare each against its corresponding draft; confirm page slugs and navigation; refresh any source-sensitive facts that differ; keep `EDITORIAL-ACCURACY.md` private; then record the exact pages synchronized.
+- **Commits:** Ink-Skirmish [`7de88d9`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/7de88d9f4c0f40ec0cf0df9468d606d507a259d8) replaced the stale roadmap with the player guide; [`352739a`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/352739a42ac0d7ab99182209d663204b05fa979e) removed unverified subpage links. Ink-Drafts updates: package README [`dbf0114`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/dbf0114011c2b518fba80f9a870f7f47774fb8a7), editorial follow-up [`eabcf33`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/eabcf337eb81f32c08906b55cb038caf0eda5702), Easel README [`2ee5dab`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/2ee5dab1151e9bc8f56f947327303b7954959d2c).
