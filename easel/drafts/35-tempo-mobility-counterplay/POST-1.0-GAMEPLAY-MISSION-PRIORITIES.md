@@ -9,7 +9,7 @@
 
 | Rank | Mission | Priority | Owner | Current status / gate |
 |---:|---|---|---|---|
-| 0 | Close the 1.0 release gate | P0 / release-critical | Ship Claude + release owner | Server CI and deployment workflows pass on runtime baseline 940d666; physical phone, two-client 5v5 and live smoke still open |
+| 0 | Close the 1.0 release gate | P0 / release-critical | Ship Claude + release owner | Server Tests, Pages and itch.io workflows pass on documentation snapshot c56d0b5 (itch.io succeeded on retry after a transient channel-processing response); physical phone, two-client 5v5 and live smoke still open |
 | 1 | Prove the current unit-behavior baseline | P1 / foundation | Ship Claude | Source review complete; controlled same-route runtime trace remains Ship-owned and pending |
 | 2 | Settle command recipients and order identity | P1 / foundation | Ship Claude; Easel design support | Existing team-wide fan-out design is available; authoritative runtime contract and owner decisions remain open |
 | 3 | Prototype nimble movement without global haste | P2 / core mechanic | Ship Claude; Easel design support | Disconnected sandbox + interactive lab committed; deterministic toy-model tests pass; runtime remains frozen |
@@ -24,7 +24,7 @@ The rank numbers are execution order. A mission can have design preparation befo
 
 ## Mission 0 — Close the 1.0 release gate
 
-**Priority:** P0 · **Status:** Still open. Server CI and deployment workflows now pass on runtime baseline 940d666; physical-phone, two-client 5v5 and live full-match evidence remain outstanding.  
+**Priority:** P0 · **Status:** Still open. Server Tests, Pages and itch.io all pass on documentation snapshot c56d0b5; the itch job passed on attempt 2 after a transient channel-processing error. Physical-phone, two-client 5v5 and live full-match evidence remain outstanding. The current Server Tests workflow does not invoke the separate quality/easel/test.js 2 KB / copy guard, so that check still needs explicit evidence.  
 **Owner:** Ship Claude for assigned runtime/tests; release owner for live-device and deployment evidence.
 
 ### Why first
@@ -33,7 +33,7 @@ The current release checklist freezes combat rules. The earlier server-test bloc
 
 ### Deliverables
 
-- Complete server suite and client-module guard against one exact candidate SHA.
+- Complete server suite and the separate client-module / Easel copy guard against one exact candidate SHA; the current .github/workflows/tests.yml runs only node server/test/run.js, not quality/easel/test.js.
 - Complete a drawn-order Quick Play match through Results.
 - Complete a two-client 5v5 match through Results.
 - Test on a physical phone; emulation is not a substitute.
@@ -48,7 +48,7 @@ The project owner confirms the 1.0 gate is closed and authorizes post-1.0 combat
 
 ## Mission 1 — Prove the current unit-behavior baseline
 
-**Priority:** P1 · **Status:** Easel source review complete; controlled runtime observation remains pending with Ship Claude.  
+**Priority:** P1 · **Status:** Easel source review complete; controlled runtime observation remains pending with Ship Claude. New player feedback on the Bridge lesson requires the drawn destination to stay anchored and any execution divergence to receive a short contextual cue beside the route.  
 **Owner:** Ship Claude. **Related:** [Issue #5 — cautious vs. bold Bridge lesson](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/5), [Behavior Observation Brief](../32-cautious-bold-tutorial/BEHAVIOR-OBSERVATION-BRIEF.md), [Personality School source-readiness review](../32-cautious-bold-tutorial/PERSONALITY-SCHOOL-SOURCE-READINESS.md).
 
 ### Objective
@@ -93,7 +93,7 @@ The owner approves a minimal authoritative order / recipient contract and Ship h
 
 ## Mission 3 — Prototype nimble movement without global haste
 
-**Priority:** P2 · **Status:** Disconnected prototype and deterministic toy-model check committed; runtime work remains blocked by the 1.0 release freeze.  
+**Priority:** P2 · **Status:** Disconnected three-policy prototype, interactive lab and deterministic toy-model checks committed; runtime work remains blocked by the 1.0 release freeze. The player order must remain visually anchored when execution takes a bounded cutback.  
 **Owner:** Easel design; Ship technical proposal and implementation after authorization.
 
 ### Objective
@@ -266,3 +266,15 @@ The first engineering handoff is now split into two independently testable ticke
 - **COUNTERPLAY-001:** sound-off counter-read feedback that makes the existing defender rank-up visible before considering any additional progression reward.
 
 Both remain held until the 1.0 release owner clears the combat freeze. The handoff identifies candidate source / test scopes but does not grant runtime write permission.
+
+
+## Release CI refresh — 2026-12-31
+
+- Runtime / documentation baseline on Ink-Skirmish main: `c56d0b555bc5872c788d8ce85cf8c9fd8742a523`.
+- Server Tests passed: [run 53018787937](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787937).
+- GitHub Pages passed: [run 53018786648](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018786648).
+- itch.io deployment passed on attempt 2: [run 53018787841](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787841). Attempt 1 failed because the itch.io channel's prior build was still processing; retry succeeded without source changes.
+- The `.github/workflows/tests.yml` file was inspected. It invokes `node server/test/run.js` only; the separate `quality/easel/test.js` 2 KB / copy check is not part of that workflow. Keep the explicit guard evidence open.
+- The physical-phone, two-client 5v5 and live full-match gates remain open. No combat code has been changed.
+
+**Movement-presentation requirement:** keep the player's endpoint / objective visibly anchored and render a unit's executed cutback separately, with a brief contextual cue (e.g. “Nimble: cutting left”). This responds to the extra Bridge-lesson player feedback captured in Issue #5; it is a clarity requirement, not a claim of current runtime behavior.
