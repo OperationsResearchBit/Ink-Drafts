@@ -1092,3 +1092,8 @@ Priority order:
 - Candidate source and test files are listed for Ship review only. No runtime paths are assigned to ChatGPT and no production runtime file was changed.
 
 **Related commits:** [Ship handoff `9023f8f`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9023f8f1776079eccdf46b8bdfb3f9e3f33178ab); [experiment reward clarification `0ec2028`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0ec2028ded3ef53b5d4714ee00d7abff30001203); [design reward clarification `0a36297`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0a362979e9bce51ae95f0db3ee532658e89edd30); [mission priority update `3edeae8`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/3edeae8abd2df8de7e483d0798b808347c538042).
+
+
+## E2-020 handoff index — 2026-12-31
+
+The mobility / counterplay work now has two separate Ship-ready design tickets in [MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md](drafts/35-tempo-mobility-counterplay/MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md): MOBILITY-001 (bounded cutback) and COUNTERPLAY-001 (counter-read feedback / existing reward visibility). Both are held behind the current release gate. The handoff is design coordination only; it grants no runtime file write permission.
