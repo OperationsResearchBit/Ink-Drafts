@@ -664,3 +664,27 @@ These are focused child tickets under the existing GW-01–GW-05 concept pack; t
 **Design guardrails:** Industry references are inspiration, not a mandate to copy another game's economy. The pack does not approve paid random rewards, premium currency, pay-to-win progression or monetization. Any paid/randomized reward system requires explicit owner approval, disclosed costs/odds and platform/legal review. Missed daily visits must not erase earned progress or punish absence.
 
 **Ownership:** Easel owns the design tickets. Ship Claude retains runtime implementation and testing. No runtime paths are assigned. No Ink-Skirmish runtime files changed; no tests or browser/device validation were performed.
+
+
+## Fluid performance and input-pacing design tickets — 2026-12-31
+
+**Status:** Eleven source-grounded Easel design tickets created from the owner-supplied DeepSeek performance proposal.
+
+- [FP-01–FP-11 — Fluid performance and input-pacing tickets](drafts/30-fluid-performance-and-input-pacing/FLUID-PERFORMANCE-DESIGN-TICKETS.md)
+- **FP-01:** establish frame-time and simulation baseline.
+- **FP-02:** fixed-step FLOW simulation clock.
+- **FP-03:** define a safe render-interpolation contract.
+- **FP-04:** harden the existing coalesced/predicted pointer pipeline.
+- **FP-05:** separate stroke appearance smoothing from command geometry.
+- **FP-06:** audit DPR, zoom and battlefield hit-test accuracy.
+- **FP-07:** explicit tab and graphics lifecycle handling.
+- **FP-08:** measured adaptive quality controls.
+- **FP-09:** profile allocations before adding memory pools.
+- **FP-10:** opt-in performance diagnostics.
+- **FP-11:** feasibility study for workers and graphics-backend options.
+
+**Source corrections:** current `docs/game/frame.js` clamps but still supplies variable `dt`; `docs/ink-flow/grid.js` and `step.js` implement the existing 64×80 FLOW solver; `docs/game/ink.js` already uses `getCoalescedEvents()` and visual-only `getPredictedEvents()`; `docs/game/trails-smooth.js` already smooths presentation paths; `docs/game/pick.js` maps through the mesh and `FLOW.unwarp()`; and `docs/game/gl2d.js` already supplies a Canvas 2D fallback. The current renderer requests WebGL 1, not WebGL 2. The supplied snippets therefore require adaptation and must not be copied as-is.
+
+**Coordination:** EAS-016 and EAS-025/026/027/031 are existing Ship-owned work that touches FLOW, frame-time measurement, river motion and fade tuning. FP-01 is intended to share evidence rather than duplicate those tasks. Ship Claude retains runtime implementation and tests. No runtime path assignment is made here.
+
+**Validation:** source review against Ink-Skirmish `main` at `e5076385e070273e3fe0174c54716ed70a1ef926`; no runtime files changed and no tests, browser checks or device validation performed.
