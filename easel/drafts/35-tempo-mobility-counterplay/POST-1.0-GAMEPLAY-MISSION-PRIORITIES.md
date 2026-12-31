@@ -33,7 +33,7 @@ The current release checklist freezes combat rules. The earlier server-test bloc
 
 ### Deliverables
 
-- Complete server suite and the separate client-module / Easel copy guard against one exact candidate SHA; the current .github/workflows/tests.yml runs only node server/test/run.js, not quality/easel/test.js.
+- Complete server suite and separate Easel 2 KB / copy guard against one exact candidate SHA. [Issue #11](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/11) tracks adding or explicitly scheduling the guard; current workflow runs server tests only.
 - Complete a drawn-order Quick Play match through Results.
 - Complete a two-client 5v5 match through Results.
 - Test on a physical phone; emulation is not a substitute.
@@ -302,3 +302,8 @@ The first sandbox version let each defender face one attempt, so its one-credit 
 - `node TEMPO-COUNTERPLAY-SANDBOX.js 20000 20261231`
 
 The corrected test verifies that repeated stop events exceed reward credits and that the reward remains capped at team size. Updated estimates are recorded in the experiment log. These remain toy-model assumptions, not authoritative combat balance evidence.
+
+
+## Mission 0 CI subtask — Easel guard tracking
+
+[Issue #11](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/11) tracks the missing same-SHA run of `quality/easel/test.js`. This script checks the 2 KB cap, unit copy keys and campaign reel data. The existing Server Tests workflow does not call it. Ship owns any `.github/workflows/` edit or test integration; the issue is a release-gate coordination item, not authorization for Easel to change CI.
