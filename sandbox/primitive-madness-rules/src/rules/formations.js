@@ -53,9 +53,15 @@ export function statusShift(formation, shifts = STATUS_COLUMN_SHIFTS) {
   if (!formation || typeof formation !== 'object' || Array.isArray(formation)) {
     throw new TypeError('formation must be an object');
   }
+  if (formation.shaken !== undefined && typeof formation.shaken !== 'boolean') {
+    throw new TypeError('formation.shaken must be a boolean when provided');
+  }
+  if (formation.disrupted !== undefined && typeof formation.disrupted !== 'boolean') {
+    throw new TypeError('formation.disrupted must be a boolean when provided');
+  }
   if (!shifts || !Number.isInteger(shifts.shaken) || !Number.isInteger(shifts.disrupted)) {
     throw new TypeError('status shifts must define integer shaken and disrupted values');
   }
-  return (formation.shaken === true ? shifts.shaken : 0)
-    + (formation.disrupted === true ? shifts.disrupted : 0);
+  return (formation.shaken ? shifts.shaken : 0)
+    + (formation.disrupted ? shifts.disrupted : 0);
 }
