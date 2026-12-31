@@ -649,3 +649,18 @@ The pack turns the supplied Declutter Grok explanation into six focused tickets:
 These are focused child tickets under the existing GW-01–GW-05 concept pack; they do not replace it. GW-08 elaborates GW-03, GW-10 elaborates GW-04, and GW-11 elaborates GW-05.
 
 **Ownership:** Easel owns the design tickets and acceptance criteria. Ship Claude retains runtime implementation and testing. No runtime assignment or path permission is created. No Ink-Skirmish runtime files changed; no tests, browser checks or device validation were performed.
+
+
+## GameWave progression and reward-loop design tickets — 2026-12-31
+
+**Status:** Four Easel design tickets created from the owner's design-element table.
+
+- [GW-12–GW-15 — Progression and reward-loop design tickets](drafts/29-progression-and-reward-loop/GAMEWAVE-PROGRESSION-DESIGN-TICKETS.md)
+- **GW-12:** portrait bottom-navigation hub and safe one-handed navigation.
+- **GW-13:** level-by-level progression road, milestones and unlock clarity.
+- **GW-14:** collection, duplicate/shard conversion and transparent card upgrades.
+- **GW-15:** reward pacing, optional timed rewards and transparent chest behavior.
+
+**Design guardrails:** Industry references are inspiration, not a mandate to copy another game's economy. The pack does not approve paid random rewards, premium currency, pay-to-win progression or monetization. Any paid/randomized reward system requires explicit owner approval, disclosed costs/odds and platform/legal review. Missed daily visits must not erase earned progress or punish absence.
+
+**Ownership:** Easel owns the design tickets. Ship Claude retains runtime implementation and testing. No runtime paths are assigned. No Ink-Skirmish runtime files changed; no tests or browser/device validation were performed.
