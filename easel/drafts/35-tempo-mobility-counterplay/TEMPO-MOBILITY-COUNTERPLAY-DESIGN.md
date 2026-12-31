@@ -190,3 +190,10 @@ A source recheck confirms that the current game already rewards a successful def
 Therefore the first production-facing counterplay pass should pair clear, sound-off counter-read feedback with the existing rank / XP result. Do not add a second XP award or coins in the first pass. Any additional counter mastery reward requires a separate owner decision and anti-farming simulation. The toy-model counter-credit count is only a diagnostic cap, not an in-game reward.
 
 See the [Ship implementation handoff](MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md) for the split mobility and counterplay tickets.
+
+
+## Movement presentation — keep intent distinct from execution
+
+The player's drawn route and chosen objective remain the authoritative intent. If a nimble unit makes a bounded cutback, show the original destination / order endpoint anchored at the objective and render the executed path as a distinct secondary stroke or temporary overlay. Add a concise cue beside the route at the moment it matters (for example, “Nimble: cutting left”), then remove the cue when the divergence is no longer useful. Never make an intentional execution difference resemble a misdraw or overshoot.
+
+This responds to extra player feedback recorded on the open cautious-vs-bold Bridge issue. It is a future presentation requirement, not a claim that the current runtime executes personality-driven route divergence. See the [Ship handoff](MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md).
