@@ -8,7 +8,7 @@ This package turns the owner-supplied *Ink Skirmish Wiki* draft from Declutter G
 
 The Ink Skirmish repository currently has GitHub Wiki enabled. The separate Wiki is the preferred first public home because it can be populated without changing the deployed game files under docs/. The repository Pages site remains a future alternative if the project later wants a fully branded, custom wiki site.
 
-The GitHub Wiki page editor or Wiki Git repository must be used to publish these pages. This draft package is committed to Ink-Drafts only; it does not create or publish a live Wiki page.
+The GitHub Wiki page editor or Wiki Git repository must be used to publish these pages. This draft package is committed to Ink-Drafts only; it does not create or publish a live Wiki page. The source files use normal repository links ending in .md; when transferring them into the native Wiki, convert those internal links to GitHub Wiki page links (for example, Getting-Started rather than Getting-Started.md).
 
 ## Contents
 
