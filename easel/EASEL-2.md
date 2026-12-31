@@ -904,3 +904,16 @@ The public Wiki fetch attempts did not return page bodies (the GitHub Wiki URLs 
 **Easel commits:** [local structure review `0a164e9`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0a164e9fdf477c28803ff28c7327e8079816aa36); [tracker update `ca03478`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ca0347875a65c51ec3cb5962e802700025b502f0).
 
 **README freeze reaffirmed:** no README file was edited during WIKI-002. Any future README request must be ticketed separately before work begins.
+
+## GW-11 — GameWave portrait composition prototype — 2026-12-31
+
+**Status:** Easel concept prototype committed; design-only, not production UI or runtime acceptance. **Owner:** Easel / ChatGPT. **Related:** GW-05 and GW-11 in the GameWave recording ticket pack.
+
+- **Artifact:** [GW-11 portrait composition board](drafts/28-gamewave-recording-tickets/GW-11-PORTRAIT-COMPOSITION-BOARD.html).
+- **Purpose:** provide a small interactive phase preview for Plan, Reveal, Battle/Field Radio and Results, with 320×568 and 390×844 viewport presets. It makes the map/drawing region, order shelf, uncertainty cue, radio/map correspondence and result hierarchy reviewable in one self-contained Easel artifact.
+- **Design guardrails:** the preview labels itself as a concept; it does not represent current production behavior. Enemy marks are explicitly uncertain. Sample result values are illustrative, and coin balance / commander progression labels require authoritative field mapping. Host-app chrome is excluded.
+- **Ownership:** Easel owns the prototype and visual review. Ship Claude retains all runtime implementation and tests. No runtime path assignment or gameplay/data-contract change is created.
+- **Validation:** artifact committed and read back from GitHub. No browser render, automated interaction test, physical-device test or player comprehension check was run. The two presets are authored targets, not measured viewport evidence.
+- **Commit:** [viewport board `9344209`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9344209398db31fd0d1bf74e330102080d3f936a); [viewport toggle correction `ee987af`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ee987af94254de9493a511018a57a24189c4daa1).
+
+**Scope reminder:** this task changed only files under `Ink-Drafts/easel/`. It did not edit any README, Wiki page, runtime file, deployment file or public game content.
