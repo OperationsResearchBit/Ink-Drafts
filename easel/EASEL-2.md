@@ -815,25 +815,34 @@ A ticket gets one primary lane and may link to adjacent lanes when it is cross-c
 The lane charter, template, instructions and register have been revised. No bot has been assigned a live task. The topic map above is illustrative only; no source audit, runtime implementation, performance measurement or device validation is claimed in this documentation update.
 
 
-## WIKI-001 — Official Ink Skirmish player wiki content package — 2026-12-31
+## WIKI-001 — Official Ink Skirmish player wiki — live README integration — 2026-12-31
 
-**Status:** Source-grounded player-facing wiki package committed in Easel. The public GitHub Wiki has not yet been populated.
+**Status:** The owner confirms the public GitHub Wiki is now live. The game README links to it, and this Easel package has been updated from “unpublished draft” to ongoing editorial-maintenance status.
 
-- **Draft package:** [Official game wiki source pages](drafts/31-official-game-wiki/README.md)
-- **Landing page:** [Home](drafts/31-official-game-wiki/Home.md)
-- **Player articles:** Getting Started, Battle Rules, Fog and Information, Abilities and Progression, Terrain / Linking / Affinities, Multiplayer and Ladder, and FAQ.
-- **Internal review:** [Editorial accuracy notes](drafts/31-official-game-wiki/EDITORIAL-ACCURACY.md), explicitly not for publication.
-- **Source baseline:** Ink-Skirmish main at 9172c9792612d0da8e34a6c92eb0e80856ed7bd3. The owner-supplied Declutter Grok wiki was treated as the starting draft, then checked against current server/client source.
+- **Public player wiki:** [Ink Skirmish — Official Game Wiki](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki)
+- **Game README:** [README.md](https://github.com/OperationsResearchBit/Ink-Skirmish/blob/main/README.md) now links the Wiki alongside Play Classic and Play 5v5, and links it again from the capture-rules summary.
+- **README commits:** [`9641663`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/9641663a8ead33887969621ed1a2e081018d9104) added the primary Wiki link; [`6e2d578`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/6e2d578427e2dba380598660acc99d26b3144dc8) corrected the brief capture explanation and linked the full rules.
+- **Easel source package:** [Official game wiki pages and editorial materials](drafts/31-official-game-wiki/README.md). The package README now identifies the public Wiki as live and explains how to maintain it incrementally.
+- **Player pages in the package:** Home, Getting Started, Battle Rules, Fog and Information, Abilities and Progression, Terrain / Linking / Affinities, Multiplayer and Ladder, and FAQ.
+- **Internal-only review:** [Editorial accuracy notes](drafts/31-official-game-wiki/EDITORIAL-ACCURACY.md) must not be copied into the public Wiki.
 
-**Source corrections included:** capture is based on arrival order and consumed local blocking capacity, not a simple attacker/defender headcount; Clean has different Attack and Defense effects; Attack and Defense choose objective/side from different stroke samples; enemy routes are obscured during planning but Keep Guard information is revealed after lock; Hill and Road affinity effects were corrected; veteran status does not add base capture strength; and ability requests have explicit XP, permission, Defense-order and per-battle conditions. Stale roadmap and developer architecture claims were excluded from player pages.
+### README capture-rule wording
 
-**Guardrail result:** publication under Ink-Skirmish docs/ did **not** pass the current release boundary. quality/RELEASE.md still limits parallel contributions while Ship owns Quick Play stabilization, and quality/RELEASE-GAPS.md says not to edit deployed docs/ runtime paths during that hold. The latest Ship report still lists real-phone and live-page checks as not tested. No files were created or changed in Ink-Skirmish; no Pages build, deployment or public Wiki publication was attempted.
+The root README no longer says that attackers simply “outnumber” defenders. Its summary now reflects the inspected server rules: attackers resolve in arrival order; defenders block only on the same approach side; blocking capacity and attack requirements can be modified in-match; and an attacker that gets through captures the spot. This short explanation points players to the Wiki for the full rules.
 
-The repository's GitHub Wiki is enabled, so the copy-ready Markdown package is intended for that separate Wiki surface. The current GitHub connection exposes no Wiki-page write action, and the public Wiki was therefore not updated. The package includes migration guidance for its internal Markdown links.
+### Publication, accuracy and ownership
 
-**Ownership:** ChatGPT / Easel owns the content package and source reconciliation. Ship Claude retains runtime, release-stabilization, deployment and live validation. No runtime paths are assigned to ChatGPT.
+- The public Wiki's existence and destination were supplied by the project owner. The README destination is now linked.
+- The current live Wiki article text was not independently compared page-by-page with the Easel package in this pass. Treat the Easel package as a source-grounded maintenance reference, not proof that every public page is synchronized.
+- For future article updates, compare the live page and its Easel source, refresh mechanics against current Ink-Skirmish server/client source, update only the affected pages, and keep internal notes and speculative roadmap items private.
+- The inspected release boundary still allows root README documentation but prohibits edits to runtime folders such as `docs/` and `server/` while Ship owns Quick Play stabilization.
+- Easel changed only the Wiki package README and EASEL-2 in Ink-Drafts. In Ink-Skirmish, only the root README changed. No game code, runtime files, deployment configuration, Pages files or Wiki article content were changed in this pass.
 
-**Validation:** All ten Markdown files were fetched back from Ink-Drafts after commit. A local link-target audit found no missing internal .md targets. This is static content validation only; no browser, player-comprehension, live Wiki or device test is claimed.
+### Validation
+
+- Both Ink-Skirmish README commits were fetched back; the final diff for `6e2d578` contains only `README.md`.
+- The Easel package README and this register update are fetched back after commit.
+- The Wiki URL is used as the canonical public destination; no claim is made here that the live article contents, Pages build, or mobile presentation were tested.
 
 
 ## Issue #5 — cautious vs. bold tutorial behavior observation — 2026-12-31
