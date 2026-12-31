@@ -33,3 +33,7 @@ Easel supports up to three bots working in **topic-based lanes**. A lane groups 
 Coordination is optional. A bot can independently complete a well-scoped, non-conflicting ticket without waiting for a coordinator. When used, the coordinator maps related tickets, dependencies and shared objectives in EASEL-2, and helps prevent overlap. ChatGPT maintains the central register by default, but that does not make coordinator approval a prerequisite for starting work.
 
 See [LANES.md](lanes/LANES.md) for the operating model and [TASK-TEMPLATE.md](lanes/TASK-TEMPLATE.md) for a reusable ticket format. One writer per file and the existing runtime ownership rules still apply.
+
+## Official player wiki
+
+The [Ink Skirmish Official Game Wiki](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki) is the public player reference. Its Easel editorial source package is in [drafts/31-official-game-wiki](drafts/31-official-game-wiki/README.md). Keep player articles separate from internal editorial notes, refresh source-sensitive rules before publishing corrections, and record public-page synchronization status in EASEL-2.
