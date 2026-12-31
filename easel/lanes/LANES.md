@@ -1,148 +1,120 @@
-# Easel lanes — multi-agent operating model
+# Easel topic lanes — autonomous workstreams and optional coordination
 
-**Status:** Initial operating protocol. The project owner may change lane assignments at any time.  
-**Maintainer:** ChatGPT, Easel coordinator.  
-**Scope:** Easel design, research, review and coordination documents only. This protocol does not grant runtime implementation permission.
+**Status:** Operating model for one to three assistant bots. The project owner may change the topic groups at any time.
+**Maintainer:** ChatGPT maintains the shared lane map when acting as coordinator.
+**Scope:** Easel research, design, review, prototypes, specifications and coordination documents. This charter does not grant runtime implementation permission.
 
-## Purpose
+## The model
 
-Easel may use one to three assistant bots in parallel. Lanes define the kind of work and its handoff contract; they are not tied permanently to a model, vendor or individual bot. A bot may serve a different lane on a later task.
+Easel lanes are **topic-based workstreams**, not permanent job roles.
 
-The aim is parallel work without duplicate drafts, conflicting edits, fragmented status or accidental runtime changes.
+- A **lane** groups related tickets, decisions, source material and dependencies around one game or project area.
+- A **ticket** is the unit of execution. It defines the outcome, driver, files, evidence and acceptance criteria.
+- A **driver** is the bot or person doing a ticket. Any driver may research, inspect source, design, prototype, document or review as the ticket requires.
+- A **coordinator** is optional. Coordination helps group related work, spot dependencies and conflicts, and consolidate status. It is not a required approval step for every ticket.
 
-## The four roles
+The same bot can work in different topic lanes over time. No bot is permanently assigned a research, design or review-only function.
 
-### Coordinator — ChatGPT
+## How autonomous work operates
 
-The coordinator is the single source-of-truth maintainer for Easel assignments and consolidation.
+A bot may start and complete a self-contained ticket without waiting for a coordinator when:
 
-Responsibilities:
-- Triage requests, split work into bounded tasks and assign lane drivers.
-- Maintain `../EASEL-2.md`; record task IDs, owners, status, dependencies and links.
-- Set read scope, exact write allowlist, deliverable and acceptance criteria before work starts.
-- Resolve overlap, reconcile findings and identify owner decisions.
-- Decide whether a deliverable is accepted, needs revision or is blocked.
-- Prepare any Ship handoff and preserve the Ship/runtime boundary.
+1. The requested outcome and acceptance criteria are clear.
+2. The ticket's read scope and exact write allowlist are clear.
+3. No other driver is editing the same output file or runtime path.
+4. The work does not require an unresolved owner decision or a change to another ticket's scope.
 
-The coordinator is not a fourth parallel drafting lane. It can perform a lane's work when only one bot is available, but should not create a competing artifact while another driver owns that deliverable.
+The driver should make its file ownership visible before editing when parallel work is active. It then works within the ticket, commits or hands off the deliverable as appropriate, and reports the exact files changed and evidence collected.
 
-### Lane 1 — Scout (research and source investigation)
+A missing coordinator must not block an otherwise safe, independent task. If the ticket is ambiguous, overlaps another writer, depends on an unresolved decision, or crosses the runtime boundary, pause only that affected work and resolve the issue.
 
-Mission: establish what is true, what is uncertain and what evidence is missing.
+## What the coordinator adds
 
-Typical work:
-- Inspect current source, docs, screenshots, reports and existing design decisions.
-- Map relevant code paths and identify dependencies or conflicts.
-- Compare supplied proposals with repository evidence.
-- Produce concise findings with source paths, commit references, evidence and open questions.
+When used, the coordinator maintains the topic map in [EASEL-2](../EASEL-2.md) and:
 
-Default output: research/source-review note in the task's assigned draft folder.
+- Groups related ticket IDs into named topic workstreams.
+- Records shared objectives, dependencies, relevant source and current status.
+- Identifies duplicated effort, conflicting assumptions and shared-file collisions.
+- Helps split work into independent tickets with distinct output paths.
+- Reconciles results across tickets and highlights owner decisions.
 
-Not responsible for:
-- Declaring product decisions approved.
-- Rewriting the canonical design specification.
-- Editing runtime code unless separately and explicitly authorized in EASEL-2.
+The coordinator does not need to assign every ticket, approve every step, or perform every review. A bot may work autonomously on an existing, clearly scoped ticket. A coordinator can later update the shared map and consolidate its result.
 
-### Lane 2 — Studio (design and artifact production)
+**Register rule:** EASEL-2 remains the shared coordination register and is maintained by ChatGPT unless the project owner changes that rule. Autonomous drivers do not need to edit EASEL-2 to perform their ticket; they should return their result and commit link so the register can be updated when coordination is active.
 
-Mission: turn an accepted brief and grounded findings into a usable design deliverable.
+## Example topic groups
 
-Typical work:
-- Produce visual concepts, HTML/SVG mockups, layout studies and interaction flows.
-- Draft specifications, ticket proposals, copy, acceptance criteria and design documentation.
-- Explore alternatives and make trade-offs explicit.
+These are useful starting categories, not a mandatory fixed taxonomy. Create, merge or rename lanes to fit the actual ticket clusters.
 
-Default output: the specifically assigned design artifact(s) in the task's draft folder.
-
-Not responsible for:
-- Silently changing source facts or product rules.
-- Treating its own concept as approved production design.
-- Editing another driver's artifact or the central register.
-
-### Lane 3 — Inspector (independent quality review)
-
-Mission: challenge a deliverable before it is accepted or handed off.
-
-Typical work:
-- Check source accuracy, consistency with current rules and existing decisions.
-- Review usability, mobile layouts, accessibility, visual hierarchy and edge cases.
-- Check that acceptance criteria are testable and evidence supports claims.
-- Report defects by severity, with file/section references and suggested corrections.
-
-Default output: independent review note, not an unrequested rewrite of the artifact.
-
-Not responsible for:
-- Becoming a second author of the same file.
-- Marking runtime behavior verified without actually running the relevant test.
-- Making owner-level gameplay, balance or product decisions.
-
-## Staffing patterns
-
-| Available bots | Operating pattern |
+| Topic lane | Typical related work |
 |---|---|
-| 1 | One bot is assigned the primary lane for the task; ChatGPT coordinates and performs a separate review pass. |
-| 2 | Scout + Studio, or Studio + Inspector. ChatGPT coordinates and covers the missing function. |
-| 3 | Scout + Studio + Inspector in parallel, with ChatGPT coordinating and consolidating. |
+| Match networking and resolution experience | Lock-to-feedback latency, resolving-state presentation, opponent-order reveal, authoritative results and reconnect recovery. |
+| Simulation and runtime performance | Solver data layout, allocation behavior, frame budgets, simulation cost and possible compute alternatives such as WASM. |
+| Rendering and graphics | Ink/material shader cost, WebGL rendering paths, backend boundaries and possible WebGPU exploration. |
+| Input and device experience | Pointer/touch/stylus behavior, pointer capture, cancellation, platform differences and drawing continuity. |
+| Diagnostics and performance evidence | Trace scenarios, per-system timing, profiling tools, baseline captures, percentile budgets and regression evidence. |
 
-Use only the lanes needed. A small copy edit does not need three agents.
+A ticket may be relevant to more than one lane. Give it one primary lane and link the related lane/ticket rather than duplicating the ticket.
 
-## Assignment and file ownership
+## Ticket and file ownership
 
-Every parallel task must have a task ID and an assignment record in EASEL-2 before work begins. The assignment must identify:
-- Lane and one named driver (a stable bot label such as Bot A/B/C is sufficient).
-- One accountable owner for each output file.
+Use [TASK-TEMPLATE.md](TASK-TEMPLATE.md) when a new ticket needs a written scope. Existing project tickets may be used directly when they already contain equivalent information.
+
+A ticket should identify:
+- A unique task ID, outcome and status.
+- One driver accountable for the work.
+- Its primary topic lane and related ticket IDs, if any.
 - Exact read scope and exact write allowlist.
-- Deliverable, acceptance criteria, reviewer and due/sequence dependency if relevant.
-- Status: `queued`, `assigned`, `active`, `review`, `revision`, `accepted`, `blocked` or `closed`.
+- Dependencies and explicit out-of-scope items.
+- Deliverable and testable acceptance criteria.
+- A reviewer when independent review is useful or required.
 
-**One writer per file.** Different lanes may work on the same topic in parallel only when their output files are distinct. If two tasks need the same file, sequence them: first driver finishes and hands off, then the coordinator reassigns the file.
+**One writer per file.** Parallel drivers may work on the same topic only when they own distinct output files. If two tickets need the same file, sequence those edits or agree on a handoff before the second driver writes.
 
-**No implicit folder ownership.** A lane assignment does not grant write access to the whole draft folder. The listed paths are the allowlist. Unlisted files are read-only unless the coordinator updates the assignment first.
+**No implicit folder ownership.** A lane label does not grant write access to an entire folder. Only the ticket's listed paths are writable.
 
-**No direct register edits by lane bots.** Lane drivers return status and artifact links to the coordinator. ChatGPT alone updates EASEL-2, unless the project owner explicitly changes this rule.
+**No hidden scope expansion.** If the task needs another file, a new decision or a wider permission, record the change before editing it.
 
-**No hidden edits.** Drivers report exact files changed, commit SHA/URL, checks run and checks not run. If scope must expand, stop and ask the coordinator to update the assignment.
+## Flexible workflow
 
-## Standard workflow
+There is no mandatory Scout → Studio → Inspector sequence. Use the steps that the ticket actually needs:
 
-1. **Intake:** coordinator records the request, intended outcome and constraints.
-2. **Decompose:** coordinator creates independent tasks and assigns lanes, avoiding shared-file writes.
-3. **Research:** Scout establishes source facts and unknowns when needed.
-4. **Create:** Studio drafts against the accepted brief and evidence.
-5. **Inspect:** Inspector reviews independently against the acceptance criteria.
-6. **Reconcile:** coordinator resolves comments, obtains owner decisions where required and accepts or returns the work.
-7. **Handoff:** coordinator links accepted artifacts and separates design readiness from runtime readiness.
-8. **Close:** coordinator records final status and any remaining validation gap.
+1. Clarify the outcome and evidence needed.
+2. Inspect relevant sources and prior decisions.
+3. Create the research note, concept, prototype, specification or other deliverable.
+4. Review independently when risk, complexity or acceptance criteria justify it.
+5. Report what changed, what was verified and what remains open.
 
-Not every task requires every step. For example, a source audit may go Scout → Inspector → Coordinator, while a straightforward mockup may go Studio → Coordinator.
+A single driver may do all of these steps. Multiple drivers may work in parallel on distinct deliverables. Review is an activity, not a separate permanent lane.
 
-## Review and evidence standards
+## Status and completion report
 
-- Separate observed facts, interpretations, proposals and owner decisions.
-- Cite exact source paths/commit IDs for repository claims.
-- Label visual work as concept, exploration, review-ready or owner-approved.
-- A design spec being accepted does not mean runtime implementation is complete.
-- A ticket being ready does not transfer Ship ownership.
-- Never claim browser, device, accessibility, performance or gameplay validation that was not performed.
-- Escalate contradictory source evidence, unclear product rules and runtime ownership conflicts to the coordinator.
+Suggested ticket statuses: `queued`, `active`, `review`, `revision`, `accepted`, `blocked`, `closed`.
 
-## Runtime boundary
+At completion, the driver reports:
+- Status and exact files created or changed.
+- Commit SHA/link, if committed.
+- Key findings or design decisions.
+- Acceptance criteria met and not met.
+- Tests, previews, source checks or measurements actually performed.
+- Checks not performed and remaining risks.
+- Any dependency or project-owner decision still needed.
 
-All lane work is Easel-only by default. Ship Claude owns Ink Skirmish runtime implementation and testing unless the project owner explicitly assigns a particular runtime task and EASEL-2 records its exact path allowlist, owner, validation plan and Ship coordination notice. A lane label is never runtime authorization.
+Keep observed facts, interpretations, proposals and owner-approved decisions distinct. Do not claim browser, device, accessibility, performance or gameplay validation that was not performed.
+
+## Runtime and project guardrails
+
+All lane work is Easel-only by default. A topic lane or ticket does not authorize runtime edits.
+
+Ship Claude retains Ink Skirmish runtime implementation and testing unless the project owner explicitly assigns a particular runtime task and EASEL-2 records its exact path allowlist, owner, validation plan and Ship coordination notice. All existing runtime ownership and no-overlapping-writers rules remain in force.
 
 ## Conflict and pause rule
 
-If another bot is already editing a file, a commit changes the assumed source, or the task's write scope is unclear:
-1. Stop editing the affected file.
-2. Preserve completed work in a separate, uniquely named proposal only if the coordinator permits it.
-3. Report the conflict and evidence.
-4. Wait for coordinator reassignment or scope clarification.
+If another driver is already editing a file, the source changes materially, or ownership/scope is unclear:
 
-## Naming convention
+1. Stop editing the affected file only.
+2. Preserve completed work in a separate proposal only when that does not create another collision.
+3. Report the conflict and supporting evidence to the affected driver or coordinator.
+4. Resume after the file owner, dependency or scope is clear.
 
-Use task IDs from EASEL-2 and descriptive filenames. Optional working notes may include lane labels, for example:
-- `TASK-123-SCOUT-FINDINGS.md`
-- `TASK-123-STUDIO-CONCEPT.html`
-- `TASK-123-INSPECTOR-REVIEW.md`
-
-Do not create multiple competing “final” documents. The coordinator identifies the canonical accepted artifact in EASEL-2.
+Do not let a conflict in one ticket unnecessarily block unrelated, independently scoped tickets.
