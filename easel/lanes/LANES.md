@@ -77,7 +77,7 @@ A ticket should identify:
 
 ## Flexible workflow
 
-There is no mandatory Scout → Studio → Inspector sequence. Use the steps that the ticket actually needs:
+There is no mandatory sequence of separate research, creation and review roles. Use the steps that the ticket actually needs:
 
 1. Clarify the outcome and evidence needed.
 2. Inspect relevant sources and prior decisions.
