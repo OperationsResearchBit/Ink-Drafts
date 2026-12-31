@@ -589,3 +589,19 @@ The pack turns the supplied Declutter Grok explanation into six focused tickets:
 **Source corrections recorded:** current source stores one attack and one defense order per seat; attack side is sampled along the path near the objective (defense uses its midpoint); defender capacity and attacker requirement have several modifiers; linked pairs share earlier arrival pace; and the ability/fog timing needs more precise cross-module documentation. The Grok explanation is therefore treated as a hypothesis, not canonical mechanics.
 
 **Ownership:** Easel owns the documentation and visual concepts. Ship Claude retains runtime implementation/tests for all unassigned work. No runtime paths were assigned to ChatGPT. No runtime files, tests, browser previews or device checks were changed/performed in this pass.
+
+## Screenshot-led planning, tutorial and result-screen review — 2026-12-30
+
+**Status:** Four Easel design tickets committed from the three owner-supplied mobile screenshots. Runtime implementation remains Ship Claude-owned.
+
+- [UI-035 to UI-038 — Screenshot UI design tickets](drafts/25-screenshot-ui-audit/SCREENSHOT-UI-DESIGN-TICKETS.md)
+- UI-035: planning banner geometry and mobile hierarchy.
+- UI-036: correct “Orders in Two Strokes” tutorial copy.
+- UI-037: distinguish match rewards, cumulative totals, commander progression and ladder rank on the result screen.
+- UI-038: validate the complete planning → tutorial → result flow across portrait and landscape.
+
+**Source reconciliation:** latest inspected Ink-Skirmish main was `1b268b4fa955f0f9ea0b1b16c1be511bf493acb0`. Current source supports endpoint-based objective selection with path-sensitive Attack side, Defense midpoint-sample selection, and role-specific clean effects; Charge is a pace/style modifier rather than generic strength. The outer Android/GameWave/ChatGPT “Post now” frame is not game UI and is excluded.
+
+**Ownership:** Easel owns these design tickets. Ship Claude retains runtime implementation and tests; no runtime path assignment is made. The tickets do not authorize combat, order protocol, result payload or navigation changes.
+
+**Validation:** supplied screenshots and targeted source/Ship-queue inspection only. No runtime files changed; no automated tests, browser/device, screen-reader or human-comprehension checks were performed.
