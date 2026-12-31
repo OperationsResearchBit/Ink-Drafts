@@ -164,3 +164,47 @@ Conclude with one of these outcomes:
 This protocol adds no runtime assignment. Easel owns the document. Ship Claude retains all runtime code, test and profiling-harness work unless the project owner explicitly assigns a new task in EASEL-2 with an exact runtime path allowlist, owner, tests and coordination notice.
 
 No runtime files or settings were changed in preparing this protocol. No measurement, browser run, device test or performance claim is made by Easel here.
+
+## 9. Ship EAS-039 frame-gap probe — integration and measurement boundary
+
+**Review date:** 2026-12-31. **Ink-Skirmish main checked:** 9172c9792612d0da8e34a6c92eb0e80856ed7bd3. **No runtime assignment is created by this review.**
+
+Ship's latest main includes EAS-039 artifacts:
+- `quality/easel/SHIP-EAS-039.md` describes a phone-oriented frame-gap display, enabled by `?perf=1` after copying the probe into `docs/game/` and loading it through `extra-files.js`.
+- `quality/easel/perf-probe.js` currently exists under `quality/easel/`, not under the runtime loader directory.
+- The current `docs/game/extra-files.js` list does not include `perf-probe.js`. The probe is therefore **not integrated into the game build** at the inspected main head. Do not tell a tester that `?perf=1` is available in the live build until Ship confirms the file has been copied/loaded and the target build is deployed.
+- There is a readiness-list discrepancy: `quality/easel/TICKETS.md` labels EAS-039 “ready, `?perf=1`”, while the latest `quality/easel/READY.md` lists EAS-037 and EAS-029 only. Treat READY as the current handoff list; ask Ship to reconcile the ticket index before any integration.
+
+### What the probe actually measures
+
+The probe samples the timestamp passed to successive `requestAnimationFrame` callbacks. It collects 120 intervals, sorts each batch, and displays the upper-middle sample as “frame” and the sample at index 113 as “slow”. That second value is approximately the 95th percentile of that 120-value batch.
+
+It is a lightweight **frame-cadence proxy**, not a full performance profile:
+- It does not measure execution time inside the game's `frame(now)` callback.
+- It does not measure FLOW adapter/solver calls, solver cost, texture-upload cost, pointer-handler cost, paint completion, GPU completion or contact-to-visible-pixel latency.
+- It reports neither p99 nor maximum interval, run metadata, nor an exportable sample series.
+- Intervals of 1,000 ms or more are omitted from the batch; the timestamp is still reset. Long pauses/background throttling can therefore disappear from the displayed “slow” percentile rather than being reported as a separate pause.
+- A 120-interval batch represents roughly 2 seconds at 60 callbacks/second or 1 second at 120 callbacks/second. The displayed value is a short batch, not a full 60-second run distribution.
+- The fixed overlay is pointer-transparent, but still adds a DOM element and paint work. Its observer effect has not been measured.
+
+Do not interpret the rAF interval as a guaranteed panel refresh measurement or proof of GPU presentation. Record display refresh independently when known.
+
+### How EAS-039 complements the FP-01 DevTools harness
+
+| Instrument | Suitable use | Not sufficient for |
+|---|---|---|
+| EAS-039 on-screen probe, once actually integrated | Quick on-device visibility into short-batch rAF cadence when DevTools is unavailable | Full baseline, frame callback CPU work, FLOW activation/cost, upload cost, input latency, thermal diagnosis |
+| FP-01 DevTools harness | Counts and timings for the named game frame callback, FLOW.frame, FLOW.step and matching FLOW-grid upload submissions | Physical touch-to-photon latency, GPU completion, hardware refresh certification |
+| Browser Performance tooling / physical recording | Broader main-thread activity and input-to-visible evidence when captured with a suitable method | A replacement for the FLOW call-count gate or a device-independent result |
+
+Use EAS-039 as a supplementary visual cross-check after Ship integrates it. Keep the FP-01 console harness and the protocol's scenario/environment requirements for the actual baseline. Do not merge the two instruments' values into one metric.
+
+### Integration and evidence gate
+
+1. Ship confirms the probe's runtime destination, loader registration and deployed commit; the current code inspection does not show that integration.
+2. Ship resolves the mismatch between `TICKETS.md` and `READY.md`.
+3. The on-screen probe is checked on a physical phone with the intended `?perf=1` URL and with the overlay absent as a control. Report that this probe adds its own rendering work.
+4. Captures identify device/browser, viewport, DPR, orientation, actual display refresh if known, scenario, sample-batch count, and whether the page was foregrounded. Preserve gaps/background transitions as separate observations rather than silently treating them as ordinary cadence.
+5. Use the FP-01 DevTools harness or Performance tooling for callback cost and FLOW counts. A positive/zero solver count cannot be inferred from EAS-039.
+
+**Disposition:** EAS-039 is a useful lightweight companion concept, not the FP-01 baseline and not evidence that the game currently exposes a performance overlay. No runtime files were changed, no probe was copied into the runtime loader, and no device/browser measurement was executed by Easel in this update. Ship retains integration, profiling, tests and device validation.
