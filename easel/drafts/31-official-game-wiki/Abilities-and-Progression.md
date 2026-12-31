@@ -32,7 +32,7 @@ Only one request can be made per dot per battle. A request may replace the playe
 
 ## Dot rank and veteran status
 
-Attack and Defense dot records track their own battle outcomes. Successful actions can raise rank; being stopped or zapped can lower rank and leave the dot wounded. Rank is capped.
+Attack and Defense dot records track their own battle outcomes. Successful actions can raise rank; being stopped can lower rank and wound the dot. Being zapped wounds the attacker and removes its veteran edge, even if it still breaks through. Rank is capped.
 
 A dot at rank 2 or higher and not wounded is marked as a veteran. Veteran status is a record and presentation cue; it does **not** add base capture strength. Do not confuse veteran markings with the in-match effects of Clean strokes, Rally, boosts or strong flags.
 
