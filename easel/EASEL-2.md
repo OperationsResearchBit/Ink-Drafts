@@ -1,6 +1,6 @@
 # Easel 2 — assisted ticket completion register
 
-**Maintainer:** ChatGPT, acting in the Easel visual-design/specification lane  
+**Maintainer:** ChatGPT; coordination is optional for individual, well-scoped tickets  
 **Location:** `Ink-Drafts/easel/EASEL-2.md`  
 **Last updated:** 2026-12-30  
 **Purpose:** One place to track Easel design work, review follow-ups, and explicitly assigned runtime tasks. It is the single coordination register; it does not replace Ship Claude's implementation queue.
@@ -779,24 +779,37 @@ Easel owns the protocol, worksheet, ticket-pack and register updates. Ship Claud
 **Ownership:** Easel owns this run card. Ship Claude retains runtime integration, profiling instrumentation, tests and physical-device validation. No Ink-Skirmish runtime files changed. No performance measurements or browser/device checks were run.
 
 
-## Multi-agent lane setup — 2026-12-31
+## Topic-based multi-agent lanes — revision — 2026-12-31
 
-**Status:** Initial Easel lane protocol committed. This establishes a coordination structure for one to three assistant bots; it does not imply that any external bot has been connected, assigned or started work.
+**Status:** Revised the initial role-based lane setup. Lanes are now topic-based ticket groups, and coordination is optional. This is a documentation change only; it does not imply that any bot has been connected, assigned or started work.
 
-- [Lane charter and operating rules](lanes/LANES.md)
-- [Reusable task assignment template](lanes/TASK-TEMPLATE.md)
+- [Topic-lane charter and operating rules](lanes/LANES.md)
+- [Reusable topic-ticket template](lanes/TASK-TEMPLATE.md)
 
-**Roles**
-- **Coordinator — ChatGPT:** intake, decomposition, assignments, conflict resolution, acceptance and sole register maintenance.
-- **Scout:** research, source inspection and evidence mapping.
-- **Studio:** visual/design exploration, prototypes, specifications and draft production.
-- **Inspector:** independent source, usability, consistency and acceptance review.
+### Operating model
 
-**Operating controls**
-- Each task has one lane, one driver, one accountable owner per output file, exact read/write allowlists, deliverable and acceptance criteria.
-- One writer per file; parallel work must use distinct output paths.
-- Lane bots report back to the coordinator and do not directly edit EASEL-2.
-- Lane assignment does not authorize runtime edits. Existing Ship Claude ownership and exact-task runtime authorization requirements are unchanged.
-- Staffing adapts to available bots: with one, use one lane; with two, use two complementary lanes; with three, use all three. ChatGPT covers missing functions and coordinates in each case.
+- A **lane** groups related tickets, decisions, source material and dependencies around a subject area.
+- A **ticket** remains the unit of execution, with one driver, defined scope, exact write allowlist and acceptance criteria.
+- Any driver may research, inspect source, design, prototype, document or review as the ticket requires. These are activities, not separate lanes.
+- A bot may work autonomously on a clear, self-contained ticket without waiting for a coordinator.
+- **Coordinator — optional:** when used, ChatGPT maps related tickets, dependencies and shared objectives, helps prevent overlap and consolidates results. ChatGPT remains the default maintainer and sole editor of EASEL-2; autonomous drivers report their work for later register updates rather than waiting for the register to be edited.
+- One writer per file. Parallel tickets must use distinct output paths or be sequenced.
+- Lane assignment grants no runtime permission. Ship Claude's runtime ownership and the exact-task authorization process are unchanged.
 
-**Initial rollout:** Protocol and template only. No lane bot was assigned a live task in this commit. Next assignments should be created only when a concrete deliverable is ready, using the template and an exact file allowlist.
+### Illustrative topic map for the eight-area technical proposal
+
+These are candidate groupings to help organize future tickets, not approved implementation decisions or live assignments. Create tickets only after the relevant source inspection and evidence review.
+
+| Topic lane | Related proposal areas | Existing Easel material / disposition |
+|---|---|---|
+| Match networking and resolution experience | 1 — netcode smoothness, lock feedback, result timing and reconnect | Candidate investigation area. No new ticket ID or runtime assignment is created by this map. |
+| Simulation and runtime performance | 2 — cache locality and allocation; 3 — WASM; parts of 6 — frame-budget allocation | Existing [FP-01–FP-18 ticket pack](drafts/30-fluid-performance-and-input-pacing/FLUID-PERFORMANCE-DESIGN-TICKETS.md) is the related performance workstream. Data-layout and WASM proposals still require source reconciliation and measurements before any implementation decision. |
+| Rendering and graphics | 4 — WebGPU direction and backend boundary; 5 — shader optimization | Candidate investigation area. WebGL/WebGPU migration and shader changes are not approved by this grouping. |
+| Input and device experience | 7 — touch, pointer, stylus and platform quirks | Related to FP-04 input work. Preserve the recorded EAS-038 owner decision: an interrupted drag remains the submitted order; do not introduce rollback semantics without a new owner decision. |
+| Diagnostics and performance evidence | 6 — budget measurement; 8 — trace-based debugging | Related to the [FP-01 baseline protocol](drafts/30-fluid-performance-and-input-pacing/FP-01-BASELINE-MEASUREMENT-PROTOCOL.md), [field run card](drafts/30-fluid-performance-and-input-pacing/FP-01-FIELD-RUN-CARD.md), [measurement harness](drafts/30-fluid-performance-and-input-pacing/FP-01-DEVTOOLS-MEASUREMENT-HARNESS.md) and [results worksheet](drafts/30-fluid-performance-and-input-pacing/FP-01-RESULTS-WORKSHEET.md). These are evidence tools, not proof that performance targets have been met. |
+
+A ticket gets one primary lane and may link to adjacent lanes when it is cross-cutting. The coordinator should group existing ticket IDs rather than create duplicate tickets or duplicate trackers.
+
+### Initial rollout
+
+The lane charter, template, instructions and register have been revised. No bot has been assigned a live task. The topic map above is illustrative only; no source audit, runtime implementation, performance measurement or device validation is claimed in this documentation update.
