@@ -764,3 +764,16 @@ Easel owns the protocol, worksheet, ticket-pack and register updates. Ship Claud
 **Ship coordination notice:** Please reconcile EAS-039's `TICKETS.md` versus `READY.md` status and confirm runtime loader/deployment before asking anyone to use `?perf=1`. Preserve the EAS-038 owner-approved interrupted-drag behavior in FP-04 testing.
 
 **FP-04 wording precision:** the original ticket bullet was also revised so that its main acceptance path explicitly preserves the owner-approved `pointercancel` behavior (interrupted drag remains the submitted order) and keeps short-stroke handling separate. See [clarification commit `922955d`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/922955d7e8010d56f1a06c736a75f68d45f58de5).
+
+
+## FP-01 — field run card — 2026-12-31
+
+**Status:** Short measurement execution card committed; documentation only. No runtime assignment, no performance run, and no test or device evidence created.
+
+- [FP-01 field run card](drafts/30-fluid-performance-and-input-pacing/FP-01-FIELD-RUN-CARD.md)
+- Complements the existing baseline protocol, DevTools harness and blank results worksheet; it does not replace them.
+- Provides a repeatable six-scenario capture order, minimum environment metadata, evidence checklist and interpretation guardrails.
+- Reconfirms the EAS-039 integration caveat: at inspected Ink-Skirmish main `9172c9792612d0da8e34a6c92eb0e80856ed7bd3`, `quality/easel/perf-probe.js` is not loaded by `docs/game/extra-files.js`. Do not assume `?perf=1` works until Ship integrates and verifies it.
+- Preserves the FP-01 stop/go rule: zero FLOW solver steps during ordinary play does not justify a fixed-step FLOW optimization.
+
+**Ownership:** Easel owns this run card. Ship Claude retains runtime integration, profiling instrumentation, tests and physical-device validation. No Ink-Skirmish runtime files changed. No performance measurements or browser/device checks were run.
