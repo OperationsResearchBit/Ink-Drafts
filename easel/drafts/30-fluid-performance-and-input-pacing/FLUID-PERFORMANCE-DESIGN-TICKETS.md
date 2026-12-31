@@ -84,7 +84,7 @@ Improve the existing input path in `docs/game/ink.js` rather than introducing a 
 
 - Preserve `getCoalescedEvents()` with the current-event fallback.
 - Preserve `getPredictedEvents()` as a transient visual tip only; never append predicted points to the command or send them to the server.
-- Verify pointer capture/cancel, pointer identity, pen lift, final pointer-up sample, short-stroke rollback and fast gaps.
+- Verify pointer capture/cancel, pointer identity, pen lift, final pointer-up sample, owner-approved short-stroke handling (separate from `pointercancel`), and fast gaps. For `pointercancel`, preserve the owner's current decision: the interrupted drag is submitted as the order; do not restore a prior order or discard the partial stroke absent a new owner decision.
 - Bound sample growth and define behavior for unusually large coalesced batches.
 - Test mouse, touch and stylus where available; do not assume pressure support or stable pressure values across devices.
 - Measure end-to-end pointer-to-live-ink latency before tuning prediction lookahead.
