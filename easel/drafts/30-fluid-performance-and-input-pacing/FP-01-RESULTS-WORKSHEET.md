@@ -160,3 +160,17 @@ Use actual measured rAF interval and display refresh evidence. Report p50/p95/p9
 - Physical phone/stylus: report separately and identify the measurement method.
 - Ship Claude owns runtime profiling, tests and implementation. Easel owns this results worksheet and design review.
 - No performance results are filled in by Easel at creation time. This worksheet is intentionally blank until Ship supplies measurements.
+
+## 10. Optional EAS-039 on-screen frame-gap probe
+
+Use this section only after Ship confirms the EAS-039 probe is integrated into the tested runtime build. At the latest inspected main head, it exists only at `quality/easel/perf-probe.js` and is not listed by `docs/game/extra-files.js`; `?perf=1` should not be assumed to work in the live game.
+
+The probe reports short batches of 120 requestAnimationFrame timestamp intervals. It displays an upper-middle interval and an approximately p95 interval. It is useful for a quick on-device cadence check, but it does not measure the game frame callback's execution cost, FLOW.step(), texture uploads, input latency, paint completion or GPU completion. Intervals of 1,000 ms or greater are currently omitted from its displayed batch, and it does not retain or export its sample series.
+
+| Device / scenario / run | Probe integrated commit | Probe URL | Batch count observed | Displayed “frame” ms | Displayed “slow” ms | Foreground / pause notes | Evidence link |
+|---|---|---|---:|---:|---:|---|---|
+| | | | | | | | |
+
+Record the exact runtime commit and capture device/environment metadata as in Section 1. A short 120-interval display is not a substitute for the 60-second FP-01 capture. If the probe is used, compare one run without the overlay so its measurement overhead is not silently assumed to be zero.
+
+Do not fill FLOW call counts, frame callback CPU cost, pointer latency or GPU timing from this on-screen display. Use the separate instrumentation rows above and the FP-01 DevTools / physical-recording methods.
