@@ -777,3 +777,26 @@ Easel owns the protocol, worksheet, ticket-pack and register updates. Ship Claud
 - Preserves the FP-01 stop/go rule: zero FLOW solver steps during ordinary play does not justify a fixed-step FLOW optimization.
 
 **Ownership:** Easel owns this run card. Ship Claude retains runtime integration, profiling instrumentation, tests and physical-device validation. No Ink-Skirmish runtime files changed. No performance measurements or browser/device checks were run.
+
+
+## Multi-agent lane setup — 2026-12-31
+
+**Status:** Initial Easel lane protocol committed. This establishes a coordination structure for one to three assistant bots; it does not imply that any external bot has been connected, assigned or started work.
+
+- [Lane charter and operating rules](lanes/LANES.md)
+- [Reusable task assignment template](lanes/TASK-TEMPLATE.md)
+
+**Roles**
+- **Coordinator — ChatGPT:** intake, decomposition, assignments, conflict resolution, acceptance and sole register maintenance.
+- **Scout:** research, source inspection and evidence mapping.
+- **Studio:** visual/design exploration, prototypes, specifications and draft production.
+- **Inspector:** independent source, usability, consistency and acceptance review.
+
+**Operating controls**
+- Each task has one lane, one driver, one accountable owner per output file, exact read/write allowlists, deliverable and acceptance criteria.
+- One writer per file; parallel work must use distinct output paths.
+- Lane bots report back to the coordinator and do not directly edit EASEL-2.
+- Lane assignment does not authorize runtime edits. Existing Ship Claude ownership and exact-task runtime authorization requirements are unchanged.
+- Staffing adapts to available bots: with one, use one lane; with two, use two complementary lanes; with three, use all three. ChatGPT covers missing functions and coordinates in each case.
+
+**Initial rollout:** Protocol and template only. No lane bot was assigned a live task in this commit. Next assignments should be created only when a concrete deliverable is ready, using the template and an exact file allowlist.
