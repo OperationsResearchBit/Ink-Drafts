@@ -813,3 +813,24 @@ A ticket gets one primary lane and may link to adjacent lanes when it is cross-c
 ### Initial rollout
 
 The lane charter, template, instructions and register have been revised. No bot has been assigned a live task. The topic map above is illustrative only; no source audit, runtime implementation, performance measurement or device validation is claimed in this documentation update.
+
+
+## WIKI-001 — Official Ink Skirmish player wiki content package — 2026-12-31
+
+**Status:** Source-grounded player-facing wiki package committed in Easel. The public GitHub Wiki has not yet been populated.
+
+- **Draft package:** [Official game wiki source pages](drafts/31-official-game-wiki/README.md)
+- **Landing page:** [Home](drafts/31-official-game-wiki/Home.md)
+- **Player articles:** Getting Started, Battle Rules, Fog and Information, Abilities and Progression, Terrain / Linking / Affinities, Multiplayer and Ladder, and FAQ.
+- **Internal review:** [Editorial accuracy notes](drafts/31-official-game-wiki/EDITORIAL-ACCURACY.md), explicitly not for publication.
+- **Source baseline:** Ink-Skirmish main at 9172c9792612d0da8e34a6c92eb0e80856ed7bd3. The owner-supplied Declutter Grok wiki was treated as the starting draft, then checked against current server/client source.
+
+**Source corrections included:** capture is based on arrival order and consumed local blocking capacity, not a simple attacker/defender headcount; Clean has different Attack and Defense effects; Attack and Defense choose objective/side from different stroke samples; enemy routes are obscured during planning but Keep Guard information is revealed after lock; Hill and Road affinity effects were corrected; veteran status does not add base capture strength; and ability requests have explicit XP, permission, Defense-order and per-battle conditions. Stale roadmap and developer architecture claims were excluded from player pages.
+
+**Guardrail result:** publication under Ink-Skirmish docs/ did **not** pass the current release boundary. quality/RELEASE.md still limits parallel contributions while Ship owns Quick Play stabilization, and quality/RELEASE-GAPS.md says not to edit deployed docs/ runtime paths during that hold. The latest Ship report still lists real-phone and live-page checks as not tested. No files were created or changed in Ink-Skirmish; no Pages build, deployment or public Wiki publication was attempted.
+
+The repository's GitHub Wiki is enabled, so the copy-ready Markdown package is intended for that separate Wiki surface. The current GitHub connection exposes no Wiki-page write action, and the public Wiki was therefore not updated. The package includes migration guidance for its internal Markdown links.
+
+**Ownership:** ChatGPT / Easel owns the content package and source reconciliation. Ship Claude retains runtime, release-stabilization, deployment and live validation. No runtime paths are assigned to ChatGPT.
+
+**Validation:** All ten Markdown files were fetched back from Ink-Drafts after commit. A local link-target audit found no missing internal .md targets. This is static content validation only; no browser, player-comprehension, live Wiki or device test is claimed.
