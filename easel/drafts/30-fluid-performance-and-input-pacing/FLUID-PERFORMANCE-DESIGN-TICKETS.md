@@ -345,3 +345,11 @@ The latest inspected Ink-Skirmish main head is `9172c9792612d0da8e34a6c92eb0e808
 **Integration status at the checked main head:** `SHIP-EAS-039.md` instructs copying the probe to `docs/game/` and adding it to `extra-files.js`, but the probe remains at `quality/easel/perf-probe.js` and the current `docs/game/extra-files.js` does not load it. `TICKETS.md` calls the ticket ready, while `READY.md` does not list it. It is not verified as available in the running game.
 
 **Disposition:** use EAS-039 only as a quick on-device frame-cadence cross-check after Ship reconciles the queue, integrates and deploys it. Keep the FP-01 protocol, environment record, 60-second scenarios and richer DevTools measurements as the baseline. Ship owns runtime integration and device checks. This addendum assigns no runtime paths to ChatGPT and changes no gameplay, FLOW, rendering or loader code.
+
+## FP-04 coordination addendum — owner decision on interrupted strokes (2026-12-31)
+
+Ship's latest EAS-038 closeout records the owner's decision: an interrupted drag is submitted as the order, and the current behavior stays. EAS-038 is closed with no change. This supersedes any earlier suggestion in the design discussion that a `pointercancel` should restore the previous order or discard the partial stroke.
+
+FP-04 may still test and document pointer identity, capture loss, cancellation, final pointer-up sampling, coalesced bursts and the current interrupted-drag contract. It must not change the accepted interrupted-drag semantics, add rollback behavior, or alter the server message/order contract without a new explicit owner decision. Keep short-stroke validation separate from the `pointercancel` rule.
+
+**Ownership:** this is a specification correction only. Ship retains runtime pointer implementation and tests; no runtime path is assigned by this addendum.
