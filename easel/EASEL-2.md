@@ -1079,3 +1079,16 @@ Priority order:
 **Ink-Skirmish documentation commits:** [Release checklist refresh `028aaa3`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/028aaa3253e466f21b38afb83f5e60c4425d808b); [release-gap refresh `c56d0b5`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/c56d0b555bc5872c788d8ce85cf8c9fd8742a523). No runtime code, game rules, root README or public Wiki were edited.
 
 **Next:** maintain the mission order; keep implementation within the release boundary while completing the actual Ship-owned behavior observation and release validation. After the release owner clears the freeze, request an exact runtime assignment and file allowlist for the bounded movement slice and counter resolution.
+
+
+## E2-020 follow-on — Ship handoff split and counter reward source check — 2026-12-31
+
+**Status:** Two Ship-ready design tickets drafted; runtime remains held by the 1.0 combat freeze.  
+**Artifact:** [MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md](drafts/35-tempo-mobility-counterplay/MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md).
+
+- **MOBILITY-001:** one bounded nimble cutback, explicitly dependent on Mission 2's authoritative recipient / identity contract. It does not reintroduce global arrival haste.
+- **COUNTERPLAY-001:** sound-off counter-read feedback that reveals a valid result without leaking hidden information.
+- **Reward source correction:** current server/lib/war.js already raises defender rank for a successful defense when the objective is not lost; server/lib/dots.js grants 25 role-dot XP per completed order. The first pass should expose this existing reward, not duplicate it with additional XP or coins.
+- Candidate source and test files are listed for Ship review only. No runtime paths are assigned to ChatGPT and no production runtime file was changed.
+
+**Related commits:** [Ship handoff `9023f8f`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9023f8f1776079eccdf46b8bdfb3f9e3f33178ab); [experiment reward clarification `0ec2028`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0ec2028ded3ef53b5d4714ee00d7abff30001203); [design reward clarification `0a36297`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0a362979e9bce51ae95f0db3ee532658e89edd30); [mission priority update `3edeae8`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/3edeae8abd2df8de7e483d0798b808347c538042).
