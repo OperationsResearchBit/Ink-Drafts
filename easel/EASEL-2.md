@@ -621,3 +621,14 @@ The pack turns the supplied Declutter Grok explanation into six focused tickets:
 **Source boundary:** current Ink-Skirmish source is a constraint for accurate adaptation, not evidence that the GameWave concept is already implemented. In particular, current per-seat order records do not equal team-wide fan-out; Attack endpoint chooses objective while route geometry determines side; Defence uses its middle point sample; Clean effects differ by role; Charge is not generic double strength.
 
 **Ownership:** Easel owns concept and design specifications. Ship Claude retains runtime work; no runtime assignment or path permission is created here. No runtime files changed and no browser/device validation is claimed.
+
+## GameWave screen-recording review — 2026-12-31
+
+**Evidence update:** Reviewed the owner's 19.3-second vertical GameWave screen recording. It demonstrates a complete Plan → Reveal → Battle / Field Radio → Results loop, including Attack and Defence order summaries, uncertain enemy ink, spot-by-spot narration and a defeat reward panel.
+
+- [GameWave screen-recording review](drafts/27-gamewave-screen-recording-review/GAMEWAVE-19-SECOND-GAMEPLAY-REVIEW.md)
+- GW-03 is updated conceptually to connect each Field Radio outcome to the corresponding objective and side on the map.
+- GW-04 is updated to use the recorded reward panel as sample content while requiring authoritative field mapping.
+- GW-05 now includes the recorded complete gameplay journey and explicit host-wrapper separation.
+
+**Evidence boundary:** This is a review of the supplied concept recording, not a live-runtime acceptance test. No runtime files changed and no source-level gameplay claims were validated by replaying server events.
