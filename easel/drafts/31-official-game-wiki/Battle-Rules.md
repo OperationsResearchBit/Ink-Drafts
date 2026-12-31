@@ -10,7 +10,7 @@ Ink Skirmish uses simultaneous orders. Each player submits one Attack order and 
 | Bridge | Centre |
 | Village | Right |
 
-The team that takes more objectives wins. If both teams take the same number, the result is a draw.
+The team that takes more objectives wins. If both teams take the same number, the result is a **Stalemate**.
 
 ## Attack and Defense target different parts of a stroke
 
@@ -86,4 +86,4 @@ See [Abilities and Progression](Abilities-and-Progression.md) for unlock levels 
 
 ## Match result
 
-The server calculates which objectives each team took. Taking more objectives gives a Victory; the same number gives a Stalemate; taking fewer gives a Defeat. The battle presentation narrates Ridge, Bridge and Village one at a time, but the capture result is calculated by the server.
+After orders lock, the server calculates the outcome across all three objectives. Field Radio then narrates Ridge, Bridge and Village one at a time; that sequence is presentation, not three separately timed combat resolutions. Taking more objectives gives a Victory; equal totals give a Stalemate; taking fewer gives a Defeat.

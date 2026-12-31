@@ -873,7 +873,7 @@ The root README no longer says that attackers simply “outnumber” defenders. 
 
 ## WIKI-002 — public Wiki page synchronization tracker — 2026-12-31
 
-**Status:** blocked on retrieval of public page bodies; Easel tracker committed. **Driver:** ChatGPT / Easel. **Topic lane:** player documentation and editorial maintenance. **Related:** WIKI-001.
+**Status:** active handoff — Grok owns public-page retrieval and scoped Wiki edits; Easel / ChatGPT owns source-grounded drafts, source checks and coordination. **Public-page driver:** Grok. **Easel draft/source-review owner:** ChatGPT / Easel. **Topic lane:** player documentation and editorial maintenance. **Related:** WIKI-001.
 
 **Deliverable:** [`WIKI-SYNC-TRACKER.md`](drafts/31-official-game-wiki/WIKI-SYNC-TRACKER.md).
 
@@ -889,11 +889,11 @@ The root README no longer says that attackers simply “outnumber” defenders. 
 
 **Acceptance criteria:** retrieve and record exact public article URLs and bodies, compare page by page, refresh source-sensitive facts against current main, keep internal notes private, and require a public-page read-back before marking any page synchronized.
 
-**Current evidence/blocker:** the Easel source package contains Home, Getting Started, Battle Rules, Fog and Information, Abilities and Progression, Terrain/Linking/Affinities, Multiplayer and Ladder, and FAQ drafts. The public Wiki landing page is known, but the page bodies were not available in the current repository reads. No public page has therefore been compared or edited. The tracker records each page as pending rather than assuming the drafts were published verbatim.
+**Current evidence/blocker:** the Easel source package contains eight player drafts. ChatGPT's GitHub reader still does not expose public Wiki article bodies, so Grok owns live-page retrieval and comparison. No public article is treated as synchronized until Grok records the exact page URL/body and a post-edit read-back. The tracker records each page as pending rather than assuming the drafts were published verbatim.
 
 **Commit:** [tracker `4066c42`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/4066c42b3cfe7ee3dae35a51c6eb77753cfc241f).
 
-**README freeze:** per the project owner's latest direction, do not make further README edits. If a future issue genuinely requires one, create a separate ticket first and stop pending that scope; WIKI-002 does not include README work.
+**README boundary:** README changes remain ticketable as separate Easel edit drafts and coordination tickets. This Wiki handoff does not include a README change, and ChatGPT does not directly edit the root README.
 
 ### WIKI-002 local draft-package review update — 2026-12-31
 
@@ -904,6 +904,25 @@ The public Wiki fetch attempts did not return page bodies (the GitHub Wiki URLs 
 **Easel commits:** [local structure review `0a164e9`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0a164e9fdf477c28803ff28c7327e8079816aa36); [tracker update `ca03478`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ca0347875a65c51ec3cb5962e802700025b502f0).
 
 **README freeze reaffirmed:** no README file was edited during WIKI-002. Any future README request must be ticketed separately before work begins.
+
+## WIKI-003 — Battle Rules article source refresh and Grok edit handoff — 2026-12-31
+
+**Status:** Easel source review and edit draft ready; public page comparison and any live edit remain with Grok.  
+**Related:** WIKI-001 and WIKI-002.  
+**Target:** The public **Battle Rules** article in the official Ink Skirmish GitHub Wiki. Grok must record the exact live article URL; do not infer its slug from `Battle-Rules.md`.
+
+- **Easel source draft:** [Battle-Rules.md](drafts/31-official-game-wiki/Battle-Rules.md) — updated to use the official outcome label **Stalemate** consistently and to state clearly that all objective outcomes are calculated together before Field Radio narrates them one at a time.
+- **Detailed handoff:** [WIKI-003-BATTLE-RULES-EDITOR-HANDOFF.md](drafts/31-official-game-wiki/WIKI-003-BATTLE-RULES-EDITOR-HANDOFF.md).
+- **Fresh source baseline:** Ink-Skirmish `main` at `352739a42ac0d7ab99182209d663204b05fa979e`; targeted runtime files were fetched at this head. The handoff records the relevant file blob SHAs and the specific statements checked.
+
+**Ownership:** ChatGPT / Easel owns the source-grounded edit draft and coordination artifact. Grok owns public Wiki retrieval, comparison, the scoped public Battle Rules edit if needed, and post-edit read-back. This register entry is a handoff record, not a claim that Grok has been directly messaged or that a public page was changed.
+
+**Public change rule:** compare before editing. If the live article already contains both clarifications, make no edit. Otherwise change only the affected sentences, preserve the rest of the article, and fetch the page again after publication. Keep `EDITORIAL-ACCURACY.md` and all internal review notes private.
+
+**Explicit exclusions:** no README change, no other Wiki article change under WIKI-003, no runtime/docs/server edit, no Pages/deployment change. README improvements remain ticketable as a separate draft/ticket when a concrete change is identified; this handoff creates no README scope.
+
+**Validation:** targeted source review and Easel file read-back only. The public article body was not retrieved by ChatGPT; no public Wiki edit or synchronization is claimed.
+
 
 ## GW-11 — GameWave portrait composition prototype — 2026-12-31
 

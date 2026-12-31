@@ -1,9 +1,10 @@
 # Official Wiki synchronization tracker
 
 **Task:** WIKI-002  
-**Status:** blocked — public page text not yet retrievable for a reliable comparison  
-**Owner:** Easel / ChatGPT  
-**Scope:** editorial comparison and synchronization planning only; no public Wiki edits are authorized by this tracker.
+**Status:** active handoff — Grok owns public-page retrieval and scoped Wiki edits; Easel / ChatGPT owns source-grounded drafts, source checks and coordination.  
+**Public-page driver:** Grok  
+**Draft and source-review owner:** Easel / ChatGPT  
+**Scope:** compare and synchronize the public player articles against the Easel source package. ChatGPT does not edit public Wiki pages directly.
 
 ## Purpose
 
@@ -11,9 +12,9 @@ Keep the Easel source package and the public GitHub Wiki aligned without assumin
 
 ## Current source baseline
 
-- Ink-Skirmish main commit inspected for the latest README capture summary: `6e2d578427e2dba380598660acc99d26b3144dc8`.
+- Current Ink-Skirmish `main` head fetched for this handoff: `352739a42ac0d7ab99182209d663204b05fa979e` (documentation-only head commit).
 - Original broad source review baseline: `9172c9792612d0da8e34a6c92eb0e80856ed7bd3`.
-- The follow-up review of `orders.js`, `resolve.js` and `rules.js` only revalidated the short capture summary. It did not refresh every page below.
+- Battle Rules received a fresh targeted source review on 2026-12-31 against current `orders.js`, `resolve.js`, `rules.js`, `clean.js`, `config.js`, `link.js`, `war.js`, `strategy/affinity.js` and `docs/game/paths.js`. Other player articles have not been fully refreshed by this pass.
 - Public Wiki landing page: https://github.com/OperationsResearchBit/Ink-Skirmish/wiki
 - No live page body or confirmed page slug has been recorded in this tracker. The public content must be retrieved before claiming synchronization.
 
@@ -23,7 +24,7 @@ Keep the Easel source package and the public GitHub Wiki aligned without assumin
 |---|---|---:|---:|---|
 | Home | `Home.md` | No | Pending | Compare navigation, game overview, objective labels and first-match explanation. |
 | Getting Started | `Getting-Started.md` | No | Pending | Check current controls, entry points, match start and recovery-code wording. |
-| Battle Rules | `Battle-Rules.md` | No | Partial only | Recheck targeting, side calculation, clean strokes, capacity, abilities and result rules. |
+| Battle Rules | `Battle-Rules.md` | No — Grok pending | Refreshed 2026-12-31 for order storage, targeting, sides, clean strokes, capacity, abilities, styles, terrain/link pace and simultaneous capture vs sequential radio | Compare exact live body; apply only the WIKI-003 terminology/clarity edits if still needed. |
 | Fog and Information | `Fog-and-Information.md` | No | Pending | Recheck teammate visibility, enemy concealment, hints, hearing and ability reveal. |
 | Abilities and Progression | `Abilities-and-Progression.md` | No | Pending | Recheck unlocks, request eligibility, dot records, rewards, awards and recovery guidance. |
 | Terrain, Linking and Affinities | `Terrain-Linking-and-Affinities.md` | No | Pending | Recheck thresholds, affinity effects, link conditions and cabin rewards. |
@@ -51,10 +52,29 @@ Keep the Easel source package and the public GitHub Wiki aligned without assumin
 
 ## Current blocker
 
-The GitHub Wiki is known to exist, but the available repository file reads in this pass exposed the Easel source package and not the public Wiki page bodies. Therefore no page-by-page comparison, public edit, or synchronization claim has been made. Resume once the public page content can be fetched reliably.
+The GitHub Wiki is known to exist, but ChatGPT's current GitHub file reader did not expose public Wiki page bodies. This is now assigned to Grok as the public-page driver. Until Grok records the exact article URLs, compares the live bodies and performs post-edit read-back, no page-by-page synchronization claim is made.
 
 ## Local draft-package check — 2026-12-31
 
 A separate local structure review is recorded in [WIKI-DRAFT-STRUCTURE-REVIEW.md](WIKI-DRAFT-STRUCTURE-REVIEW.md). All eight expected player draft files are present; Home navigation and the reviewed cross-links target files in the package; internal editorial notes are distinguished from player articles. This is only a local package check. It does not resolve the public-page retrieval blocker, confirm live Wiki slugs, or refresh the detailed mechanics on every page.
 
 **Review commit:** `0a164e9fdf477c28803ff28c7327e8079816aa36`.
+
+
+## WIKI-003 — Battle Rules article source refresh and Grok edit handoff — 2026-12-31
+
+**Status:** Easel source review and edit draft ready; public page comparison and any live edit remain with Grok.  
+**Related:** WIKI-001 and WIKI-002.  
+**Target:** The public **Battle Rules** article in the official Ink Skirmish GitHub Wiki. Grok must record the exact live article URL; do not infer its slug from `Battle-Rules.md`.
+
+- **Easel source draft:** [Battle-Rules.md](Battle-Rules.md) — updated to use the official outcome label **Stalemate** consistently and to state clearly that all objective outcomes are calculated together before Field Radio narrates them one at a time.
+- **Detailed handoff:** [WIKI-003-BATTLE-RULES-EDITOR-HANDOFF.md](WIKI-003-BATTLE-RULES-EDITOR-HANDOFF.md).
+- **Fresh source baseline:** Ink-Skirmish `main` at `352739a42ac0d7ab99182209d663204b05fa979e`; targeted runtime files were fetched at this head. The handoff records the relevant file blob SHAs and the specific statements checked.
+
+**Ownership:** ChatGPT / Easel owns the source-grounded edit draft and coordination artifact. Grok owns public Wiki retrieval, comparison, the scoped public Battle Rules edit if needed, and post-edit read-back. This register entry is a handoff record, not a claim that Grok has been directly messaged or that a public page was changed.
+
+**Public change rule:** compare before editing. If the live article already contains both clarifications, make no edit. Otherwise change only the affected sentences, preserve the rest of the article, and fetch the page again after publication. Keep `EDITORIAL-ACCURACY.md` and all internal review notes private.
+
+**Explicit exclusions:** no README change, no other Wiki article change under WIKI-003, no runtime/docs/server edit, no Pages/deployment change. README improvements remain ticketable as a separate draft/ticket when a concrete change is identified; this handoff creates no README scope.
+
+**Validation:** targeted source review and Easel file read-back only. The public article body was not retrieved by ChatGPT; no public Wiki edit or synchronization is claimed.
