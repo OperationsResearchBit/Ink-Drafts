@@ -39,12 +39,13 @@
 For design reviews, identify the concept, issue, recommendation, trade-off, and acceptance evidence. Clearly label explorations as concepts rather than approved production art. Preserve existing drafts unless a specific revision is requested.
 
 
-## Multi-agent Easel lanes
+## Multi-agent topic lanes
 
-For work involving more than one Easel bot, follow [lanes/LANES.md](lanes/LANES.md) and use [lanes/TASK-TEMPLATE.md](lanes/TASK-TEMPLATE.md).
+For work involving more than one Easel bot, follow [lanes/LANES.md](lanes/LANES.md) and use [lanes/TASK-TEMPLATE.md](lanes/TASK-TEMPLATE.md) when a new ticket needs a written scope.
 
-- ChatGPT is the coordinator and sole maintainer of EASEL-2 unless the project owner explicitly changes this.
-- Assign each task to one lane (Scout, Studio or Inspector), one driver and exact output-file allowlists.
-- One writer per file. Parallelize only across distinct output files; sequence work when paths overlap.
-- Lane bots report status and artifact links to ChatGPT; they do not independently edit the central register.
-- Lane assignments grant no runtime write permission. The existing exact-task runtime authorization and Ship coordination rules remain in force.
+- Lanes are **topic-based workstreams** that group related tickets; they are not permanent research, design or review roles. Any driver may perform the activities the ticket requires.
+- The coordinator is optional. A bot may independently execute a clear, self-contained ticket when its read scope, exact write allowlist, ownership and acceptance criteria are clear and there is no file conflict.
+- ChatGPT remains the maintainer and sole editor of EASEL-2 by default. This is a register ownership rule, not an approval gate: autonomous drivers do not need a coordinator to start or complete an otherwise safe ticket. They report their result, changed paths, commit and evidence for later register consolidation.
+- When coordination is used, group related ticket IDs, dependencies, shared objectives and status in EASEL-2.
+- One writer per file. Parallelize across distinct output paths; sequence work when paths overlap.
+- Lane assignment grants no runtime write permission. Existing exact-task runtime authorization, Ship ownership and Ship coordination rules remain in force.
