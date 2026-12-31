@@ -37,3 +37,14 @@
 ## Output standard
 
 For design reviews, identify the concept, issue, recommendation, trade-off, and acceptance evidence. Clearly label explorations as concepts rather than approved production art. Preserve existing drafts unless a specific revision is requested.
+
+
+## Multi-agent Easel lanes
+
+For work involving more than one Easel bot, follow [lanes/LANES.md](lanes/LANES.md) and use [lanes/TASK-TEMPLATE.md](lanes/TASK-TEMPLATE.md).
+
+- ChatGPT is the coordinator and sole maintainer of EASEL-2 unless the project owner explicitly changes this.
+- Assign each task to one lane (Scout, Studio or Inspector), one driver and exact output-file allowlists.
+- One writer per file. Parallelize only across distinct output files; sequence work when paths overlap.
+- Lane bots report status and artifact links to ChatGPT; they do not independently edit the central register.
+- Lane assignments grant no runtime write permission. The existing exact-task runtime authorization and Ship coordination rules remain in force.
