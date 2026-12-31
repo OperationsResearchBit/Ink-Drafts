@@ -2,7 +2,7 @@
 
 **Maintainer:** ChatGPT; coordination is optional for individual, well-scoped tickets  
 **Location:** `Ink-Drafts/easel/EASEL-2.md`  
-**Last updated:** 2026-12-30  
+**Last updated:** 2026-12-31  
 **Purpose:** One place to track Easel design work, review follow-ups, and explicitly assigned runtime tasks. It is the single coordination register; it does not replace Ship Claude's implementation queue.
 
 ## Ownership and runtime coordination
@@ -1010,3 +1010,38 @@ The public Wiki fetch attempts did not return page bodies (the GitHub Wiki URLs 
 - Recommended a deterministic Ship-owned behavior trace and owner decision before any runtime implementation. Issue #5 continues to assign runtime work/tests to Ship Claude.
 - Current release checklist still has open same-SHA, physical-phone, 5v5 and deployment gates. The Server tests workflow for current main SHA \`346deb9\` was in progress at review time; no pass is claimed.
 - **Boundary:** Easel documentation only. No runtime, release, campaign, README, public Wiki or deployment files changed.
+
+
+## E2-018 — Tempo, mobility and counterplay — 2026-12-31
+
+**Status:** Post-1.0 design brief committed; no combat rule approved and no runtime task assigned.  
+**Artifact:** [Tempo, Mobility & Counterplay — design brief](drafts/35-tempo-mobility-counterplay/TEMPO-MOBILITY-COUNTERPLAY-DESIGN.md).
+
+- Translated the owner's direction—more nimble units, harsher consequences for careless commitments, and more rewarding counterplays—into a source-grounded design.
+- Checked Ink-Skirmish `main` at [`940d666`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/940d66625bb62f054a25695d942f8d58bdaa7142), including current order acceptance / lock, objective and side resolution, crossing Guard, defense capacity, squad wounds/ranks, fog / sensing, linking, strategy effects and the balance harness.
+- Preserved the owner's recent speed-removal decision: no global arrival haste is proposed. Nimbleness is framed first as bounded maneuverability, turn economy, redirection and recovery.
+- Identified current mechanics that already create tactical counterplay: same-objective / same-side defence, Keep Guard crossing lines, Ink Splash and route pace. New feint / cutback / intercept mechanics are explicitly proposals, not shipped behavior.
+- Kept all work post-1.0 because the current release gate freezes combat rules. No runtime, test, README, public Wiki or deployment file was changed.
+
+**Commits:** [design brief `8ec7e3a`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/8ec7e3ab7a3d6658b01efc90d344a68fe926a224).
+
+## E2-019 — Post-1.0 gameplay mission priorities — 2026-12-31
+
+**Status:** Proposed execution sequence committed for owner / Ship coordination; not runtime authorization.  
+**Artifact:** [Post-1.0 gameplay mission priorities](drafts/35-tempo-mobility-counterplay/POST-1.0-GAMEPLAY-MISSION-PRIORITIES.md).
+
+Priority order:
+0. Close the existing 1.0 release gate.
+1. Prove current unit behavior (Ship-owned issue #5 / controlled observation).
+2. Settle command recipients and order identity (squad-command data contract).
+3. Prototype nimble maneuver without reintroducing global haste.
+4. Build readable, skill-based counterplay with fair hidden-information limits.
+5. Tune failure costs and counter rewards with expanded 2v2 / 5v5 simulation.
+6. Teach the resulting tactical loop only after mechanics stabilize.
+7. Expand later into formations, broader targeting and terrain tactics.
+
+- Each mission includes an owner, dependency, deliverables and exit condition.
+- The list deliberately separates release-critical work from post-1.0 mechanics. It preserves Ship's runtime ownership and does not reopen the dropped EAS-005 Intercept assignment by implication.
+- The initial counterplay reward recommendation is feedback-only until simulation demonstrates a fair reason to add a capped progression reward. No new currency is proposed.
+
+**Commits:** [design brief `8ec7e3a`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/8ec7e3ab7a3d6658b01efc90d344a68fe926a224); [mission priorities `4e6ed68`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/4e6ed68c6b64a00df7cb617067714544df38dcb9).
