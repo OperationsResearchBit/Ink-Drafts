@@ -197,3 +197,8 @@ See the [Ship implementation handoff](MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md) for 
 The player's drawn route and chosen objective remain the authoritative intent. If a nimble unit makes a bounded cutback, show the original destination / order endpoint anchored at the objective and render the executed path as a distinct secondary stroke or temporary overlay. Add a concise cue beside the route at the moment it matters (for example, “Nimble: cutting left”), then remove the cue when the divergence is no longer useful. Never make an intentional execution difference resemble a misdraw or overshoot.
 
 This responds to extra player feedback recorded on the open cautious-vs-bold Bridge issue. It is a future presentation requirement, not a claim that the current runtime executes personality-driven route divergence. See the [Ship handoff](MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md).
+
+
+## Experiment correction — repeated counter engagements
+
+The initial sandbox cap check was structurally trivial because each defender faced only one attack. The current sandbox corrects this: every defender now faces three independent attacks per match. It counts all successful stops but grants the diagnostic counter credit only on the first stop for that defender. The updated test verifies raw stop events exceed credits while credits remain at or below team size. The corrected results and caveat are in the [Round 0.1 experiment log](TEMPO-COUNTERPLAY-EXPERIMENT-LOG.md).
