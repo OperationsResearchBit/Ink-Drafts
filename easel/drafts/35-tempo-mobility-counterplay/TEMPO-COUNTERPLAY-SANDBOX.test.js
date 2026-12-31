@@ -28,4 +28,13 @@ for (const teamSize of [2, 5]) {
   }
 }
 
+for (const teamSize of [2, 5]) {
+  const singleDirect = first.results.find(r => r.teamSize === teamSize && r.defense === 'single' && r.policy === 'directHeavy');
+  const layeredDirect = first.results.find(r => r.teamSize === teamSize && r.defense === 'layered' && r.policy === 'directHeavy');
+  const singleAdaptive = first.results.find(r => r.teamSize === teamSize && r.defense === 'single' && r.policy === 'adaptive');
+  const layeredAdaptive = first.results.find(r => r.teamSize === teamSize && r.defense === 'layered' && r.policy === 'adaptive');
+  assert.ok(singleDirect.interceptPct > layeredDirect.interceptPct, 'a focused read should punish a telegraphed direct-heavy push');
+  assert.ok(layeredAdaptive.interceptPct > singleAdaptive.interceptPct, 'layered cover should better contain an adaptive mix while leaving a lane open');
+}
+
 console.log('PASS: deterministic replay, bounded metrics, counter-credit cap, and policy trade-off checks');
