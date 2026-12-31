@@ -5,6 +5,7 @@ import { EaselButton, EaselCommandDisplay } from '../src/ui/easel.js';
 import { InkStroke } from '../src/ui/ink-stroke.js';
 import { fbm, valueNoise } from '../src/ui/noise.js';
 import { renderWaterTexture } from '../src/ui/water-texture.js';
+import * as uiEntry from '../src/ui/index.js';
 
 function makeContext() {
   const calls = { stroke: 0, lineTo: [], quadratic: 0, uploads: 0 };
@@ -143,4 +144,10 @@ test('water renderer fills pixels and uploads one completed frame', () => {
 test('water renderer validates dimensions and context', () => {
   assert.throws(() => renderWaterTexture({}, 8, 5), /2D canvas context/);
   assert.throws(() => renderWaterTexture(makeContext(), 0, 5), /positive integers/);
+});
+
+test('UI entry point exports canvas controls, stroke, and texture APIs', () => {
+  for (const name of ['EaselButton', 'EaselCommandDisplay', 'InkStroke', 'fbm', 'renderWaterTexture']) {
+    assert.equal(typeof uiEntry[name], 'function');
+  }
 });
