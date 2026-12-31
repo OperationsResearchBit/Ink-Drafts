@@ -26,6 +26,12 @@
   .segmented { display:flex; gap:7px; flex-wrap:wrap; margin:8px 0 14px; }
   .segmented button { text-align:center; min-height:40px; }
   .map { width:100%; display:block; border:1px solid var(--line); border-radius:10px; background:#eee9dd; }
+  .route-legend { display:flex; gap:12px; flex-wrap:wrap; margin:9px 2px 2px; color:var(--muted); font-size:12px; }
+  .legend-item { display:inline-flex; align-items:center; gap:6px; }
+  .legend-line { width:24px; height:0; border-top:3px solid var(--red); display:inline-block; }
+  .legend-line.order { border-top:3px dashed #555b59; }
+  .legend-line.counter { border-top:4px solid var(--blue); }
+  .behavior-cue { margin-top:10px; border-left:3px solid var(--gold); background:#fff9e9; padding:9px 11px; border-radius:7px; font-weight:650; font-size:13px; }
   .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; }
   .metric { background:#fffdf7; border:1px solid var(--line); border-radius:9px; padding:10px; min-width:0; }
   .metric span { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
@@ -71,12 +77,13 @@
 
       <svg class="map" viewBox="0 0 520 330" role="img" aria-labelledby="map-title map-desc">
         <title id="map-title">Illustrative route and defensive line</title>
-        <desc id="map-desc">A red route travels from headquarters at the bottom toward a central objective. A blue line marks the defender's committed counter lane.</desc>
+        <desc id="map-desc">A dashed charcoal line shows the player's drawn order from headquarters to the Bridge. A red route shows the unit's executed approach while preserving the Bridge endpoint. A blue line marks the defender's committed counter lane.</desc>
         <path d="M70 72 Q260 18 450 72" fill="none" stroke="#d0c7b6" stroke-width="2"/>
         <path d="M70 72 L260 72 L450 72" fill="none" stroke="#d0c7b6" stroke-width="2" stroke-dasharray="5 8"/>
         <text x="70" y="51" text-anchor="middle" font-size="13" fill="#686873">LEFT</text>
         <text x="260" y="51" text-anchor="middle" font-size="13" fill="#686873">BRIDGE</text>
         <text x="450" y="51" text-anchor="middle" font-size="13" fill="#686873">RIGHT</text>
+        <path id="order-route" d="M260 278 L260 72" fill="none" stroke="#555b59" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8" opacity=".75"/>
         <path id="route-shadow" d="M260 278 L260 72" fill="none" stroke="#a64c43" stroke-width="16" stroke-linecap="round" opacity=".12"/>
         <path id="route" d="M260 278 L260 72" fill="none" stroke="#a64c43" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         <path id="counter-line" d="M190 170 L330 170" fill="none" stroke="#416a91" stroke-width="8" stroke-linecap="round"/>
@@ -85,6 +92,13 @@
         <circle cx="260" cy="278" r="11" fill="#a64c43"/>
         <text x="260" y="310" text-anchor="middle" font-size="13" fill="#686873">HEADQUARTERS</text>
       </svg>
+      <div class="route-legend" aria-label="Route legend">
+        <span class="legend-item"><i class="legend-line order"></i> Drawn order</span>
+        <span class="legend-item"><i class="legend-line"></i> Executed path</span>
+        <span class="legend-item"><i class="legend-line counter"></i> Counter-line</span>
+      </div>
+      <p class="muted">The dashed order and Bridge endpoint stay fixed. Only the red execution path changes.</p>
+      <div class="behavior-cue" id="behavior-cue" aria-live="polite">Direct: following the drawn route · Bridge endpoint held</div>
       <div class="readout" id="explanation" aria-live="polite"></div>
       <div class="metrics">
         <div class="metric"><span>Arrival cost</span><strong id="arrival">1.00×</strong></div>
@@ -95,7 +109,7 @@
 
     <section class="panel">
       <h2>3 · Run the experiment</h2>
-      <p class="muted">Each trial pits one attacker against one defender. Counter credit is capped at one per defender per match. Repeat stops still count as tactical successes.</p>
+      <p class="muted">Each trial samples one attacker / defender engagement. This visual lab does not calculate rewards; the Node sandbox separately tests three attacks per defender and a once-per-defender credit cap.</p>
       <button type="button" class="run" id="run">Run 10,000 engagements</button>
       <div class="metrics">
         <div class="metric"><span>Stopped</span><strong id="stopped">—</strong></div>
@@ -118,7 +132,7 @@
   </div>
 
   <footer>
-    Model version 0.1 · Seeded, reproducible estimates · Not connected to the game server. A caught attacker would face only the current stopped-attacker consequence in this model; no additional permanent injury is assumed. The proposed counter credit is conceptual and has no wallet / XP implementation.
+    Model version 0.2 · Order / execution distinction · Seeded, reproducible estimates · Not connected to the game server. A caught attacker would face only the current stopped-attacker consequence in this model; no additional permanent injury is assumed. The proposed counter credit is conceptual and has no wallet / XP implementation.
   </footer>
 </main>
 <script>
@@ -169,6 +183,13 @@
     };
     byId('route').setAttribute('d', paths[action]);
     byId('route-shadow').setAttribute('d', paths[action]);
+    const cues = {
+      dash: 'Direct: following the drawn route · Bridge endpoint held',
+      flank: 'Flank: wider approach · Bridge endpoint held',
+      standardCutback: 'Standard cutback: slower turn · Bridge endpoint held',
+      nimbleCutback: 'Nimble: cutting left · Bridge endpoint held'
+    };
+    byId('behavior-cue').textContent = cues[action];
     byId('counter-line').setAttribute('d', defense === 'single' ? 'M190 170 L330 170' : 'M105 170 L255 170');
     byId('counter-line-2').setAttribute('d', defense === 'layered' ? 'M285 118 L425 118' : '');
     byId('counter-line-2').setAttribute('opacity', defense === 'layered' ? '.9' : '0');
@@ -233,7 +254,7 @@
       '<tr><td>Balanced nimble</td><td>' + c.stopped.toFixed(1) + '%</td><td>' + c.converted.toFixed(1) + '%</td><td>' + c.arrival.toFixed(2) + '×</td></tr>';
     byId('result-note').textContent =
       'Selected action: ' + current.label + '. Under this hypothesis set, ' + (stopped / trials * 100).toFixed(1) +
-      '% are stopped. A stop carries the existing wound/rank consequence in the real rules; this sandbox adds no permanent penalty. Counter mastery is capped once per defender per match.';
+      '% are stopped. A stop carries the existing wound/rank consequence in the real rules; this sandbox adds no permanent penalty. This visual run does not calculate a counter reward; the separate Node sandbox tests the repeated-stop cap.';
   });
   drawRoute();
 })();
