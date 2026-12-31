@@ -291,3 +291,14 @@ Both issues are open design / implementation proposals, not approved runtime ass
 ## Counter-credit test correction — 2026-12-31
 
 The initial toy-model reward cap was too easy to satisfy because each defender faced only one simulated attack. The sandbox and test now simulate three engagements per defender per match, count raw stop events, and cap the diagnostic mastery credit on the first successful stop for each defender. The revised test confirms repeated stops can exceed credited rewards while credits never exceed the defender count. See [updated experiment log](TEMPO-COUNTERPLAY-EXPERIMENT-LOG.md) and [sandbox test](TEMPO-COUNTERPLAY-SANDBOX.test.js).
+
+
+## Repeated-counter cap validation — 2026-12-31
+
+The first sandbox version let each defender face one attempt, so its one-credit cap was structurally trivial. Round 0.1b corrects that: three independent attacker engagements per defender per match, with every successful stop counted but only the first one credited. The exact committed Node source passed:
+
+- `node --check TEMPO-COUNTERPLAY-SANDBOX.js`
+- `node TEMPO-COUNTERPLAY-SANDBOX.test.js`
+- `node TEMPO-COUNTERPLAY-SANDBOX.js 20000 20261231`
+
+The corrected test verifies that repeated stop events exceed reward credits and that the reward remains capped at team size. Updated estimates are recorded in the experiment log. These remain toy-model assumptions, not authoritative combat balance evidence.
