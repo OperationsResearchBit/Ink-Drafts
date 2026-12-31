@@ -702,3 +702,18 @@ These are focused child tickets under the existing GW-01–GW-05 concept pack; t
 **New source finding:** the live frame loop calls `FLOW.frame(dt,...)`, but the FLOW solver steps only while `FLOW.awake`. `FLOW.splat()` sets that flag; the only runtime call found is inside `FLOW.hand()`, which is defined but not invoked in the inspected game init path. `FLOW.kick()` has no runtime caller found, and `FLOW.watch()` is a no-op. The shader time uniform continues independently. FP-01 therefore has a stop/go gate: verify actual `FLOW.step()` calls during ordinary gameplay before proposing FP-02. If the count is zero, treat solver activation as a separate owner decision, not a performance fix. Controlled stress testing is diagnostic only.
 
 **Ownership:** Easel owns the protocol and parent-ticket clarification. Ship Claude retains runtime code, tests and profiling instrumentation. No runtime paths are assigned to ChatGPT. No runtime source, tests or game settings were changed. No browser/device performance tests were run.
+
+
+## FP-01 — DevTools measurement harness and Ship handoff — 2026-12-31
+
+**Status:** Temporary browser-console instrumentation guide committed; no runtime assignment and no baseline measurement executed.
+
+- [FP-01 DevTools measurement harness and run sheet](drafts/30-fluid-performance-and-input-pacing/FP-01-DEVTOOLS-MEASUREMENT-HARNESS.md)
+- [FP-01 baseline measurement protocol](drafts/30-fluid-performance-and-input-pacing/FP-01-BASELINE-MEASUREMENT-PROTOCOL.md)
+- [FP-01–FP-11 parent tickets](drafts/30-fluid-performance-and-input-pacing/FLUID-PERFORMANCE-DESIGN-TICKETS.md)
+
+**What the guide provides:** a temporary DevTools Console snippet that instruments the existing named game animation callback, `FLOW.frame()`, `FLOW.step()`, and matching 64×80 texture-upload submissions. Samples are bounded/preallocated; summary sorting happens only when requested. `__inkFP01.stop()` restores wrapped functions where unchanged, and a page reload restores page state. It does not call `FLOW.splat()`, activate the dormant solver, add production modules or transmit telemetry.
+
+**Fresh guardrail and Ship check:** re-read current Easel instructions/register and rechecked Ink-Skirmish main, recent commits, open PRs, branches, runtime frame/flow source, Ship queue and READY list. Current main head is `e91af531ebc0ca3a1ef1b2ae929ee8a8bbbb406e`; the commits since runtime code commit `e5076385e070273e3fe0174c54716ed70a1ef926` are Easel/queue documentation and review changes. Ship's latest READY list names EAS-029 and EAS-035; EAS-016 and EAS-025/026 remain retained/open. The only open PR seen is the contributor/safety entry-point PR #4. No FP implementation branch or PR was found. This guide is documentation-only and does not overlap any runtime paths.
+
+**Ownership:** Easel owns this guide. Ship Claude retains runtime implementation, profiling instrumentation, tests and device checks. No runtime paths are assigned to ChatGPT. No runtime source or game state changed; the snippet has not been executed against a live game, and no performance measurements or browser/device validation are claimed.
