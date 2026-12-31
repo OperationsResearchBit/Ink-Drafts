@@ -9,11 +9,11 @@
 
 | Rank | Mission | Priority | Owner | Current status / gate |
 |---:|---|---|---|---|
-| 0 | Close the 1.0 release gate | P0 / release-critical | Ship Claude + release owner | Server Tests, Pages and itch.io workflows pass on documentation snapshot c56d0b5 (itch.io succeeded on retry after a transient channel-processing response); physical phone, two-client 5v5 and live smoke still open |
-| 1 | Prove the current unit-behavior baseline | P1 / foundation | Ship Claude | Source review complete; controlled same-route runtime trace remains Ship-owned and pending |
+| 0 | Close the 1.0 release gate | P0 / release-critical | Ship Claude + release owner | Server Tests, Pages and itch.io passed on c56d0b5; latest documentation snapshot cefd89b is awaiting Server Tests / Pages confirmation (itch.io passed). Physical phone, two-client 5v5 and live smoke remain open |
+| 1 | Prove the current unit-behavior baseline | P1 / foundation | Ship Claude | Source review complete; controlled same-route runtime trace remains Ship-owned and pending under [issue #5](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/5) |
 | 2 | Settle command recipients and order identity | P1 / foundation | Ship Claude; Easel design support | Existing team-wide fan-out design is available; authoritative runtime contract and owner decisions remain open |
-| 3 | Prototype nimble movement without global haste | P2 / core mechanic | Ship Claude; Easel design support | Disconnected sandbox + interactive lab committed; deterministic toy-model tests pass; runtime remains frozen |
-| 4 | Build readable, skill-based counterplay | P2 / core mechanic | Ship Claude; Easel design support | Single-line vs layered-cover trade-off tested in toy model; hidden-information / runtime validation pending |
+| 3 | Prototype nimble movement without global haste | P2 / core mechanic | Ship Claude; Easel design support | Disconnected sandbox + interactive lab committed; deterministic toy-model tests pass; [issue #9](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/9) tracks the post-1.0 runtime slice, held by the release gate and Mission 2 identity dependency |
+| 4 | Build readable, skill-based counterplay | P2 / core mechanic | Ship Claude; Easel design support | Single-line vs layered-cover trade-off tested in toy model; [issue #10](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/10) tracks the post-1.0 feedback slice, held by the release gate |
 | 5 | Tune consequences and counter rewards | P2 / balance | Ship Claude simulation; owner approves | One-credit-per-defender cap tested; numeric XP and authoritative full-game balance not approved |
 | 6 | Teach the new tactical loop | P3 / player learning | Easel design; Ship runtime | Queued until mechanics and counter outcomes are stable |
 | 7 | Expand to broader tactics and terrain | P3 / later expansion | Owner prioritizes; Ship implements | Queued; each mechanic needs a separate decision and balance test |
@@ -121,7 +121,7 @@ A deterministic, isolated prototype shows a meaningful maneuver advantage with a
 
 ## Mission 4 — Build readable, skill-based counterplay
 
-**Priority:** P2 · **Status:** Counter posture trade-off explored in the toy model; source-level legality and runtime validation remain blocked by the release freeze.  
+**Priority:** P2 · **Status:** Counter posture trade-off explored in the toy model; [Issue #10](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/10) tracks sound-off counter-read feedback. Source-level legality and runtime validation remain blocked by the release freeze.  
 **Owner:** Easel design; Ship validates legality and owns runtime.
 
 ### Objective
@@ -278,3 +278,11 @@ Both remain held until the 1.0 release owner clears the combat freeze. The hando
 - The physical-phone, two-client 5v5 and live full-match gates remain open. No combat code has been changed.
 
 **Movement-presentation requirement:** keep the player's endpoint / objective visibly anchored and render a unit's executed cutback separately, with a brief contextual cue (e.g. “Nimble: cutting left”). This responds to the extra Bridge-lesson player feedback captured in Issue #5; it is a clarity requirement, not a claim of current runtime behavior.
+
+
+## Runtime coordination issues created — 2026-12-31
+
+- **Issue #9 — [Post-1.0: prototype one bounded nimble cutback](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/9).** Requires release clearance and Mission 2's server-authoritative order recipient / identity contract. No global haste; order endpoint stays anchored with a contextual execution cue.
+- **Issue #10 — [Post-1.0: surface successful counter-read outcomes](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/10).** Surfaces authoritative block / crossing-line outcomes and the existing defender progression. No additional XP or coins in the first pass.
+
+Both issues are open design / implementation proposals, not approved runtime assignments. Ship retains implementation ownership; the 1.0 combat freeze remains in force.
