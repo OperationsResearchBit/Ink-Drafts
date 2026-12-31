@@ -230,3 +230,108 @@ Use the companion [FP-01 DevTools measurement harness and run sheet](FP-01-DEVTO
 **Priority gate:** if ordinary gameplay records no `FLOW.step()` calls, do not implement FP-02 as a claimed player-facing smoothness fix. Report the solver as dormant in those paths; any activation of the solver is a separate product/runtime decision. An explicit development-only `FLOW.splat()` stress run may measure worst-case cost, but it is not live-game performance evidence.
 
 **Source snapshot:** current runtime branch was rechecked at main head `eb7dcee211814ce2c33284da47553b4c8403a8b3`; that head's newest commit changes Easel documentation only. The latest runtime code commit remains `e5076385e070273e3fe0174c54716ed70a1ef926`.
+
+
+## Supplementary tickets from the deeper performance review
+
+### FP-12 — Validate FLOW advection against grid spacing and measured velocity
+
+**Priority:** P2 · **Depends on:** FP-01; only relevant when FLOW actually steps.
+
+- Measure peak normalized `u/v`, per-step `dt`, and cell displacement on the existing 64×80 grid.
+- Calculate `xCells = max(abs(u)) × dt × NX` and `yCells = max(abs(v)) × dt × NY`; do not use `dx = 1` for a normalized grid.
+- Treat cell displacement as an accuracy diagnostic for the current semi-Lagrangian backtrace, not proof that CFL above one automatically destabilizes the solver.
+- Compare one-step and bounded-substep results for the same normalized input; inspect clipping, interpolation blur, settling and page deformation.
+- Keep the current solver inactive in ordinary runs unless the existing product path activates it. Any new activation is a separate owner decision.
+- Do not select 120 Hz, change velocity caps or resize the grid without captured evidence.
+
+**Acceptance:** repeatable solver test with measured peak velocities, dt and x/y cell displacement; side-by-side output and cost; no input-map, rendering or gameplay change. If the solver is dormant and no feature requires it, close as not currently applicable.
+
+### FP-13 — Measure input-to-visible-ink latency
+
+**Priority:** P1 · **Depends on:** FP-01 / FP-04.
+
+- Preserve the existing `getCoalescedEvents()` path and transient predicted tip; predictions must never enter order payloads.
+- Measure event dispatch delay, pointer handler duration, coalesced-sample count, live-render update and next-frame/presentation delay separately.
+- Use Event Timing metrics only where supported for discrete interactions. Do not expect ordinary `pointermove` / `touchmove` Event Timing entries.
+- Use a physical-device high-speed capture or equivalent method for contact-to-visible-pixel latency. DevTools timestamps alone do not measure finger-to-photon.
+- Test touch, stylus and mouse separately; report sampling cadence, p50/p95 and sharp-turn overshoot.
+- Do not copy DeepSeek's 50–80 ms breakdown as a measured Ink Skirmish result.
+
+**Acceptance:** device/browser/method-specific latency evidence, with stage breakdown and video/trace where possible; no lost points and no predicted samples in the authoritative order.
+
+### FP-14 — Audit Canvas pixel access and context attributes before changing them
+
+**Priority:** P2 · **Depends on:** FP-01 / FP-09.
+
+- Identify each Canvas 2D context that actually performs repeated pixel readback or writeback.
+- Keep FLOW typed-array simulation, Ink Tides rasterization and Bleed rasterization distinct; do not introduce a fictional fluid-grid canvas.
+- Evaluate `willReadFrequently` only for contexts with measured frequent `getImageData()` readback.
+- Evaluate `alpha:false` only after proving the relevant canvas is always opaque and testing compositing, fallback and overlays.
+- Preserve the current WebGL1 context request and its alpha/fallback contract unless a measured experiment proves a safe alternative.
+- No per-frame ImageData allocation or broad canvas split without profile evidence.
+
+**Acceptance:** context/API inventory, measured before/after on the targeted operation, visual transparency review and tested fallback. If no readback bottleneck exists, close with no change.
+
+### FP-15 — Evaluate GPU fluid simulation as a separate backend
+
+**Priority:** P3 · **Depends on:** FP-01 and FP-12; requires owner approval before implementation.
+
+- Document the current CPU arrays → RGBA8 displacement upload → WebGL1 cloth shader pipeline.
+- Compare measured CPU solver/upload cost with a small GPU proof of concept before proposing a production backend.
+- Check actual WebGL2 support, floating-point color-buffer extensions, texture filtering, precision and framebuffer completeness on target browsers/devices.
+- Treat RGBA16F, R16F and other formats as capabilities to test, not universal guarantees.
+- Preserve the current WebGL1 renderer and Canvas fallback as the production path until a new backend passes equivalent rendering and input tests.
+- GPU ping-pong passes must never read and write the same texture attachment in one pass.
+
+**Acceptance:** isolated feasibility report with measured per-pass cost, supported format matrix, context-loss/fallback plan, output comparison and go/no-go recommendation. This ticket authorizes no GPU rewrite.
+
+### FP-16 — Evaluate worker execution and cross-origin isolation
+
+**Priority:** P3 · **Depends on:** FP-01 / FP-15.
+
+- Map all FLOW arrays and identify exactly which buffers a worker would read or write.
+- Compare transferable ArrayBuffer/message cost against the measured solver cost before considering shared memory.
+- Check the deployed page's secure-context and `crossOriginIsolated` values and actual COOP/COEP response headers before proposing SharedArrayBuffer.
+- Do not assume the current GitHub Pages origin supplies the required headers.
+- Any shared-buffer design needs explicit ownership/versioning so the renderer never reads partially written data.
+- Never call blocking `Atomics.wait()` on the main thread. Worker wait/notify must have a documented state protocol, shutdown path and timeout behavior.
+- Do not transfer the visible game canvas; it is already owned by the WebGL presentation context.
+
+**Acceptance:** measured message/transfer baseline, deployed-header verification, browser support/fallback matrix, concurrency protocol and documented benefit. Otherwise keep the solver on the main thread.
+
+### FP-17 — Define thermal- and low-power-aware quality policy
+
+**Priority:** P2 · **Depends on:** FP-01 / FP-08.
+
+- Use sustained measured frame intervals and callback cost as the baseline signal.
+- Treat Compute Pressure API support as optional and feature-detected; do not require it for core gameplay.
+- Do not infer battery saver from a single 30 Hz rAF cadence or thermal throttling from a gradual slowdown alone.
+- Prefer reducing decorative rendering cost and DPR before changing solver fidelity or gameplay behavior.
+- Add hysteresis and conservative recovery; avoid rapidly upgrading while the device remains under sustained load.
+- Respect user-selected quality, reduced-motion and accessibility settings.
+- Do not simulate thermal throttling by multiplying a synthetic frame-time variable and report that as a device test.
+
+**Acceptance:** controller tested with recorded traces and synthetic load signals, clear fallback when pressure APIs are absent, no oscillation, and physical-device sustained-run evidence before shipping thresholds.
+
+### FP-18 — Build refresh-aware smoothness regression checks
+
+**Priority:** P2 · **Depends on:** FP-01; shares scenarios with FP-13.
+
+- Track frame interval p50/p95/p99/max and synchronous callback work separately.
+- Establish budgets from measured device refresh and baseline; do not apply one universal 18 ms or 20 ms limit to 30/60/90/120 Hz.
+- Add repeatable idle, planning-stroke, battle and resume workloads. Keep optional FLOW splat stress clearly separate from normal gameplay.
+- Use same-browser/headless CI to catch relative regressions, not to certify physical mobile performance or thermal behavior.
+- Include long-task and memory trend evidence; call an event a GC pause only when directly identified.
+- Record environment, browser version and GPU/backend; fail comparisons that change the environment without a new baseline.
+
+**Acceptance:** repeatable CI output with percentile data and environment metadata, refresh-aware budgets, no false claim of device acceptance, and separately documented physical-device checks.
+
+## Deep-dive review and measurement outputs
+
+- [DeepSeek technical deep-dive source review](DEEPSEEK-TECHNICAL-DEEP-DIVE-REVIEW.md)
+- [FP-01 results and go/no-go worksheet](FP-01-RESULTS-WORKSHEET.md)
+- [FP-01 baseline measurement protocol](FP-01-BASELINE-MEASUREMENT-PROTOCOL.md)
+- [FP-01 DevTools measurement harness](FP-01-DEVTOOLS-MEASUREMENT-HARNESS.md)
+
+The deeper review rejects or defers unsupported claims about `dx = 1`, generic canvas readback savings, `drawElementImage`, automatic battery-saver detection, fixed 20 ms audio scheduling and guaranteed WebGL2 half-float support. See the review for source evidence and external technical references.
