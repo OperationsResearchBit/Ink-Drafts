@@ -982,3 +982,15 @@ The public Wiki fetch attempts did not return page bodies (the GitHub Wiki URLs 
 - **Existing tests inspected:** save, wallet lifecycle, match/shop, dot progression and ladder tests. Tests were not executed.
 - **Next gates:** confirm production backend and instance topology; decide whether wallet tokens remain or become linked to authenticated accounts; define atomic ledger/debit semantics and migration/reconciliation tests. Keep IAP/ad/provider tasks separate.
 - **Boundary:** documentation-only work inside Easel. No runtime, SQL, deployment, root README or public Wiki files changed. The existing Quick Play 1.0 release gate remains open; no implementation assignment is made by this discovery entry.
+
+
+## Release communications and personality roadmap — 2026-12-31
+
+**Draft:** [Ink Skirmish release announcement and personality roadmap copy](drafts/INK-SKIRMISH-RELEASE-AND-PERSONALITY-COMMS.md).
+
+- Checked current Ink Skirmish \`main\` at [\`6eda1f1\`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/6eda1f1c34bfb1064af0a1d6016725a65e2cd107).
+- Confirmed the eight-chapter Story Campaign, separate \`inkCamp8\` save/unlock chain, preserved four-mission Classic Campaign, Story menu switch, chapter-card paintings and Campaign Folio are present in the current source.
+- Recorded the current art limitation: the eight Story chapter records still have empty map-art arrays; chapter-card paintings and the folio are not substitutes for chapter-specific battle-map backgrounds.
+- Distinguished current Attacker/Guard player-level strategy progression from the proposed six-drill Personality School. Issue #5 (Cautious vs Bold at the Bridge) remains open/backlog; no Personality School ship date or runtime implementation is established.
+- Drafted a Facebook teaser with a clear upcoming-build tone and a publish gate. It does not claim a completed 1.0 launch, finished campaign backgrounds, or individually persistent soldier personalities.
+- **Boundary:** communications/documentation only inside Easel. No runtime, campaign data, artwork, deployment, root README, public Wiki or Facebook page was changed. Public release claims remain gated by the same-SHA, phone, live deployment and Facebook in-app-browser checks in \`quality/RELEASE.md\`.
