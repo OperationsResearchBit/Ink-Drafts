@@ -1,0 +1,11 @@
+{
+  "name": "formation-clash-rules-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Disconnected, dependency-free formation and combat rules prototype",
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/core/formations.js && node --check src/core/combat.js && node --check src/core/movement.js && node --check src/core/units.js && node --check src/core/resources.js && node --check src/core/clash.js && node --check src/core/alliances.js && node --check src/core/events.js && node --check src/core/scenarios.js && node --check src/core/save.js && node --check src/ui/ink-stroke.js && node --check src/ui/noise.js && node --check src/ui/water-texture.js && node --check src/ui/easel.js",
+    "test": "node --test"
+  }
+}
