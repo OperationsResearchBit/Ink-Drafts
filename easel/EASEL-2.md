@@ -894,3 +894,13 @@ The root README no longer says that attackers simply “outnumber” defenders. 
 **Commit:** [tracker `4066c42`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/4066c42b3cfe7ee3dae35a51c6eb77753cfc241f).
 
 **README freeze:** per the project owner's latest direction, do not make further README edits. If a future issue genuinely requires one, create a separate ticket first and stop pending that scope; WIKI-002 does not include README work.
+
+### WIKI-002 local draft-package review update — 2026-12-31
+
+**Status remains blocked** on retrieval of the public Wiki page bodies. Easel completed a separate local structure and cross-reference review in [`WIKI-DRAFT-STRUCTURE-REVIEW.md`](drafts/31-official-game-wiki/WIKI-DRAFT-STRUCTURE-REVIEW.md). All eight expected player draft files are present; Home navigation and reviewed cross-links target local files in the package; internal editorial notes are separated from player-facing content.
+
+The public Wiki fetch attempts did not return page bodies (the GitHub Wiki URLs were not supported by the available repository fetch route, and the raw wiki Home path returned 404). This is a tooling/retrieval blocker, not evidence that the public Wiki pages are missing. No public Wiki article was edited. WIKI-002 remains open until the live page text can be retrieved and compared.
+
+**Easel commits:** [local structure review `0a164e9`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0a164e9fdf477c28803ff28c7327e8079816aa36); [tracker update `ca03478`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ca0347875a65c51ec3cb5962e802700025b502f0).
+
+**README freeze reaffirmed:** no README file was edited during WIKI-002. Any future README request must be ticketed separately before work begins.
