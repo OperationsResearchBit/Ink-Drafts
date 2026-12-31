@@ -1,14 +1,14 @@
 # Ink Skirmish — official player wiki content package
 
-**Status:** Source-grounded content draft. Not yet published as the public game wiki.
+**Status:** Public GitHub Wiki is now live. This Easel folder remains the source-grounded editorial package for maintaining and reviewing its player articles.
 
 This package turns the owner-supplied *Ink Skirmish Wiki* draft from Declutter Grok into player-facing pages suitable for the repository's GitHub Wiki. The aim is to create a dependable player reference, not developer documentation or a roadmap dump.
 
 ## Intended publishing destination
 
-The Ink Skirmish repository currently has GitHub Wiki enabled. The separate Wiki is the preferred first public home because it can be populated without changing the deployed game files under docs/. The repository Pages site remains a future alternative if the project later wants a fully branded, custom wiki site.
+The public player wiki is the repository's [GitHub Wiki](https://github.com/OperationsResearchBit/Ink-Skirmish/wiki). The repository Pages site remains a separate option only if the project later wants a fully branded, custom wiki site.
 
-The GitHub Wiki page editor or Wiki Git repository must be used to publish these pages. This draft package is committed to Ink-Drafts only; it does not create or publish a live Wiki page. The source files use normal repository links ending in .md; when transferring them into the native Wiki, convert those internal links to GitHub Wiki page links (for example, Getting-Started rather than Getting-Started.md).
+This package is maintained separately in Ink-Drafts; it is not itself the live wiki. When changing public articles, compare the current Wiki page with the relevant source page here, update only what is needed, and convert internal source links ending in .md to native Wiki page links (for example, Getting-Started rather than Getting-Started.md). Keep the public Home page navigation aligned with the pages that actually exist.
 
 ## Contents
 
@@ -30,16 +30,16 @@ The draft was checked against Ink-Skirmish main at commit **9172c9792612d0da8e34
 
 The uploaded wiki is the content seed, not the final authority for game mechanics. When a sentence conflicted with current code or the current design guardrails, the player pages use the narrower source-supported explanation and the editorial notes record the correction.
 
-## Publishing guardrail
+## Publication and release guardrail
 
-The current Ink-Skirmish release checklist still limits parallel changes to quality/ documentation and disconnected visual proposals while Ship owns Quick Play stabilization. Real-device and live-deployment evidence remains open in the current Ship report. For that reason:
+The public GitHub Wiki now exists, and the game README links to it. The release checklist still limits runtime-folder changes while Ship owns Quick Play stabilization; the root README is explicitly within the permitted documentation scope. For this pass:
 
-- No files were added under Ink-Skirmish docs/.
-- No runtime code, game README, deployment configuration or Pages content was changed.
+- No files under Ink-Skirmish docs/ or server/ were changed.
+- No runtime code, deployment configuration or Pages content was changed.
+- No Wiki article was edited by Easel in this pass; the existing public articles have not been independently diff-reviewed against this package here.
 - No runtime assignment was created for ChatGPT.
-- The GitHub Wiki itself was not published from this draft pass.
 
-When the release owner clears the stabilization restriction, the project can copy the player pages into the GitHub Wiki or explicitly assign a separate Pages implementation. The player text should be reviewed again against the then-current main branch before publication.
+Before future article edits, compare the live page with the source package, refresh source-sensitive mechanics against current Ink-Skirmish main, and keep internal editorial notes out of the public Wiki.
 
 ## Wiki conventions
 
