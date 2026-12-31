@@ -49,10 +49,13 @@ export function applyHitToFormation(formation) {
   return { before, after, hits: formation.hits, sp: formation.sp };
 }
 
-export function statusShift(formation) {
+export function statusShift(formation, shifts = STATUS_COLUMN_SHIFTS) {
   if (!formation || typeof formation !== 'object' || Array.isArray(formation)) {
     throw new TypeError('formation must be an object');
   }
-  return (formation.shaken === true ? STATUS_COLUMN_SHIFTS.shaken : 0)
-    + (formation.disrupted === true ? STATUS_COLUMN_SHIFTS.disrupted : 0);
+  if (!shifts || !Number.isInteger(shifts.shaken) || !Number.isInteger(shifts.disrupted)) {
+    throw new TypeError('status shifts must define integer shaken and disrupted values');
+  }
+  return (formation.shaken === true ? shifts.shaken : 0)
+    + (formation.disrupted === true ? shifts.disrupted : 0);
 }
