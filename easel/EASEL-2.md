@@ -1143,3 +1143,15 @@ The mobility / counterplay work now has two separate Ship-ready design tickets i
 - Release gate remains open: physical-phone test, two-client 5v5, same-SHA guard evidence and live full-match smoke are still missing. No runtime combat files were changed.
 
 **Commits:** [release checklist `cb3ed02`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cb3ed02e5c63902ab754d20a05e35748b1252866); [release gap register `cefd89b`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cefd89b0447a3c827f305bece4082abf953252c6); [formal issues and tracking `#9` / `#10`](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/9).
+
+
+## E2-021 follow-on — missing CI guard issue — 2026-12-31
+
+Created [Ink-Skirmish issue #11 — run the Easel 2 KB / copy guard on the same SHA](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/11).
+
+- The live `.github/workflows/tests.yml` runs `node server/test/run.js` only.
+- `quality/easel/test.js` separately enforces the 2,048-byte limit for Easel JavaScript, checks unit-copy keys against the live roster and validates campaign reel data.
+- The release checklist requires both checks against the same release candidate SHA; a green server workflow does not cover this script.
+- Ship Claude owns `.github/workflows/` and CI integration. Issue #11 is coordination only; no workflow / runtime edit was made.
+
+**Priority list update:** [Mission 0](drafts/35-tempo-mobility-counterplay/POST-1.0-GAMEPLAY-MISSION-PRIORITIES.md) now links the explicit guard issue.
