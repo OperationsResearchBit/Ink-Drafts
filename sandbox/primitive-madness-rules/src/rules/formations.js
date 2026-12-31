@@ -1,0 +1,58 @@
+/* System: formations. Formation hit state, strength loss, and status markers. */
+
+export const HIT_THRESHOLDS = Object.freeze({
+  battleworn: 3,
+  broken: 6,
+});
+
+export const STATUS_COLUMN_SHIFTS = Object.freeze({
+  shaken: -1,
+  disrupted: -2,
+});
+
+function requireNonNegativeInteger(value, name) {
+  if (!Number.isInteger(value) || value < 0) {
+    throw new TypeError(name + ' must be a non-negative integer');
+  }
+}
+
+export function formationStateFromHits(hits) {
+  requireNonNegativeInteger(hits, 'hits');
+  if (hits >= HIT_THRESHOLDS.broken) return 'broken';
+  if (hits >= HIT_THRESHOLDS.battleworn) return 'battleworn';
+  return 'fresh';
+}
+
+function validateFormation(formation) {
+  if (!formation || typeof formation !== 'object' || Array.isArray(formation)) {
+    throw new TypeError('formation must be an object');
+  }
+  requireNonNegativeInteger(formation.hits, 'formation.hits');
+  if (!Number.isFinite(formation.sp) || formation.sp < 0) {
+    throw new TypeError('formation.sp must be a non-negative number');
+  }
+}
+
+export function applyHitToFormation(formation) {
+  validateFormation(formation);
+  const before = formationStateFromHits(formation.hits);
+  formation.hits += 1;
+  const after = formationStateFromHits(formation.hits);
+
+  // SP falls only once, on Fresh -> Battleworn. Becoming Broken does not
+  // inflict a second SP loss.
+  if (before === 'fresh' && after === 'battleworn') {
+    formation.sp = Math.max(0, formation.sp - 1);
+  }
+
+  formation.state = after;
+  return { before, after, hits: formation.hits, sp: formation.sp };
+}
+
+export function statusShift(formation) {
+  if (!formation || typeof formation !== 'object' || Array.isArray(formation)) {
+    throw new TypeError('formation must be an object');
+  }
+  return (formation.shaken === true ? STATUS_COLUMN_SHIFTS.shaken : 0)
+    + (formation.disrupted === true ? STATUS_COLUMN_SHIFTS.disrupted : 0);
+}
