@@ -52,3 +52,9 @@ Keep the Easel source package and the public GitHub Wiki aligned without assumin
 ## Current blocker
 
 The GitHub Wiki is known to exist, but the available repository file reads in this pass exposed the Easel source package and not the public Wiki page bodies. Therefore no page-by-page comparison, public edit, or synchronization claim has been made. Resume once the public page content can be fetched reliably.
+
+## Local draft-package check — 2026-12-31
+
+A separate local structure review is recorded in [WIKI-DRAFT-STRUCTURE-REVIEW.md](WIKI-DRAFT-STRUCTURE-REVIEW.md). All eight expected player draft files are present; Home navigation and the reviewed cross-links target files in the package; internal editorial notes are distinguished from player articles. This is only a local package check. It does not resolve the public-page retrieval blocker, confirm live Wiki slugs, or refresh the detailed mechanics on every page.
+
+**Review commit:** `0a164e9fdf477c28803ff28c7327e8079816aa36`.
