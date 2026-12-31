@@ -870,3 +870,27 @@ The root README no longer says that attackers simply “outnumber” defenders. 
 - **Guardrails:** root README and Ink-Drafts Easel Markdown changes are within the current documentation boundary. No `docs/`, `server/`, deployment, Pages, or public Wiki article content was changed. Ship Claude retains runtime ownership.
 - **Next editorial gate:** fetch the actual public Wiki pages and compare each against its corresponding draft; confirm page slugs and navigation; refresh any source-sensitive facts that differ; keep `EDITORIAL-ACCURACY.md` private; then record the exact pages synchronized.
 - **Commits:** Ink-Skirmish [`7de88d9`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/7de88d9f4c0f40ec0cf0df9468d606d507a259d8) replaced the stale roadmap with the player guide; [`352739a`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/352739a42ac0d7ab99182209d663204b05fa979e) removed unverified subpage links. Ink-Drafts updates: package README [`dbf0114`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/dbf0114011c2b518fba80f9a870f7f47774fb8a7), editorial follow-up [`eabcf33`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/eabcf337eb81f32c08906b55cb038caf0eda5702), Easel README [`2ee5dab`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/2ee5dab1151e9bc8f56f947327303b7954959d2c).
+
+## WIKI-002 — public Wiki page synchronization tracker — 2026-12-31
+
+**Status:** blocked on retrieval of public page bodies; Easel tracker committed. **Driver:** ChatGPT / Easel. **Topic lane:** player documentation and editorial maintenance. **Related:** WIKI-001.
+
+**Deliverable:** [`WIKI-SYNC-TRACKER.md`](drafts/31-official-game-wiki/WIKI-SYNC-TRACKER.md).
+
+**Objective:** compare each public GitHub Wiki article with its Easel source draft, recheck source-sensitive facts, and record differences before any public edit.
+
+**Read scope:** Ink-Drafts `easel/drafts/31-official-game-wiki/`; current Ink-Skirmish source modules relevant to each article; public GitHub Wiki pages.
+
+**Write allowlist:**
+- `Ink-Drafts/easel/drafts/31-official-game-wiki/WIKI-SYNC-TRACKER.md`
+- `Ink-Drafts/easel/EASEL-2.md` (central register, ChatGPT-maintained)
+
+**Explicitly out of scope:** all Ink-Skirmish README files; all runtime files; public GitHub Wiki pages; deployment and Pages content. No public article update is authorized by this Easel ticket.
+
+**Acceptance criteria:** retrieve and record exact public article URLs and bodies, compare page by page, refresh source-sensitive facts against current main, keep internal notes private, and require a public-page read-back before marking any page synchronized.
+
+**Current evidence/blocker:** the Easel source package contains Home, Getting Started, Battle Rules, Fog and Information, Abilities and Progression, Terrain/Linking/Affinities, Multiplayer and Ladder, and FAQ drafts. The public Wiki landing page is known, but the page bodies were not available in the current repository reads. No public page has therefore been compared or edited. The tracker records each page as pending rather than assuming the drafts were published verbatim.
+
+**Commit:** [tracker `4066c42`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/4066c42b3cfe7ee3dae35a51c6eb77753cfc241f).
+
+**README freeze:** per the project owner's latest direction, do not make further README edits. If a future issue genuinely requires one, create a separate ticket first and stop pending that scope; WIKI-002 does not include README work.
