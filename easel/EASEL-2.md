@@ -688,3 +688,17 @@ These are focused child tickets under the existing GW-01–GW-05 concept pack; t
 **Coordination:** EAS-016 and EAS-025/026/027/031 are existing Ship-owned work that touches FLOW, frame-time measurement, river motion and fade tuning. FP-01 is intended to share evidence rather than duplicate those tasks. Ship Claude retains runtime implementation and tests. No runtime path assignment is made here.
 
 **Validation:** source review against Ink-Skirmish `main` at `e5076385e070273e3fe0174c54716ed70a1ef926`; no runtime files changed and no tests, browser checks or device validation performed.
+
+
+## FP-01 — frame-time and FLOW baseline protocol — 2026-12-31
+
+**Status:** Measurement protocol committed; no runtime assignment and no measurement executed.
+
+- [FP-01 baseline measurement protocol](drafts/30-fluid-performance-and-input-pacing/FP-01-BASELINE-MEASUREMENT-PROTOCOL.md)
+- [FP-01–FP-11 parent ticket pack](drafts/30-fluid-performance-and-input-pacing/FLUID-PERFORMANCE-DESIGN-TICKETS.md)
+
+**Fresh guardrail check:** re-read current `easel/AGENTS.md`, `easel/README.md`, and this register. Rechecked Ship's implementation queue, the current runtime branch, recent commits, open PRs/issues and branches. Latest Ink-Skirmish main head is `eb7dcee211814ce2c33284da47553b4c8403a8b3`; its newest commit is Easel-only documentation. Latest runtime code commit remains `e5076385e070273e3fe0174c54716ed70a1ef926`. The open PR remains the contributor/safety entry-point PR; no performance implementation branch or PR was found. Existing Ship work EAS-016, EAS-025/026/027 and EAS-031 remains active/retained and must not be overlapped.
+
+**New source finding:** the live frame loop calls `FLOW.frame(dt,...)`, but the FLOW solver steps only while `FLOW.awake`. `FLOW.splat()` sets that flag; the only runtime call found is inside `FLOW.hand()`, which is defined but not invoked in the inspected game init path. `FLOW.kick()` has no runtime caller found, and `FLOW.watch()` is a no-op. The shader time uniform continues independently. FP-01 therefore has a stop/go gate: verify actual `FLOW.step()` calls during ordinary gameplay before proposing FP-02. If the count is zero, treat solver activation as a separate owner decision, not a performance fix. Controlled stress testing is diagnostic only.
+
+**Ownership:** Easel owns the protocol and parent-ticket clarification. Ship Claude retains runtime code, tests and profiling instrumentation. No runtime paths are assigned to ChatGPT. No runtime source, tests or game settings were changed. No browser/device performance tests were run.
