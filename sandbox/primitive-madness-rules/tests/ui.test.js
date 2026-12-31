@@ -69,7 +69,7 @@ test('EaselCommandDisplay scales pointer coordinates and supports keyboard contr
   assert.equal(canvas.attributes.role, 'group');
 
   // Screen coordinates are half the canvas coordinates: (47, 16) maps to (94, 32).
-  assert.equal(canvas.listeners.pointerdown({ clientX: 47, clientY: 16 }), undefined);
+  assert.equal(canvas.listeners.pointerdown({ clientX: 47, clientY: 16 }), true);
   assert.deepEqual(calls, [['order', 'maneuver']]);
 
   assert.equal(canvas.listeners.keydown({
