@@ -936,3 +936,19 @@ The public Wiki fetch attempts did not return page bodies (the GitHub Wiki URLs 
 - **Commit:** [viewport board `9344209`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9344209398db31fd0d1bf74e330102080d3f936a); [viewport toggle correction `ee987af`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ee987af94254de9493a511018a57a24189c4daa1).
 
 **Scope reminder:** this task changed only files under `Ink-Drafts/easel/`. It did not edit any README, Wiki page, runtime file, deployment file or public game content.
+
+## README-001 — match-result terminology correction — 2026-12-31
+
+**Status:** Source-grounded edit ticket and proposed diff committed; root README remains unchanged.  
+**Target:** Ink-Skirmish root `README.md`, the result/reward table under “How to play”.  
+**Driver:** Project owner or explicitly designated README editor. **Easel / ChatGPT:** source review, edit draft and coordination only.
+
+- **Issue:** README currently calls the tied result **Draw**, while the server's player-facing outcome is **Stalemate**.
+- **Source evidence:** current fetched `server/lib/rules.js` blob `88e263848b6db7fff755936d17596df7f203d087` returns `Stalemate` with the existing 25 coins / 20 XP for equal scores. `server/lib/finish.js` blob `7427ee76dbe5f770216c11c27ea88af42d279e23` uses that returned word in the match-end title.
+- **Ticket:** [README-001 — result-label correction](drafts/33-readme-maintenance/README-001-RESULT-LABEL-TICKET.md).
+- **Edit draft:** [README-001 — proposed one-cell diff](drafts/33-readme-maintenance/README-001-RESULT-LABEL-EDIT-DRAFT.md).
+- **Proposed change:** replace only the table label “Draw” with “Stalemate”; retain all payout values and surrounding prose.
+- **Boundary:** no root README edit is made by Easel in this task. No Wiki, runtime, payout logic or deployment changes.
+- **Next gate:** the designated editor confirms the live README still contains “Draw”, applies only the one-cell correction, then fetches the file back and records the commit. If already corrected, record a no-op.
+- **Validation:** source wording and payout mapping checked from the current fetched server modules; ticket and edit draft committed. No README edit or runtime/browser test performed.
+
