@@ -40,6 +40,11 @@ const ACTIONS = Object.freeze({
   })
 });
 
+const DEFENSE_POSTURES = Object.freeze({
+  single: Object.freeze({ coverage: 1.00, uncoveredIntercept: 0.00 }),
+  layered: Object.freeze({ coverage: 2 / 3, uncoveredIntercept: 0.02 })
+});
+
 const POLICIES = Object.freeze({
   directHeavy: Object.freeze({ dash: 0.75, flank: 0.15, nimbleCutback: 0.10 }),
   adaptive: Object.freeze({ dash: 0.25, flank: 0.35, nimbleCutback: 0.40 })
@@ -63,6 +68,12 @@ function choose(rng, weights) {
   return Object.keys(weights).at(-1);
 }
 
+function intercepts(rng, model, defense) {
+  const posture = DEFENSE_POSTURES[defense];
+  if (rng() < posture.coverage) return rng() < model.intercept[defense];
+  return rng() < posture.uncoveredIntercept;
+}
+
 function runCell({ matches, teamSize, defense, policy, seed }) {
   const rng = makeRng(seed + teamSize * 101 + (defense === 'layered' ? 7 : 0) + (policy === 'adaptive' ? 17 : 0));
   const mix = POLICIES[policy];
@@ -82,7 +93,7 @@ function runCell({ matches, teamSize, defense, policy, seed }) {
     for (let defender = 0; defender < teamSize; defender++) {
       const action = choose(rng, mix);
       const model = ACTIONS[action];
-      const caught = rng() < model.intercept[defense];
+      const caught = intercepts(rng, model, defense);
       attacks++;
       arrivalTotal += model.arrival;
       actionTally[action].used++;
@@ -140,10 +151,12 @@ function runExperiment({ matches = 20000, seed = 20261231 } = {}) {
     seed,
     matchesPerCell: matches,
     actionParameters: ACTIONS,
+    defensePostures: DEFENSE_POSTURES,
     policyMixes: POLICIES,
     assumptions: [
       'Each engagement has one attacker and one defender; 2v2 and 5v5 are represented by two or five engagements per match.',
-      'A single read commits to one predicted approach; layered cover reads two possible lanes.',
+      'A single read commits to one predicted lane; layered cover protects two of three lanes but leaves the third mostly open.',
+      'When an attack chooses the uncovered lane, its intercept chance is only the posture uncoveredIntercept assumption.',
       'A caught attacker fails the attack and, in production, would face the existing stopped-attacker wound/rank consequence. No extra permanent penalty is simulated.',
       'An attack that slips the line converts with the action-specific illustrative probability.',
       'A defender earns at most one proposed counter-mastery credit per match; repeat catches still stop attacks.',
