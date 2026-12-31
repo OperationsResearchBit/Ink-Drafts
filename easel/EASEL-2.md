@@ -994,3 +994,19 @@ The public Wiki fetch attempts did not return page bodies (the GitHub Wiki URLs 
 - Distinguished current Attacker/Guard player-level strategy progression from the proposed six-drill Personality School. Issue #5 (Cautious vs Bold at the Bridge) remains open/backlog; no Personality School ship date or runtime implementation is established.
 - Drafted a Facebook teaser with a clear upcoming-build tone and a publish gate. It does not claim a completed 1.0 launch, finished campaign backgrounds, or individually persistent soldier personalities.
 - **Boundary:** communications/documentation only inside Easel. No runtime, campaign data, artwork, deployment, root README, public Wiki or Facebook page was changed. Public release claims remain gated by the same-SHA, phone, live deployment and Facebook in-app-browser checks in \`quality/RELEASE.md\`.
+
+
+## Personality School source-readiness review — 2026-12-31
+
+**Status:** Source-grounded design review committed; no runtime task assigned.  
+**Artifact:** [Personality School — source readiness and lesson feasibility](drafts/32-cautious-bold-tutorial/PERSONALITY-SCHOOL-SOURCE-READINESS.md).  
+**Ink Skirmish source snapshot:** [\`346deb9\`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/346deb9f40b3d8816416f2a457157a571b017580).
+
+- Mapped all six proposed Personality School drills to the actual server strategy, order, fog, resolver and progression paths.
+- Clarified the difference between per-order styles (\`charge\`, \`sneak\`, \`loop\`), two player-level Attacker/Guard strategy records, bot team planning tendencies, and the narrow trained-attacker haste effect.
+- Identified the Bridge lesson as **partially supported**: same-route charge/sneak can demonstrate visibility and progression trade-offs, but the current resolver does not make individual soldiers autonomously diverge in route, cover use or target choice.
+- Identified Partnership and Experience as the strongest future lessons when accurately scoped; Under Pressure needs a new/renamed ability lesson or more source support.
+- Confirmed \`server/lib/strategy/contact.js\` is an isolated helper, not wired into the live resolver. Its unit test is not evidence of a shipped combat mechanic.
+- Recommended a deterministic Ship-owned behavior trace and owner decision before any runtime implementation. Issue #5 continues to assign runtime work/tests to Ship Claude.
+- Current release checklist still has open same-SHA, physical-phone, 5v5 and deployment gates. The Server tests workflow for current main SHA \`346deb9\` was in progress at review time; no pass is claimed.
+- **Boundary:** Easel documentation only. No runtime, release, campaign, README, public Wiki or deployment files changed.
