@@ -72,3 +72,24 @@ Relevant source inspected for this pass:
 4. Review all player-facing copy for accessibility, mobile readability and terminology consistency (Attack, Defense, objective, dot, capacity).
 5. Make sure no recovery codes, personal data, internal-only notes or unapproved roadmap promises appear in public pages.
 6. Add a “last checked” date to any page with balance-sensitive details and refresh it whenever the server rules change.
+
+## Targeted follow-up — current README and capture path — 2026-12-31
+
+**Follow-up source commit:** Ink-Skirmish `6e2d578427e2dba380598660acc99d26b3144dc8`.
+
+The follow-up re-read the current root README and these authoritative server modules:
+- `server/lib/orders.js` — validates and stores the drawn Attack/Defense strokes; objective is assigned by `spotOf`.
+- `server/lib/resolve.js` — locks the match into march, prepares affinities and links, then runs capture resolution.
+- `server/lib/rules.js` — computes approach sides, arrival pace, blocking capacity, attack requirements and objective capture.
+
+The root README's revised summary is supported by this path:
+1. Attack objective comes from the arrow tip; Defense objective comes from the middle submitted sample.
+2. Attack side is derived from the sampled route near the objective; Defense side is derived from its middle sample.
+3. Attackers resolve by path pace, with linked pairs using the faster partner's pace.
+4. Defender capacity applies only to the same opposing objective and side. Capacity is consumed as attackers arrive.
+5. Attack requirement can increase through Rally, boost, strong and clean flags. Defender capacity can increase through boost/extra, clean Defense and Hill terrain.
+6. An attacker that is not stopped captures the objective for its team.
+
+**Scope limit:** this was a targeted confirmation of the README capture summary, not a full refresh of all player-page claims. The original detailed audit baseline remains 9172c97. Before copying or synchronizing any individual article to the public Wiki, recheck that article's source-sensitive details against current main. In particular, reward values, affinity conditions, request thresholds, fog hints, ladder eligibility and progression thresholds should not be treated as revalidated by this narrow follow-up.
+
+**Publication status:** the public Wiki was reported live by the project owner. Its current article text has not yet been fetched and compared page-by-page with these drafts. Keep the package's internal notes private and do not mark the public Wiki synchronized until that comparison is complete.
