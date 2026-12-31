@@ -1,0 +1,14 @@
+{
+  "name": "primitive-madness-rules-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Disconnected rules and canvas-module prototype; not a production runtime.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/rules/formations.js && node --check src/rules/combat.js && node --check src/rules/movement.js && node --check src/rules/scenarios.js && node --check src/rules/events.js && node --check src/ui/easel.js && node --check src/ui/ink-stroke.js && node --check src/ui/noise.js && node --check src/ui/water-texture.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
