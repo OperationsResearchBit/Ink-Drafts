@@ -605,3 +605,19 @@ The pack turns the supplied Declutter Grok explanation into six focused tickets:
 **Ownership:** Easel owns these design tickets. Ship Claude retains runtime implementation and tests; no runtime path assignment is made. The tickets do not authorize combat, order protocol, result payload or navigation changes.
 
 **Validation:** supplied screenshots and targeted source/Ship-queue inspection only. No runtime files changed; no automated tests, browser/device, screen-reader or human-comprehension checks were performed.
+
+## GameWave concept translation — 2026-12-31
+
+**Correction and continuation:** The owner clarified that the three supplied screens are a **GameWave gameplay concept from a Grok prompt**, not screenshots of the current Ink Skirmish implementation. The earlier UI-035–UI-038 pack is therefore treated as concept-adaptation work, not a live-build defect audit.
+
+- [GameWave concept brief and tickets GW-01–GW-05](drafts/26-gamewave-concept/gamewave-ink-skirmish-concept-brief.md)
+- [Reframed UI-035–UI-038 concept translation tickets](drafts/25-screenshot-ui-audit/SCREENSHOT-UI-DESIGN-TICKETS.md)
+- GW-01: planning battlefield and two-stroke command composition.
+- GW-02: rules-accurate two-stroke tutorial.
+- GW-03: battle / Radio transition and consequence.
+- GW-04: result and progression card.
+- GW-05: complete mobile flow and host-wrapper separation.
+
+**Source boundary:** current Ink-Skirmish source is a constraint for accurate adaptation, not evidence that the GameWave concept is already implemented. In particular, current per-seat order records do not equal team-wide fan-out; Attack endpoint chooses objective while route geometry determines side; Defence uses its middle point sample; Clean effects differ by role; Charge is not generic double strength.
+
+**Ownership:** Easel owns concept and design specifications. Ship Claude retains runtime work; no runtime assignment or path permission is created here. No runtime files changed and no browser/device validation is claimed.
