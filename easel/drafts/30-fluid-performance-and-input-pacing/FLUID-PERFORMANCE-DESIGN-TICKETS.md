@@ -206,10 +206,10 @@ Treat OffscreenCanvas/worker execution and WebGL backend selection as feasibilit
 
 ## Existing Ship work and non-duplication
 
-- **EAS-016** already owns the current Ink Flow / water integration review and reuse plan. Coordinate any FLOW changes with its current status and avoid replacing the existing solver.
-- **EAS-025 / EAS-026** cover squad wakes and order-lock ink surge; EAS-025 explicitly asks for frame-time measurement on a phone. FP-01 should provide shared performance evidence, not duplicate visual effects.
-- **EAS-027** covers river current and must preserve existing river/flow geometry.
-- **EAS-031** owns ink fade-speed testing. FP-01 may supply measurements, but must not silently retune fade constants.
+- **EAS-016** remains open and owns the current Ink Flow / water integration review and reuse plan. Coordinate any FLOW changes with Ship and avoid replacing the existing solver.
+- **EAS-025 / EAS-026** remain open Ship work for squad wakes and order-lock ink surge; EAS-025 explicitly asks for frame-time measurement on a phone. FP-01 should provide shared performance evidence, not duplicate visual effects.
+- **EAS-027** is marked closed by the owner as pushed in Ship's latest ticket-check report; preserve the existing river/flow geometry and do not reopen it as part of this performance pass.
+- **EAS-031** is marked closed with no fade change: Ship's report says nothing calls the fade path. The source call-graph check in the FP-01 protocol is consistent with that status. Do not retune fade constants under FP-01.
 - Existing pointer coalescing/prediction, live-canvas rendering, hit-test unwarping and Canvas 2D fallback are source assets to preserve.
 
 Ship's current runtime main inspected for this pack: `e5076385e070273e3fe0174c54716ed70a1ef926`. Relevant source files and blob SHAs are recorded in the source reconciliation above and the Easel register.
