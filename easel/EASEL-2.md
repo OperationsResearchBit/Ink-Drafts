@@ -632,3 +632,20 @@ The pack turns the supplied Declutter Grok explanation into six focused tickets:
 - GW-05 now includes the recorded complete gameplay journey and explicit host-wrapper separation.
 
 **Evidence boundary:** This is a review of the supplied concept recording, not a live-runtime acceptance test. No runtime files changed and no source-level gameplay claims were validated by replaying server events.
+
+
+## GameWave recording — focused design ticket pack — 2026-12-31
+
+**Status:** Six follow-on Easel design tickets created from the owner-supplied 19.3-second GameWave concept recording.
+
+- [GW-06–GW-11 — GameWave recording design tickets](drafts/28-gamewave-recording-tickets/GAMEWAVE-RECORDING-DESIGN-TICKETS.md)
+- **GW-06:** explain order-summary fields such as `STR 1` and `3 BLOCKS`.
+- **GW-07:** communicate uncertain enemy presence without exposing exact routes.
+- **GW-08:** connect each Field Radio report to the exact objective and side outcome on the map.
+- **GW-09:** reconcile objective reports, settled map markers, score and Ground held.
+- **GW-10:** distinguish earned XP/coins, resulting balance and commander progression.
+- **GW-11:** protect the vertical gameplay/drawing area and separate game UI from host-app chrome.
+
+These are focused child tickets under the existing GW-01–GW-05 concept pack; they do not replace it. GW-08 elaborates GW-03, GW-10 elaborates GW-04, and GW-11 elaborates GW-05.
+
+**Ownership:** Easel owns the design tickets and acceptance criteria. Ship Claude retains runtime implementation and testing. No runtime assignment or path permission is created. No Ink-Skirmish runtime files changed; no tests, browser checks or device validation were performed.
