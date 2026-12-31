@@ -1107,3 +1107,16 @@ The mobility / counterplay work now has two separate Ship-ready design tickets i
 - Updated the mission priority list with the retry evidence and the still-open physical-phone / 5v5 / live checks.
 
 **Commits:** [mission priority refresh `17f91fc`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/17f91fcc933bd26f0e4d0a9fe014681cea0cff15); [Ship handoff cue `006fe16`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/006fe166d3d3f020cbd736f947628c4cacc3b5cd); [parent design cue `03f9871`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/03f98719439dece5b235a803826564fa60d8769b).
+
+
+## E2-022 — Formal runtime issue coordination — 2026-12-31
+
+**Status:** Two post-1.0 implementation proposals are now tracked in Ink-Skirmish; both remain blocked by the release gate and no runtime write permission is implied.
+
+- [Issue #9 — one bounded nimble cutback](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/9). Preserves the player's order endpoint, adds one bounded executed redirection with a visible cue, and does not restore global haste. Depends on Mission 2's authoritative recipient / identity contract.
+- [Issue #10 — successful counter-read outcomes](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/10). Adds sound-off explanation only when server resolution confirms a block / interception, and surfaces the existing defender rank / XP result without adding duplicate XP or coins.
+- Both issues link to the [Ship handoff](drafts/35-tempo-mobility-counterplay/MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md), parent design and experiment evidence. Ship retains runtime ownership; no runtime paths are assigned.
+
+**Release documentation:** `quality/RELEASE.md` refreshed in [commit `cb3ed02`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cb3ed02e5c63902ab754d20a05e35748b1252866); `quality/RELEASE-GAPS.md` refreshed in [commit `cefd89b`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cefd89b0447a3c827f305bece4082abf953252c6). The current Server Tests workflow still does not invoke `quality/easel/test.js`; its same-SHA guard evidence remains open.
+
+**Priority list:** [mission queue](drafts/35-tempo-mobility-counterplay/POST-1.0-GAMEPLAY-MISSION-PRIORITIES.md) now links Missions 3 and 4 to Issues #9 and #10. The Bridge lesson cue requirement from Issue #5 is incorporated into the Ship handoff and parent design.
