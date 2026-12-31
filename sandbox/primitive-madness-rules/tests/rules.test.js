@@ -183,3 +183,20 @@ test('drawn event effects run and the deck consumes the selected card', () => {
   assert.equal(drawEvent([], state).id, 'steal-a-march');
   assert.throws(() => drawEvent([], null), /state must be an object/);
 });
+
+test('CRT column modifiers clamp sequentially in the printed rule order', () => {
+  const crt = Array.from({ length: 6 }, (_, row) =>
+    Array.from({ length: 14 }, (_, column) => row * 100 + column));
+  const result = resolveCombat({
+    crt,
+    column: 1,
+    die: 1,
+    formation: { hits: 0, shaken: true },
+    assault: true,
+    weapon: 'smoothbore',
+  });
+  // Status first: clamp(1 - 1) = 1; Assault next: 1 + 1 = 2.
+  // A single combined shift would incorrectly remain at column 1.
+  assert.equal(result.column, 2);
+  assert.equal(result.hits, 1);
+});
