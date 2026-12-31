@@ -217,3 +217,14 @@ Ship's current runtime main inspected for this pack: `e5076385e070273e3fe0174c54
 ## Ownership and validation boundary
 
 Easel owns these design tickets and source-grounded acceptance criteria. Ship Claude retains runtime implementation and tests. No runtime path is assigned to ChatGPT by this pack. No runtime files were changed, and no automated tests, browser runs or physical-device checks were performed while creating these tickets.
+
+
+## FP-01 execution protocol and solver-activation gate
+
+Use the companion [FP-01 baseline measurement protocol](FP-01-BASELINE-MEASUREMENT-PROTOCOL.md) before proposing a clock or renderer change.
+
+**Additional current-source finding:** `FLOW.step(dt)` is reached from `FLOW.animate()` only while `FLOW.awake` is true; `FLOW.splat()` sets that flag. In inspected runtime code, `FLOW.hand()` is defined but has no visible call site in the game loader/init path, `FLOW.kick()` is defined without a runtime caller, and `FLOW.watch()` is currently a no-op. Therefore the normal-play activation of the 64×80 solver must be measured, not assumed. Shader-time water/cloth motion can still occur with the solver asleep.
+
+**Priority gate:** if ordinary gameplay records no `FLOW.step()` calls, do not implement FP-02 as a claimed player-facing smoothness fix. Report the solver as dormant in those paths; any activation of the solver is a separate product/runtime decision. An explicit development-only `FLOW.splat()` stress run may measure worst-case cost, but it is not live-game performance evidence.
+
+**Source snapshot:** current runtime branch was rechecked at main head `eb7dcee211814ce2c33284da47553b4c8403a8b3`; that head's newest commit changes Easel documentation only. The latest runtime code commit remains `e5076385e070273e3fe0174c54716ed70a1ef926`.
