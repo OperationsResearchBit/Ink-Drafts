@@ -26,11 +26,10 @@ Ship Claude remains responsible for all runtime work not specifically assigned t
 Use EASEL-2 as the single register. Keep design artifacts in their focused draft folders, keep evidence and open decisions explicit, and distinguish a committed specification from a shipped runtime feature. Do not create duplicate trackers.
 
 
-## Multi-agent lanes
+## Multi-agent topic lanes
 
-Easel supports up to three specialist bot lanes coordinated through one register:
-- **Scout:** research and source investigation.
-- **Studio:** design and artifact production.
-- **Inspector:** independent quality review.
+Easel supports up to three bots working in **topic-based lanes**. A lane groups related tickets in an area of the game or project; it does not prescribe a fixed job such as research, design or inspection. Any bot can perform the work a ticket requires.
 
-ChatGPT coordinates assignments, resolves conflicts and maintains EASEL-2. Lane assignments have exact file write allowlists and one writer per file. See [lanes/LANES.md](lanes/LANES.md) for the operating model and [lanes/TASK-TEMPLATE.md](lanes/TASK-TEMPLATE.md) for the assignment format. These lanes do not change Ship Claude's runtime ownership.
+Coordination is optional. A bot can independently complete a well-scoped, non-conflicting ticket without waiting for a coordinator. When used, the coordinator maps related tickets, dependencies and shared objectives in EASEL-2, and helps prevent overlap. ChatGPT maintains the central register by default, but that does not make coordinator approval a prerequisite for starting work.
+
+See [LANES.md](lanes/LANES.md) for the operating model and [TASK-TEMPLATE.md](lanes/TASK-TEMPLATE.md) for a reusable ticket format. One writer per file and the existing runtime ownership rules still apply.
