@@ -1,0 +1,148 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { HIT_THRESHOLDS, stateFromHits, applyHit } from "../src/core/formations.js";
+import { canFire, shiftColumn, resolveCombat } from "../src/core/combat.js";
+import { marchBonus, canMoveAdjacent, disengageCost, enterSkirmish } from "../src/core/movement.js";
+import { createArmy, trainUnit, armyPower } from "../src/core/units.js";
+import { createBase, tickBase, canAfford, spend } from "../src/core/resources.js";
+import { resolveClash, seededRoll } from "../src/core/clash.js";
+import { AllianceRegistry } from "../src/core/alliances.js";
+import { drawEvent, scoreFactionWar } from "../src/core/events.js";
+import { purchaseCost, buildSandboxForces } from "../src/core/scenarios.js";
+import { serialize, deserialize, migrate, save, load } from "../src/core/save.js";
+
+test("formation hit thresholds and one-time fresh-to-worn SP loss", () => {
+  assert.deepEqual(HIT_THRESHOLDS, { worn: 3, broken: 6 });
+  assert.equal(stateFromHits(0), "fresh");
+  assert.equal(stateFromHits(3), "worn");
+  assert.equal(stateFromHits(6), "broken");
+  const formation = { hits: 2, sp: 3 };
+  assert.deepEqual(applyHit(formation), { before: "fresh", after: "worn", hits: 3, sp: 2 });
+  applyHit(formation);
+  assert.equal(formation.sp, 2);
+  assert.throws(() => stateFromHits(-1), RangeError);
+  assert.throws(() => applyHit({ hits: 0, sp: -1 }), RangeError);
+});
+
+test("combat range, bounded columns, CRT rows, and broken formations", () => {
+  assert.equal(canFire("rifled", 3), true);
+  assert.equal(canFire("smoothbore", 2), false);
+  assert.throws(() => canFire("laser", 1), RangeError);
+  assert.equal(shiftColumn(1, -10), 1);
+  assert.equal(shiftColumn(14, 10), 14);
+  const crt = [Array.from({ length: 14 }, (_, i) => i), Array(14).fill(2)];
+  const formation = { hits: 0, sp: 2, shaken: true };
+  assert.deepEqual(resolveCombat({ crt, column: 4, die: 1, formation }), {
+    hits: 2, broken: false, column: 3, state: "fresh",
+  });
+  assert.equal(resolveCombat({ crt, column: 4, die: 1, formation: { hits: 6, sp: 0 } }).broken, true);
+  assert.throws(() => resolveCombat({ crt, column: 4, die: 3, formation }), RangeError);
+});
+
+test("movement helpers enforce artillery adjacency and broken skirmish state", () => {
+  assert.equal(marchBonus({ type: "infantry", formation: "march-column" }, "maneuver", { terrain: "major-road" }), 1);
+  assert.equal(marchBonus({ type: "infantry", formation: "line" }, "maneuver", { terrain: "major-road" }), 0);
+  assert.equal(canMoveAdjacent({ type: "artillery" }, true), false);
+  assert.equal(canMoveAdjacent({ type: "cavalry" }, true), true);
+  assert.equal(disengageCost({ type: "artillery" }, true), 3);
+  const unit = { type: "infantry", state: "broken" };
+  assert.equal(enterSkirmish(unit), false);
+  assert.equal(unit.order, undefined);
+});
+
+test("resource ticks cap at capacity and spending rejects invalid costs", () => {
+  const base = createBase("p1", "alpha");
+  tickBase(base, 1);
+  assert.equal(base.resources.food, 501);
+  base.resources.food = base.capacity.food;
+  tickBase(base, 100);
+  assert.equal(base.resources.food, base.capacity.food);
+  assert.equal(canAfford(base, { food: 10 }), true);
+  assert.equal(spend(base, { food: 10 }), true);
+  assert.equal(base.resources.food, 1990);
+  assert.equal(spend(base, { food: 999999 }), false);
+  assert.throws(() => spend(base, { food: -1 }), RangeError);
+  assert.throws(() => tickBase(base, -1), RangeError);
+});
+
+test("training is atomic and army power validates unit counts", () => {
+  const base = createBase("p1", "alpha");
+  const army = createArmy("p1", "alpha");
+  const before = { ...base.resources };
+  assert.equal(trainUnit(base, army, "infantry", 1, spend), true);
+  assert.equal(army.units.infantry, 1);
+  assert.equal(base.resources.food, before.food - 80);
+  const afterSuccess = { ...base.resources };
+  assert.equal(trainUnit(base, army, "cavalry", 1, () => false), false);
+  assert.deepEqual(base.resources, afterSuccess);
+  assert.equal(trainUnit(base, army, "infantry", 0.5, spend), false);
+  assert.deepEqual(armyPower(army), { attack: 10, defense: 12 });
+  assert.throws(() => armyPower({ units: { infantry: -2 } }), RangeError);
+  assert.equal(trainUnit(base, army, "unknown", 1, spend), false);
+});
+
+test("clash draws do not cause attrition and seeded rolls are repeatable", () => {
+  const emptyA = createArmy("a", "alpha");
+  const emptyB = createArmy("b", "beta");
+  const draw = resolveClash(emptyA, emptyB, 0.5);
+  assert.equal(draw.winner, null);
+  assert.equal(draw.draw, true);
+  assert.deepEqual(emptyA.units, { infantry: 0, cavalry: 0, artillery: 0 });
+  assert.equal(seededRoll(42), seededRoll(42));
+  assert.ok(seededRoll(42) >= 0 && seededRoll(42) < 1);
+  const attacker = createArmy("a", "alpha");
+  const defender = createArmy("b", "beta");
+  attacker.units.infantry = 4;
+  const result = resolveClash(attacker, defender, 0.5);
+  assert.equal(result.winner, "a");
+  assert.ok(attacker.units.infantry <= 4);
+  assert.throws(() => seededRoll(1.2), RangeError);
+});
+
+test("alliances validate uniqueness, factions, membership, and scores", () => {
+  const registry = new AllianceRegistry();
+  registry.create("a1", "Alpha One", "alpha");
+  registry.create("b1", "Beta One", "beta");
+  assert.throws(() => registry.create("a1", "Duplicate", "alpha"), RangeError);
+  assert.throws(() => registry.create("x", "Bad", "gamma"), RangeError);
+  assert.equal(registry.join("a1", "player"), true);
+  assert.equal(registry.join("b1", "player"), false);
+  assert.equal(registry.pairDuels().length, 1);
+  assert.equal(registry.awardScore("a1", 5), true);
+  assert.throws(() => registry.awardScore("a1", -1), RangeError);
+});
+
+test("event fallback applies its effect and faction-war ties are draws", () => {
+  const state = {};
+  const deck = [];
+  assert.equal(drawEvent(deck, state).id, "extra-activation");
+  assert.equal(state.extraActivation, true);
+  assert.deepEqual(scoreFactionWar([{ faction: "alpha", points: 2 }, { faction: "beta", points: 2 }]), {
+    totals: { alpha: 2, beta: 2 }, winner: null, draw: true,
+  });
+  assert.throws(() => scoreFactionWar([{ faction: "gamma", points: 1 }]), RangeError);
+  assert.throws(() => scoreFactionWar([{ faction: "alpha", points: -1 }]), RangeError);
+});
+
+test("scenario costs and force grouping validate their inputs", () => {
+  assert.equal(purchaseCost({ strength: 10, cohesion: 10 }, 1), 125);
+  const forces = buildSandboxForces([{ side: "alpha", id: 1 }, { side: "beta", id: 2 }]);
+  assert.equal(forces.alpha.length, 1);
+  assert.equal(forces.beta.length, 1);
+  assert.throws(() => buildSandboxForces([{ side: "gamma" }]), RangeError);
+  assert.throws(() => purchaseCost({ strength: -1, cohesion: 2 }, 1), RangeError);
+});
+
+test("save migration, serialization, and storage failures are safe", () => {
+  const state = { faction: "alpha", base: { level: 1 }, army: { units: {} }, events: {} };
+  const roundTrip = deserialize(serialize(state));
+  assert.equal(roundTrip.version, 1);
+  assert.equal(migrate({ version: 0, faction: "alpha" }).version, 1);
+  assert.throws(() => migrate({ version: 99 }), RangeError);
+  const values = new Map();
+  const storage = { setItem: (key, value) => values.set(key, value), getItem: key => values.get(key) ?? null };
+  assert.equal(save(state, storage), true);
+  assert.equal(load(storage).faction, "alpha");
+  assert.equal(save(state, null), false);
+  assert.equal(load(null), null);
+});
