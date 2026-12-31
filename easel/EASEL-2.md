@@ -1097,3 +1097,13 @@ Priority order:
 ## E2-020 handoff index — 2026-12-31
 
 The mobility / counterplay work now has two separate Ship-ready design tickets in [MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md](drafts/35-tempo-mobility-counterplay/MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md): MOBILITY-001 (bounded cutback) and COUNTERPLAY-001 (counter-read feedback / existing reward visibility). Both are held behind the current release gate. The handoff is design coordination only; it grants no runtime file write permission.
+
+
+## E2-021 follow-on — itch retry / guard audit / Bridge cue refinement — 2026-12-31
+
+- Rechecked Ink-Skirmish workflow `53018787841`: itch.io attempt 1 failed because the channel's previous build was still processing; attempt 2 succeeded without source changes. Server Tests [53018787937](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018787937) and Pages [53018786648](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53018786648) also passed on documentation snapshot `c56d0b5`.
+- Inspected `.github/workflows/tests.yml` and `quality/easel/test.js`. The workflow invokes `node server/test/run.js` only; the separate 2 KB / copy / reel guard is not run by this workflow. Keep same-SHA guard evidence as an explicit release gap; do not report it as covered by the server suite.
+- Added to the mobility and counterplay handoff and design brief: keep the player's objective endpoint anchored, show an executed cutback as a distinct secondary path, and attach a short-lived contextual cue beside the route. This incorporates the additional Bridge-lesson player feedback recorded on Issue #5 and avoids making execution look like a misdraw.
+- Updated the mission priority list with the retry evidence and the still-open physical-phone / 5v5 / live checks.
+
+**Commits:** [mission priority refresh `17f91fc`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/17f91fcc933bd26f0e4d0a9fe014681cea0cff15); [Ship handoff cue `006fe16`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/006fe166d3d3f020cbd736f947628c4cacc3b5cd); [parent design cue `03f9871`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/03f98719439dece5b235a803826564fa60d8769b).
