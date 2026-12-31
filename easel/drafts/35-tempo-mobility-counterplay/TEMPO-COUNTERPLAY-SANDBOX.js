@@ -47,7 +47,8 @@ const DEFENSE_POSTURES = Object.freeze({
 
 const POLICIES = Object.freeze({
   directHeavy: Object.freeze({ dash: 0.75, flank: 0.15, nimbleCutback: 0.10 }),
-  adaptive: Object.freeze({ dash: 0.25, flank: 0.35, nimbleCutback: 0.40 })
+  balancedBaseline: Object.freeze({ dash: 0.25, flank: 0.35, standardCutback: 0.40 }),
+  balancedNimble: Object.freeze({ dash: 0.25, flank: 0.35, nimbleCutback: 0.40 })
 });
 
 function makeRng(seed) {
@@ -75,7 +76,7 @@ function intercepts(rng, model, defense) {
 }
 
 function runCell({ matches, teamSize, defense, policy, seed }) {
-  const rng = makeRng(seed + teamSize * 101 + (defense === 'layered' ? 7 : 0) + (policy === 'adaptive' ? 17 : 0));
+  const rng = makeRng(seed + teamSize * 101 + (defense === 'layered' ? 7 : 0) + (policy === 'balancedNimble' ? 17 : policy === 'balancedBaseline' ? 29 : 0));
   const mix = POLICIES[policy];
   let attacks = 0;
   let intercepted = 0;
