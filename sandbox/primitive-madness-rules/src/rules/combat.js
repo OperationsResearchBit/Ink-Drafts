@@ -90,7 +90,13 @@ export function resolveCombat({
   const status = statusShift(formation, rules.statusColumnShifts ?? STATUS_COLUMN_SHIFTS);
   const assaultModifier = assault ? profile.assaultColumnBonus : 0;
   const conditionModifier = state === 'battleworn' ? -1 : 0;
-  const finalColumn = shiftColumn(column, status + assaultModifier + conditionModifier);
+
+  // Preserve the supplied rule order: clamp after status, then Assault,
+  // then the Battleworn penalty. These operations are not interchangeable
+  // at the CRT edges.
+  let finalColumn = shiftColumn(column, status);
+  if (assault) finalColumn = shiftColumn(finalColumn, assaultModifier);
+  if (conditionModifier !== 0) finalColumn = shiftColumn(finalColumn, conditionModifier);
 
   if (state === 'broken') {
     return {
