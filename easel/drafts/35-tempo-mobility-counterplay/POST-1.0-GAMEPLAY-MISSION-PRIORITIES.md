@@ -14,7 +14,7 @@
 | 2 | Settle command recipients and order identity | P1 / foundation | Ship Claude; Easel design support | Existing team-wide fan-out design is available; authoritative runtime contract and owner decisions remain open |
 | 3 | Prototype nimble movement without global haste | P2 / core mechanic | Ship Claude; Easel design support | Disconnected sandbox + interactive lab committed; deterministic toy-model tests pass; [issue #9](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/9) tracks the post-1.0 runtime slice, held by the release gate and Mission 2 identity dependency |
 | 4 | Build readable, skill-based counterplay | P2 / core mechanic | Ship Claude; Easel design support | Single-line vs layered-cover trade-off tested in toy model; [issue #10](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/10) tracks the post-1.0 feedback slice, held by the release gate |
-| 5 | Tune consequences and counter rewards | P2 / balance | Ship Claude simulation; owner approves | One-credit-per-defender cap tested; numeric XP and authoritative full-game balance not approved |
+| 5 | Tune consequences and counter rewards | P2 / balance | Ship Claude simulation; owner approves | Once-per-defender cap tested across three repeated attacks per defender; numeric XP and authoritative full-game balance not approved |
 | 6 | Teach the new tactical loop | P3 / player learning | Easel design; Ship runtime | Queued until mechanics and counter outcomes are stable |
 | 7 | Expand to broader tactics and terrain | P3 / later expansion | Owner prioritizes; Ship implements | Queued; each mechanic needs a separate decision and balance test |
 
@@ -148,7 +148,7 @@ Both sides have a meaningful choice; counter success depends on a correct read a
 
 ## Mission 5 — Tune consequences and counter rewards
 
-**Priority:** P2 · **Status:** Toy model verifies a one-credit-per-defender cap; no numeric XP reward or authoritative balance conclusion is approved.  
+**Priority:** P2 · **Status:** Toy model verifies a one-credit-per-defender cap across three attacks per defender; no numeric XP reward or authoritative balance conclusion is approved.  
 **Owner:** Ship for simulation and test evidence; project owner for balance approval.
 
 ### Objective
@@ -286,3 +286,8 @@ Both remain held until the 1.0 release owner clears the combat freeze. The hando
 - **Issue #10 — [Post-1.0: surface successful counter-read outcomes](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/10).** Surfaces authoritative block / crossing-line outcomes and the existing defender progression. No additional XP or coins in the first pass.
 
 Both issues are open design / implementation proposals, not approved runtime assignments. Ship retains implementation ownership; the 1.0 combat freeze remains in force.
+
+
+## Counter-credit test correction — 2026-12-31
+
+The initial toy-model reward cap was too easy to satisfy because each defender faced only one simulated attack. The sandbox and test now simulate three engagements per defender per match, count raw stop events, and cap the diagnostic mastery credit on the first successful stop for each defender. The revised test confirms repeated stops can exceed credited rewards while credits never exceed the defender count. See [updated experiment log](TEMPO-COUNTERPLAY-EXPERIMENT-LOG.md) and [sandbox test](TEMPO-COUNTERPLAY-SANDBOX.test.js).
