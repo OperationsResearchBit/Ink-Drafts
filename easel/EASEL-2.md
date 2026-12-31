@@ -717,3 +717,18 @@ These are focused child tickets under the existing GW-01–GW-05 concept pack; t
 **Fresh guardrail and Ship check:** re-read current Easel instructions/register and rechecked Ink-Skirmish main, recent commits, open PRs, branches, runtime frame/flow source, Ship queue and READY list. Current main head is `e91af531ebc0ca3a1ef1b2ae929ee8a8bbbb406e`; the commits since runtime code commit `e5076385e070273e3fe0174c54716ed70a1ef926` are Easel/queue documentation and review changes. Ship's latest READY list names EAS-029 and EAS-035; EAS-016 and EAS-025/026 remain retained/open. The only open PR seen is the contributor/safety entry-point PR #4. No FP implementation branch or PR was found. This guide is documentation-only and does not overlap any runtime paths.
 
 **Ownership:** Easel owns this guide. Ship Claude retains runtime implementation, profiling instrumentation, tests and device checks. No runtime paths are assigned to ChatGPT. No runtime source or game state changed; the snippet has not been executed against a live game, and no performance measurements or browser/device validation are claimed.
+
+
+## DeepSeek performance technical deep-dive and supplementary tickets — 2026-12-31
+
+**Status:** Source review, supplementary tickets FP-12–FP-18 and blank measurement worksheet committed. No runtime assignment and no performance measurements executed.
+
+- [DeepSeek technical deep-dive source review](drafts/30-fluid-performance-and-input-pacing/DEEPSEEK-TECHNICAL-DEEP-DIVE-REVIEW.md)
+- [FP-12–FP-18 additions and full FP-01–FP-18 ticket pack](drafts/30-fluid-performance-and-input-pacing/FLUID-PERFORMANCE-DESIGN-TICKETS.md)
+- [FP-01 results and go/no-go worksheet](drafts/30-fluid-performance-and-input-pacing/FP-01-RESULTS-WORKSHEET.md)
+- [FP-01 baseline protocol](drafts/30-fluid-performance-and-input-pacing/FP-01-BASELINE-MEASUREMENT-PROTOCOL.md)
+- [FP-01 DevTools harness](drafts/30-fluid-performance-and-input-pacing/FP-01-DEVTOOLS-MEASUREMENT-HARNESS.md)
+
+**Technical corrections:** on the 64×80 normalized FLOW grid, cell displacement is `max(|u|)×dt×64` horizontally and `max(|v|)×dt×80` vertically. The current semi-Lagrangian advection means this is an accuracy diagnostic, not an automatic explosion threshold. Existing input already uses coalesced samples and a visual-only predicted tip. Event Timing is not a pointermove/touchmove drag-to-pixel measurement. FLOW is typed-array + RGBA8 WebGL texture upload; it is not a getImageData/putImageData canvas solver. The renderer remains WebGL 1 with a Canvas 2D fallback. GPU fluid, SharedArrayBuffer, thermal inference, alpha/readback changes and fixed audio offsets are feasibility/defer items, not approved implementation.
+
+**Ownership:** Easel owns the review, tickets and worksheet. Ship Claude retains runtime code, test, profiling and device work. No runtime path assignment is made. No game files were changed; no baseline results are filled in.
