@@ -732,3 +732,33 @@ These are focused child tickets under the existing GW-01–GW-05 concept pack; t
 **Technical corrections:** on the 64×80 normalized FLOW grid, cell displacement is `max(|u|)×dt×64` horizontally and `max(|v|)×dt×80` vertically. The current semi-Lagrangian advection means this is an accuracy diagnostic, not an automatic explosion threshold. Existing input already uses coalesced samples and a visual-only predicted tip. Event Timing is not a pointermove/touchmove drag-to-pixel measurement. FLOW is typed-array + RGBA8 WebGL texture upload; it is not a getImageData/putImageData canvas solver. The renderer remains WebGL 1 with a Canvas 2D fallback. GPU fluid, SharedArrayBuffer, thermal inference, alpha/readback changes and fixed audio offsets are feasibility/defer items, not approved implementation.
 
 **Ownership:** Easel owns the review, tickets and worksheet. Ship Claude retains runtime code, test, profiling and device work. No runtime path assignment is made. No game files were changed; no baseline results are filled in.
+
+## FP-01 / FP-04 coordination refresh — Ship EAS-039 and EAS-038 — 2026-12-31
+
+**Status:** Source reconciliation committed. Easel documentation only; no runtime assignment, no game-file change, no measurements or tests run.
+
+### Current Ship snapshot
+
+- Latest inspected Ink-Skirmish `main`: [`9172c97`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/9172c9792612d0da8e34a6c92eb0e80856ed7bd3).
+- Ship added the EAS-039 frame-probe artifacts in [`1d806d8`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/1d806d8861dbc8795bdf4e5cd83aaa439a797cda) and refreshed its queue/READY list in [`9172c97`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/9172c9792612d0da8e34a6c92eb0e80856ed7bd3).
+- EAS-039's probe is at `quality/easel/perf-probe.js`; `docs/game/extra-files.js` does not load it. Its ticket describes copying it into the runtime folder, but the latest `quality/easel/READY.md` lists EAS-037 and EAS-029 only while `quality/easel/TICKETS.md` labels EAS-039 ready. The `?perf=1` overlay is therefore not verified as integrated or available in a live build. Ship should reconcile the two lists before treating it as ready for application.
+- The only open PR found is PR #4. Open gameplay issues #5–#8 remain open. No FP-specific implementation PR or branch was found among current branches.
+
+### EAS-039 probe disposition
+
+The probe samples 120 successive requestAnimationFrame timestamp intervals and displays an upper-middle interval and approximate p95. It does not measure the named game callback's CPU cost, FLOW.step counts/cost, texture uploads, pointer latency, paint completion or GPU completion. It omits intervals ≥1,000 ms from its batch and has no p99/max or raw-sample export. Use it only as a quick on-device cadence cross-check after integration; it does not replace the FP-01 DevTools harness, 60-second scenarios, environment metadata or FLOW activation gate.
+
+Updated Easel artifacts:
+- [FP-01 baseline protocol](drafts/30-fluid-performance-and-input-pacing/FP-01-BASELINE-MEASUREMENT-PROTOCOL.md) — adds EAS-039 integration facts, metric boundaries and evidence gate.
+- [FP-01 results worksheet](drafts/30-fluid-performance-and-input-pacing/FP-01-RESULTS-WORKSHEET.md) — adds an optional separate EAS-039 capture row.
+- [FP-01–FP-18 ticket pack](drafts/30-fluid-performance-and-input-pacing/FLUID-PERFORMANCE-DESIGN-TICKETS.md) — records EAS-039 as complementary and updates FP-04 to respect the latest interrupted-stroke owner decision.
+
+### FP-04 interrupted-stroke decision
+
+Ship's EAS-038 closeout records the owner's decision that an interrupted drag is submitted as the order and the current behavior stays. FP-04 may test and document pointer cancellation/capture loss, but must not implement rollback or change the server/order contract without a new owner decision. This corrects any earlier exploratory suggestion to restore the previous order on `pointercancel`.
+
+### Ownership and validation
+
+Easel owns the protocol, worksheet, ticket-pack and register updates. Ship Claude retains EAS-039 integration, runtime pointer work, profiling, automated tests and physical-device validation. No runtime paths are assigned to ChatGPT. No probe was copied to `docs/game/`, `extra-files.js` was not changed, and no runtime files, settings or gameplay state were edited. No browser/device run or baseline measurement is claimed. The EAS-039 probe's on-screen values remain unmeasured.
+
+**Ship coordination notice:** Please reconcile EAS-039's `TICKETS.md` versus `READY.md` status and confirm runtime loader/deployment before asking anyone to use `?perf=1`. Preserve the EAS-038 owner-approved interrupted-drag behavior in FP-04 testing.
