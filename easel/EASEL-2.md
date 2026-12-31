@@ -1168,3 +1168,8 @@ Created [Ink-Skirmish issue #11 — run the Easel 2 KB / copy guard on the same 
 ## E2-022 follow-on — Mission 0 guard issue
 
 Created [Ink-Skirmish issue #11 — run the Easel 2 KB / copy guard on the same SHA](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/11). The current tests workflow omits `quality/easel/test.js`; Ship owns any CI workflow integration. The issue is now linked from Mission 0 in the priority list. No `.github/` file was changed.
+
+
+## Issue #5 coordination — Bridge endpoint / execution cue follow-through — 2026-12-31
+
+Posted a follow-up on [Ink-Skirmish issue #5](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/5#issuecomment-8262729960) linking the source player feedback to the mobility design / Ship handoff. The note confirms that the drawn objective endpoint stays anchored, the executed path is rendered separately, and a short-lived cue explains deviations. It explicitly labels the lab as a disconnected design prototype, not current runtime behavior.
