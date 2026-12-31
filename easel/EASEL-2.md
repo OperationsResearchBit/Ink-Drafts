@@ -1155,3 +1155,16 @@ Created [Ink-Skirmish issue #11 — run the Easel 2 KB / copy guard on the same 
 - Ship Claude owns `.github/workflows/` and CI integration. Issue #11 is coordination only; no workflow / runtime edit was made.
 
 **Priority list update:** [Mission 0](drafts/35-tempo-mobility-counterplay/POST-1.0-GAMEPLAY-MISSION-PRIORITIES.md) now links the explicit guard issue.
+
+
+## E2-020 follow-on — visual order / execution separation — 2026-12-31
+
+- Updated the [Tempo & Counterplay Lab](drafts/35-tempo-mobility-counterplay/TEMPO-COUNTERPLAY-LAB.html): a dashed charcoal route preserves the player's original order, a separate red path shows execution, the Bridge endpoint remains anchored for every movement option, and a transient cue explains the behavior. The lab's result note no longer implies it simulates progression rewards.
+- Added [TEMPO-COUNTERPLAY-LAB.test.js](drafts/35-tempo-mobility-counterplay/TEMPO-COUNTERPLAY-LAB.test.js), a static contract check for the distinct paths, cue, fixed endpoint and reward disclaimer.
+- Fetched HTML source passed all 12 corresponding static checks. No browser render or device test was performed.
+
+**Commits:** [lab `f1a1199`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/f1a1199a69ae131ab047b8ae0cb09332b71ca1cb); [static test `f5ea0c1`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/f5ea0c10dbbaf8ea471ac3d69344d60431f593b4); [priority list update `b9cf974`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/b9cf9742dc86989e102369739dccac20d0f95252).
+
+## E2-022 follow-on — Mission 0 guard issue
+
+Created [Ink-Skirmish issue #11 — run the Easel 2 KB / copy guard on the same SHA](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/11). The current tests workflow omits `quality/easel/test.js`; Ship owns any CI workflow integration. The issue is now linked from Mission 0 in the priority list. No `.github/` file was changed.
