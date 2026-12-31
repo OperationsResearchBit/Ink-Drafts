@@ -212,7 +212,7 @@ Treat OffscreenCanvas/worker execution and WebGL backend selection as feasibilit
 - **EAS-031** is marked closed with no fade change: Ship's report says nothing calls the fade path. The source call-graph check in the FP-01 protocol is consistent with that status. Do not retune fade constants under FP-01.
 - Existing pointer coalescing/prediction, live-canvas rendering, hit-test unwarping and Canvas 2D fallback are source assets to preserve.
 
-Ship's current runtime main inspected for this pack: `e5076385e070273e3fe0174c54716ed70a1ef926`. Relevant source files and blob SHAs are recorded in the source reconciliation above and the Easel register.
+Latest Ink-Skirmish main head at this companion update: `e91af531ebc0ca3a1ef1b2ae929ee8a8bbbb406e`. The newest commits since runtime code commit `e5076385e070273e3fe0174c54716ed70a1ef926` are queue/Easel documentation changes; the frame/flow source inspected for this pack remains at that runtime code revision.
 
 ## Ownership and validation boundary
 
@@ -222,6 +222,8 @@ Easel owns these design tickets and source-grounded acceptance criteria. Ship Cl
 ## FP-01 execution protocol and solver-activation gate
 
 Use the companion [FP-01 baseline measurement protocol](FP-01-BASELINE-MEASUREMENT-PROTOCOL.md) before proposing a clock or renderer change.
+
+Use the companion [FP-01 DevTools measurement harness and run sheet](FP-01-DEVTOOLS-MEASUREMENT-HARNESS.md) to collect temporary in-page counters without adding runtime modules. It measures the named game frame callback, `FLOW.frame()`, `FLOW.step()` and eligible 64×80 FLOW texture-upload submissions; it restores wrappers with `__inkFP01.stop()` or a page reload.
 
 **Additional current-source finding:** `FLOW.step(dt)` is reached from `FLOW.animate()` only while `FLOW.awake` is true; `FLOW.splat()` sets that flag. In inspected runtime code, `FLOW.hand()` is defined but has no visible call site in the game loader/init path, `FLOW.kick()` is defined without a runtime caller, and `FLOW.watch()` is currently a no-op. Therefore the normal-play activation of the 64×80 solver must be measured, not assumed. Shader-time water/cloth motion can still occur with the solver asleep.
 
