@@ -165,3 +165,19 @@ Before runtime implementation can be accepted:
 No runtime code, test, README, public Wiki or deployment file was changed for this proposal. No combat simulation or gameplay test was run. The source inspection above is not evidence that the proposed mechanics exist.
 
 **Source files reviewed:** `server/lib/orders.js`, `rules.js`, `resolve.js`, `clean.js`, `link.js`, `war.js`, `near.js`, `config.js`, `strategy/data.js`, `strategy/effects.js`, `dots.js`, `finish.js`, `test/balance.js`; plus `quality/RELEASE.md`, `quality/RELEASE-GAPS.md` and the Ship ticket queue.
+
+
+## 10. Experiment round 0.1 — first movement / counterplay model
+
+A disconnected, deterministic toy model has now been built and tested. See the [experiment log](TEMPO-COUNTERPLAY-EXPERIMENT-LOG.md), [sandbox engine](TEMPO-COUNTERPLAY-SANDBOX.js), [test file](TEMPO-COUNTERPLAY-SANDBOX.test.js) and [interactive lab](TEMPO-COUNTERPLAY-LAB.html).
+
+**Run:** \`node TEMPO-COUNTERPLAY-SANDBOX.js 20000 20261231\`  
+**Check:** \`node TEMPO-COUNTERPLAY-SANDBOX.test.js\` — PASS.
+
+The first run compares direct-heavy, balanced-baseline and balanced-nimble attacker mixes in 2v2 / 5v5 scenarios. A one-line read is more effective against a predictable direct-heavy push; layered cover (two of three lanes) is more effective against the balanced-nimble mix, but deliberately leaves one approach lane mostly open. In this hypothesis set, replacing a standard cutback with a bounded nimble cutback improves conversion and reduces arrival cost without making the direct dash obsolete.
+
+**Interpretation is deliberately limited:** all intercept / conversion percentages in this model are design assumptions, not measured current-game probabilities. It does not reproduce the full server resolver, terrain, commander abilities, links, wallets or matchmaking. The tests check deterministic replay, metric bounds, the once-per-defender counter-credit cap, and that the intended policy trade-offs appear in the toy model. They do not certify combat balance.
+
+**Current design recommendation:** prototype one bounded redirection; keep global haste removed; make prepared counter-lines meaningfully threaten telegraphed routes; preserve an escape lane against layered cover; use a visible counter-read event; do not stack another permanent injury consequence. The proposed mastery credit remains conceptual and has no numeric XP / wallet grant.
+
+**Runtime status:** no runtime path has been edited or assigned. The current 1.0 release gate still has physical-phone, two-client 5v5 and live-match evidence outstanding, so the combat freeze remains in force.
