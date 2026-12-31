@@ -40,7 +40,7 @@ This isolates the maneuverability hypothesis: balanced baseline and balanced nim
 
 ### Counter reward assumption
 
-A defender can earn at most **one counter-mastery credit per match**. Subsequent successful stops still stop the attack but cannot generate more progression credit in that match. The credit is a model output only; the sandbox does not grant XP, coins, currency or wallet changes.
+The sandbox counts at most **one counter-mastery credit per defender per match** as an anti-farming diagnostic; this is not a new in-game currency or progression grant. Current source already has a defender rank-up when the defender's did flag is set and the objective is not lost (server/lib/war.js), and grants 25 role-dot XP for each completed order (server/lib/dots.js). The first production-facing reward should therefore surface the existing rank-up with clear counter feedback. Do not add new XP or coins unless a later review proves the existing reward is insufficient and the owner approves it.
 
 ### Failure consequence
 
@@ -85,8 +85,8 @@ Each cell reports intercepted attacks, successful conversions, mean relative arr
 - Keep the **one bounded cutback** as the first nimble prototype candidate.
 - Do not add global haste, free strength, repeated free feints, or post-Ready steering.
 - Keep both single and layered counter-lines viable; the third lane must remain a genuine escape option against layered defence.
-- Make a successful counter read visible in battle/results immediately.
-- Keep any numeric progression reward behind a separate fairness test; the sandbox currently validates only a one-credit cap, not an XP amount.
+- Make a successful counter read visible in battle/results immediately, alongside the existing defender rank-up when applicable.
+- Do not add numeric progression rewards in the first pass; the sandbox validates only a once-per-defender diagnostic cap, not an XP amount.
 - Do not change the live resolver based on these results. The model is intentionally simpler than the current three-objective, per-seat server rules.
 
 ## Known omissions and next evidence
@@ -103,3 +103,8 @@ Next required work, after the release owner clears the combat freeze:
 6. Only then decide whether to award a small, capped progression event and define its exact wallet/XP destination.
 
 **Release / ownership boundary:** current 1.0 release checklist still requires physical-phone, 5v5 and live-match evidence. This experiment is disconnected Easel work; it does not lift the release freeze or assign runtime paths to ChatGPT.
+
+
+## Source clarification — existing defender reward
+
+The current resolver already provides a progression reward for a successful defense: server/lib/war.js sets a defender's rank up when its did flag is true and the opposing team has not taken that objective. server/lib/dots.js also grants 25 XP to each completed role order. The proposed Counter Read should first make this existing outcome visible. A separate counter XP bonus would be additional progression and is not part of the Round 0.1 recommendation.
