@@ -38,7 +38,7 @@ Keep the Easel source package and the public GitHub Wiki aligned without assumin
 3. Compare public text with its Easel source. Classify each difference as wording-only, stale/incorrect mechanic, missing content, navigation/link issue, or private/internal content leak.
 4. Recheck every source-sensitive statement against current Ink-Skirmish main before proposing a correction. Use the narrowest relevant source modules and record the commit SHA and functions inspected.
 5. Keep `EDITORIAL-ACCURACY.md` and this tracker private. Never copy internal source notes, speculative features or unapproved roadmap content into player articles.
-6. Prepare a page-specific proposed diff in Easel first. Public Wiki edits require a separate explicit publish action and should be made only after the owner-approved editorial review.
+6. Prepare a page-specific proposed diff in Easel first. Grok may make public edits only within an explicitly scoped page handoff after comparing the live body; other articles require their own scoped handoff.
 7. After publication, fetch the public page again and record the exact page URL, revision/commit evidence if available, and verified result.
 
 ## Acceptance criteria
