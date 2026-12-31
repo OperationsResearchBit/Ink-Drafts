@@ -108,7 +108,8 @@
           <thead><tr><th>Attacker policy</th><th>Intercepted</th><th>Converted</th><th>Mean arrival</th></tr></thead>
           <tbody id="comparison">
             <tr><td>Direct-heavy</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>Adaptive mix</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Balanced baseline</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Balanced nimble</td><td>—</td><td>—</td><td>—</td></tr>
           </tbody>
         </table>
       </div>
@@ -131,7 +132,8 @@
   };
   const POLICIES = {
     directHeavy: { dash: 0.75, flank: 0.15, nimbleCutback: 0.10 },
-    adaptive: { dash: 0.25, flank: 0.35, nimbleCutback: 0.40 }
+    balancedBaseline: { dash: 0.25, flank: 0.35, standardCutback: 0.40 },
+    balancedNimble: { dash: 0.25, flank: 0.35, nimbleCutback: 0.40 }
   };
   function isCaught(random, model, posture) {
     const coverage = posture === 'layered' ? 2 / 3 : 1;
@@ -223,10 +225,12 @@
     byId('breakthrough').textContent = (100 * clear / trials).toFixed(1) + '%';
     byId('converted').textContent = (100 * converted / trials).toFixed(1) + '%';
     const a = simulate('directHeavy', defense, 121);
-    const b = simulate('adaptive', defense, 122);
+    const b = simulate('balancedBaseline', defense, 122);
+    const c = simulate('balancedNimble', defense, 123);
     byId('comparison').innerHTML =
       '<tr><td>Direct-heavy</td><td>' + a.stopped.toFixed(1) + '%</td><td>' + a.converted.toFixed(1) + '%</td><td>' + a.arrival.toFixed(2) + '×</td></tr>' +
-      '<tr><td>Adaptive mix</td><td>' + b.stopped.toFixed(1) + '%</td><td>' + b.converted.toFixed(1) + '%</td><td>' + b.arrival.toFixed(2) + '×</td></tr>';
+      '<tr><td>Balanced baseline</td><td>' + b.stopped.toFixed(1) + '%</td><td>' + b.converted.toFixed(1) + '%</td><td>' + b.arrival.toFixed(2) + '×</td></tr>' +
+      '<tr><td>Balanced nimble</td><td>' + c.stopped.toFixed(1) + '%</td><td>' + c.converted.toFixed(1) + '%</td><td>' + c.arrival.toFixed(2) + '×</td></tr>';
     byId('result-note').textContent =
       'Selected action: ' + current.label + '. Under this hypothesis set, ' + (stopped / trials * 100).toFixed(1) +
       '% are stopped. A stop carries the existing wound/rank consequence in the real rules; this sandbox adds no permanent penalty. Counter mastery is capped once per defender per match.';
