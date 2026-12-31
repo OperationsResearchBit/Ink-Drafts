@@ -7,16 +7,16 @@
 
 ## Priority order at a glance
 
-| Rank | Mission | Priority | Owner | Gate |
+| Rank | Mission | Priority | Owner | Current status / gate |
 |---:|---|---|---|---|
-| 0 | Close the 1.0 release gate | P0 / release-critical | Ship Claude + release owner | Complete before new combat mechanics |
-| 1 | Prove the current unit-behavior baseline | P1 / foundation | Ship Claude | Controlled trace and source-backed behavior report |
-| 2 | Settle command recipients and order identity | P1 / foundation | Ship Claude; Easel design support | Owner-approved data contract and fan-out test plan |
-| 3 | Prototype nimble movement without global haste | P2 / core mechanic | Ship Claude; Easel design support | Isolated movement model, simulation, owner approval |
-| 4 | Build readable, skill-based counterplay | P2 / core mechanic | Ship Claude; Easel design support | Counter rules and information boundaries approved |
-| 5 | Tune consequences and counter rewards | P2 / balance | Ship Claude simulation; owner approves | Anti-farming and fairness results |
-| 6 | Teach the new tactical loop | P3 / player learning | Easel design; Ship runtime | Mechanics stable and measured |
-| 7 | Expand to broader tactics and terrain | P3 / later expansion | Owner prioritizes; Ship implements | Earlier missions accepted |
+| 0 | Close the 1.0 release gate | P0 / release-critical | Ship Claude + release owner | Server CI and deployment workflows pass on runtime baseline 940d666; physical phone, two-client 5v5 and live smoke still open |
+| 1 | Prove the current unit-behavior baseline | P1 / foundation | Ship Claude | Source review complete; controlled same-route runtime trace remains Ship-owned and pending |
+| 2 | Settle command recipients and order identity | P1 / foundation | Ship Claude; Easel design support | Existing team-wide fan-out design is available; authoritative runtime contract and owner decisions remain open |
+| 3 | Prototype nimble movement without global haste | P2 / core mechanic | Ship Claude; Easel design support | Disconnected sandbox + interactive lab committed; deterministic toy-model tests pass; runtime remains frozen |
+| 4 | Build readable, skill-based counterplay | P2 / core mechanic | Ship Claude; Easel design support | Single-line vs layered-cover trade-off tested in toy model; hidden-information / runtime validation pending |
+| 5 | Tune consequences and counter rewards | P2 / balance | Ship Claude simulation; owner approves | One-credit-per-defender cap tested; numeric XP and authoritative full-game balance not approved |
+| 6 | Teach the new tactical loop | P3 / player learning | Easel design; Ship runtime | Queued until mechanics and counter outcomes are stable |
+| 7 | Expand to broader tactics and terrain | P3 / later expansion | Owner prioritizes; Ship implements | Queued; each mechanic needs a separate decision and balance test |
 
 The rank numbers are execution order. A mission can have design preparation before its turn, but runtime dependencies must not be skipped.
 
@@ -24,12 +24,12 @@ The rank numbers are execution order. A mission can have design preparation befo
 
 ## Mission 0 — Close the 1.0 release gate
 
-**Priority:** P0 · **Status:** Existing release work; not part of this new feature.  
+**Priority:** P0 · **Status:** Still open. Server CI and deployment workflows now pass on runtime baseline 940d666; physical-phone, two-client 5v5 and live full-match evidence remain outstanding.  
 **Owner:** Ship Claude for assigned runtime/tests; release owner for live-device and deployment evidence.
 
 ### Why first
 
-The current release checklist freezes combat rules and still records end-to-end, server-test, physical-device, 5v5 and deployment gaps. Introducing new combat behavior before the release candidate is stable would make it harder to tell whether a failure came from the release baseline or the new mechanics.
+The current release checklist freezes combat rules. The earlier server-test blocker is superseded by 33 passing tests and successful Pages / itch workflows on 940d666; the physical-phone, two-client 5v5 and live full-match checks are still missing. New runtime combat behavior remains held until the release owner clears that boundary.
 
 ### Deliverables
 
@@ -48,7 +48,7 @@ The project owner confirms the 1.0 gate is closed and authorizes post-1.0 combat
 
 ## Mission 1 — Prove the current unit-behavior baseline
 
-**Priority:** P1 · **Status:** Existing Ship-owned issue / observation.  
+**Priority:** P1 · **Status:** Easel source review complete; controlled runtime observation remains pending with Ship Claude.  
 **Owner:** Ship Claude. **Related:** [Issue #5 — cautious vs. bold Bridge lesson](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/5), [Behavior Observation Brief](../32-cautious-bold-tutorial/BEHAVIOR-OBSERVATION-BRIEF.md), [Personality School source-readiness review](../32-cautious-bold-tutorial/PERSONALITY-SCHOOL-SOURCE-READINESS.md).
 
 ### Objective
@@ -69,7 +69,7 @@ A source-grounded behavior report identifies the current behavior that the movem
 
 ## Mission 2 — Settle command recipients and order identity
 
-**Priority:** P1 · **Status:** Existing Easel design; runtime work not assigned here.  
+**Priority:** P1 · **Status:** Easel design exists; authoritative runtime contract and fan-out validation remain pending.  
 **Owner:** Ship Claude for technical audit / implementation; Easel for design clarification. **Related:** [Squad command specification](../21-squad-command-control/SQUAD-WIDE-STROKES-AND-INDIVIDUAL-CONTROL-SPEC.md) and its Phase 1 reconciliation.
 
 ### Objective
@@ -93,7 +93,7 @@ The owner approves a minimal authoritative order / recipient contract and Ship h
 
 ## Mission 3 — Prototype nimble movement without global haste
 
-**Priority:** P2 · **Status:** New proposed mission; no runtime task assigned.  
+**Priority:** P2 · **Status:** Disconnected prototype and deterministic toy-model check committed; runtime work remains blocked by the 1.0 release freeze.  
 **Owner:** Easel design; Ship technical proposal and implementation after authorization.
 
 ### Objective
@@ -121,7 +121,7 @@ A deterministic, isolated prototype shows a meaningful maneuver advantage with a
 
 ## Mission 4 — Build readable, skill-based counterplay
 
-**Priority:** P2 · **Status:** New proposed mission; depends on Missions 1–3 and current information rules.  
+**Priority:** P2 · **Status:** Counter posture trade-off explored in the toy model; source-level legality and runtime validation remain blocked by the release freeze.  
 **Owner:** Easel design; Ship validates legality and owns runtime.
 
 ### Objective
@@ -148,7 +148,7 @@ Both sides have a meaningful choice; counter success depends on a correct read a
 
 ## Mission 5 — Tune consequences and counter rewards
 
-**Priority:** P2 · **Status:** New proposed balance mission; depends on Missions 3 and 4.  
+**Priority:** P2 · **Status:** Toy model verifies a one-credit-per-defender cap; no numeric XP reward or authoritative balance conclusion is approved.  
 **Owner:** Ship for simulation and test evidence; project owner for balance approval.
 
 ### Objective
@@ -228,4 +228,31 @@ Do not bundle all of these into the initial maneuver experiment. Each new comman
 - Strategy / balance: `server/lib/strategy/data.js`, `effects.js`, `server/test/balance.js`.
 - Existing task context: Ship queue EAS-005 / EAS-017 / EAS-018, squad-command specification and GitHub issue #5.
 
-**Validation boundary:** priority sequence and dependencies are design recommendations. No runtime code was changed, no new simulation was run, and no gameplay behavior is claimed as implemented.
+**Validation boundary:** the disconnected toy model was run with 20,000 matches per cell and passed deterministic / trade-off checks. It is not the authoritative server balance harness and does not establish live gameplay behavior. No runtime code or game rules were changed.
+
+
+## Execution status refresh — 2026-12-31
+
+### Completed in this first execution slice
+
+- Added a deterministic, standalone model for direct dash, wide flank, standard cutback and one bounded nimble cutback.
+- Added two counter postures: a focused single-line read and a layered cover that protects two of three lanes but leaves one lane mostly open.
+- Compared direct-heavy, balanced-baseline and balanced-nimble policies in 2v2 and 5v5 toy scenarios (20,000 match scenarios per cell).
+- Added automated checks for reproducibility, bounded percentages, one counter credit per defender per match, nimble-vs-baseline improvement and defensive posture trade-offs.
+- Added an interactive lab for visual inspection of the movement and counter-line assumptions.
+- Updated the Ink-Skirmish release evidence documents: the old b85c5fb server-test failure is superseded by 33 reported passing tests and successful workflows on runtime baseline 940d666; remaining physical 5v5 / live checks remain open.
+
+### Artifacts
+
+- [Experiment log](TEMPO-COUNTERPLAY-EXPERIMENT-LOG.md)
+- [Sandbox engine](TEMPO-COUNTERPLAY-SANDBOX.js)
+- [Sandbox tests](TEMPO-COUNTERPLAY-SANDBOX.test.js)
+- [Interactive lab](TEMPO-COUNTERPLAY-LAB.html)
+- [Parent design brief](TEMPO-MOBILITY-COUNTERPLAY-DESIGN.md)
+
+### Next execution steps
+
+1. Keep runtime changes held until the release owner closes or explicitly overrides the remaining Quick Play stabilization gate.
+2. Ask Ship's existing issue #5 observation to establish actual route / personality behavior; the source review alone is not a runtime trace.
+3. When the freeze is lifted, translate only the bounded cutback into an isolated server-side branch of the movement model, then extend the authoritative balance tests to include commander abilities and hidden-information checks.
+4. Do not implement a numeric counter reward until the existing defender-rank reward is reviewed alongside the proposed once-per-match counter mastery event.
