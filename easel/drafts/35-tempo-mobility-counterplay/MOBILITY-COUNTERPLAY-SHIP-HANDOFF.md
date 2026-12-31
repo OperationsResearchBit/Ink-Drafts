@@ -46,6 +46,8 @@ A nimble unit may make one bounded redirection while preserving the player's cho
 5. The maneuver can slip a single prepared counter-line if its committed path no longer crosses it. Two-line layered cover can still stop it when the route enters a covered lane.
 6. It cannot change the selected objective, create a second attack, repeat cutbacks, or issue post-Ready steering input.
 7. It must remain deterministic for a fixed match seed, order, roster and state.
+8. Keep the player's drawn order / destination visibly anchored. Render the executed cutback as a distinct secondary path or short-lived overlay; do not make the arrow look as though the player misdrew or overshot the objective.
+9. At the moment the movement differs, show a short contextual cue beside the route, for example “Nimble: cutting left”. The cue explains execution, not a new player order; it disappears when no longer useful.
 
 ### Design / engineering questions for Ship
 
@@ -66,6 +68,7 @@ A nimble unit may make one bounded redirection while preserving the player's cho
 
 - Two units with matched order intent and destination differ only in the approved maneuver property.
 - A nimble cutback has one bounded turn and an explicit time / exposure trade-off.
+- The drawn destination remains visible and unchanged; the executed route difference is separately signalled with a short contextual cue.
 - A single counter-line can be slipped when the redirected path no longer crosses it; layered cover can still counter it.
 - A direct dash remains the fastest option and can be punished when correctly read.
 - No global haste or strength bonus appears; no hidden information is disclosed.
@@ -122,3 +125,8 @@ The current release checklist still requires physical-phone, two-client 5v5 and 
 - Do not overlap Ship's active Quick Play stabilization or other owned files.
 
 **No runtime files were changed for this handoff.**
+
+
+## Presentation note from Bridge lesson feedback
+
+The open cautious-vs-bold issue includes player feedback that a unit apparently pushing through a marked Bridge destination can look like an accidental overshoot. Any future movement divergence must keep the player's endpoint / order line anchored at the objective and attach a transient cue such as “Nimble: cutting left” or “Bold: pushing through” beside the affected route. This is a clarity requirement for any approved execution change; it does not assert that these behaviors exist in the current resolver.
