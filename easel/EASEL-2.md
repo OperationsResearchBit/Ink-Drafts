@@ -952,3 +952,17 @@ The public Wiki fetch attempts did not return page bodies (the GitHub Wiki URLs 
 - **Next gate:** the designated editor confirms the live README still contains “Draw”, applies only the one-cell correction, then fetches the file back and records the commit. If already corrected, record a no-op.
 - **Validation:** source wording and payout mapping checked from the current fetched server modules; ticket and edit draft committed. No README edit or runtime/browser test performed.
 
+## ECON-001 — ledger-first economy architecture discovery — 2026-12-31
+
+**Status:** Review and discovery ticket committed; implementation blocked pending release clearance and owner decisions.  
+**Source:** Project-owner-supplied DeepSeek architecture proposal, reviewed against current Ink-Skirmish wallet and release-gate source.
+
+- **Review:** [Monetization architecture review](drafts/34-economy-architecture/MONETIZATION-ARCHITECTURE-REVIEW.md).
+- **Ticket:** [ECON-001 — ledger-first discovery](drafts/34-economy-architecture/ECON-001-LEDGER-FIRST-DISCOVERY.md).
+- **Current baseline:** `server/lib/state.js` uses the wallet store abstraction (file path default plus optional Supabase configuration); `server/lib/finish.js` mutates match coins/XP and saves wallets; `server/lib/wallet.js` mutates achievement coin rewards; `server/lib/shop.js` defines the existing in-game coin catalog. A ledger, idempotency layer, payment webhook, ad reward endpoint and generalized entitlement system are not established by the source inspected.
+- **Assessment:** accept ledger-first and idempotency as future design principles, not as a direct diff. Discover the complete store adapter, identity model and all balance mutation paths before choosing schema/migration.
+- **Release boundary:** no server/runtime work while the current Quick Play stabilization/release gate remains active. No runtime permission is granted by this ticket.
+- **Future phases:** persistence/auth discovery → ledger migration plan → gameplay/economy event taxonomy → provider evaluation → IAP/ad flows → cosmetic entitlement/trial model → privacy/legal/operational review.
+- **Owner gates:** confirm post-1.0 timing, account identity model, durable database direction, provider candidates, refund/negative-balance policy, and legal/privacy reviewer.
+- **Validation:** current wallet, finish, shop, release checklist and release-gap files fetched and reviewed. Store adapter implementation and deployed persistence configuration still need deeper inspection. No runtime tests or provider integrations were attempted.
+
