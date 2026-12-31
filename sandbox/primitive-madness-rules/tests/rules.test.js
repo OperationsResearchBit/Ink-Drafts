@@ -65,7 +65,7 @@ test('status markers shift CRT columns without changing SP', () => {
   assert.throws(() => statusShift({}, { shaken: 0 }), /integer shaken and disrupted/);
 });
 
-test('CRT resolution combines status, assault, and battleworn modifiers then clamps once', () => {
+test('CRT resolution applies status, assault, and battleworn modifiers sequentially', () => {
   const crt = Array.from({ length: 6 }, (_, dieRow) =>
     Array.from({ length: 14 }, (_, column) => dieRow * 100 + column));
 
