@@ -181,3 +181,12 @@ The first run compares direct-heavy, balanced-baseline and balanced-nimble attac
 **Current design recommendation:** prototype one bounded redirection; keep global haste removed; make prepared counter-lines meaningfully threaten telegraphed routes; preserve an escape lane against layered cover; use a visible counter-read event; do not stack another permanent injury consequence. The proposed mastery credit remains conceptual and has no numeric XP / wallet grant.
 
 **Runtime status:** no runtime path has been edited or assigned. The current 1.0 release gate still has physical-phone, two-client 5v5 and live-match evidence outstanding, so the combat freeze remains in force.
+
+
+## Counter-reward clarification — existing progression is the first reward
+
+A source recheck confirms that the current game already rewards a successful defender: server/lib/war.js can raise the defender's rank when its defend order records a successful stop and the opposing team does not take that objective. server/lib/dots.js also grants 25 role-dot XP for each completed order.
+
+Therefore the first production-facing counterplay pass should pair clear, sound-off counter-read feedback with the existing rank / XP result. Do not add a second XP award or coins in the first pass. Any additional counter mastery reward requires a separate owner decision and anti-farming simulation. The toy-model counter-credit count is only a diagnostic cap, not an in-game reward.
+
+See the [Ship implementation handoff](MOBILITY-COUNTERPLAY-SHIP-HANDOFF.md) for the split mobility and counterplay tickets.
