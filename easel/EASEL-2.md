@@ -966,3 +966,19 @@ The public Wiki fetch attempts did not return page bodies (the GitHub Wiki URLs 
 - **Owner gates:** confirm post-1.0 timing, account identity model, durable database direction, provider candidates, refund/negative-balance policy, and legal/privacy reviewer.
 - **Validation:** current wallet, finish, shop, release checklist and release-gap files fetched and reviewed. Store adapter implementation and deployed persistence configuration still need deeper inspection. No runtime tests or provider integrations were attempted.
 
+
+
+## ECON-001 — store, identity and mutation source trace — 2026-12-31
+
+**Status:** Source-discovery pass completed; ledger schema/migration remains blocked on owner decisions and release clearance.  
+**Ink Skirmish source snapshot:** \`main\` at [\`6eda1f1\`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/6eda1f1c34bfb1064af0a1d6016725a65e2cd107).
+
+- **Detailed trace:** [ECON-001 — store and identity trace](drafts/34-economy-architecture/ECON-001-STORE-AND-IDENTITY-TRACE.md).
+- **Ticket updated:** [ECON-001 — ledger-first discovery](drafts/34-economy-architecture/ECON-001-LEDGER-FIRST-DISCOVERY.md).
+- **Persistence confirmed:** \`server/store/index.js\` selects the local full-file JSON backend unless both Supabase URL and service key are present; remote storage is a \`wallets\` table with one JSONB wallet document per token. Saves are deferred/batched. The adapters do not expose a transaction/compare-and-swap contract for ledger plus balance.
+- **Identity confirmed:** UUID wallet token plus 12-character recovery code; no authenticated account ID/account-linking provider was established by the inspected server code.
+- **Mutation inventory:** match-result coins/XP, once-per-UTC-day win bonus, achievement coin grants, cosmetic debit/ownership, cabin XP, per-dot XP, player ladder updates, and server-validated strategy choices.
+- **Idempotency assessment:** \`finish\` has an in-memory same-room guard; current test verifies same-object repeat behavior. No persisted match-reward event key or ledger transaction is present in the inspected source.
+- **Existing tests inspected:** save, wallet lifecycle, match/shop, dot progression and ladder tests. Tests were not executed.
+- **Next gates:** confirm production backend and instance topology; decide whether wallet tokens remain or become linked to authenticated accounts; define atomic ledger/debit semantics and migration/reconciliation tests. Keep IAP/ad/provider tasks separate.
+- **Boundary:** documentation-only work inside Easel. No runtime, SQL, deployment, root README or public Wiki files changed. The existing Quick Play 1.0 release gate remains open; no implementation assignment is made by this discovery entry.
