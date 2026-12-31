@@ -307,3 +307,11 @@ The corrected test verifies that repeated stop events exceed reward credits and 
 ## Mission 0 CI subtask — Easel guard tracking
 
 [Issue #11](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/11) tracks the missing same-SHA run of `quality/easel/test.js`. This script checks the 2 KB cap, unit copy keys and campaign reel data. The existing Server Tests workflow does not call it. Ship owns any `.github/workflows/` edit or test integration; the issue is a release-gate coordination item, not authorization for Easel to change CI.
+
+
+## Visual lab refinement — order intent versus execution — 2026-12-31
+
+Updated the [interactive lab](TEMPO-COUNTERPLAY-LAB.html) so the player's drawn order remains a dashed charcoal route to the Bridge while the unit's executed approach is shown separately in red. The Bridge endpoint stays fixed for Dash, Flank, Standard Cutback and Nimble Cutback. A short behavior cue explains the selected movement; the legend distinguishes order, execution and counter-line. The lab now explicitly states that it does not calculate progression rewards; repeated counter-credit behavior is tested in the Node sandbox instead.
+
+- [Static lab contract test](TEMPO-COUNTERPLAY-LAB.test.js) checks the order/execution distinction, accessible cue, fixed objective endpoint and reward disclaimer.
+- The fetched HTML source passed all 12 corresponding static contract checks. No browser rendering or physical-device visual test was run.
