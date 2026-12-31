@@ -1,18 +1,18 @@
-# Screenshot-led UI design tickets — planning, tutorial and results
+# GameWave concept translation tickets — planning, tutorial and results
 
 **Prepared:** 2026-12-30 · **Owner:** Easel / ChatGPT · **Runtime owner:** Ship Claude unless reassigned  
-**Evidence:** Three owner-supplied mobile screenshots: Defeat / Skirmish 3 results, planning map, and “Ink Skirmish — Orders in Two Strokes” tutorial.
+**Reference:** Three owner-supplied mobile screenshots identified by the owner as a GameWave gameplay concept from a Grok prompt. These are concept references, not screenshots of current production UI.
 
-## Review boundary
+## Concept-review boundary
 
-The Android recent-apps screen, GameWave badge, ChatGPT Preview header and yellow “Post now” button belong to the surrounding app, not Ink Skirmish; they are excluded. The screenshots are visual evidence of the supplied preview, not proof that the same state is deployed.
+The Android recent-apps screen, GameWave badge, ChatGPT Preview header and yellow “Post now” button belong to the surrounding app, not Ink Skirmish; they are excluded. The screenshots communicate a proposed gameplay experience, not a defect report against the current runtime.
 
 The latest runtime `main` inspected is `1b268b4fa955f0f9ea0b1b16c1be511bf493acb0`. `docs/game/paths.js`, `docs/game/strokes.js`, the current Ship ticket queue and ticket-check report were inspected. Ship retains runtime work; no overlapping screenshot-specific ticket was found in the visible queue. Uncommitted local work cannot be ruled out.
 
-## Key findings
+## Concept translation notes
 
 - Planning banner says the Attack tip chooses target and side. Current rules: endpoint chooses the objective; approach path near the objective determines Attack side.
-- Tutorial repeats that simplification and says Clean and Charge “double”. Current rules: Clean Attack and Clean Defense have different effects; Charge is a pace/style modifier, not generic double strength.
+- The concept tutorial's Clean / Charge shorthand needs source-accurate copy: Clean Attack and Clean Defense have different effects; Charge is a pace/style modifier, not generic double strength.
 - “Shortest strokes march first” is a simplification: Haste and linked-pair ordering can affect effective pace.
 - Result panel is visually clear, but “Ground held”, XP, Coins/total and “Commander rank” need field-to-label validation; the screenshot cannot prove their source fields.
 - Portrait layout places the map, side guides, objective labels, HQ, two command cards and Ready shelf in a tight vertical stack.
@@ -23,7 +23,7 @@ The latest runtime `main` inspected is `1b268b4fa955f0f9ea0b1b16c1be511bf493acb0
 
 **Priority:** P1 · **Surface:** Planning map · **Type:** Clarity / responsive layout
 
-**Problem:** “The tip picks target & side” conflates objective selection and side selection. Shorter routes usually arrive sooner, but effective pace can be modified by Haste and linked attacks share the earlier member's pace.
+**Problem:** The concept phrase “The tip picks target & side” conflates objective selection and side selection. Shorter routes usually arrive sooner, but effective pace can be modified by Haste and linked attacks share the earlier member's pace.
 
 **Direction:**
 - Suggested banner: **“Aim the tip at a spot. Your approach chooses the side.”**
@@ -47,7 +47,7 @@ The latest runtime `main` inspected is `1b268b4fa955f0f9ea0b1b16c1be511bf493acb0
 
 **Priority:** P1 · **Surface:** Tutorial overlay · **Type:** Tutorial accuracy
 
-**Problem:** Current screenshot copy says Attack tip x-position picks the side; Clean and Charge “double”; and attackers break through only where no defender holds their side. These are misleading simplifications.
+**Problem:** The concept copy says Attack tip x-position picks the side; Clean and Charge “double”; and attackers break through only where no defender holds their side. These are misleading simplifications.
 
 **Direction:**
 1. **Attack arrow:** “Aim the tip at a spot. The route near the spot chooses your approach side.”
@@ -74,7 +74,7 @@ Keep it concise and scannable. Check the actual tutorial module before proposing
 
 **Priority:** P2 · **Surface:** Defeat / Skirmish 3 · **Type:** Results hierarchy
 
-**Problem:** The result card has a strong hierarchy, but “Ground held 0 of 3”, “XP earned +25”, “Coins +8 · 38 total” and “Commander rank Scout” mix match deltas, cumulative totals and progression state. The screenshot cannot establish what each field means. “Commander rank” could be confused with team ladder rating/tier.
+**Problem:** The concept result card has a strong hierarchy, but “Ground held 0 of 3”, “XP earned +25”, “Coins +8 · 38 total” and “Commander rank Scout” mix match deltas, cumulative totals and progression state. The screenshot cannot establish what each field means. “Commander rank” could be confused with team ladder rating/tier.
 
 **Direction:**
 - Preserve Defeat and score as the primary result.
@@ -99,7 +99,7 @@ Keep it concise and scannable. Check the actual tutorial module before proposing
 
 **Priority:** P2 · **Surface:** Plan → tutorial → result · **Type:** Responsive integration QA
 
-**Problem:** The screenshots show isolated screens. They do not establish that opening/closing the tutorial preserves draft orders, Ready remains reachable, or result content fits across viewports. Do not mistake the host app's “Post now” area for Ink Skirmish safe-area chrome.
+**Problem:** The concept references show isolated moments. They do not establish that opening/closing the tutorial preserves draft orders, Ready remains reachable, or result content fits across viewports. Do not mistake the host app's “Post now” area for Ink Skirmish safe-area chrome.
 
 **Direction / test flow:** Open Plan; draw Attack and Defense; open tutorial; return; verify both drafts; press Ready; complete match; inspect result; activate Next Skirmish.
 
@@ -117,6 +117,8 @@ Keep it concise and scannable. Check the actual tutorial module before proposing
 
 ## Shared guardrails
 
+- These are concept-adaptation tickets, not bug tickets against the live/current game. The supplied GameWave screenshots are the target experience reference.
+
 - Easel owns these design tickets; Ship Claude owns runtime implementation and tests unless the owner explicitly reassigns exact paths in EASEL-2.
 - No runtime path assignment or permission to edit `docs/`, `server/`, loaders, payloads or navigation is created by this pack.
 - Do not change combat rules to make existing copy true.
@@ -131,4 +133,4 @@ Keep it concise and scannable. Check the actual tutorial module before proposing
 - `quality/easel/SHIP-CLAUDE-TICKETS.md` and `quality/SHIP-CLAUDE-TICKET-CHECKS.md`.
 - Runtime snapshot: `1b268b4fa955f0f9ea0b1b16c1be511bf493acb0`.
 
-**Verification:** screenshot-led design review and targeted source/queue inspection only. No runtime files changed and no test/browser/device acceptance is claimed.
+**Verification:** GameWave concept review plus targeted source/queue inspection only. No runtime files changed and no test/browser/device acceptance is claimed.
