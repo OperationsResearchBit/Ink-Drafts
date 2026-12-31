@@ -834,3 +834,17 @@ The repository's GitHub Wiki is enabled, so the copy-ready Markdown package is i
 **Ownership:** ChatGPT / Easel owns the content package and source reconciliation. Ship Claude retains runtime, release-stabilization, deployment and live validation. No runtime paths are assigned to ChatGPT.
 
 **Validation:** All ten Markdown files were fetched back from Ink-Drafts after commit. A local link-target audit found no missing internal .md targets. This is static content validation only; no browser, player-comprehension, live Wiki or device test is claimed.
+
+
+## Issue #5 — cautious vs. bold tutorial behavior observation — 2026-12-31
+
+**Status:** Investigation brief committed; tutorial design remains blocked on verified runtime behavior. Issue #5 remains Ship Claude-owned. No runtime assignment is made to ChatGPT.
+
+- **Artifact:** [Cautious vs. bold behavior observation brief](drafts/32-cautious-bold-tutorial/BEHAVIOR-OBSERVATION-BRIEF.md)
+- **Owner request:** [Ink-Skirmish issue #5](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/5) asks for two units to execute the same drawn route to the Bridge differently because of personality.
+- **Why not design the tutorial yet:** the issue's descriptions of cautious and bold behavior are desired examples, not verified runtime facts. The brief asks Ship to trace personality inputs and route execution, isolate confounds, hold the submitted route constant, and record repeatable outcomes before deciding what the tutorial can honestly teach.
+- **Decision gates:** proceed only if existing behavior yields a clear and repeatable difference; otherwise propose truthful visual communication, report a missing mechanic for owner decision, or keep the lesson blocked if evidence is inconclusive.
+- **Ownership:** Ship Claude retains source inspection, runtime observation, implementation, and tests for issue #5. Easel owns the observation brief and may review evidence or prepare disconnected proposals afterward. No runtime file allowlist or reassignment is created.
+- **Guardrails:** current Ink-Skirmish `quality/RELEASE.md` still prohibits parallel runtime changes during Quick Play stabilization; `quality/RELEASE-GAPS.md` reserves runtime folders to Ship. This Easel-only documentation commit is within scope.
+- **Validation:** the brief was committed as Markdown. No runtime behavior was executed or tested, no player-facing tutorial was authored, and no game/wiki runtime files were changed.
+
