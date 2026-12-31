@@ -48,3 +48,13 @@ The supplied text did not include the printed CRT body or source page for the mo
 ## Integration boundary
 
 These modules must not be copied into a production application until the owner identifies the intended repository, supplies the printed CRT / campaign reference, approves the provisional values, and reviews the actual target architecture. A successful sandbox test only proves this isolated package's stated checks.
+
+
+## Validation record
+
+On 2026-12-31, a local mirror of the committed sandbox sources was checked with Node v22.16.0:
+
+- `npm run check` — PASS (all source modules syntax-checked).
+- `npm test` — PASS (24 tests, 0 failures).
+
+No GitHub Actions workflow or browser/device playtest has been run for this sandbox package. The tests use mock canvas contexts and a synthetic CRT fixture; they do not verify printed-rulebook values.
