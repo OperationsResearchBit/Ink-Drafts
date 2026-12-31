@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GW-11 — Portrait composition board</title>
+<style>
+:root{color-scheme:dark;--paper:#eee0c1;--ink:#201b18;--muted:#b8a98d;--gold:#d8ae55;--blue:#4d91d0;--red:#b85d55;--green:#78936a}
+*{box-sizing:border-box}body{margin:0;background:#171b20;color:#f5eee0;font:14px/1.45 system-ui,sans-serif;padding:24px}
+header,main{max-width:1120px;margin:auto}h1{font:600 25px Georgia,serif;margin:0 0 5px}p{color:#c5bda9;margin:5px 0 16px}.tag{display:inline-block;border:1px solid #77633b;border-radius:20px;padding:3px 9px;color:#f0cd7c;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.controls button{background:#30343a;border:1px solid #62605a;color:#eee;padding:8px 12px;border-radius:7px;cursor:pointer}.controls button[aria-pressed=true]{background:#785c2b;border-color:#d8ae55;color:#fff}.layout{display:grid;grid-template-columns:minmax(300px,390px) minmax(260px,1fr);gap:24px;align-items:start}
+.device{width:100%;max-width:390px;background:#0d1013;border:8px solid #34383c;border-radius:28px;padding:8px;box-shadow:0 18px 50px #0008}.screen{height:844px;max-height:calc(100vh - 160px);min-height:568px;overflow:hidden;border-radius:16px;background:#18232a;display:flex;flex-direction:column}.screen.compact{height:568px;min-height:568px}
+.status{height:24px;flex:none;padding:2px 12px;background:#111a20;color:#d9cbb0;font-size:10px;display:flex;justify-content:space-between}
+.top{padding:8px 12px;background:#26343a;display:flex;justify-content:space-between;align-items:center}.phase{font-size:11px;letter-spacing:.12em;color:#f0ce80}.top strong{font:600 16px Georgia,serif}
+.map{position:relative;flex:1;min-height:160px;overflow:hidden;background:radial-gradient(ellipse at 18% 24%,#506344 0 15%,transparent 30%),radial-gradient(ellipse at 78% 70%,#425a3e 0 18%,transparent 34%),linear-gradient(135deg,#293c32,#34493a 48%,#263b35)}
+.map:before{content:"";position:absolute;inset:-25%;background:repeating-linear-gradient(24deg,transparent 0 27px,#d7c49a0b 28px 29px,transparent 30px 51px);transform:rotate(-8deg)}
+.river{position:absolute;left:37%;top:-12%;width:24%;height:130%;background:#527e8b;border:4px solid #9bb4a1;border-radius:45%;transform:rotate(24deg);opacity:.8}
+.road{position:absolute;left:12%;top:52%;width:75%;height:6px;background:#bca77a;border:1px solid #e2d2a6;transform:rotate(-16deg);border-radius:8px}
+.hq,.spot{position:absolute;z-index:2;text-align:center;text-shadow:0 1px 3px #000;font:600 11px Georgia,serif}.hq{left:8%;bottom:16%;background:#e8d6ad;color:#342a20;padding:6px 8px;border-radius:4px;text-shadow:none}.spot{width:72px}.spot i{display:block;margin:auto auto 4px;width:30px;height:30px;border:2px solid #e7d8b4;border-radius:50%;background:#384b3c;box-shadow:0 0 0 5px #e7d8b422}.ridge{left:12%;top:18%}.bridge{left:61%;top:39%}.village{right:6%;bottom:16%}.stroke{position:absolute;z-index:3;left:17%;top:54%;width:58%;height:3px;background:#5fa8e9;transform:rotate(-20deg);box-shadow:0 0 7px #8ec8ff}.stroke:after{content:"";position:absolute;right:-1px;top:-4px;border-left:10px solid #5fa8e9;border-top:5px solid transparent;border-bottom:5px solid transparent}.enemy{position:absolute;z-index:3;left:57%;top:45%;width:44px;height:24px;border:1px dashed #d8897e;border-radius:50%;background:#bd655533;transform:rotate(22deg)}
+.banner{padding:8px 12px;background:#1e292b;border-top:1px solid #52624f;border-bottom:1px solid #52624f;color:#f0dfbb;font-size:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:8px;background:#273036}.order{background:#e8d8b6;color:#342b21;border-radius:6px;padding:7px;font-size:11px}.order b{display:block;font:600 12px Georgia,serif;margin-bottom:2px}.order small{color:#6c5940}
+.action{margin:0 8px 8px;border:0;border-radius:6px;background:linear-gradient(#e5c36f,#b98735);color:#2a2116;font-weight:800;letter-spacing:.06em;padding:11px}
+.radio{margin:10px;padding:10px;background:#202b30;border-left:3px solid var(--gold);border-radius:4px;font:13px Georgia,serif}.radio small{display:block;color:#d5b86f;font:700 10px system-ui;letter-spacing:.1em;margin-bottom:5px}
+.result{margin:12px;background:#eee0c1;color:#2d261d;border-radius:8px;padding:15px;text-align:center}.result h2{font:700 23px Georgia,serif;margin:0 0 4px}.score{font:700 20px Georgia,serif;margin:8px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left;margin:12px 0}.metric{background:#d8c7a2;border-radius:5px;padding:7px}.metric b{display:block;font-size:15px}.note{font-size:11px;color:#6b5940}
+aside{background:#252a2e;border:1px solid #484b4d;border-radius:10px;padding:18px}aside h2{font:600 19px Georgia,serif;margin:0 0 8px}aside h3{font-size:13px;color:#e5c477;margin:18px 0 5px}aside li{margin:6px 0;color:#d1c8b6}aside code{color:#f0d28e}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:#c6beac;font-size:11px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+@media(max-width:760px){body{padding:14px}.layout{grid-template-columns:1fr}.device{margin:auto}aside{order:2}}
+</style>
+</head>
+<body>
+<header>
+<span class="tag">Easel concept prototype · not production UI</span>
+<h1>GW-11 — Protect the portrait gameplay composition</h1>
+<p>Four phase states in one narrow-screen frame. Use the controls to compare the drawing area, command shelf, reveal uncertainty, radio report and result hierarchy.</p>
+<div class="controls" role="group" aria-label="Prototype controls">
+<button data-phase="plan" aria-pressed="true">Plan</button><button data-phase="reveal" aria-pressed="false">Reveal</button><button data-phase="battle" aria-pressed="false">Battle / Radio</button><button data-phase="result" aria-pressed="false">Results</button>
+<button id="size" aria-pressed="false">Use 320 × 568</button>
+</div>
+</header>
+<main class="layout">
+<section>
+<div class="device"><div class="screen" id="screen">
+<div class="status"><span>INK SKIRMISH</span><span>•••　 100%</span></div>
+<div class="top"><strong>FIELD COMMAND</strong><span class="phase" id="phase">PLAN · 00:24</span></div>
+<div class="map" aria-label="Illustrative battlefield map with Ridge, Bridge, Village and HQ">
+<div class="river"></div><div class="road"></div>
+<div class="spot ridge"><i></i>RIDGE</div><div class="spot bridge"><i></i>BRIDGE</div><div class="spot village"><i></i>VILLAGE</div><div class="hq">HQ</div>
+<div class="stroke" id="stroke"></div><div class="enemy" id="enemy" hidden></div>
+</div>
+<div class="banner" id="banner">Draw one Attack order, then one Defence order. Your map stays visible.</div>
+<div id="plan-ui">
+<div class="cards"><div class="order"><b>↗ ATTACK</b>Bridge · LEFT · LOOP<small>Draw an arrow</small></div><div class="order"><b>━ DEFENCE</b>Bridge · LEFT<small>Draw a guard line</small></div></div>
+<button class="action">READY · LOCK ORDERS</button>
+</div>
+<div id="reveal-ui" hidden><div class="radio"><small>ENEMY INFORMATION · UNCERTAIN</small>Enemy ink appears as a smudge. This is not an exact route or unit count.</div></div>
+<div id="battle-ui" hidden><div class="radio"><small>FIELD RADIO · BRIDGE</small>Your loop strike breaks through on the right. Your loop strike on the left is thrown back.</div><div class="legend"><span><i class="dot" style="background:#5fa8e9"></i>Friendly order</span><span><i class="dot" style="background:#bd6555"></i>Uncertain enemy trace</span></div></div>
+<div id="result-ui" hidden><div class="result"><h2>DEFEAT</h2><div class="note">SKIRMISH 4 · FINAL SCORE</div><div class="score">0 — 2</div><div class="metrics"><div class="metric"><span>Ground held</span><b>0 of 3</b></div><div class="metric"><span>XP earned</span><b>+25</b></div><div class="metric"><span>Coins earned</span><b>+8</b></div><div class="metric"><span>Coin balance*</span><b>62</b></div></div><div class="note">Commander progression label — verify field mapping before publication.</div></div><button class="action">NEXT SKIRMISH</button></div>
+</div></div>
+<div class="legend"><span><i class="dot" style="background:#5fa8e9"></i>Player order (illustrative)</span><span><i class="dot" style="background:#bd6555"></i>Enemy uncertainty (illustrative)</span></div>
+</section>
+<aside>
+<h2 id="panel-title">Plan — keep the map usable</h2>
+<p id="panel-copy">The command shelf is compact and does not cover the central objective or the main drawing corridor.</p>
+<h3>Composition rules</h3>
+<ul id="rules"><li>Keep the map as the largest continuous region.</li><li>Use two compact order summaries; keep Ready reachable.</li><li>Never let the cards obscure the active stroke endpoint.</li></ul>
+<h3>Important boundary</h3>
+<ul><li>Illustrative sample content only; not a live data contract.</li><li>The host application's “Post now” control and surrounding chrome are not game UI.</li><li>Objective, side, outcome and reward text must come from verified game data.</li></ul>
+<h3>Acceptance viewports</h3>
+<p><code>320 × 568</code> and <code>390 × 844</code> are emulated layout targets. This board is not a physical-device test.</p>
+</aside>
+</main>
+<script>
+const states={
+plan:{label:"PLAN · 00:24",title:"Plan — keep the map usable",copy:"The command shelf is compact and does not cover the central objective or the main drawing corridor.",banner:"Draw one Attack order, then one Defence order. Your map stays visible.",rules:["Keep the map as the largest continuous region.","Use two compact order summaries; keep Ready reachable.","Never let the cards obscure the active stroke endpoint."]},
+reveal:{label:"REVEAL · ORDERS LOCKED",title:"Reveal — communicate uncertainty",copy:"Enemy traces are visibly different from the player's confirmed order. The marks must not imply exact geometry or count.",banner:"Orders locked. Enemy ink is visible only as an uncertain smudge.",rules:["Keep friendly orders visually stable.","Use broken/soft enemy marks rather than a precise route.","Do not encode unsupported direction, count or confidence."]},
+battle:{label:"BATTLE · FIELD RADIO",title:"Battle — synchronize narration and map",copy:"A radio sentence names the same objective and sides highlighted on the map. Narration order is presentation, not combat resolution order.",banner:"BRIDGE · split side outcome — right breakthrough, left stopped.",rules:["Identify objective, then side and outcome.","Show split outcomes as separate side events.","Reduced motion must preserve the same information."]},
+result:{label:"RESULTS · SKIRMISH 4",title:"Results — distinguish values",copy:"Outcome, objective count, match rewards and cumulative balance have separate labels. Sample values are placeholders from the concept recording.",banner:"Match complete. Review the result before continuing.",rules:["Separate earned deltas from resulting balances.","Keep commander progression distinct from ladder rating.","The primary next action must not hide result fields."]}
+};
+function setPhase(p){const s=states[p];document.getElementById("phase").textContent=s.label;document.getElementById("panel-title").textContent=s.title;document.getElementById("panel-copy").textContent=s.copy;document.getElementById("banner").textContent=s.banner;document.getElementById("rules").innerHTML=s.rules.map(x=>"<li>"+x+"</li>").join("");for(const id of ["plan","reveal","battle","result"])document.getElementById(id+"-ui").hidden=id!==p;document.getElementById("stroke").hidden=p==="result";document.getElementById("enemy").hidden=p!=="reveal";document.querySelectorAll("[data-phase]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.phase===p)));}
+document.querySelectorAll("[data-phase]").forEach(b=>b.addEventListener("click",()=>setPhase(b.dataset.phase)));
+document.getElementById("size").addEventListener("click",e=>{const compact=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",String(compact));e.currentTarget.textContent=compact?"Use 390 × 844":"Use 320 × 568";document.getElementById("screen").classList.toggle("compact",compact);});
+</script>
+</body>
+</html>
