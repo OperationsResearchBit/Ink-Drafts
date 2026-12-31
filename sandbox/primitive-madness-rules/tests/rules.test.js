@@ -26,6 +26,7 @@ import {
   SCENARIOS,
 } from '../src/rules/scenarios.js';
 import { DEFAULT_EVENTS, drawEvent } from '../src/rules/events.js';
+import * as rulesEntry from '../src/rules/index.js';
 
 test('formation thresholds map hits to fresh, battleworn, and broken', () => {
   assert.deepEqual(HIT_THRESHOLDS, { battleworn: 3, broken: 6 });
@@ -199,4 +200,10 @@ test('CRT column modifiers clamp sequentially in the printed rule order', () => 
   // A single combined shift would incorrectly remain at column 1.
   assert.equal(result.column, 2);
   assert.equal(result.hits, 1);
+});
+
+test('rules entry point exports each requested rules module', () => {
+  for (const name of ['applyHitToFormation', 'resolveCombat', 'marchColumnBonus', 'divisionPurchaseCost', 'drawEvent']) {
+    assert.equal(typeof rulesEntry[name], 'function');
+  }
 });
