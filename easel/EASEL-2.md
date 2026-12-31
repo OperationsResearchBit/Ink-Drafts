@@ -1120,3 +1120,26 @@ The mobility / counterplay work now has two separate Ship-ready design tickets i
 **Release documentation:** `quality/RELEASE.md` refreshed in [commit `cb3ed02`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cb3ed02e5c63902ab754d20a05e35748b1252866); `quality/RELEASE-GAPS.md` refreshed in [commit `cefd89b`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cefd89b0447a3c827f305bece4082abf953252c6). The current Server Tests workflow still does not invoke `quality/easel/test.js`; its same-SHA guard evidence remains open.
 
 **Priority list:** [mission queue](drafts/35-tempo-mobility-counterplay/POST-1.0-GAMEPLAY-MISSION-PRIORITIES.md) now links Missions 3 and 4 to Issues #9 and #10. The Bridge lesson cue requirement from Issue #5 is incorporated into the Ship handoff and parent design.
+
+
+## E2-020 follow-on — repeated-counter cap validation — 2026-12-31
+
+**Status:** Corrected toy model and test committed; exact Node check passed. This remains isolated Easel design evidence, not production balance.
+
+- Review found that the first experiment gave each defender one attack, making the once-per-defender reward cap structurally trivial.
+- Updated `TEMPO-COUNTERPLAY-SANDBOX.js` so every defender faces three independent attacker engagements per match. It reports raw stop events and counter credits separately; only the first successful stop per defender is credited.
+- Updated `TEMPO-COUNTERPLAY-SANDBOX.test.js` to verify three attacks per defender, raw stops exceeding credits, the once-per-defender cap, deterministic replay and policy / defence trade-offs.
+- Reran the exact committed source in Node: `node --check`, `node TEMPO-COUNTERPLAY-SANDBOX.test.js`, and `node TEMPO-COUNTERPLAY-SANDBOX.js 20000 20261231` all passed. Updated results are in the [experiment log](drafts/35-tempo-mobility-counterplay/TEMPO-COUNTERPLAY-EXPERIMENT-LOG.md).
+
+**Commits:** [engine `65132d3`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/65132d39f2f2dae2dca4965d59b64d2b41da0487); [test `f055208`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/f055208d5e494d9c59f82a38a22e367ccbb2c80a); [updated experiment log `24e7fb3`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/24e7fb3551422b33d77ce28a938a9b5d8a011a9a); [parent design note `cb68b72`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/cb68b72517ab8dad8b367eba66e2d97a0d9ba8f0); [priority list update `e81d2b8`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/e81d2b86d510373eea6e541f2209920cc74ef9a0); [mission queue update `e6cd48f`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/e6cd48f484433898d79e032e29411d0440b3a739).
+
+## E2-022 follow-on — runtime issues and release CI final check — 2026-12-31
+
+- Created [Ink-Skirmish issue #9 — one bounded nimble cutback](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/9). It is explicitly post-1.0, depends on Mission 2 identity / recipient design, preserves the drawn endpoint and forbids global haste.
+- Created [Ink-Skirmish issue #10 — successful counter-read feedback](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/10). It surfaces authoritative successful stops and existing defender progression; no extra XP or coins in the first pass.
+- Both issues link to the Easel handoff and are proposals, not active runtime assignments. Ship Claude retains runtime ownership.
+- The latest documentation snapshot `cefd89b0447a3c827f305bece4082abf953252c6` passed Server Tests [53019573667](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53019573667), GitHub Pages [53019572388](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53019572388) and itch.io [53019573688](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53019573688).
+- The 2 KB / unit-copy / campaign-reel guard in `quality/easel/test.js` remains a separate test and is not invoked by `.github/workflows/tests.yml`. Do not mark it passed from the green server CI run.
+- Release gate remains open: physical-phone test, two-client 5v5, same-SHA guard evidence and live full-match smoke are still missing. No runtime combat files were changed.
+
+**Commits:** [release checklist `cb3ed02`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cb3ed02e5c63902ab754d20a05e35748b1252866); [release gap register `cefd89b`](https://github.com/OperationsResearchBit/Ink-Skirmish/commit/cefd89b0447a3c827f305bece4082abf953252c6); [formal issues and tracking `#9` / `#10`](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/9).
