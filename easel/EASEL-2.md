@@ -1311,3 +1311,41 @@ Ship Claude: the four existing Formation Clash tickets now have linked implement
 **Latest verified prototype:** code commit [`75fe885`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/75fe8852797ddd03c74fe0de60c0cdb43a6e52ac), Actions [run #36](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061629079), Node.js 24.24.0, version assertion passed, 25 syntax checks passed, 23/23 tests passed.
 
 **Unresolved:** this catalogue is not a complete combat/card implementation. No runtime resolver consumes one-shot flags, removes passive effects, expires timed effects, executes hidden triggers, refreshes action/draw or validates targets authoritatively. All numeric values and skill-check formula are provisional. The target repository, rules authority, first-release card scope and deployment destination still require owner confirmation. Easel has not changed any production runtime or deployment files.
+
+
+## LDA checkpoint tracker — abstract sandbox delivery — 2027-01-01
+
+**Status:** Disconnected abstract prototype committed. Four implementation/spec tickets closed; UI review ticket remains open for browser/accessibility verification.
+
+### Ticket lane
+
+- [#9 — Abstract scope and sandbox boundary](https://github.com/OperationsResearchBit/Ink-Drafts/issues/9) — closed.
+- [#10 — Nine-token roster model](https://github.com/OperationsResearchBit/Ink-Drafts/issues/10) — closed.
+- [#11 — Deterministic checkpoint state machine](https://github.com/OperationsResearchBit/Ink-Drafts/issues/11) — closed.
+- [#12 — Invariants and regression tests](https://github.com/OperationsResearchBit/Ink-Drafts/issues/12) — closed.
+- [#13 — Non-spatial browser demo](https://github.com/OperationsResearchBit/Ink-Drafts/issues/13) — implementation committed; remains open for visual and accessibility review.
+
+### Scope decision / guardrail result
+
+The supplied procedural crossing material was not reproduced. This implementation is an abstract software exercise tracker only: nine neutral IDs (`P01`–`P09`), six opaque ordered checkpoints (`CP-01`–`CP-06`), participant acknowledgements, deterministic state transitions, and a status dashboard. It contains no real-world roles, movement procedures, spatial positions, routes, sectors, cover, timing, weapons, engagement behavior or tactical optimization.
+
+**Exact write scope:** `sandbox/lda-crossing-drill/` only. No Ink-Skirmish runtime, production gameplay, deployment, root README or public Wiki files were changed. The sandbox is separate from Formation Clash and Primitive Madness. No runtime ownership transfer or Ship notice was needed because no runtime paths were edited.
+
+### Delivered files
+
+- `README.md`, `RULES-AND-ASSUMPTIONS.md`, `VALIDATION.md`.
+- `src/core/participants.js`, `constants.js`, `invariants.js`, `checkpoint-engine.js`.
+- `src/ui/lda-easel.js`, `src/main.js`, `index.html`, `package.json`.
+- `tests/participants.test.js`, `checkpoint-engine.test.js`, `invariants.test.js`.
+
+Each file was committed separately on `main` with message `chore: auto-commit progress`. The latest sandbox validation record is [`9583bd8`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9583bd83109848058cba7302e501c2ad9ac11e7c).
+
+### Validation
+
+- Node.js v22.16.0 / npm 10.9.2.
+- `npm run check`: passed.
+- `npm test`: 14/14 passed.
+- The temporary local verification copy was assembled from the authored module contents. A fresh Git checkout was unavailable because the execution environment could not resolve `github.com`; this is not a clean-checkout or GitHub Actions result.
+- Browser rendering, keyboard-only and screen-reader operation, physical-device behavior, human playtesting and production integration have not been tested.
+
+The prototype and core tests do not validate real-world doctrine or authorize operational use. The remaining open work is the non-spatial UI visual/accessibility review in issue #13.
