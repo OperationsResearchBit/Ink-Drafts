@@ -1605,3 +1605,43 @@ Studio owns cosmetic preview/equip only: visual media (if each option maps to a 
 Prototype the dock and the five section boundaries as part of the already-planned P0 portrait journey. Validate first-session comprehension, the Studio live preview, access to Battle from every section, separate Road/rating display and return-to-Battle flow. Confirm any real Army match gate against live rules before showing it. No new ticket series is needed; this addendum advances META-02, and informs META-05, META-07–META-10.
 
 **Guardrail:** all work remains in `Ink-Drafts/easel/drafts/49-meta-progression/`. This update does not assign runtime work to ChatGPT or Ship Claude and does not authorize production integration.
+## META prototype tickets — navigation and interaction validation — 2027-01-01
+
+**Status:** Guardrails pass; scoped Easel-only work authorized and assigned to ChatGPT. No runtime paths are authorized.
+
+- [META-11 #57 — connected painter-hub portrait prototype](https://github.com/OperationsResearchBit/Ink-Drafts/issues/57).
+- [META-12 #58 — prototype regression tests and validation record](https://github.com/OperationsResearchBit/Ink-Drafts/issues/58).
+- Parent/design context: [META-02 #48](https://github.com/OperationsResearchBit/Ink-Drafts/issues/48), [Grok proposal declutter review](drafts/49-meta-progression/GROK-PROPOSAL-DECLUTTER.md).
+
+### Product decision to prototype
+
+Four secondary destinations plus a single central persistent Battle action: **Army · Road · BATTLE · Studio · Folio**. Battle remains one-tap reachable from every section and visually stronger than the four secondary destinations. Army owns commander/approved skill-card loadouts; Road owns guaranteed milestones and keeps competitive rating separate from account progress; Studio owns cosmetic previews/equipment only; Folio owns player profile, awards, settings and recovery.
+
+### Exact path ownership
+
+**META-11 / ChatGPT:**
+- `easel/drafts/49-meta-progression/prototype/index.html`
+- `easel/drafts/49-meta-progression/prototype/styles.css`
+- `easel/drafts/49-meta-progression/prototype/app.mjs`
+- `easel/drafts/49-meta-progression/prototype/README.md`
+
+**META-12 / ChatGPT:**
+- `easel/drafts/49-meta-progression/prototype/tests/prototype.test.mjs`
+- `easel/drafts/49-meta-progression/prototype/VALIDATION.md`
+
+One writer per path. The two tickets have disjoint path allowlists. All work is static, disconnected and confined to `Ink-Drafts/easel/`; there is no production integration, runtime authorization, account, purchase, analytics, server or deployment scope.
+
+### Guardrail review
+
+- **PASS:** project allows Easel design/prototype artifacts in `easel/`; exact path allowlists and owner are recorded before first file edit.
+- **PASS:** no overlap with Ship Claude's runtime ownership or the existing META specs. Existing META-02 remains open; these tickets add the specific prototype and validation layer its acceptance criteria already call for.
+- **PASS:** no unverified three-match Army gate, invented progression/rating/reward values, shards, duplicate conversion, timers, daily check-ins, premium currency or numerical power upgrades.
+- **PASS:** skill-card/loadout progression is retained as previously requested; the prototype uses placeholder copy rather than inventing card effects or rules.
+- **PASS:** illustrative tutorial/result flow is disconnected and does not teach real-world operational procedures.
+- **LIMIT:** a static prototype and Node tests can validate structure/state and interactions, not production rule integration, browser/device rendering, screen-reader behavior or human comprehension. Those limits must be explicit in validation.
+
+### Review and validation protocol
+
+Inspect the final changed files against both issue scopes. Run Node built-in tests and syntax checks. If browser tooling is unavailable, record that honestly and do not claim a visual or accessibility pass. Keep #57/#58 open until implementation evidence is reviewed; do not close META-02 or mark a feature shipped.
+
+**Owner/product decisions still open:** final approval of the dock hierarchy and all game-specific unlock/rules details. The prototype is a review aid, not approval by implication.
