@@ -41,3 +41,17 @@ The concept intentionally represents the full tutorial → campaign → sample m
 ## Status boundary
 
 All reward labels, progression beats and character/loadout content are illustrative. The prototype does not prove actual game rules, unlock thresholds, matchmaking behavior, server reward delivery, responsive rendering on a physical phone, assistive-technology behavior or player comprehension.
+
+## Responsive layout intent
+
+This is a portrait-first layout specification based on the committed CSS breakpoints, not a screenshot-verified device matrix.
+
+| Viewport width | Intended treatment | Current CSS behavior |
+|---:|---|---|
+| 320px | Narrow portrait | Uses the `max-width: 380px` rules: tighter shell padding, 9px dock labels, smaller central Battle seal and compact medium selector. |
+| 360px | Narrow portrait | Same compact breakpoint as 320px; content cards wrap within the parchment panel. |
+| 390px | Common portrait | Uses the default mobile rules; fixed five-position dock spans the viewport with safe-area-aware bottom placement. |
+| 430px | Wide portrait | Uses the same default mobile rules; shell and dock remain capped to the viewport and content panels remain fluid. |
+| Landscape | Fallback, not a separate navigation model | Preserves the same dock order and fixed Battle action; content may scroll. Widths above 700px use the wider shell rule. This fallback has not been visually validated. |
+
+Do not interpret the table as proof of rendered fit, thumb reach or hardware safe-area behavior. Those still require browser and representative-device review.
