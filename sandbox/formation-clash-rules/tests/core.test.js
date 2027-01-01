@@ -120,16 +120,38 @@ test("alliances validate uniqueness, canonical IDs, membership, and score overfl
   assert.equal(overflow.alliances.get("large").score, Number.MAX_VALUE);
 });
 
-test("event fallback applies its effect and faction-war ties are draws", () => {
+test("event fallback applies its effect and failed events do not consume cards or mutate state", () => {
   const state = {};
   const deck = [];
   assert.equal(drawEvent(deck, state).id, "extra-activation");
   assert.equal(state.extraActivation, true);
+
+  const protectedState = { nested: { value: 1 }, keep: true };
+  const failingDeck = [{
+    id: "failing-event",
+    effect: draft => {
+      draft.nested.value = 99;
+      draft.added = true;
+      throw new Error("event failed");
+    },
+  }];
+  assert.throws(() => drawEvent(failingDeck, protectedState), /event failed/);
+  assert.equal(failingDeck.length, 1);
+  assert.deepEqual(protectedState, { nested: { value: 1 }, keep: true });
+
+  const malformedDeck = [{ id: "malformed", effect: "not-a-function" }];
+  assert.throws(() => drawEvent(malformedDeck, protectedState), TypeError);
+  assert.equal(malformedDeck.length, 1);
+
   assert.deepEqual(scoreFactionWar([{ faction: "alpha", points: 2 }, { faction: "beta", points: 2 }]), {
     totals: { alpha: 2, beta: 2 }, winner: null, draw: true,
   });
   assert.throws(() => scoreFactionWar([{ faction: "gamma", points: 1 }]), RangeError);
   assert.throws(() => scoreFactionWar([{ faction: "alpha", points: -1 }]), RangeError);
+  assert.throws(() => scoreFactionWar([
+    { faction: "alpha", points: Number.MAX_VALUE },
+    { faction: "alpha", points: Number.MAX_VALUE },
+  ]), RangeError);
 });
 
 test("scenario costs and force grouping validate their inputs", () => {
