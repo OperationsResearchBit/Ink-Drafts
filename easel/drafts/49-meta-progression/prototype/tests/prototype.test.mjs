@@ -149,11 +149,11 @@ test("mounted UI wires dock, tutorial, campaign, result and Studio interactions"
   let contentClick;
   let rendered = "";
   let statusText = "";
-  const attrs = {};
   const labelNode = { textContent: "Battle" };
   const battleButton = {
     dataset: { action: "battle" },
-    setAttribute(name, value) { attrs[name] = value; },
+    attrs: {},
+    setAttribute(name, value) { this.attrs[name] = value; },
     querySelector(selector) { return selector === ".dock-label" ? labelNode : null; }
   };
   const navButtons = DESTINATIONS.map((destination) => ({
