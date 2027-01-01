@@ -10,14 +10,17 @@ Provide reproducible validation for the actual target product and a safe release
 
 ## Current sandbox validation (reference only)
 
-On prototype commit [24f293d](https://github.com/OperationsResearchBit/Ink-Drafts/commit/24f293df89b184472437a8e9873306a7e6186092), GitHub Actions workflow [Formation Clash Sandbox run #1](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53059257549) completed successfully:
+The latest core-code/test snapshot was validated by [Formation Clash Sandbox CI run #11](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53060580344):
 
-- Node.js v22.24.0, npm 10.9.9.
-- npm run check: passed.
-- npm test: passed, 14 tests, 0 failures.
-- Validation report: [VALIDATION.md](../../../sandbox/formation-clash-rules/VALIDATION.md).
+- Code-bearing commit: [`28047d906a7930bf50b02c5ccedffa5c0073648d`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/28047d906a7930bf50b02c5ccedffa5c0073648d)
+- Job `validate`: completed, conclusion `success`.
+- Node.js `v22.24.0`.
+- `npm run check`: passed.
+- `npm test`: 14 passed, 0 failed.
 
-This certifies only the disconnected Ink-Drafts sandbox. It is not proof of target-repo CI, browser compatibility, multiplayer integrity, staging, Pages hosting or production deployment.
+The workflow configuration has since been upgraded on `main` to `actions/checkout@v7`, `actions/setup-node@v7`, Node.js 24 and an explicit major-version assertion (commits [`9adcf9b`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9adcf9b44bbf2cc3949e259249fb7b800ddaa72b) and [`5fcfaed`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/5fcfaed92478c5e76978d8b54d1560b4604932d1)). **No matching completed run is visible yet for that upgraded configuration.** The Node 22 result above remains valid for the tested code snapshot; it does not validate the new action versions or Node 24 assertion.
+
+All of this certifies only the disconnected Ink-Drafts sandbox. It is not proof of target-repo CI, browser compatibility, multiplayer integrity, staging, hosting or production deployment. See the sandbox [VALIDATION.md](../../../sandbox/formation-clash-rules/VALIDATION.md) for the detailed evidence record.
 
 ## Required target validation pipeline
 
