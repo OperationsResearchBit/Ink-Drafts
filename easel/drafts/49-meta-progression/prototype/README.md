@@ -22,13 +22,13 @@ No build step, package installation, CDN, account or network service is required
 
 The persistent dock is arranged **Army · Road · Battle · Studio · Folio**. Battle is the larger central action; the other four are secondary destinations.
 
-- **Battle:** start the illustrative first-session practice, review the sample result, then use the central Battle Again action.
+- **Battle:** start the illustrative first-session practice, continue into the introductory campaign, enter a sample match state, review the sample result, then use the central Battle Again action.
 - **Army:** inspect the placeholder commander and practice-earned skill choice.
 - **Road:** see guaranteed milestones and the separate competitive-rating/account-progress distinction.
 - **Studio:** choose Ink, Crayon, Pencil or Powder and watch the swatch preview change.
 - **Folio:** inspect profile, awards, settings and disconnected account/recovery placeholders.
 
-The concept intentionally omits chest slots/timers, daily claims, shards, duplicate conversion, premium currency, paid acceleration and numerical power upgrades.
+The concept intentionally represents the full tutorial → campaign → sample match → result → Battle Again bridge while keeping match behavior illustrative. It omits chest slots/timers, daily claims, shards, duplicate conversion, premium currency, paid acceleration and numerical power upgrades.
 
 ## Source map
 
