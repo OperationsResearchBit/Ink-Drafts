@@ -13,13 +13,12 @@ function isPlainRecord(value) {
 }
 
 function assertStateRecord(state) {
-  if (!isPlainRecord(state)) throw new TypeError("card state must be a plain object");
-  if (Object.isFrozen(state) || Object.isSealed(state)) {
-    throw new TypeError("card state must be extensible and mutable");
+  if (!isPlainRecord(state) || !Object.isExtensible(state)) {
+    throw new TypeError("card state must be an extensible plain object");
   }
   for (const [key, descriptor] of Object.entries(Object.getOwnPropertyDescriptors(state))) {
-    if (!("value" in descriptor) || descriptor.writable !== true) {
-      throw new TypeError(`card state property is not writable data: ${key}`);
+    if (!("value" in descriptor) || descriptor.writable !== true || descriptor.configurable !== true) {
+      throw new TypeError(`card state property must be writable configurable data: ${key}`);
     }
   }
 }
@@ -36,8 +35,17 @@ function clonePlain(value, seen = new WeakSet()) {
   seen.add(value);
   if (Array.isArray(value)) return value.map(item => clonePlain(item, seen));
   if (!isPlainRecord(value)) throw new TypeError("card state must contain only plain objects and arrays");
+
   const copy = Object.create(Object.getPrototypeOf(value));
-  for (const [key, item] of Object.entries(value)) copy[key] = clonePlain(item, seen);
+  for (const [key, descriptor] of Object.entries(Object.getOwnPropertyDescriptors(value))) {
+    if (!("value" in descriptor)) throw new TypeError(`card state cannot contain accessors: ${key}`);
+    Object.defineProperty(copy, key, {
+      value: clonePlain(descriptor.value, seen),
+      writable: true,
+      enumerable: descriptor.enumerable,
+      configurable: true,
+    });
+  }
   return copy;
 }
 
@@ -50,10 +58,12 @@ function validateActionPool(state) {
 
 function validateDraft(draft) {
   if (!isPlainRecord(draft) || !validateActionPool(draft)) return false;
-  for (const value of Object.values(draft)) {
-    if (typeof value === "number" && !Number.isFinite(value)) return false;
+  try {
+    clonePlain(draft);
+    return true;
+  } catch {
+    return false;
   }
-  return true;
 }
 
 export function createCard({ id, name, type, cost = 0, description = "", effect }) {
