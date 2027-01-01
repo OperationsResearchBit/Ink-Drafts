@@ -1764,7 +1764,7 @@ The new mounted test improves confidence in the connected prototype interaction 
 
 - [Prototype README responsive matrix](drafts/49-meta-progression/prototype/README.md) — [commit 8722242](https://github.com/OperationsResearchBit/Ink-Drafts/commit/8722242a95b9fbd7e8f52d11ad3fa4ed259fd7a2) specifies 320px/360px compact layout, 390px/430px default fluid layout and the unverified landscape fallback.
 - [Prototype regression tests](drafts/49-meta-progression/prototype/tests/prototype.test.mjs) — [commit 6daf881](https://github.com/OperationsResearchBit/Ink-Drafts/commit/6daf881673b85447270bb2f0b5a26c8301076810); ten Node built-in cases, including responsive CSS contract checks and mounted interaction wiring.
-- [Validation record](drafts/49-meta-progression/prototype/VALIDATION.md) — [commit e473b39](https://github.com/OperationsResearchBit/Ink-Drafts/commit/e473b3900382af6ea3a2c1937b8a4a681d6e0c36); records 10/10 isolated-harness result and clearly distinguishes it from native `node --test` and browser/device evidence.
+- [Validation record](drafts/49-meta-progression/prototype/VALIDATION.md) — [latest commit ca0e3a2](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ca0e3a2084506cc373340dbc0d9cd6ba96664df5); records the 10/10 isolated-harness result, all ten coverage items, and explicitly distinguishes this from native `node --test` and browser/device evidence.
 
 ### Current automated result
 
