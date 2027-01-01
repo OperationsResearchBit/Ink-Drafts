@@ -1,28 +1,35 @@
 # Validation status
 
-**Status: Test suite authored; execution pending.**
+**Status: automated sandbox validation passed; browser/device validation pending.**
 
-## Automated checks included
+## Verified CI run
 
-The sandbox contains dependency-free scripts:
+The Formation Clash sandbox workflow completed successfully on the following exact source commit:
 
-```sh
-npm run check
-npm test
-```
+- Commit: [`24f293df89b184472437a8e9873306a7e6186092`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/24f293df89b184472437a8e9873306a7e6186092)
+- Workflow: Formation Clash Sandbox, run #1 ([run details](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53059257549))
+- Job: `validate` — completed, conclusion `success`
+- Environment: Node.js `v22.24.0`, npm `10.9.9`
 
-- `npm run check` runs Node's syntax checker against the demo entry point and every source module.
-- `npm test` runs the Node built-in test runner against core rules and UI helpers.
-- No third-party packages are required.
+### Results
 
-## Execution evidence
+| Check | Result | Evidence |
+|---|---|---|
+| `npm run check` | **Passed** | Syntax check completed successfully for the demo entry point and all listed core/UI modules. |
+| `npm test` | **Passed** | 14 tests passed; 0 failed, cancelled, skipped, or todo. |
 
-No automated test or syntax-check pass is claimed for the current commit.
+The workflow job log confirms both commands ran successfully on the exact commit above. No test result from a different SHA is substituted.
 
-- The repository's push-triggered GitHub Actions lookup returned no workflow runs for commit `6571ff0d8f223b8ad676f2b74d55a58f2de5e3c8`.
-- A local checkout attempt failed because the execution container could not resolve `github.com`.
-- The files were confirmed present on `main` through the GitHub repository tree and selected file reads.
+## Still required
 
-## Next validation step
+- Open `index.html` in a supported desktop browser and verify the canvas, water texture, status text and controls.
+- Verify each action through both the canvas hit targets and HTML buttons.
+- Verify keyboard focus/activation and assistive-technology labels.
+- Check narrow/mobile viewport layout, pointer/touch interaction and console errors.
+- Record browser/OS versions, viewport dimensions, exact results and a screenshot or recording.
 
-From a local checkout of this repository, run the two commands above from this directory. Record the Node version, command output, and resulting commit SHA here after successful execution. Browser rendering, pointer/touch interaction, and mobile-device behavior still require manual checks.
+No browser, screen-reader, physical-device, multiplayer, live-server, production integration or deployment validation is claimed.
+
+## Ship / deployment boundary
+
+This CI certifies only the disconnected prototype in `sandbox/formation-clash-rules/`. It does not certify an Ink-Skirmish integration or any deployable game. The target game/repository, authoritative rule provenance or explicit new-ruleset approval, runtime architecture, and deployment owner must be confirmed before runtime implementation begins.
