@@ -14,7 +14,7 @@ node --check easel/drafts/49-meta-progression/prototype/tests/prototype.test.mjs
 node --test easel/drafts/49-meta-progression/prototype/tests/prototype.test.mjs
 ```
 
-Current isolated-harness result: **9 tests passed, 0 failed**. The ninth case exercises mounted UI event wiring through the actual `mountPrototype` function: dock navigation, Battle, tutorial completion, campaign start, match completion, Battle Again, Studio medium selection and the polite status text. The suite also covers the full tutorial → campaign → sample match → result → Battle Again flow, rejects out-of-order completion, and checks the narrow/default responsive CSS breakpoints, five-column dock and safe-area layout hooks. Run the documented native Node commands in a normal checkout before merge/production consideration.
+Current isolated-harness result: **10 tests passed, 0 failed**. The mounted UI event case exercises event wiring through the actual `mountPrototype` function: dock navigation, Battle, tutorial completion, campaign start, match completion, Battle Again, Studio medium selection and the polite status text. The suite also covers the full tutorial → campaign → sample match → result → Battle Again flow, rejects out-of-order completion, and checks the narrow/default responsive CSS breakpoints, five-column dock and safe-area layout hooks. Run the documented native Node commands in a normal checkout before merge/production consideration.
 
 Coverage:
 1. Four secondary destinations flank one central Battle action in the required order.
@@ -26,6 +26,7 @@ Coverage:
 7. Out-of-order campaign and match completion actions are rejected.
 8. Static entry point, accessible live regions, focus styling, reduced-motion and safe-area hooks are present.
 9. `mountPrototype` wires the dock, Battle action, tutorial, campaign, match result and Studio selector to the expected state and accessible status label.
+10. Responsive CSS declares the narrow/default width breakpoints, fluid dock width, five-column dock and safe-area bottom inset.
 
 ## Repository source read-back
 
