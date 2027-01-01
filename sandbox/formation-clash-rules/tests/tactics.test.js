@@ -181,7 +181,7 @@ test("expanded skill catalog validates and contested checks use injected rolls",
   const scouting = MORE_SKILLS.find(skill => skill.id === "scouting");
   const result = resolveSkillCheck(marksmanship, scouting, 0.8, 0.2);
   assert.equal(result.success, true);
-  assert.equal(result.margin, 0.6);
+  assert.ok(Math.abs(result.margin - 0.6) < 1e-9);
   assert.throws(() => createSkill({
     id: "invalid",
     name: "Invalid",
