@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Disconnected fictional game replay walkthrough prototype",
   "scripts": {
-    "check": "node --check src/main.js && node --check src/core/beat-schema.js && node --check src/core/playback-controller.js && node --check src/data/replay-beats.js && node --check src/ui/map-viewport.js && node --check src/ui/replay-hud.js && node --check src/ui/step-controls.js && node --check tests/beat-schema.test.js && node --check tests/playback-controller.test.js && node --check tests/viewport.test.js",
+    "check": "node --check src/main.js && node --check src/core/beat-schema.js && node --check src/core/playback-controller.js && node --check src/data/replay-beats.js && node --check src/ui/map-viewport.js && node --check src/ui/replay-hud.js && node --check src/ui/step-controls.js && node --check tests/beat-schema.test.js && node --check tests/playback-controller.test.js && node --check tests/viewport.test.js && node --check tests/controls.test.js",
     "test": "node --test"
   }
 }
