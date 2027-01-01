@@ -46,6 +46,32 @@ Ship must still design and implement these against the confirmed target rather t
 
 Extend this list after source review of the selected target. A sandbox CI pass is not evidence that any of these production requirements are met.
 
+## Additional card, deck and skill APIs — prototype increment
+
+The sandbox now also includes the proposed tactics/skills module family:
+
+- `src/core/tactics-cards.js`: `CARD_TYPES`, `createCard`, `canPlay`, `playCard`. Action affordability and deduction use `state.resources.action`. Card effects operate on a draft state, and the original state/card zone are preserved when an effect throws, returns a promise, or creates invalid data.
+- `src/core/more-cards.js`: the expanded quick/passive/hidden card catalogue.
+- `src/core/tactics-deck.js` and `src/core/decks.js`: draw/hand/field/discard zones, injected-RNG Fisher–Yates shuffle, independent physical copies, explicit unknown-ID rejection, and Strike/Guard deck templates.
+- `src/core/skills.js` and `src/core/more-skills.js`: skill factory, characteristic/rank catalogue and an injected-roll contested check helper.
+- `src/core/example-cards.js`: small starter cards used by the deck templates.
+
+**Verified prototype evidence:** commit [`0cf0e54`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0cf0e54f93afbce2409cccf2c66eeb311041a575), CI [run #34](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061497372), Node.js 24.24.0. The node-version assertion and 25 syntax checks passed; 22/22 tests passed. See the sandbox [validation report](../../../sandbox/formation-clash-rules/VALIDATION.md).
+
+### Important unresolved resolver work
+
+The new modules are helper APIs, not a complete functioning tactical-card/skill system:
+
+- One-shot flags such as `nextAttackBonus`, `ignoreDefenseBonus`, `movementBonus`, `drawBonus` and `preventBreakOnce` are not consumed by an authoritative action/turn resolver.
+- Passive bonuses are applied as state counters; there is no recalculation/reversal when a passive card leaves the field.
+- Hidden cards currently set placeholder values; no attacked/zone-entry/break-prevention trigger window or discard lifecycle is implemented.
+- Timed effects such as Overwatch do not expire automatically.
+- Focus Fire requires `selectedTargetId`, but target authorization, visibility and invalidation are not implemented.
+- Draw bonuses, action-income bonuses, resource refresh, discard recycling and skill checks are not wired into the match lifecycle.
+- Rank modifiers (0/1/2), card costs/bonuses, deck composition and tie-loss behavior are provisional placeholders.
+
+Ship must implement these only after FC-04 approves the rules contract. Do not treat a green helper-module test suite as proof of complete card play, combat resolution or balance.
+
 ## Deliverables
 
 - Target-native domain modules with typed/documented input and output contracts.
