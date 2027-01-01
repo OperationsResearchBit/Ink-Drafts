@@ -4,6 +4,8 @@ This directory contains Easel-owned design work, review artifacts, specification
 
 Start with [Easel agent instructions](AGENTS.md) and [EASEL-2](EASEL-2.md).
 
+**Easel-2MD is available to every Easel bot for shared coordination.** It is the Markdown coordination register at `EASEL-2.md`. Bots can use it to discover related work, lanes, dependencies, file ownership, blockers, handoffs and notices to Ship Claude. Coordination is optional; independent tickets do not wait for a coordinator. ChatGPT remains the default register maintainer/editor and consolidates driver updates unless the project owner changes that rule.
+
 ## Scope
 
 - Easel-authored files stay inside `Ink-Drafts/easel/`.
