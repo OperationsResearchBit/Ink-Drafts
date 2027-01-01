@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Verify Node.js major version
+        run: node -e 'if (Number(process.versions.node.split(".")[0]) !== 24) { console.error("Expected Node.js 24"); process.exit(1); }'
       - name: Syntax check
         run: npm run check
       - name: Run tests
