@@ -1573,3 +1573,35 @@ The drafts intentionally make a few strong product calls: one dominant persisten
 **Status:** Ten draft artifacts committed and registered. All ten tickets remain open for owner/rules review; no bot deliverable is being claimed.
 - [META progression draft pack index](drafts/49-meta-progression/README.md) — reading order, current product decisions, cross-lane dependencies and owner decision checklist — [commit ae53d62](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ae53d620f702a85a3ac605b487df55f5a5898317).
  Next design pass should resolve P0 open decisions and create a single clickable Home Hub → tutorial → result → Battle loop prototype before adding more meta systems.
+
+## META progression — Grok proposal declutter review — 2027-01-01
+
+**Status:** Easel review addendum committed; design-only; owner/rules review pending. No runtime files changed.
+
+- [Decluttered Grok proposal review](drafts/49-meta-progression/GROK-PROPOSAL-DECLUTTER.md) — [commit 0fe86bf](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0fe86bfe67371523be7c50aa93465293d1b54690).
+- [META pack index updated](drafts/49-meta-progression/README.md) — [commit 16c4f09](https://github.com/OperationsResearchBit/Ink-Drafts/commit/16c4f0928c23fe99584c8784fbe125d9fdb7ff3a).
+- The review inspected the owner-supplied Grok text and Gemini Studio concept image. This is a critique of the supplied proposal, **not** evidence that Grok authored or committed a repository artifact. No separate Grok driver or bot commit is claimed.
+
+### Accepted direction
+
+Keep the painter-specific Studio identity and the five labels visible in the reference: Battle, Army, Road, Studio and Folio. Resolve the hierarchy as four secondary destinations plus one prominent central **Battle action** in the persistent dock. Battle is an action, not a fifth peer tab. Use Folio for profile, awards, settings and recovery rather than creating both Profile and Folio.
+
+Studio owns cosmetic preview/equip only: visual media (if each option maps to a real, previewable effect), banner/emblem appearance and line styles. Army owns commanders and approved skill-card/loadout choices. Road owns guaranteed milestones; competitive rating remains separate. Folio owns account identity/settings. The next prototype should prove these section boundaries before adding economy features.
+
+### Independent critique of Grok's proposal
+
+**Useful:** painter vocabulary and workshop art direction; a distinct Studio destination; a visible long-term Road; separating player identity from match entry.
+
+**Needs revision:** equal-weight tabs conflict with the persistent dominant Battle action; Profile and Folio duplicate scope; Studio combines cosmetics, shop, chest inventory and timers; Road blends ranked rating with XP/wins; the shard-first collection changes the previously stated skill-card destination; numeric power upgrades conflict with fair starter loadouts.
+
+**Reject/defer from the first release:** 3h/8h/12–24h chest timers, four-slot chest queue, Daily Ration, premium currency/timer acceleration, random shard packs, duplicate conversion, +1 blocking-strength upgrades and invented coin/XP/shard values. These add economy and retention complexity without evidence that the core match → result → guaranteed progress loop needs them. Keep awards as a later Folio/Road candidate once award definitions and anti-farming rules exist.
+
+**Source/evidence gaps:** the claimed three-match Army gate, reward ranges, chest values, shard costs, progression cadence and ability-stat changes are not substantiated by the supplied proposal. Treat them as unverified suggestions. The Gemini image is a visual concept only; it provides no interaction, responsive, accessibility or player-test evidence.
+
+**Cross-lane consistency:** retain the existing plan for skill-card choices in ladder loadouts; “not a traditional card game” does not erase the user's previously stated skill-card progression. Keep the META-09 initial no-duplicate recommendation and META-10 no-chest/no-timer default. Do not invent a new shards economy to replace either decision.
+
+### Updated next step
+
+Prototype the dock and the five section boundaries as part of the already-planned P0 portrait journey. Validate first-session comprehension, the Studio live preview, access to Battle from every section, separate Road/rating display and return-to-Battle flow. Confirm any real Army match gate against live rules before showing it. No new ticket series is needed; this addendum advances META-02, and informs META-05, META-07–META-10.
+
+**Guardrail:** all work remains in `Ink-Drafts/easel/drafts/49-meta-progression/`. This update does not assign runtime work to ChatGPT or Ship Claude and does not authorize production integration.
