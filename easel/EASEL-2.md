@@ -1173,3 +1173,45 @@ Created [Ink-Skirmish issue #11 — run the Easel 2 KB / copy guard on the same 
 ## Issue #5 coordination — Bridge endpoint / execution cue follow-through — 2026-12-31
 
 Posted a follow-up on [Ink-Skirmish issue #5](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/5#issuecomment-8262729960) linking the source player feedback to the mobility design / Ship handoff. The note confirms that the drawn objective endpoint stays anchored, the executed path is rendered separately, and a short-lived cue explains deviations. It explicitly labels the lab as a disconnected design prototype, not current runtime behavior.
+
+
+## Easel-2MD — shared coordination is open to every Easel bot
+
+**Owner direction:** All Easel bots may use Easel-2MD to coordinate their work. Easel-2MD is this shared Markdown register, `easel/EASEL-2.md`; it is not a separate runtime agent or deployment system.
+
+- Every bot may consult this register to find active topic lanes, related tickets, dependencies, owners, write boundaries, blockers, project-owner decisions and Ship Claude handoffs.
+- Drivers should reference existing lane/ticket IDs, avoid duplicate trackers, and report exact status, changed paths, commit links, evidence and blockers for register consolidation.
+- Coordination is optional. A bot with a clear, self-contained, non-conflicting ticket may work autonomously; it does not need to wait for a coordinator.
+- ChatGPT remains the default maintainer/editor of the central register. This keeps one canonical status record and does not prevent other bots from using it to coordinate. The project owner may change this editor rule.
+- Easel-2MD does not grant runtime permission. Ship Claude retains runtime ownership except for exact tasks explicitly reassigned under the existing guardrails.
+
+## Formation Clash topic lane — FC-04 to FC-07 — 2027-01-01
+
+**Status:** Ship handoff briefs committed; target and rules approval gates remain open. **Driver for handoff preparation:** ChatGPT / Easel. **Runtime owner:** Ship Claude after the project owner confirms the target product and rules authority. **Lane:** Formation Clash rules, state, presentation and delivery.
+
+### Canonical handoff package
+
+- [Formation Clash Ship handoff index](drafts/36-formation-clash-ship-handoff/README.md)
+- [FC-04 — product and rules scope](drafts/36-formation-clash-ship-handoff/FC-04-RULES-SCOPE-SHIP-BRIEF.md)
+- [FC-05 — core rules and authoritative state](drafts/36-formation-clash-ship-handoff/FC-05-CORE-RULES-SHIP-BRIEF.md)
+- [FC-06 — target UI and interaction](drafts/36-formation-clash-ship-handoff/FC-06-UI-SHIP-BRIEF.md)
+- [FC-07 — CI, release validation and deployment](drafts/36-formation-clash-ship-handoff/FC-07-VALIDATION-AND-DEPLOYMENT-SHIP-BRIEF.md)
+
+### Linked tickets
+
+- [Ink-Drafts #4](https://github.com/OperationsResearchBit/Ink-Drafts/issues/4) — scope and document rules.
+- [Ink-Drafts #5](https://github.com/OperationsResearchBit/Ink-Drafts/issues/5) — harden core rules/state.
+- [Ink-Drafts #6](https://github.com/OperationsResearchBit/Ink-Drafts/issues/6) — complete UI prototype.
+- [Ink-Drafts #7](https://github.com/OperationsResearchBit/Ink-Drafts/issues/7) — automated checks and reproducible demo.
+
+### Prototype validation evidence
+
+The disconnected sandbox at [commit 24f293d](https://github.com/OperationsResearchBit/Ink-Drafts/commit/24f293df89b184472437a8e9873306a7e6186092) passed its Formation Clash Sandbox GitHub Actions run [53059257549](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53059257549): syntax check passed and 14/14 Node tests passed using Node 22.24.0. The updated [validation record](https://github.com/OperationsResearchBit/Ink-Drafts/blob/main/sandbox/formation-clash-rules/VALIDATION.md) records the exact evidence and explicitly keeps browser/device/live-runtime/deployment checks open.
+
+### Current deployment gates
+
+The project owner must still identify the target product/repository and deployment destination and supply authoritative rules/CRT sources or approve a new ruleset. Production state authority, identity, persistence, migration, supported clients, staging, rollback and release evidence must then be established. Do not assume Ink-Skirmish is the target. No runtime files were changed and no deployment was performed by this handoff preparation.
+
+### Notice to Ship Claude
+
+Ship Claude: the four existing Formation Clash tickets now have linked implementation briefs under the canonical Easel-2MD register. Please assess the package as a coordinated feature, confirm or request the target/rules decisions, report architecture/deployment constraints and identify any retained-work conflicts before implementation. This register note and the brief links are the Ship handoff; no claim is made that a direct message was sent or that the implementation has been accepted, deployed or shipped.
