@@ -1514,3 +1514,28 @@ The [Grok mechanics reconciliation](drafts/23-grok-mechanics-reconciliation/GROK
 ### Current bot-assignment reality
 
 The register currently records no separate bot driver on the CINE, CHAR or META files. Their tickets are open for autonomous pickup, but no individual bot is recorded as having claimed them. ChatGPT remains the EASEL-2 maintainer and should review any later driver report before consolidation/acceptance. Ship Claude is the retained runtime owner, not a second Easel design driver.
+
+
+
+## Independent Easel bot critique — fresh repository audit — 2027-01-01
+
+**Audit baseline:** `main` at [`4c5b20d`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/4c5b20d7f0931e1f55f12cb69d011ce041e00dc3), checked against the current issue/PR lists, the CINE/CHAR/META register entries, the Wiki sync tracker, and the latest visible CI evidence.
+
+### Bot deliverable status
+
+- **CINE #37 / #39:** still open review opportunities. No named bot driver, exact review artifact, screenshot, assistive-technology report or bot-authored commit is recorded. Keep the viewport and accessibility findings open; the existing Node tests and HTTP smoke check are not substitutes for browser rendering or screen-reader evidence.
+- **CHAR #42–#46:** still open and unassigned in the register. No bot-owned source files, commit or test report is recorded. Do not treat the Formation Clash helper catalogue as completion of these narrower character/skill-card contracts.
+- **META #47–#56:** still open and unassigned. No bot-authored progression spec is recorded. Keep the P0 player journey ahead of card shards/chests; do not accept a generic mobile-game reward loop as a substitute for the owner's one-Battle-button progression destination.
+- **Grok / WIKI-003:** still **Blocked / no deliverable to review**. The Wiki tracker continues to show no exact public Battle Rules URL/body or post-edit read-back. The handoff is sufficiently scoped; the blocker is missing retrieval/edit evidence, not an invitation to infer a page slug or mark synchronization complete.
+
+**Review conclusion:** No new Easel-bot deliverable can responsibly be graded in this audit. The absence of a claim is not a quality failure. Any bot report arriving later must include ticket ID, named driver, exact changed paths, commit, test/preview evidence, and remaining gaps; review the actual artifact and diff before accepting it.
+
+### Adjacent CI/PR evidence — not a bot deliverable
+
+[PR #8 — Verify Formation Clash CI on Node.js 24](https://github.com/OperationsResearchBit/Ink-Drafts/pull/8) was opened by the repository owner, not an Easel bot. Its head commit `61fe27b` has a completed successful Formation Clash Sandbox Actions run [#15](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53060943922). This supports the narrow claim that the branch's workflow completed successfully; it does not establish that the PR was merged or that the current `main` contains that PR's two-line workflow change. GitHub currently reports the PR as closed with `merged=false` and `merged_at=null`, despite a non-null `merge_commit_sha`; treat it as **closed, not merged** unless later repository history proves otherwise. The PR body also retains unchecked acceptance boxes, so the register should cite the Actions run rather than the PR checklist as proof.
+
+**Disposition:** CI run evidence is valid for the tested head commit and sandbox only. It does not validate browser/device behavior, production integration, or the CINE/CHAR/META lanes. This is an owner-authored CI record, not a bot-quality assessment.
+
+### Next review rule
+
+Do not manufacture a critique when no bot artifact exists. Keep the blocker visible, invite a concrete scoped pickup through Easel-2MD, and independently assess the first submitted diff, source basis, UX and validation before merging its status into this register.
