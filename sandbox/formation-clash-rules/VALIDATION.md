@@ -8,9 +8,24 @@ The workflow definition was updated on `main` in [commit `9adcf9b`](https://gith
 
 **Validation status:** no matching completed Actions run is visible yet for the new workflow configuration. The latest completed code-bearing test result remains run #11 on Node.js 22.24.0, recorded below. Do not claim the Node.js 24 action upgrade or version assertion passed until a run on that configuration is visible and successful.
 
+## Expanded tactics/skills and Node.js 24 validation
+
+The expanded card/deck/skill prototype and latest state-safety checks passed the updated workflow on exact commit [`0cf0e54f93afbce2409cccf2c66eeb311041a575`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0cf0e54f93afbce2409cccf2c66eeb311041a575):
+
+- Workflow: Formation Clash Sandbox, run #34 ([run details](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061497372)).
+- Job `validate`: completed, conclusion `success`.
+- Runtime: Node.js `v24.24.0`.
+- Node major-version assertion: passed.
+- `npm run check`: passed, including all core/UI modules and the core/UI/tactics test source files (25 syntax checks).
+- `npm test`: 22 passed, 0 failed, cancelled, skipped or todo.
+
+The eight new tactics regression tests cover card validation, the action-resource key and affordability, effect atomicity (including nested invalid data, thrown/async effects and unsafe state descriptors), Rally's cost refund, quick/passive zones, Focus Fire target requirements, deck-copy isolation, deterministic/atomic shuffle and contested skill checks.
+
+This is still a disconnected prototype pass. It does not prove that card flags are consumed by a combat/turn resolver, that passive/hidden effects expire or trigger correctly, or that any card/skill balance is approved. Browser/device, multiplayer, target integration and deployment checks remain outstanding.
+
 ## Latest core-hardening validation
 
-The latest core-code/test snapshot was also verified successfully:
+The baseline core-code/test snapshot on Node.js 22 was verified successfully; the newer Node.js 24 run above is the current validation:
 
 - Commit: [`28047d906a7930bf50b02c5ccedffa5c0073648d`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/28047d906a7930bf50b02c5ccedffa5c0073648d)
 - Workflow: Formation Clash Sandbox, run #11 ([run details](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53060580344))
