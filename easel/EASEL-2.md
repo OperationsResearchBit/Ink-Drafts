@@ -1230,3 +1230,36 @@ Ship Claude: the four existing Formation Clash tickets now have linked implement
 - No Ink-Skirmish runtime, public README, Wiki, deployment configuration or production data was changed. The sandbox remains disconnected.
 
 **Ship notice:** Please start from FC-00, check the intended target and current retained work, then report target architecture, exact prospective runtime paths, dependencies and release constraints. This is recorded via Easel-2MD; no direct Ship message or implementation acceptance is claimed.
+
+
+## Formation Clash follow-through — core regression hardening and Node 24 CI refresh — 2026-12-31
+
+**Status:** Core sandbox hardening has a matching green CI run. Easel handoff package is ready for Ship's assessment; production implementation/deployment remains blocked on FC-00 owner decisions. The upgraded Node 24 workflow has not yet produced a visible run.
+
+### Completed prototype changes
+
+- `save.js`: nested version-1 save validation, owner/faction consistency, resource/capacity/unit schema checks, and explicit defaults for optional v0 alliance/event containers.
+- `alliances.js`: canonical trimmed IDs/names/player IDs and overflow-safe score awards.
+- `events.js`: validates event cards before deck removal; failed synchronous effects do not consume cards or mutate state; faction-war score overflow is rejected.
+- `clash.js`: validates canonical participant owner/faction values, rejects duplicate owners and prevents shared mutable unit-state aliases.
+- Corresponding regression coverage added to `tests/core.test.js`.
+
+### Validation evidence
+
+- Code-bearing commit [`28047d9`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/28047d906a7930bf50b02c5ccedffa5c0073648d).
+- Formation Clash Sandbox CI [run #11](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53060580344): successful; `npm run check` passed; `npm test` passed 14/14; Node.js 22.24.0.
+- [Validation report](../sandbox/formation-clash-rules/VALIDATION.md) and [FC-05 brief](drafts/36-formation-clash-ship-handoff/FC-05-CORE-RULES-SHIP-BRIEF.md) updated with this exact evidence and the remaining production architecture gaps.
+
+### Workflow maintenance
+
+- Updated `.github/workflows/formation-clash-sandbox.yml` to `actions/checkout@v7`, `actions/setup-node@v7`, Node.js 24, plus an explicit Node-major assertion.
+- Workflow commits: [`9adcf9b`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9adcf9b44bbf2cc3949e259249fb7b800ddaa72b) and [`5fcfaed`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/5fcfaed92478c5e76978d8b54d1560b4604932d1).
+- A matching completed Actions run is not visible for that updated configuration. The Node 22 run above must not be described as a Node 24 pass.
+- A temporary validation PR (#8) was closed after the same workflow change was committed directly to `main`; no unmerged implementation remains in that PR.
+
+### Ship disposition
+
+- [FC-00](drafts/36-formation-clash-ship-handoff/FC-00-OWNER-DECISIONS.md) is the mandatory target/rules/deployment intake.
+- [FC-04–FC-07 briefs](drafts/36-formation-clash-ship-handoff/README.md) are linked from their corresponding Ink-Drafts tickets. Tickets remain open for Ship's response and target-specific completion.
+- No Ink-Skirmish runtime, README, public Wiki, deployment configuration or production data was changed.
+- Ship may review/estimate now. No target-specific runtime paths are approved until the product owner confirms the target and Ship reports the exact implementation scope.
