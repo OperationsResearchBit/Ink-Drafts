@@ -190,5 +190,5 @@ test("save schema validates nested state, migrations, serialization, and storage
     army: { ownerId: "p1", faction: "alpha", units: [] },
   });
   assert.throws(() => deserialize(malformedNestedSave), TypeError);
-  assert.equal(deserialize("{"), undefined);
+  assert.throws(() => deserialize("{"), SyntaxError);
 });
