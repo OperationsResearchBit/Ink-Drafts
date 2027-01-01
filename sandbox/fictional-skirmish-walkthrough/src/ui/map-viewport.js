@@ -30,6 +30,7 @@ export class MapViewport {
     this.board = board;
     this.minimum = options.minimum ?? 0.72;
     this.maximum = options.maximum ?? 2.25;
+    clampScale(1, this.minimum, this.maximum);
     this.state = { scale: 1, x: 0, y: 0 };
     this.pointerId = null;
     this.lastPointer = null;
@@ -113,7 +114,7 @@ export class MapViewport {
   }
 
   onWheel(event) {
-    if (this.destroyed) return;
+    if (this.destroyed || ![event.deltaY, event.clientX, event.clientY].every(Number.isFinite)) return;
     event.preventDefault();
     const bounds = this.root.getBoundingClientRect();
     const next = calculateZoomTransform(
