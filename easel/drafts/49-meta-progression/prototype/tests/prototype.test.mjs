@@ -39,21 +39,31 @@ test("all secondary destinations remain one action away from Battle", () => {
   }
 });
 
-test("tutorial completion reveals a result and Battle Again returns to ready state", () => {
+test("tutorial leads into campaign, sample match, result and Battle Again", () => {
   let state = createInitialState();
   state = transitionState(state, { type: "BATTLE" });
   assert.equal(state.screen, "tutorial");
 
   state = transitionState(state, { type: "COMPLETE_TUTORIAL" });
   assert.equal(state.tutorialComplete, true);
+  assert.equal(state.screen, "campaign");
+  assert.match(renderScreen(state), /Chapter One/);
+
+  state = transitionState(state, { type: "START_CAMPAIGN" });
+  assert.equal(state.screen, "match");
+  assert.match(renderScreen(state), /SAMPLE CAMPAIGN MATCH/);
+
+  state = transitionState(state, { type: "COMPLETE_MATCH" });
+  assert.equal(state.campaignComplete, true);
   assert.equal(state.screen, "result");
+  assert.equal(state.matchCount, 1);
   assert.equal(battleActionLabel(state), "Battle Again");
-  assert.match(renderScreen(state), /Skill choice ready/);
+  assert.match(renderScreen(state), /Next skill choice/);
 
   state = transitionState(state, { type: "BATTLE" });
-  assert.equal(state.screen, "home");
+  assert.equal(state.screen, "match");
   assert.equal(state.section, "battle");
-  assert.equal(state.matchCount, 1);
+  assert.equal(state.matchCount, 1, "Battle Again must not count a match before completion");
   assert.equal(battleActionLabel(state), "Battle");
 });
 
@@ -115,4 +125,17 @@ test("the prototype is static and includes focus, reduced-motion and safe-area h
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(app, /aria-current/);
+});
+
+
+test("campaign and match transitions reject out-of-order completion", () => {
+  let state = createInitialState();
+  const unchanged = transitionState(state, { type: "START_CAMPAIGN" });
+  assert.equal(unchanged, state);
+  state = transitionState(state, { type: "BATTLE" });
+  const prematureResult = transitionState(state, { type: "COMPLETE_MATCH" });
+  assert.equal(prematureResult, state, "a tutorial cannot be completed as a match");
+  state = transitionState(state, { type: "COMPLETE_TUTORIAL" });
+  const prematureMatchComplete = transitionState(state, { type: "COMPLETE_MATCH" });
+  assert.equal(prematureMatchComplete, state, "campaign chapter must start before its match can complete");
 });
