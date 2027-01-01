@@ -136,6 +136,41 @@ test("Focus Fire requires a selected target and commits target plus bonus togeth
   assert.equal(validState.markTargetBonus, 2);
 });
 
+test("all expanded card effects produce their documented provisional state flags", () => {
+  const state = {
+    resources: { action: 100 },
+    health: 5,
+    maxHealth: 10,
+    selectedTargetId: "target-1",
+  };
+  for (const source of MORE_CARDS) {
+    const card = { ...source, zone: "hand" };
+    assert.equal(playCard(card, state), true, `card failed: ${card.id}`);
+    assert.equal(
+      card.zone,
+      card.type === CARD_TYPES.quick ? "discard" : "field",
+      `unexpected zone for ${card.id}`,
+    );
+  }
+  assert.equal(state.ignoreDefenseBonus, true);
+  assert.equal(state.nextAttackBonus, 5);
+  assert.equal(state.health, 7);
+  assert.equal(state.movementBonus, 0);
+  assert.equal(state.drawBonus, 1);
+  assert.equal(state.defenseBonus, 6);
+  assert.equal(state.retaliationDamage, 3);
+  assert.equal(state.overwatchUntilNextTurn, true);
+  assert.equal(state.markedTargetId, "target-1");
+  assert.equal(state.markTargetBonus, 2);
+  assert.equal(state.accuracyBonus, 2);
+  assert.equal(state.actionIncomeBonus, 1);
+  assert.equal(state.immuneShaken, true);
+  assert.equal(state.enemyAttackPenalty, 3);
+  assert.equal(state.preventBreakOnce, true);
+  assert.equal(state.ignoreTerrain, true);
+  assert.equal(state.zoneTrapDamage, 2);
+});
+
 test("deck builders reject unknown IDs and give each physical copy independent zone state", () => {
   const deck = buildDeck(["feint"], 2);
   assert.equal(deck.counts.draw, 2);
