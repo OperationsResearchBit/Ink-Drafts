@@ -28,6 +28,19 @@ Deliver a target-native, responsive, accessible interface for the approved Forma
 8. Never use unsafe HTML insertion for user/player-controlled text. Use text nodes/textContent or a safe rendering component.
 9. Avoid external runtime dependencies unless the owner approves their supply-chain, availability and hosting impact.
 
+## Tactics cards and skills UI (only if approved in FC-04)
+
+The sandbox now has a card/skill helper catalogue, but no card UI or complete resolver integration. If FC-04 includes cards/skills in the target's first release, the UI specification must also define:
+
+- **Card zones:** draw pile, hand, field, hidden/reaction zone and discard. Show only information the rules allow the current player to see; do not reveal opponent hidden-card identities or triggers prematurely.
+- **Play legality:** display action cost, current action resource, disabled/unavailable state and a clear reason when a card cannot be played. Prevent duplicate submission while an authoritative play result is pending.
+- **Target selection:** show legal targets, selection/cancel/reselection, invalidated targets and visibility restrictions. Never accept a target just because the client UI can render it.
+- **Effect timing:** communicate when a quick effect resolves, when a passive remains in play, when a hidden card is armed/revealed/triggered, and when one-shot/timed effects expire. These states must come from the target rules/resolver, not guessed client timers.
+- **Skill checks:** define how the characteristic, skill rank, roll/modifier, difficulty/opposed result, tie and success/failure are explained. Do not display the sandbox's placeholder 0/1 roll or 0/1/2 rank bonuses as approved mechanics.
+- **Accessibility:** expose card name/type/cost/effect/legality and skill-check result to keyboard and assistive technology; communicate zones and state without relying on color, hover or animation alone.
+
+If card/skill play is not in the first release, label it explicitly deferred in the UI scope rather than presenting placeholder controls.
+
 ## Deliverables
 
 - Production UI design/interaction spec or approved visual reference.
