@@ -1,0 +1,136 @@
+export const SAMPLE_REPLAY_BEATS = Object.freeze([
+  {
+    id: "match-ready",
+    type: "setup",
+    turn: 1,
+    visibility: "public",
+    title: "Sample match ready",
+    summary: "Six fictional game tokens and two objective markers are on the board.",
+    board: {
+      tokens: [
+        { id: "a-1", team: "azure", x: 16, y: 24 },
+        { id: "a-2", team: "azure", x: 24, y: 49 },
+        { id: "a-3", team: "azure", x: 18, y: 76 },
+        { id: "b-1", team: "amber", x: 84, y: 24 },
+        { id: "b-2", team: "amber", x: 76, y: 49 },
+        { id: "b-3", team: "amber", x: 82, y: 76 },
+      ],
+      objectives: [
+        { id: "o-1", owner: "neutral", x: 50, y: 33 },
+        { id: "o-2", owner: "amber", x: 50, y: 70 },
+      ],
+    },
+  },
+  {
+    id: "board-updated",
+    type: "board",
+    turn: 1,
+    visibility: "public",
+    title: "Board state updated",
+    summary: "The replay advances to the next public board snapshot.",
+    board: {
+      tokens: [
+        { id: "a-1", team: "azure", x: 28, y: 24 },
+        { id: "a-2", team: "azure", x: 36, y: 49 },
+        { id: "a-3", team: "azure", x: 29, y: 76 },
+        { id: "b-1", team: "amber", x: 72, y: 24 },
+        { id: "b-2", team: "amber", x: 64, y: 49 },
+        { id: "b-3", team: "amber", x: 71, y: 76 },
+      ],
+      objectives: [
+        { id: "o-1", owner: "contested", x: 50, y: 33 },
+        { id: "o-2", owner: "amber", x: 50, y: 70 },
+      ],
+    },
+  },
+  {
+    id: "center-objective-contested",
+    type: "objective",
+    turn: 1,
+    visibility: "public",
+    title: "Center objective contested",
+    summary: "The center marker is recorded as contested in this fictional match.",
+    board: {
+      tokens: [
+        { id: "a-1", team: "azure", x: 39, y: 24 },
+        { id: "a-2", team: "azure", x: 45, y: 42 },
+        { id: "a-3", team: "azure", x: 34, y: 76 },
+        { id: "b-1", team: "amber", x: 61, y: 24 },
+        { id: "b-2", team: "amber", x: 55, y: 42 },
+        { id: "b-3", team: "amber", x: 66, y: 76 },
+      ],
+      objectives: [
+        { id: "o-1", owner: "contested", x: 50, y: 33 },
+        { id: "o-2", owner: "amber", x: 50, y: 70 },
+      ],
+    },
+  },
+  {
+    id: "objective-changed",
+    type: "objective",
+    turn: 2,
+    visibility: "public",
+    title: "Objective control changed",
+    summary: "The center marker is now recorded for Azure in the public match log.",
+    board: {
+      tokens: [
+        { id: "a-1", team: "azure", x: 43, y: 24 },
+        { id: "a-2", team: "azure", x: 48, y: 42 },
+        { id: "a-3", team: "azure", x: 36, y: 76 },
+        { id: "b-1", team: "amber", x: 61, y: 24 },
+        { id: "b-2", team: "amber", x: 57, y: 49 },
+        { id: "b-3", team: "amber", x: 66, y: 76 },
+      ],
+      objectives: [
+        { id: "o-1", owner: "azure", x: 50, y: 33 },
+        { id: "o-2", owner: "amber", x: 50, y: 70 },
+      ],
+    },
+  },
+  {
+    id: "round-scored",
+    type: "score",
+    turn: 2,
+    visibility: "public",
+    title: "Round scored",
+    summary: "The sample round is recorded with the updated public score.",
+    score: { azure: 3, amber: 2 },
+    board: {
+      tokens: [
+        { id: "a-1", team: "azure", x: 43, y: 24 },
+        { id: "a-2", team: "azure", x: 48, y: 42 },
+        { id: "a-3", team: "azure", x: 36, y: 76 },
+        { id: "b-1", team: "amber", x: 61, y: 24 },
+        { id: "b-2", team: "amber", x: 57, y: 49 },
+        { id: "b-3", team: "amber", x: 66, y: 76 },
+      ],
+      objectives: [
+        { id: "o-1", owner: "azure", x: 50, y: 33 },
+        { id: "o-2", owner: "amber", x: 50, y: 70 },
+      ],
+    },
+  },
+  {
+    id: "match-recap",
+    type: "recap",
+    turn: 2,
+    visibility: "public",
+    title: "Sample replay complete",
+    summary: "The sample match recap is ready. Replay the sequence or step through each board event again.",
+    score: { azure: 3, amber: 2 },
+    board: {
+      tokens: [
+        { id: "a-1", team: "azure", x: 43, y: 24 },
+        { id: "a-2", team: "azure", x: 48, y: 42 },
+        { id: "a-3", team: "azure", x: 36, y: 76 },
+        { id: "b-1", team: "amber", x: 61, y: 24 },
+        { id: "b-2", team: "amber", x: 57, y: 49 },
+        { id: "b-3", team: "amber", x: 66, y: 76 },
+      ],
+      objectives: [
+        { id: "o-1", owner: "azure", x: 50, y: 33 },
+        { id: "o-2", owner: "amber", x: 50, y: 70 },
+      ],
+    },
+  },
+]);
