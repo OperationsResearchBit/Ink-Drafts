@@ -99,17 +99,25 @@ test("clash draws do not cause attrition and seeded rolls are repeatable", () =>
   assert.throws(() => seededRoll(1.2), RangeError);
 });
 
-test("alliances validate uniqueness, factions, membership, and scores", () => {
+test("alliances validate uniqueness, canonical IDs, membership, and score overflow", () => {
   const registry = new AllianceRegistry();
   registry.create("a1", "Alpha One", "alpha");
   registry.create("b1", "Beta One", "beta");
   assert.throws(() => registry.create("a1", "Duplicate", "alpha"), RangeError);
+  assert.throws(() => registry.create(" x ", "Bad ID", "alpha"), TypeError);
   assert.throws(() => registry.create("x", "Bad", "gamma"), RangeError);
   assert.equal(registry.join("a1", "player"), true);
   assert.equal(registry.join("b1", "player"), false);
+  assert.equal(registry.join("a1", " player "), false);
   assert.equal(registry.pairDuels().length, 1);
   assert.equal(registry.awardScore("a1", 5), true);
   assert.throws(() => registry.awardScore("a1", -1), RangeError);
+
+  const overflow = new AllianceRegistry();
+  overflow.create("large", "Large Score", "alpha");
+  assert.equal(overflow.awardScore("large", Number.MAX_VALUE), true);
+  assert.throws(() => overflow.awardScore("large", Number.MAX_VALUE), RangeError);
+  assert.equal(overflow.alliances.get("large").score, Number.MAX_VALUE);
 });
 
 test("event fallback applies its effect and faction-war ties are draws", () => {
