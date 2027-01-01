@@ -58,7 +58,7 @@ Independent review against META-01/#47 and META-03/#49 found that the first pass
 - Battle Again enters a new sample match state.
 - The app rejects out-of-order campaign/match completion actions.
 
-This is not a real match simulator and does not assert a live campaign rule, reward, card ID/effect, rating change or threshold. The new source and eight-case test suite were read back from GitHub and checked for expected transition/action wiring. **The eight-case suite has not yet been executed against the latest source revision**, so do not interpret its presence as a passing test result. The earlier 7/7 baseline applies only to the previous prototype revision.
+This is not a real match simulator and does not assert a live campaign rule, reward, card ID/effect, rating change or threshold. At the time of this journey extension, the eight-case suite had not yet been executed. The subsequent mounted-interaction extension supersedes that interim status: the current nine-case suite passed in the isolated harness described above. The previous 7/7 baseline applies only to the earlier prototype revision.
 
 
 ## Mounted interaction regression extension — 2027-01-01
