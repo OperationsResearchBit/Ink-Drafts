@@ -1645,3 +1645,50 @@ One writer per path. The two tickets have disjoint path allowlists. All work is 
 Inspect the final changed files against both issue scopes. Run Node built-in tests and syntax checks. If browser tooling is unavailable, record that honestly and do not claim a visual or accessibility pass. Keep #57/#58 open until implementation evidence is reviewed; do not close META-02 or mark a feature shipped.
 
 **Owner/product decisions still open:** final approval of the dock hierarchy and all game-specific unlock/rules details. The prototype is a review aid, not approval by implication.
+## META-11 / META-12 — connected painter-hub prototype delivery — 2027-01-01
+
+**Status:** Easel prototype and automated regression deliverables committed. Tickets remain open for owner review and manual visual/accessibility checks. No runtime files changed.
+
+### Tickets
+
+- [META-11 #57 — connected painter-hub portrait prototype](https://github.com/OperationsResearchBit/Ink-Drafts/issues/57) — built within the exact path allowlist recorded above.
+- [META-12 #58 — prototype regression tests and validation record](https://github.com/OperationsResearchBit/Ink-Drafts/issues/58) — built within the exact path allowlist recorded above.
+- Parent: [META-02 #48](https://github.com/OperationsResearchBit/Ink-Drafts/issues/48). The existing Home Hub specification remains open; the prototype is evidence for review, not an acceptance or replacement.
+
+### Delivered files and commits
+
+- [prototype/index.html](drafts/49-meta-progression/prototype/index.html) — semantic shell and four secondary destinations around one central Battle control — [commit 7c4f0c1](https://github.com/OperationsResearchBit/Ink-Drafts/commit/7c4f0c14c054ffba4d6766be24cc6c36e122f288).
+- [prototype/styles.css](drafts/49-meta-progression/prototype/styles.css) — parchment/wood visual language, persistent dock, responsive rules, safe-area padding, visible focus and reduced-motion support — [commit adf4e43](https://github.com/OperationsResearchBit/Ink-Drafts/commit/adf4e4328a53b1217171076160623ef02361643a).
+- [prototype/app.mjs](drafts/49-meta-progression/prototype/app.mjs) — deterministic client-only state flow, five section surfaces, tutorial/result/Battle Again and live Studio swatch — [commit 926613f](https://github.com/OperationsResearchBit/Ink-Drafts/commit/926613fd9bd7d23c6d5e7e2d2c1f2634562a3223).
+- [prototype/README.md](drafts/49-meta-progression/prototype/README.md) — local static-server instructions and scope boundary — [latest link update commit fc6e122](https://github.com/OperationsResearchBit/Ink-Drafts/commit/fc6e122c9f57510b80b9312f181bef3005108bb3).
+- [prototype/tests/prototype.test.mjs](drafts/49-meta-progression/prototype/tests/prototype.test.mjs) — seven Node built-in regression cases — [commit e9b1764](https://github.com/OperationsResearchBit/Ink-Drafts/commit/e9b17646cfb5ef82c15762dcb346585916a1bdac).
+- [prototype/VALIDATION.md](drafts/49-meta-progression/prototype/VALIDATION.md) — automated results and explicit manual/browser/device gaps — [commit 5901b9b](https://github.com/OperationsResearchBit/Ink-Drafts/commit/5901b9b9448aca7889bd5c5238b736bafb4fc625).
+
+### Product structure implemented
+
+- Five controls in the dock, ordered **Army · Road · Battle · Studio · Folio**. Battle is the prominent, fixed central action; it is not a peer-weight tab and no second competing Battle CTA is added to the hub.
+- **Army:** placeholder commander identity and skill-choice/loadout area. No unapproved card effect or numerical power rule is asserted.
+- **Road:** visible illustrative milestones; competitive rating is shown separately from account/campaign progress. No formula or thresholds are invented.
+- **Studio:** Ink, Crayon, Pencil and Powder sample selector updates one live swatch; cosmetic shelves are clearly marked as concepts.
+- **Folio:** profile, awards, settings and disconnected recovery placeholders; no account or credential integration.
+- **Battle loop:** central action opens an illustrative practice lesson, lesson completion shows a readable result, and the same control becomes Battle Again and returns to a match-ready hub state.
+
+### Validation evidence
+
+- Node.js **v22.16.0**: syntax checks passed for `app.mjs` and `tests/prototype.test.mjs`.
+- `node --test`: **7 passed / 0 failed**. Covers dock order/single Battle action, Battle reachability from all four sections, tutorial/result/Battle Again, Studio medium selection, Road track separation, absence of deferred economy/value assumptions, and static/accessibility hooks.
+- Exact GitHub read-back after commits confirmed the expected files and source blobs. The live CSS was checked for focus-visible, reduced-motion and safe-area rules.
+- **Browser rendering is not validated.** Headless Chromium failed to initialize its GPU process; a software-rendering fallback timed out. A local HTTP smoke test could not complete in this execution environment. These failures are recorded in VALIDATION.md rather than counted as passes.
+- No physical-device, screen-reader/assistive-technology, color-vision, human keyboard walkthrough or player-comprehension test is claimed.
+
+### Independent quality critique / remaining work
+
+The prototype expresses the navigation split and workshop preview without adopting the generic reward stack. It is intentionally sparse; it does not yet prove whether the five controls fit naturally at 320px/360px/390px/430px, whether the swatch interaction is understandable to players, whether all labels and focus changes work with assistive technology, or whether Folio/Army content matches the implemented game data. The tutorial and result are illustrative rather than wired to game rules. These are honest review gaps, not assumed acceptance.
+
+**Deferred exactly as directed:** chest slots/timers, daily claims, shards, duplicate conversion, premium currency, paid acceleration and numeric ability upgrades. The skill-card/loadout path remains present as a placeholder because the original player destination includes skill choices for ladder play.
+
+**Bot review:** no Grok or other Easel-bot implementation is being claimed for these tickets. This is ChatGPT-authored Easel work; the Grok source remains the supplied proposal text/image reviewed in the prior addendum.
+
+**Scope:** all writes remained inside `Ink-Drafts/easel/drafts/49-meta-progression/prototype/` and this central register. No Ink-Skirmish runtime, server, deployment, root README or public Wiki files were changed. No runtime authorization was created.
+
+**Disposition:** #57 and #58 stay open for owner review and the manual checks listed above. Do not call the prototype shipped or close META-02 based only on automated tests.
