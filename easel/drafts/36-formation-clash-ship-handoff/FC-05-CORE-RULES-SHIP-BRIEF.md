@@ -18,20 +18,33 @@ Implement the approved rules as a deterministic, testable domain layer with a cl
 6. Make random results deterministic/replayable from a server-issued seed or recorded roll. Never trust client-supplied winner/attrition values.
 7. Preserve backwards compatibility only through explicit, tested migration steps. Reject unknown future save versions safely.
 
-## Static-review risks to address
+## Prototype hardening already completed
 
-The prototype passed its current 14-test sandbox suite, but the existing checks are not a production security or schema audit. Ship should explicitly assess:
+The disconnected sandbox now includes and tests these defensive improvements on [commit `28047d9`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/28047d906a7930bf50b02c5ccedffa5c0073648d), validated by [Formation Clash Sandbox CI run #11](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53060580344):
 
-- save.js currently checks only the outer version/object shape. migrate() returns the version-1 object without validating required nested faction/base/army/resources/units fields. A malformed save can pass migration and later fail in the main loop.
-- resolveClash() validates army unit counts through armyPower(), but does not establish that attacker and defender have different canonical owners/factions. Duplicate/unknown owner identities can make winner/attrition semantics ambiguous.
-- AllianceRegistry accepts only provisional alpha/beta faction values and stores caller-provided IDs after testing their trimmed form. The production identity/faction contract must be canonical and normalized.
-- Repeated score awards can exceed safe numeric bounds even when each individual award is finite.
-- trainUnit() uses a callback over a shallow draft and should be replaced or wrapped by a transaction contract that cannot partially mutate nested authoritative state or invoke untrusted spending logic.
-- Current resource spending and clash results are in-memory operations. No server persistence, locking, transaction isolation or concurrent command ordering is supplied by this prototype.
-- Event cards carry executable functions in memory; network/persistence payloads must use validated data identifiers and server-owned handlers, not serialized callbacks.
-- Save serialization has no production size limits, anti-tamper guarantee or account ownership binding.
+- `save.js` validates nested version-1 faction, base, resource/capacity, owner and army/unit fields; rejects malformed structures and unknown unit/resource values; checks owner/faction consistency; and explicitly defaults optional alliance/event containers during the documented version-0 migration.
+- Alliance identifiers/names and player membership identifiers reject surrounding whitespace; cumulative alliance score overflow is rejected without changing the score.
+- Event cards are validated before removal from the deck; synchronous event effects run against a draft state so a thrown effect does not consume the card or partially mutate the game state.
+- Faction-war total overflow is rejected.
+- Clash participants require valid distinct owner IDs and cannot share the same mutable unit-state object.
+- Regression tests cover these cases. The exact code-bearing commit passed syntax checks and 14/14 tests on Node.js 22.24.0.
 
-Ship should extend this list after reviewing the target runtime; do not assume it is exhaustive.
+These are sandbox-level safeguards, not production security guarantees.
+
+## Remaining production architecture and integrity risks
+
+Ship must still design and implement these against the confirmed target rather than copying the sandbox APIs unchanged:
+
+- The game has no server-authoritative state, authentication/authorization, account ownership, anti-cheat boundary, command idempotency, concurrency control or durable transaction layer.
+- Resource spending/training/clash are in-memory operations. The prototype's injected `spendFn` and shallow draft contract are not a substitute for database transactions, locks or safe server command handling.
+- Save/load uses browser localStorage, has no authenticated account binding, tamper protection, size/retention policy, backup/restore or production recovery path. The new schema validation prevents malformed structures from entering the demo but does not make local storage trusted.
+- Deterministic `seededRoll()` is a local helper. Production random rolls must be generated/recorded by the authoritative game service and replayable from a trusted seed/result log.
+- Alliance faction IDs remain provisional `alpha`/`beta`; there is no production roster, authorization policy, membership limit or team/faction ownership contract.
+- Event cards still use local executable callbacks. Network and persistence schemas must carry validated event identifiers/data only; the authoritative server must map them to trusted handlers.
+- The demo's units, resources, factions and rules values remain provisional and the CRT is illustrative/incomplete until FC-04 resolves the rules source.
+- The prototype has no persistence concurrency, migration rollback, operational telemetry, rate limits, abuse handling or security threat model.
+
+Extend this list after source review of the selected target. A sandbox CI pass is not evidence that any of these production requirements are met.
 
 ## Deliverables
 
