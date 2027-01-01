@@ -42,3 +42,42 @@ These are defensive API decisions, not claims about the underlying game rules:
 2. Supply authoritative rulebook/wiki/source links or approve a clearly labeled new ruleset.
 3. Resolve the open values above and define missing rules such as CRT content, recovery, status duration, terrain costs, and tie behavior.
 4. Have the owning runtime developer assess architecture and implement any desired integration independently.
+
+
+## Tactics cards, skill checks and deck templates — provisional extension
+
+All entries in this section are **provisional design values** supplied in a later proposal or introduced to provide a coherent testable helper API. No card text, cost, bonus, skill characteristic/rank, deck composition or check formula has been sourced or approved.
+
+| Area | Supplied/example behavior | Status | Decision needed |
+|---|---|---|---|
+| Card types | quick, passive, hidden | Provisional | Define timing, visibility and legal play windows. |
+| Action resource | Card costs spend `resources.action` | Provisional | Define action income, cap, carry-over, refresh timing and whether free cards can be played with no resource pool. |
+| Quick cards | Effect resolves immediately and moves to discard | Provisional | Define exact timing and one-shot flag consumption. |
+| Passive cards | Effect applied and card moves to field | Provisional | Define persistent effect calculation and removal/reversal when a card leaves play. |
+| Hidden cards | Effect applies and card moves to field | Provisional | Define reveal conditions, trigger timing, response windows and discard rules. |
+| Card catalogue | Feint, Volley, Rally, Patch Up, Reposition, Command, Overwatch, Focus Fire, Entrench, Sharpshooters, Supply Line, Discipline, Field Works, Scout Screen, Countercharge, Smoke Screen, Reserve Line, Flank, Ambush Fire, Quick Strike, Shield Wall | Provisional | Approve card set, exact text, targets, costs, caps and interactions. |
+| Costs and bonuses | Action costs 0–3; example bonuses such as +1/+2/+3, heal 2, prevent one break | Provisional | Balance and define stacking, caps, duration and scope. |
+| Targeting | Focus Fire uses selected target ID | Provisional | Define target identity, legality, visibility and invalidation when target leaves play. |
+| Deck templates | Strike and Guard decks contain seven card IDs each | Provisional | Approve deck construction, duplicates, draw size, shuffle and discard recycling. |
+| Skills | Leadership, Endurance, Discipline, Willpower, Scouting, Engineering, Medicine, Marksmanship, Brawling, Initiative, Logistics and Morale | Provisional | Approve characteristics, progression, rank advancement and skill list. |
+| Skill ranks | Untrained, Trained and Expert with helper bonuses 0/1/2 | Provisional | Source or approve rank scale and advancement thresholds. |
+| Contested skill check | Injected normalized rolls plus rank modifier; ties fail the acting check | Provisional | Define dice/roll distribution, characteristic contribution, opposed-check rules and tie policy. |
+
+## Card/skill helper boundaries
+
+The new helpers provide:
+- Validated card/skill records.
+- Action-resource checks and atomic card-effect application.
+- Explicit draw/hand/field/discard zones.
+- An injectable random source for deck shuffles and contested checks.
+- Regression tests for affordability, effect failure atomicity, zone transitions, copies, invalid IDs and rank checks.
+
+They do **not** provide the game rules that make the cards fully functional:
+- One-shot attack/movement/defense flags are not consumed by a combat/turn resolver.
+- Timed bonuses are not expired by a turn scheduler.
+- Passive effects are not recalculated or reversed when cards leave play.
+- Hidden triggers (being attacked, enemy entering a zone, preventing a break) are not connected to event/zone hooks.
+- Draw bonuses, action-income bonuses, target marking, resource refresh and deck recycling are not applied by a match lifecycle.
+- Skill checks are not connected to unit characteristics, training, scenario checks or authoritative combat.
+
+Do not treat these helper APIs or numeric examples as a complete or approved card/skill system. FC-04 must resolve the rules; FC-05 must implement the authoritative effect/turn/trigger lifecycle; FC-06 must present target/hand/field/trigger states truthfully.
