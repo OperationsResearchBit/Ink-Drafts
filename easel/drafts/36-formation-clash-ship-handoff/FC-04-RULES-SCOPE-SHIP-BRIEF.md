@@ -29,6 +29,8 @@ The current rules register lists the supplied defaults. Ship should not silently
 - Faction IDs, alliance membership limits, duel pairing, event durations, event scoring, ties and fallback effects.
 - Scenario identities and legal forces; purchase timing multiplier semantics.
 - Save schema/version, migration policy, data-retention and recovery rules.
+- Tactics card types (quick/passive/hidden), each card's cost/effect/target/timing/stacking/expiry/trigger/discard behavior, Strike/Guard deck composition, shuffle/draw/discard recycling and action-resource refresh.
+- Full skill list, characteristic mapping, rank progression/modifiers, contested-check roll distribution and tie policy. The current helper's rank bonuses (0/1/2), normalized rolls and tie-loss behavior are placeholders only.
 
 ## Deliverables
 
