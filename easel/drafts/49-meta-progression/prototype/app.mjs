@@ -6,6 +6,7 @@ export function createInitialState() {
     section: "battle",
     screen: "home",
     tutorialComplete: false,
+    campaignComplete: false,
     selectedMedium: "ink",
     matchCount: 0,
     notice: "Your workshop is ready."
@@ -28,9 +29,8 @@ export function transitionState(state, action) {
         return {
           ...state,
           section: "battle",
-          screen: "home",
-          matchCount: state.matchCount + 1,
-          notice: "Another match is ready."
+          screen: "match",
+          notice: "A new sample match is ready."
         };
       }
       if (!state.tutorialComplete) {
@@ -41,12 +41,19 @@ export function transitionState(state, action) {
           notice: "A short practice lesson is ready."
         };
       }
+      if (!state.campaignComplete) {
+        return {
+          ...state,
+          section: "battle",
+          screen: "campaign",
+          notice: "Your introductory campaign chapter is ready."
+        };
+      }
       return {
         ...state,
         section: "battle",
-        screen: "result",
-        matchCount: state.matchCount + 1,
-        notice: "A sample match result is ready."
+        screen: "match",
+        notice: "A sample match is ready."
       };
     }
     case "COMPLETE_TUTORIAL": {
@@ -54,9 +61,29 @@ export function transitionState(state, action) {
       return {
         ...state,
         section: "battle",
-        screen: "result",
+        screen: "campaign",
         tutorialComplete: true,
-        notice: "Practice complete. Your first skill choice is ready in Army."
+        notice: "Practice complete. Your introductory campaign chapter is ready."
+      };
+    }
+    case "START_CAMPAIGN": {
+      if (state.screen !== "campaign") return state;
+      return {
+        ...state,
+        section: "battle",
+        screen: "match",
+        notice: "Sample campaign match started."
+      };
+    }
+    case "COMPLETE_MATCH": {
+      if (state.screen !== "match") return state;
+      return {
+        ...state,
+        section: "battle",
+        screen: "result",
+        campaignComplete: true,
+        matchCount: state.matchCount + 1,
+        notice: "Sample match complete. Progress summary is ready."
       };
     }
     case "SELECT_MEDIUM": {
@@ -102,19 +129,53 @@ function battleMarkup(state) {
     </section>`;
   }
 
+  if (state.screen === "campaign") {
+    return `<section class="screen-view" aria-labelledby="screen-title">
+      ${heading("Chapter One", "Bring the first lessons together in a short campaign scenario.", "INTRODUCTORY CAMPAIGN")}
+      <article class="paper-panel">
+        <p class="panel-kicker">CAMPAIGN · FIRST PRINCIPLES</p>
+        <h3 class="panel-title">A page with room to make a choice.</h3>
+        <p class="panel-copy">This sample chapter represents the bridge between learning a mechanic and applying it in a match. Its scenario and reward are placeholders until the game rules and lesson content are approved.</p>
+        <div class="milestone-card">
+          <div><strong>Next: sample campaign match</strong><span>Continue when ready. No timer or consumable is required.</span></div>
+          <span class="status-seal" aria-hidden="true">Ⅰ</span>
+        </div>
+        <div style="margin-top:14px"><button class="action-button" type="button" data-action="start-campaign">Begin sample chapter</button></div>
+      </article>
+      <p class="soft-note">The chapter is illustrative only; it does not assert a live campaign gate or unlock threshold.</p>
+    </section>`;
+  }
+
+  if (state.screen === "match") {
+    return `<section class="screen-view" aria-labelledby="screen-title">
+      ${heading("The match table", "A placeholder match state before the result summary.", "SAMPLE CAMPAIGN MATCH")}
+      <article class="paper-panel">
+        <p class="panel-kicker">PLAYABLE FLOW PLACEHOLDER</p>
+        <h3 class="panel-title">Your next decision belongs on the board.</h3>
+        <p class="panel-copy">This screen stands in for the normal match experience. No board state, unit behavior, outcome or real game mechanic is simulated here.</p>
+        <div class="milestone-card">
+          <div><strong>Match flow checkpoint</strong><span>Continue to the sample result summary to inspect the post-match hierarchy.</span></div>
+          <span class="status-seal" aria-hidden="true">⚑</span>
+        </div>
+        <div style="margin-top:14px"><button class="action-button" type="button" data-action="complete-match">Show sample result</button></div>
+      </article>
+      <p class="soft-note">The result is a UX fixture, not an authoritative win/loss or reward event.</p>
+    </section>`;
+  }
+
   if (state.screen === "result") {
     return `<section class="screen-view" aria-labelledby="screen-title">
       ${heading("A mark well made", "A readable result and one clear next step.", "AFTER THE MATCH")}
       <article class="paper-panel">
-        <p class="panel-kicker">PRACTICE RESULT</p>
-        <h3 class="panel-title">Your lesson is complete.</h3>
-        <p class="panel-copy">The first skill choice is ready to inspect in Army. No numeric reward, rating change or competitive outcome is implied by this sample.</p>
+        <p class="panel-kicker">SAMPLE MATCH RESULT</p>
+        <h3 class="panel-title">The introductory chapter is complete.</h3>
+        <p class="panel-copy">This sample shows where a confirmed campaign milestone and skill-choice progress would be explained. It does not invent a card ID, effect, currency amount, rating change or competitive outcome.</p>
         <div class="milestone-card">
-          <div><strong>Skill choice ready</strong><span>Open Army to review the available loadout choice.</span></div>
+          <div><strong>Next skill choice</strong><span>Open Army to review the approved loadout options when game data is connected.</span></div>
           <span class="status-seal" aria-hidden="true">✦</span>
         </div>
       </article>
-      <p class="soft-note">Use the central Battle control below to continue. It becomes “Battle Again” on this result screen.</p>
+      <p class="soft-note">The central control becomes “Battle Again” and returns to a new sample match state.</p>
     </section>`;
   }
 
@@ -279,6 +340,16 @@ export function mountPrototype(doc = document) {
     const mediumButton = event.target.closest("[data-medium]");
     if (actionButton?.dataset.action === "complete-tutorial") {
       state = transitionState(state, { type: "COMPLETE_TUTORIAL" });
+      render();
+      return;
+    }
+    if (actionButton?.dataset.action === "start-campaign") {
+      state = transitionState(state, { type: "START_CAMPAIGN" });
+      render();
+      return;
+    }
+    if (actionButton?.dataset.action === "complete-match") {
+      state = transitionState(state, { type: "COMPLETE_MATCH" });
       render();
       return;
     }
