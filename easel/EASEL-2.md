@@ -1727,3 +1727,32 @@ The prototype expresses the navigation split and workshop preview without adopti
 **Validation truth:** GitHub read-back confirms the source and eight-case test suite contain the expected new transitions, actions and rejection case. The original 7/7 baseline was run before these edits; the extended eight-case suite has not yet been re-executed against this revision. No 8/8 pass is claimed. Browser rendering, device, screen-reader and player tests remain unverified.
 
 **Disposition:** META-11 #57 and META-12 #58 remain open. This closes the identified design-coverage gap in the static prototype, but not the full owner/manual validation gate. No runtime/server/deployment files changed.
+
+## META-11 / META-12 — mounted prototype regression and autonomous review — 2027-01-01
+
+**Status:** Nine committed test cases pass in an isolated harness against exact GitHub-readback sources. Native Node test-runner and browser/device/manual validation remain outstanding. Both tickets stay open.
+
+### Latest test improvement
+
+Independent review found the eight-test suite exercised the pure state model but did not directly invoke the mounted UI event listeners. META-12's existing path scope was used to add a ninth case with a small DOM contract stub. It drives the real `mountPrototype` function through destination navigation, Battle, tutorial completion, campaign start, sample match completion, Battle Again, and Studio medium selection. No extra file or writer was introduced.
+
+- Test fixture initially failed because its Battle-button mock did not retain attributes. The mock was corrected; this was a test-fixture defect, not an application failure.
+- The full nine-case suite then passed in an isolated JavaScript harness. The harness evaluated the exact app module fetched from GitHub after removing module export keywords, then executed the exact committed test callbacks with a compatible assertion/read shim and exact read-back HTML/CSS.
+- **Honesty boundary:** this is not a native `node --test` invocation. The container has Node.js 22.16.0 but no repository working tree; outbound GitHub DNS failed, so the exact committed files could not be materialized into a local checkout to run the native command. The distinction is recorded in `prototype/VALIDATION.md`.
+
+### Latest artifacts
+
+- `prototype/tests/prototype.test.mjs` — nine cases and mounted UI event test — [commit f7f497d](https://github.com/OperationsResearchBit/Ink-Drafts/commit/f7f497dd0fad3b8b205348e3fff0d04cd50137db).
+- `prototype/VALIDATION.md` — current 9/9 harness result and explicit native/browser/manual limits — [commit 72473e0](https://github.com/OperationsResearchBit/Ink-Drafts/commit/72473e04b638a0cf1b4be8a01ae5b8e09db6ee81).
+- App module, HTML, CSS and test source were fetched from current `main` during the harness run; read-back blob IDs are recorded in the tool execution context and can be re-fetched. No app/runtime source change was needed for this test addition.
+- [META-11 #57](https://github.com/OperationsResearchBit/Ink-Drafts/issues/57) and [META-12 #58](https://github.com/OperationsResearchBit/Ink-Drafts/issues/58) updated with the latest review and validation status.
+
+### Remaining non-automated acceptance
+
+- Browser render/screenshot and actual click/keyboard navigation at 320/360/390/430px remain unverified; the local browser/HTTP environment did not permit a reliable smoke test.
+- Screen-reader/assistive-technology, physical device/safe-area, color-vision, landscape and human player-comprehension checks remain outstanding.
+- Product owner must approve the five-control hierarchy and actual game data/rules. The UI remains illustrative and disconnected.
+
+### Independent quality disposition
+
+The new mounted test improves confidence in the connected prototype interaction wiring and closes a genuine gap in the previous regression suite. It does not eliminate manual usability/accessibility evidence requirements. Keep #57/#58 and parent META-02/#48 open. No bot-authored implementation is claimed. No runtime, server, deployment, root README or public Wiki files were changed.
