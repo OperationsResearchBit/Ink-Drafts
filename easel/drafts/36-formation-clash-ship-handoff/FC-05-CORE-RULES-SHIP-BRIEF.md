@@ -95,6 +95,20 @@ Ship must implement these only after FC-04 approves the rules contract. Do not t
 - [ ] Tests cover zero strength, exact ties, threshold boundaries, max values, simultaneous requests and malformed payloads.
 - [ ] Target test suite and required CI pass on the exact candidate SHA.
 
+## Additional acceptance criteria when cards/skills are in release scope
+
+- [ ] Card affordability and spending use the authoritative action-resource contract; failed or duplicate plays cannot overspend.
+- [ ] Quick, passive and hidden cards have owner-approved legal play windows, visibility, response/trigger timing, duration and discard/recycle behavior.
+- [ ] Quick/one-shot effects are consumed exactly once at the correct resolution event; retries/replays do not double-apply them.
+- [ ] Passive effects are derived from active cards and are removed/recalculated correctly when a card leaves play, expires or is replaced.
+- [ ] Hidden effects trigger only on authoritative events and reveal no hidden information before the approved trigger/reveal moment.
+- [ ] Targeted effects validate ownership, legality, visibility and target lifecycle on the authoritative side.
+- [ ] Turn refresh, action income, draw bonuses, hand limits, discard recycling and effect expiry are defined and tested.
+- [ ] Skill characteristics/ranks/progression are fully specified; contested-check roll distribution, modifiers, tie behavior and success/failure semantics are approved.
+- [ ] Random outcomes are server-generated or deterministically replayable from trusted match state; client rolls are not authoritative.
+- [ ] Automated tests cover each card, zone transition, effect timing/expiry, target invalidation, hidden trigger, failed/repeated command and skill-check boundary.
+- [ ] If cards/skills are deferred from release, the feature is explicitly disabled/excluded rather than exposed as partially functional.
+
 ## Explicit non-goals
 
 No balance tuning by silent guess, no client-authoritative rewards or combat, no new monetization/progression, no schema migration without backup/rollback, and no port to Ink-Skirmish unless it is named as the target and separately scoped.
