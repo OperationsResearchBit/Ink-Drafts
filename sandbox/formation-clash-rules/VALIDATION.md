@@ -2,6 +2,10 @@
 
 **Status: automated sandbox validation passed; browser/device validation pending.**
 
+## Current CI workflow configuration
+
+The workflow definition was updated in [commit `9adcf9b`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9adcf9b44bbf2cc3949e259249fb7b800ddaa72b) to use `actions/checkout@v7`, `actions/setup-node@v7` and Node.js 24. The latest completed code-bearing test result remains run #11 on Node.js 22.24.0, recorded above. A successful run of the updated Node.js 24 workflow is required before claiming this toolchain upgrade is validated.
+
 ## Latest core-hardening validation
 
 The latest core-code/test snapshot was also verified successfully:
