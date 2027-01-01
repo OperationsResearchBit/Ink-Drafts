@@ -28,6 +28,8 @@ Choose and record one:
 
 For a new ruleset, explicitly decide whether the current sandbox values may be used as a first playable baseline or remain examples only. The present values are not approved merely because they are implemented or tested.
 
+Also confirm whether **tactics cards and skills** are in the first-release scope or explicitly deferred. The current helper catalogue is not a complete gameplay loop: timing, one-shot consumption, passive removal, hidden triggers, skill progression and authoritative checks still need rule decisions and resolver implementation.
+
 **Rules source / approval:** [link, document version or owner decision]
 
 ### 3. Where and for whom is it deployed?
