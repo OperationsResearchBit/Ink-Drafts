@@ -22,6 +22,9 @@
 9. [Duplicate/shard economy](DUPLICATE-SHARDS-ECONOMY.md)
 10. [Reward chest pacing](REWARD-CHEST-PACING.md)
 
+### Proposal reconciliation
+- [Grok progression proposal — decluttered review](GROK-PROPOSAL-DECLUTTER.md) — reconciles the supplied navigation/economy proposal and Gemini Studio image with the existing META decisions. Treat it as a review addendum, not a replacement specification or a claim of a Grok-authored repository commit.
+
 ## Current product decisions
 
 - Home Hub has one dominant persistent **Battle** CTA at the bottom in portrait.
@@ -33,6 +36,7 @@
 - Starter loadouts remain viable in ranked play.
 - Initial duplicate policy should prevent duplicate grants rather than introduce shards prematurely.
 - Chests, timers and randomized rewards are not required for the first progression release.
+- Navigation should keep Battle dominant; Army, Road, Studio and Folio are secondary destinations. The five-control dock concept uses a prominent central Battle action, not five equal-weight tabs.
 
 ## Cross-lane dependencies
 
@@ -49,6 +53,7 @@
 5. Define authoritative match-result/reward confirmation and idempotency.
 6. Confirm the initial no-duplicate policy.
 7. Validate the Home Hub and first-session loop with a clickable prototype and players.
+8. Confirm final dock implementation: four secondary destinations with a prominent central Battle action, and verify any existing Army unlock gate against live rules.
 
 ## Review / evidence boundary
 
