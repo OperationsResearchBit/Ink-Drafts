@@ -1756,3 +1756,34 @@ Independent review found the eight-test suite exercised the pure state model but
 ### Independent quality disposition
 
 The new mounted test improves confidence in the connected prototype interaction wiring and closes a genuine gap in the previous regression suite. It does not eliminate manual usability/accessibility evidence requirements. Keep #57/#58 and parent META-02/#48 open. No bot-authored implementation is claimed. No runtime, server, deployment, root README or public Wiki files were changed.
+## META-11 / META-12 — responsive specification and 10-case regression — 2027-01-01
+
+**Status:** Current disconnected prototype and test deliverables are committed; ten test callbacks passed in an isolated harness over exact GitHub-readback sources. Native Node test-runner and browser/device/manual validation remain outstanding. Tickets #57/#58 stay open.
+
+### Final deliverables in this pass
+
+- [Prototype README responsive matrix](drafts/49-meta-progression/prototype/README.md) — [commit 8722242](https://github.com/OperationsResearchBit/Ink-Drafts/commit/8722242a95b9fbd7e8f52d11ad3fa4ed259fd7a2) specifies 320px/360px compact layout, 390px/430px default fluid layout and the unverified landscape fallback.
+- [Prototype regression tests](drafts/49-meta-progression/prototype/tests/prototype.test.mjs) — [commit 6daf881](https://github.com/OperationsResearchBit/Ink-Drafts/commit/6daf881673b85447270bb2f0b5a26c8301076810); ten Node built-in cases, including responsive CSS contract checks and mounted interaction wiring.
+- [Validation record](drafts/49-meta-progression/prototype/VALIDATION.md) — [commit e473b39](https://github.com/OperationsResearchBit/Ink-Drafts/commit/e473b3900382af6ea3a2c1937b8a4a681d6e0c36); records 10/10 isolated-harness result and clearly distinguishes it from native `node --test` and browser/device evidence.
+
+### Current automated result
+
+**10/10 passed, 0 failed** in an isolated JavaScript harness that fetched the exact current `app.mjs`, test module, HTML and CSS from GitHub `main`, evaluated the committed app module after removing only module export keywords, and ran the exact test callbacks with a small compatible assertion/read shim. The ten cases cover dock order/one Battle action, one-action return from each section, tutorial → campaign → sample match → result → Battle Again, all four media preview states, Road/rating separation, absence of deferred economy/value assumptions, out-of-order transition rejection, mounted UI click wiring, responsive CSS contract and static/accessibility hooks.
+
+**Important:** this is not a native Node `node --test` process. Node.js is installed in the container, but there is no local repository checkout and outbound GitHub DNS/local HTTP access failed. The committed tests remain Node built-in tests and the documented native command can be run from a normal checkout; this validation report does not claim that it was run here.
+
+### Remaining manual evidence / blockers
+
+- Actual rendered 320px/360px/390px/430px viewport screenshots or browser interaction checks are not available from this execution environment. CSS breakpoint declarations and fluid sizing are specified and regression-checked, not visually verified.
+- Screen-reader/assistive-technology, keyboard-only human walkthrough, color-vision review, physical-device safe-area/touch, landscape, and player-comprehension tests have not been performed.
+- No live game rules, match result authority, card effects, matchmaking, inventory, reward-service behavior, account, analytics or runtime integration has been tested.
+
+### Ticket disposition
+
+- [META-11 #57](https://github.com/OperationsResearchBit/Ink-Drafts/issues/57) — prototype structure and interactions delivered; keep open for owner review and actual visual/manual checks.
+- [META-12 #58](https://github.com/OperationsResearchBit/Ink-Drafts/issues/58) — ten-case regression source and validation report delivered; keep open for a native Node run in a normal checkout and the remaining manual evidence.
+- Parent [META-02 #48](https://github.com/OperationsResearchBit/Ink-Drafts/issues/48) remains open. Do not claim the feature is shipped or approved.
+
+**Independent critique:** the static UI remains a concept prototype. The structure is now more complete and the event wiring is covered, but its visual density, one-handed reach, focus order after content swaps, live swatch comprehension and landscape fallback need real browser/device/assistive-technology review. No additional bot contribution is claimed; the reviewed proposal remains Grok's supplied text/image, not a bot-authored commit.
+
+**Scope confirmation:** README under META-11's existing allowlist, tests and validation under META-12's allowlist, plus this central register. No runtime/server/deployment, root README or public Wiki file changed.
