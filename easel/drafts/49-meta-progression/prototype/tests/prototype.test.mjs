@@ -234,3 +234,13 @@ test("mounted UI wires dock, tutorial, campaign, result and Studio interactions"
   assert.match(rendered, /data-medium="powder"/);
   assert.match(statusText, /Powder sample selected/);
 });
+
+
+test("responsive layout rules cover narrow and common phone widths", async () => {
+  const css = await read("styles.css");
+  assert.match(css, /@media\s*\(max-width:\s*380px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*700px\)/);
+  assert.match(css, /width:\s*min\(600px,\s*calc\(100%\s*-\s*20px\)\)/);
+  assert.match(css, /safe-area-inset-bottom/);
+  assert.match(css, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+});
