@@ -56,7 +56,7 @@ The sandbox now also includes the proposed tactics/skills module family:
 - `src/core/skills.js` and `src/core/more-skills.js`: skill factory, characteristic/rank catalogue and an injected-roll contested check helper.
 - `src/core/example-cards.js`: small starter cards used by the deck templates.
 
-**Verified prototype evidence:** commit [`0cf0e54`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0cf0e54f93afbce2409cccf2c66eeb311041a575), CI [run #34](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061497372), Node.js 24.24.0. The node-version assertion and 25 syntax checks passed; 22/22 tests passed. See the sandbox [validation report](../../../sandbox/formation-clash-rules/VALIDATION.md).
+**Verified prototype evidence:** full tactics catalogue regression on commit [`75fe885`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/75fe8852797ddd03c74fe0de60c0cdb43a6e52ac), CI [run #36](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061629079), Node.js 24.24.0. The node-version assertion passed, all 25 syntax checks passed and 23/23 tests passed, including every card effect. See the sandbox [validation report](../../../sandbox/formation-clash-rules/VALIDATION.md).
 
 ### Important unresolved resolver work
 
