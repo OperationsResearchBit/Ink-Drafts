@@ -53,7 +53,7 @@ FC-05 depends on FC-04. FC-06 depends on the stable API/state contract from FC-0
 - The supplied rules constants are provisional. The rules register enumerates hits/status thresholds, CRT columns, weapon ranges/bonuses, movement costs, unit statistics/costs, resource rates/caps, clash formula/attrition, alliance factions, event durations, scenario names, purchase timing and save version/key.
 - The sandbox has automated syntax checks and 14 Node tests. GitHub Actions passed on commit 24f293df89b184472437a8e9873306a7e6186092 using Node v22.24.0; npm run check and npm test passed, 14/14 tests.
 - No browser, screen-reader, physical-device, multiplayer, live-server, production integration or deployment validation is claimed.
-- Initial static review identified additional production hardening needs: schema-level validation of loaded saves; distinct attacker/defender identity and faction constraints; cumulative score overflow handling; canonical faction/player identifiers; resource/economy authority; and tests around malformed or adversarial state. The individual briefs scope these checks.
+- The sandbox core has since received schema-level save validation, canonical alliance identifiers, participant ownership checks, event-failure atomicity and score-overflow guards; the code-bearing commit `28047d9` passed CI run [#11](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53060580344) with 14/14 tests. These safeguards remain prototype-only. Production still requires target-specific server authority, authenticated ownership, transactional persistence, concurrency/idempotency, trusted random results, migrations, security controls and real deployment validation; see [FC-05](FC-05-CORE-RULES-SHIP-BRIEF.md).
 
 ## Ship coordination
 
