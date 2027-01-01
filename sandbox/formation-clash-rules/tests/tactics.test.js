@@ -71,6 +71,37 @@ test("failed, malformed, or asynchronous card effects leave state and card zone 
   assert.deepEqual(unchanged, {});
   assert.equal(asyncCard.zone, "hand");
 
+  const nestedInvalid = createCard({
+    id: "nested-invalid",
+    name: "Nested Invalid",
+    type: CARD_TYPES.quick,
+    cost: 0,
+    effect: draft => { draft.nested.amount = Number.NaN; },
+  });
+  nestedInvalid.zone = "hand";
+  const nestedState = { nested: { amount: 1 } };
+  assert.equal(playCard(nestedInvalid, nestedState), false);
+  assert.deepEqual(nestedState, { nested: { amount: 1 } });
+
+  const accessorState = {};
+  Object.defineProperty(accessorState, "protected", {
+    enumerable: true,
+    configurable: true,
+    get() { return 1; },
+  });
+  const accessorCard = cardById("command");
+  assert.equal(playCard(accessorCard, accessorState), false);
+
+  const fixedState = {};
+  Object.defineProperty(fixedState, "fixed", {
+    value: true,
+    enumerable: true,
+    writable: false,
+    configurable: false,
+  });
+  const fixedCard = cardById("command");
+  assert.equal(playCard(fixedCard, fixedState), false);
+
   const invalidPool = cardById("command");
   assert.equal(canPlay(invalidPool, { resources: { action: -1 } }), false);
 });
@@ -133,6 +164,15 @@ test("deck shuffle is deterministic with injected randomness and validates rolls
   second.shuffle(() => rolls[index++]);
   assert.deepEqual(first.drawPile.map(card => card.id), second.drawPile.map(card => card.id));
   assert.throws(() => buildDeck(ids).shuffle(() => 1), RangeError);
+
+  const atomicShuffle = buildDeck(ids);
+  const original = atomicShuffle.drawPile.map(card => card.id);
+  let calls = 0;
+  assert.throws(() => atomicShuffle.shuffle(() => {
+    calls += 1;
+    return calls === 1 ? 0.25 : Number.NaN;
+  }), RangeError);
+  assert.deepEqual(atomicShuffle.drawPile.map(card => card.id), original);
 });
 
 test("expanded skill catalog validates and contested checks use injected rolls", () => {
