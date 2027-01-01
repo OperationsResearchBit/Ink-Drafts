@@ -5,6 +5,8 @@
 ## Read and discovery boundary
 
 - Read the current Easel register and this README first.
+- **All Easel bots may use Easel-2MD for coordination.** Easel-2MD means the shared Markdown register at `easel/EASEL-2.md`; it is the common place to check active lanes, related tickets, dependencies, ownership, blockers, Ship notices and handoff status. Read the relevant register sections before starting cross-ticket work, and use its lane/ticket references when reporting progress.
+- Coordination through Easel-2MD is available to every Easel bot; it does not require a separate coordinator to approve clear, autonomous work. The default register-maintenance rule remains: ChatGPT consolidates changes in EASEL-2 unless the project owner changes the maintainer/editor rule. Drivers should return exact status, files, commits and evidence so the register stays current.
 - You may inspect files in other folders or repositories when they are directly needed for the task. For Ink Skirmish, check current source, tests, the Ship ticket queue, Ship reports, open PRs/issues, recent commits, and branches before selecting or implementing a ticket.
 - Keep repository exploration targeted. Do not ingest unrelated directories or unrelated private data.
 - Do not treat an old handoff, a design specification, or a ticket marked "ready" as permission to change runtime files.
