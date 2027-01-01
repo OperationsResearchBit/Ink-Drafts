@@ -1,6 +1,6 @@
 # Painter Hub prototype — validation record
 
-**Status:** Nine committed regression cases pass in an isolated JavaScript harness using exact GitHub-readback source. The native Node `node --test` command was not run against a local checkout. Browser rendering, assistive-technology, physical-device and player validation remain not tested.
+**Status:** Ten committed regression cases pass in an isolated JavaScript harness using exact GitHub-readback source. The native Node `node --test` command was not run against a local checkout. Browser rendering, assistive-technology, physical-device and player validation remain not tested.
 
 ## Automated checks
 
@@ -14,7 +14,7 @@ node --check easel/drafts/49-meta-progression/prototype/tests/prototype.test.mjs
 node --test easel/drafts/49-meta-progression/prototype/tests/prototype.test.mjs
 ```
 
-Current isolated-harness result: **9 tests passed, 0 failed**. The ninth case exercises mounted UI event wiring through the actual `mountPrototype` function: dock navigation, Battle, tutorial completion, campaign start, match completion, Battle Again, Studio medium selection and the polite status text. The suite also covers the full tutorial → campaign → sample match → result → Battle Again flow and rejects out-of-order completion. Run the documented native Node commands in a normal checkout before merge/production consideration.
+Current isolated-harness result: **9 tests passed, 0 failed**. The ninth case exercises mounted UI event wiring through the actual `mountPrototype` function: dock navigation, Battle, tutorial completion, campaign start, match completion, Battle Again, Studio medium selection and the polite status text. The suite also covers the full tutorial → campaign → sample match → result → Battle Again flow, rejects out-of-order completion, and checks the narrow/default responsive CSS breakpoints, five-column dock and safe-area layout hooks. Run the documented native Node commands in a normal checkout before merge/production consideration.
 
 Coverage:
 1. Four secondary destinations flank one central Battle action in the required order.
@@ -78,3 +78,9 @@ The first run exposed an error in the test's mock Battle-button attribute storag
 ## Environment limitation
 
 The execution container has Node.js and Chromium binaries, but could not resolve GitHub raw hostnames or establish the local HTTP smoke-test connection. The committed prototype's files were therefore validated by direct GitHub read-back and the isolated in-memory harness. No screenshot, live browser interaction, visual viewport audit or physical-device validation is claimed.
+
+## Responsive width specification and regression — 2027-01-01
+
+The prototype README now explicitly describes the intended 320px, 360px, 390px and 430px layouts and the unverified landscape fallback. A tenth regression case checks the committed CSS for the narrow (max-width 380px) and wider (min-width 700px) breakpoints, fluid dock width, five-column dock structure and safe-area bottom inset. This protects the authored responsive rules from accidental removal; it does not prove rendered fit at those widths.
+
+**Latest isolated-harness result: 10/10 passed, 0 failed.** The harness used exact GitHub-readback app/test/HTML/CSS content. Native `node --test` still has not been run, and browser rendering/device/assistive-technology/player validation remains outstanding.
