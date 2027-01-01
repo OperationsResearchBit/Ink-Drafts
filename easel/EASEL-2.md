@@ -1539,3 +1539,35 @@ The register currently records no separate bot driver on the CINE, CHAR or META 
 ### Next review rule
 
 Do not manufacture a critique when no bot artifact exists. Keep the blocker visible, invite a concrete scoped pickup through Easel-2MD, and independently assess the first submitted diff, source basis, UX and validation before merging its status into this register.
+
+
+## META progression draft delivery — 2027-01-01
+
+**Execution:** ChatGPT completed the ten Easel-only design drafts on `main`, one file per commit, using `chore: auto-commit progress`. No runtime, server, deployment, root README or public Wiki files were changed. All ten drafts are v1.0 design proposals and remain subject to owner/rules review; issue tickets remain open rather than being falsely marked approved.
+
+### Delivered P0 foundation
+
+- [META-01 — progression spine](drafts/49-meta-progression/PROGRESSION-SPINE.md) — [#47](https://github.com/OperationsResearchBit/Ink-Drafts/issues/47) — [commit 319d78b](https://github.com/OperationsResearchBit/Ink-Drafts/commit/319d78b5e674d0bb02400b4766434d03c78b9b7f)
+- [META-02 — portrait Home Hub / persistent Battle CTA](drafts/49-meta-progression/HOME-HUB-SPEC.md) — [#48](https://github.com/OperationsResearchBit/Ink-Drafts/issues/48) — [commit 5a9f712](https://github.com/OperationsResearchBit/Ink-Drafts/commit/5a9f71239835cab5f47392f0ae407827872868e9)
+- [META-03 — tutorial-to-campaign onboarding](drafts/49-meta-progression/TUTORIAL-CAMPAIGN-SPEC.md) — [#49](https://github.com/OperationsResearchBit/Ink-Drafts/issues/49) — [commit fb70d26](https://github.com/OperationsResearchBit/Ink-Drafts/commit/fb70d26ccd4b12ea2f4ca0c39ba51ee4fb9cdf7c)
+- [META-04 — post-match results and rewards](drafts/49-meta-progression/POST-MATCH-REWARDS-SPEC.md) — [#50](https://github.com/OperationsResearchBit/Ink-Drafts/issues/50) — [commit 1ebaa8a](https://github.com/OperationsResearchBit/Ink-Drafts/commit/1ebaa8a26958c3c7fe847372c351a7701a2fb96f)
+
+### Delivered P1 competitive and collection layer
+
+- [META-05 — Trophy Road / ranked ladder](drafts/49-meta-progression/TROPHY-ROAD-LADDER-SPEC.md) — [#51](https://github.com/OperationsResearchBit/Ink-Drafts/issues/51) — [commit e8c04ec](https://github.com/OperationsResearchBit/Ink-Drafts/commit/e8c04ecfefc498c16061bed9a9c8cc623bd3c616)
+- [META-06 — team formation and skill-compatible play](drafts/49-meta-progression/TEAM-PLAY-SPEC.md) — [#52](https://github.com/OperationsResearchBit/Ink-Drafts/issues/52) — [commit 4bd53e2](https://github.com/OperationsResearchBit/Ink-Drafts/commit/4bd53e25e394bf2f0b873075382e657ae8c08ffc)
+- [META-07 — skill-card collection / loadouts](drafts/49-meta-progression/SKILL-CARD-COLLECTION-SPEC.md) — [#53](https://github.com/OperationsResearchBit/Ink-Drafts/issues/53) — [commit 3747cb2](https://github.com/OperationsResearchBit/Ink-Drafts/commit/3747cb204b71a953c144183b09f00e898aec7ff4)
+- [META-08 — personality and dot-type unlocks](drafts/49-meta-progression/PERSONALITY-DOT-UNLOCK-SPEC.md) — [#54](https://github.com/OperationsResearchBit/Ink-Drafts/issues/54) — [commit 8dfb37f](https://github.com/OperationsResearchBit/Ink-Drafts/commit/8dfb37f07c0249870b4a46d788c2c7a00b808c96)
+
+### Delivered P2 deferred options
+
+- [META-09 — duplicate/shard economy](drafts/49-meta-progression/DUPLICATE-SHARDS-ECONOMY.md) — [#55](https://github.com/OperationsResearchBit/Ink-Drafts/issues/55) — [commit 22ecd4a](https://github.com/OperationsResearchBit/Ink-Drafts/commit/22ecd4a8efa93ac9eaadb36b455df60447f1fa50)
+- [META-10 — reward chest pacing](drafts/49-meta-progression/REWARD-CHEST-PACING.md) — [#56](https://github.com/OperationsResearchBit/Ink-Drafts/issues/56) — [commit 09210bf](https://github.com/OperationsResearchBit/Ink-Drafts/commit/09210bfcba930dd7864d47d199144dde1b32f85a)
+
+### Independent quality review and open decisions
+
+The drafts intentionally make a few strong product calls: one dominant persistent Battle action; tutorial/campaign before broad collection complexity; deterministic post-match rewards; separation of Trophy Road milestones from competitive rating; starter loadouts remain ladder-viable; identity unlocks are not strict upgrades; no-duplicate grants are preferred initially; chests/timers are deferred unless player evidence justifies them.
+
+**Cross-draft critique:** The documents define the journey and interfaces, but they are not implementation-ready specifications. They deliberately leave rating formula, party rating aggregation, exact tutorial content, card IDs/effects, dot-type rules impact, reward service authority, and numeric unlock cadence unresolved. META-01 and META-05 must not be converted into numeric progression tables until the rules owner resolves these. META-02 needs a clickable portrait prototype and device/accessibility review. META-03/04 need player comprehension and real result-state tests. META-06 needs social-safety and matchmaking decisions. META-07/08 must align with CHAR/SKILL contracts. META-09/10 remain deferred and should not be pulled into P0 scope.
+
+**Status:** Ten draft artifacts committed and registered. All ten tickets remain open for owner/rules review; no bot deliverable is being claimed. Next design pass should resolve P0 open decisions and create a single clickable Home Hub → tutorial → result → Battle loop prototype before adding more meta systems.
