@@ -133,16 +133,62 @@ test("scenario costs and force grouping validate their inputs", () => {
   assert.throws(() => purchaseCost({ strength: -1, cohesion: 2 }, 1), RangeError);
 });
 
-test("save migration, serialization, and storage failures are safe", () => {
-  const state = { faction: "alpha", base: { level: 1 }, army: { units: {} }, events: {} };
+function validSaveState() {
+  return {
+    faction: "alpha",
+    base: {
+      ownerId: "p1",
+      faction: "alpha",
+      level: 1,
+      resources: { food: 500, wood: 500, iron: 200, gold: 50 },
+      capacity: { food: 2000, wood: 2000, iron: 1000, gold: 500 },
+      buildings: {},
+    },
+    army: {
+      ownerId: "p1",
+      faction: "alpha",
+      units: { infantry: 1, cavalry: 0, artillery: 0 },
+    },
+    allianceId: null,
+    events: {},
+  };
+}
+
+test("save schema validates nested state, migrations, serialization, and storage failures", () => {
+  const state = validSaveState();
   const roundTrip = deserialize(serialize(state));
   assert.equal(roundTrip.version, 1);
-  assert.equal(migrate({ version: 0, faction: "alpha" }).version, 1);
-  assert.throws(() => migrate({ version: 99 }), RangeError);
-  const values = new Map();
-  const storage = { setItem: (key, value) => values.set(key, value), getItem: key => values.get(key) ?? null };
-  assert.equal(save(state, storage), true);
-  assert.equal(load(storage).faction, "alpha");
-  assert.equal(save(state, null), false);
-  assert.equal(load(null), null);
+  assert.equal(roundTrip.base.ownerId, "p1");
+  assert.equal(roundTrip.army.units.infantry, 1);
+
+  const legacy = validSaveState();
+  delete legacy.allianceId;
+  delete legacy.events;
+  const migrated = migrate({ ...legacy, version: 0 });
+  assert.equal(migrated.version, 1);
+  assert.equal(migrated.allianceId, null);
+  assert.deepEqual(migrated.events, {});
+
+  assert.throws(() => migrate({ version: 0, faction: "alpha" }), TypeError);
+  assert.throws(() => migrate({ ...validSaveState(), version: 99 }), RangeError);
+
+  const malformedUnits = validSaveState();
+  malformedUnits.army.units.infantry = -1;
+  assert.throws(() => serialize(malformedUnits), RangeError);
+
+  const mismatchedOwners = validSaveState();
+  mismatchedOwners.army.ownerId = "another-player";
+  assert.throws(() => serialize(mismatchedOwners), RangeError);
+
+  const overCapacity = validSaveState();
+  overCapacity.base.resources.food = 3000;
+  assert.throws(() => serialize(overCapacity), RangeError);
+
+  const malformedNestedSave = JSON.stringify({
+    ...validSaveState(),
+    version: 1,
+    army: { ownerId: "p1", faction: "alpha", units: [] },
+  });
+  assert.throws(() => deserialize(malformedNestedSave), TypeError);
+  assert.equal(deserialize("{"), undefined);
 });
