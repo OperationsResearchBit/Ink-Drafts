@@ -1263,3 +1263,35 @@ Ship Claude: the four existing Formation Clash tickets now have linked implement
 - [FC-04–FC-07 briefs](drafts/36-formation-clash-ship-handoff/README.md) are linked from their corresponding Ink-Drafts tickets. Tickets remain open for Ship's response and target-specific completion.
 - No Ink-Skirmish runtime, README, public Wiki, deployment configuration or production data was changed.
 - Ship may review/estimate now. No target-specific runtime paths are approved until the product owner confirms the target and Ship reports the exact implementation scope.
+
+
+## Formation Clash follow-on — tactics cards, skills and deck helpers — 2026-12-31
+
+**Status:** Expanded sandbox modules committed and validated. Ship handoff and issue queue updated. No production runtime integration or deployment performed.
+
+### Implemented in the disconnected Formation Clash sandbox
+
+- Added `src/core/tactics-cards.js`: `CARD_TYPES`, `createCard`, `canPlay`, `playCard`. The corrected resource key is `state.resources.action`; failed/invalid/async card effects do not commit state or change the card's zone.
+- Added `src/core/more-cards.js`: the 19-card expanded list (quick, passive and hidden).
+- Added `src/core/tactics-deck.js`, `src/core/example-cards.js` and `src/core/decks.js`: starter cards, draw/hand/field/discard zone management, deterministic injected-RNG shuffle, buildDeck, Strike and Guard templates. Copies have independent zone state; unknown IDs fail explicitly.
+- Added `src/core/skills.js` and `src/core/more-skills.js`: 12 skill records, characteristic/rank validation and a normalized-roll contested-check helper.
+- Added `tests/tactics.test.js`, included all new modules and test files in `npm run check`, and expanded the complete test suite to 23 checks.
+- Hardened state cloning/commit rules so card effects reject shared/circular/accessor/non-finite unsafe state and do not partially mutate the original; shuffle now works against a copy and commits only after successful rolls.
+
+### Verified evidence
+
+- Code/test commit [`75fe885`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/75fe8852797ddd03c74fe0de60c0cdb43a6e52ac).
+- CI: [Formation Clash Sandbox run #36](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061629079).
+- Node.js `v24.24.0`, explicit Node 24 assertion passed.
+- 25 syntax checks passed.
+- 23/23 tests passed, including catalogue-wide execution of each supplied card effect.
+- [Sandbox validation report](../sandbox/formation-clash-rules/VALIDATION.md); [full rules/placeholder inventory](../sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md).
+
+### Ship coordination / unresolved rules
+
+- [FC-04](drafts/36-formation-clash-ship-handoff/FC-04-RULES-SCOPE-SHIP-BRIEF.md) now explicitly inventories card cost/effect/target/timing/stacking/expiry/trigger/discard rules, deck composition/recycling/action refresh, skill characteristics/ranks and contested-check semantics.
+- [FC-05](drafts/36-formation-clash-ship-handoff/FC-05-CORE-RULES-SHIP-BRIEF.md) now scopes the APIs and the missing authoritative lifecycle.
+- GitHub issues [#4](https://github.com/OperationsResearchBit/Ink-Drafts/issues/4)–[#7](https://github.com/OperationsResearchBit/Ink-Drafts/issues/7) were updated with the new scope and latest evidence.
+- Important limitation: the new cards set flags/counters only. There is not yet a turn/combat resolver to consume one-shot effects, reverse passive bonuses, expire timed effects, fire hidden triggers, refresh action/draw, recycle discards or validate target visibility. The UI does not expose this catalogue. Skill rank values/formula/tie policy and all card values remain provisional placeholders.
+- Ship can review and estimate now. FC-00 still requires the owner to confirm the product/repository, rules authority or original-ruleset approval, target platform and deployment destination before any production implementation/deployment.
+- No Ink-Skirmish runtime, README, Wiki, deployment configuration or production data was changed.
