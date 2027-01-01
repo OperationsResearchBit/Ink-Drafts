@@ -28,14 +28,16 @@ export class TacticsDeck {
 
   shuffle(random = Math.random) {
     if (typeof random !== "function") throw new TypeError("random must be a function");
-    for (let i = this.drawPile.length - 1; i > 0; i -= 1) {
+    const shuffled = [...this.drawPile];
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
       const roll = random();
       if (typeof roll !== "number" || !Number.isFinite(roll) || roll < 0 || roll >= 1) {
         throw new RangeError("shuffle random values must be in [0, 1)");
       }
       const j = Math.floor(roll * (i + 1));
-      [this.drawPile[i], this.drawPile[j]] = [this.drawPile[j], this.drawPile[i]];
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
+    this.drawPile = shuffled;
     return this;
   }
 
