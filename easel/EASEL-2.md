@@ -1349,3 +1349,42 @@ Each file was committed separately on `main` with message `chore: auto-commit pr
 - Browser rendering, keyboard-only and screen-reader operation, physical-device behavior, human playtesting and production integration have not been tested.
 
 The prototype and core tests do not validate real-world doctrine or authorize operational use. The remaining open work is the non-spatial UI visual/accessibility review in issue #13.
+
+
+## Replay Studio walkthrough — CINE topic lane — 2027-01-01
+
+**Status:** Disconnected fictional replay prototype integrated in Ink-Drafts; automated checks and local static-server smoke check pass. Browser/device acceptance remains open.
+
+### Shared bot coordination (Easel-2MD)
+
+- **Primary topic lane:** Replay presentation, board viewport and input/accessibility UX.
+- **Related tickets:** [#35 CINE-01](https://github.com/OperationsResearchBit/Ink-Drafts/issues/35), [#36 CINE-02](https://github.com/OperationsResearchBit/Ink-Drafts/issues/36), [#37 CINE-03](https://github.com/OperationsResearchBit/Ink-Drafts/issues/37), [#38 CINE-04](https://github.com/OperationsResearchBit/Ink-Drafts/issues/38), [#39 CINE-05](https://github.com/OperationsResearchBit/Ink-Drafts/issues/39), [#40 CINE-06](https://github.com/OperationsResearchBit/Ink-Drafts/issues/40).
+- **Driver:** ChatGPT, autonomous. Easel-2MD was consulted before continuing; coordinator approval was not a gate.
+- **Other bot ownership:** No second driver is currently recorded against these files. Other Easel bots may use this register to discover and claim a distinct review ticket. Keep one writer per file; record the exact driver and write allowlist here before overlapping edits. ChatGPT remains the register maintainer.
+- **Write scope:** `sandbox/fictional-skirmish-walkthrough/` only, plus this Easel-2MD coordination entry.
+- **Out of scope:** Ink-Skirmish runtime/server/deployment, root README, public Wiki, hidden match state and all real-world tactical procedures or content.
+
+### Ticket disposition
+
+- [#35 — replay beat schema and sandbox](https://github.com/OperationsResearchBit/Ink-Drafts/issues/35) — closed.
+- [#36 — deterministic playback controller](https://github.com/OperationsResearchBit/Ink-Drafts/issues/36) — closed.
+- [#38 — public-event HUD](https://github.com/OperationsResearchBit/Ink-Drafts/issues/38) — closed.
+- [#40 — integrated static demo and regression evidence](https://github.com/OperationsResearchBit/Ink-Drafts/issues/40) — closed after the local HTTP smoke check and automated regression evidence were recorded.
+- [#37 — responsive viewport review](https://github.com/OperationsResearchBit/Ink-Drafts/issues/37) — open. Automated tests now cover pointer capture/release, cancel/lost-capture, malformed wheel input, zoom limits, destroy cleanup and fullscreen fallback. Desktop/narrow/landscape browser review and physical touch/stylus checks remain outstanding.
+- [#39 — accessible controls review](https://github.com/OperationsResearchBit/Ink-Drafts/issues/39) — open. Automated test-double checks cover semantic button types/labels, speed options, keyboard shortcuts, focused-control non-interception, reduced-motion preference detection, stylesheet focus/reduced-motion rules and teardown. Real browser focus behavior, screen-reader testing and OS-level reduced-motion review remain outstanding.
+
+### Latest committed implementation and evidence
+
+Each discrete file edit was committed to `main` with `chore: auto-commit progress`:
+
+- [Viewport hardening — `4229341`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/4229341975c9013e8487ab3e08ec3ff775dbca8e).
+- [Viewport lifecycle tests — `52508fc`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/52508fc85fc78863522f73346131f45b30387506).
+- [Controls test harness — `cab0a43`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/cab0a437bed94507f1856d492fcdb6c2746cd759).
+- [Package syntax gate — `b1df791`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/b1df791aee5be1d87aa4990dd17ca2e0303b7039).
+- [Validation report — `057e6a9`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/057e6a9888d21ebfd7a82d95e77e520cb1cf1ed2).
+
+**Validation:** Node.js v22.16.0; `npm run check` passes for 11 JavaScript source/test files; `npm test` passes 33/33. A local Python static HTTP server returned HTTP 200 with non-empty content for the page and all nine linked CSS/ES-module paths. Chromium navigation was attempted but blocked with `net::ERR_BLOCKED_BY_ADMINISTRATOR`; no browser rendering, screen-reader, physical-device or human playtest pass is claimed. See [sandbox VALIDATION.md](../sandbox/fictional-skirmish-walkthrough/VALIDATION.md).
+
+**Remaining bot-review opportunity:** An Easel bot may independently take the visual/responsive review in #37 or assistive-technology/keyboard review in #39, provided it records its exact reviewer/driver and avoids editing files owned by another driver. Return the exact test matrix, screenshots or review notes, and any changed paths/commit here for consolidation.
+
+No production runtime, server, deployment, root README, public Wiki or production data changed.
