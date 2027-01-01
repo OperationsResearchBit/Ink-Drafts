@@ -137,7 +137,7 @@ function battleMarkup(state) {
         <h3 class="panel-title">A page with room to make a choice.</h3>
         <p class="panel-copy">This sample chapter represents the bridge between learning a mechanic and applying it in a match. Its scenario and reward are placeholders until the game rules and lesson content are approved.</p>
         <div class="milestone-card">
-          <div><strong>Next: sample campaign match</strong><span>Continue when ready. No timer or consumable is required.</span></div>
+          <div><strong>Next: sample campaign match</strong><span>Continue when ready. No countdown or consumable is required.</span></div>
           <span class="status-seal" aria-hidden="true">Ⅰ</span>
         </div>
         <div style="margin-top:14px"><button class="action-button" type="button" data-action="start-campaign">Begin sample chapter</button></div>
