@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#302118">
+  <meta name="description" content="Disconnected Ink Skirmish painter-hub navigation prototype.">
+  <title>Ink Skirmish — Painter's Workshop Prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="brand-header">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div class="brand-copy">
+        <p class="eyebrow">THE PAINTER'S WORKSHOP</p>
+        <h1 id="brand-title">Ink Skirmish</h1>
+      </div>
+      <p class="prototype-stamp">EASEL<br>CONCEPT</p>
+    </header>
+
+    <div id="screen-content" class="screen-content" tabindex="-1" aria-live="polite" aria-atomic="true">
+      <section class="paper-panel loading-panel" aria-labelledby="loading-title">
+        <p class="eyebrow">OPENING THE FOLIO</p>
+        <h2 id="loading-title">Preparing the worktable…</h2>
+      </section>
+    </div>
+
+    <p id="status-message" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+
+  <nav id="main-dock" class="main-dock" aria-label="Main destinations">
+    <button class="dock-link" type="button" data-destination="army" aria-controls="screen-content">
+      <span class="dock-symbol" aria-hidden="true">♜</span>
+      <span class="dock-label">Army</span>
+    </button>
+    <button class="dock-link" type="button" data-destination="road" aria-controls="screen-content">
+      <span class="dock-symbol" aria-hidden="true">⌁</span>
+      <span class="dock-label">Road</span>
+    </button>
+    <button class="battle-action" type="button" data-action="battle" aria-label="Battle">
+      <span class="battle-seal" aria-hidden="true">⚔</span>
+      <span class="dock-label">Battle</span>
+    </button>
+    <button class="dock-link" type="button" data-destination="studio" aria-controls="screen-content">
+      <span class="dock-symbol" aria-hidden="true">◉</span>
+      <span class="dock-label">Studio</span>
+    </button>
+    <button class="dock-link" type="button" data-destination="folio" aria-controls="screen-content">
+      <span class="dock-symbol" aria-hidden="true">▤</span>
+      <span class="dock-label">Folio</span>
+    </button>
+  </nav>
+
+  <noscript>
+    <p class="no-script">This concept uses a small local interaction script. Enable JavaScript to explore the prototype.</p>
+  </noscript>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
