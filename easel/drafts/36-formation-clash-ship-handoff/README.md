@@ -14,6 +14,10 @@ The prototype is located at sandbox/formation-clash-rules/ in Ink-Drafts. It is 
 
 **Ship can review, estimate and report blockers against these briefs now. Do not port, wire into a runtime, or deploy until the project owner confirms the target game/repository, deployment destination and rule authority.** Do not infer that Ink-Skirmish is the target. A standalone Formation Clash game and an Ink-Skirmish feature are different products and have different contracts.
 
+## Owner decision gate
+
+Start with [FC-00 — Owner decisions and Ship intake](FC-00-OWNER-DECISIONS.md). It consolidates the required product target, rules authority, deployment destination and operating-model decisions, plus Ship's pre-implementation intake checklist. Ship can assess and estimate while these remain open; runtime implementation and deployment cannot begin by assumption.
+
 ## Ticket map and handoff files
 
 | Existing ticket | Ship handoff brief | Intended outcome |
