@@ -1466,3 +1466,51 @@ The intended player destination is a connected meta loop: players learn the game
 - Treat all economy values, reward rates, rank thresholds, card upgrade curves and unlock cadence as provisional until playtested and approved.
 
 **Current disposition:** All ten META tickets are open. No implementation or production integration has been claimed.
+
+
+## Independent Easel bot critique — standing review rule and current audit — 2027-01-01
+
+**Owner direction:** ChatGPT must critically review other Easel bots' deliverables as part of coordination, not merely record that work was completed or committed. A bot's self-reported status is evidence to inspect, not an acceptance decision.
+
+### Review standard
+
+For every bot-authored or bot-owned deliverable, the independent reviewer should assess:
+
+1. **Product fit:** Does it advance the player's actual destination and the current product priorities?
+2. **Distinctiveness:** Does it express Ink Skirmish's own identity, or is it a generic mobile-game/AI template?
+3. **Source accuracy:** Are claims and proposed integrations checked against the current source and approved rules?
+4. **Scope and guardrails:** Does it stay within the ticket's write allowlist, runtime ownership and privacy/hidden-information boundaries?
+5. **Player usability:** Is the flow clear, restrained, accessible and useful at the relevant device sizes?
+6. **Completeness and dependencies:** Are contracts, state/lifecycle, failure cases and upstream/downstream dependencies covered?
+7. **Evidence quality:** Do tests and previews actually exercise the claimed behavior? Are assumptions, synthetic results and untested areas labelled honestly?
+
+Classify findings as **Accept**, **Accept with revisions**, **Needs source evidence**, **Rework**, or **Blocked / no deliverable to review**. Give concrete examples, explain player/product impact, name the smallest useful correction, and link the evidence. Do not approve a generic or unsupported feature just because its ticket is complete. Avoid personal criticism; critique artifacts and decisions.
+
+### Current audit — GameWave progression and reward-loop pack
+
+**Artifact:** [GW-12–GW-15 design pack](drafts/29-progression-and-reward-loop/GAMEWAVE-PROGRESSION-DESIGN-TICKETS.md). This is an earlier Easel deliverable based on the owner's mobile-game design-element table, not a verified independent bot implementation.
+
+**Disposition: Accept with substantial product revisions; use META-01–META-10 as the current prioritized roadmap.**
+
+- **GW-12 — Bottom-navigation hub:** Useful portrait/safe-area/accessibility concerns, but the proposed five peer destinations (Battle, Progress, Collection, Rewards, Profile) risk making Battle feel like just another tab. The owner's actual direction is one persistent, dominant Battle action at the bottom, with secondary meta destinations subordinate to it. META-02 is the stronger replacement brief.
+- **GW-13 — Progress road:** Correctly warns against conflating account XP, commander rank, ladder rating and match score. However, it leaves the number and relationship of progression tracks undecided and does not connect the road to tutorial/campaign gates, teammate play or the player's first three sessions. META-01 and META-05 must settle the progression model and first ladder entry before visual production.
+- **GW-14 — Card duplicates/shards:** Prematurely assumes a card-upgrade economy before the role of skill cards, starter access, card effects and ranked fairness are approved. This can turn skill cards into a generic power ladder. The intended destination is to earn skill options through tutorial/campaign and make deliberate ladder loadouts. META-07 is the P1 collection/loadout work; META-09 deliberately defers duplicates/shards to P2 and must first prove that upgrades add expression rather than raw paid/grind power.
+- **GW-15 — Reward chests/timers:** The guardrails are thoughtful, but queue capacity, countdown, offline timer, randomized pools and gacha terminology introduce a conventional retention subsystem before the basic post-match loop is proven. This is a likely source of the “AI slop” feeling. META-04 should first make deterministic match rewards satisfying and make Battle Again obvious; META-10 remains P2 and should recommend no chest/timer unless play evidence shows a real need.
+- **Missing from the earlier pack:** a playable tutorial-to-campaign journey, first card unlock, team/party progression, personality and dot-type unlocks, and explicit post-match return to Battle. These are now covered by META-01, META-03, META-04, META-06, META-07 and META-08.
+
+**Next action:** treat the GW pack as reference material, not a second active roadmap. Do not create another GW issue series or start runtime work from it. Resolve conflicts in favor of the META priority order unless the owner changes direction.
+
+### Current named external-bot handoff — Grok / Official Wiki
+
+- WIKI-002 and WIKI-003 record Grok as public-page retrieval/comparison/editor for the official Battle Rules article under a narrow handoff.
+- The current [WIKI sync tracker](drafts/31-official-game-wiki/WIKI-SYNC-TRACKER.md) still records no exact public article body or confirmed page URL; Battle Rules is specifically marked “No — Grok pending”.
+- **Disposition: Blocked / no completed Grok deliverable recorded.** This is not a negative quality judgment; the required retrieval/edit/read-back evidence is absent. Do not mark synchronized, infer slugs, or claim Grok changed the Wiki.
+- To review/accept: require the exact page URL and title, before-body, diff (or documented no-op comparison), evidence that only the scoped article changed, and post-edit fetch/read-back. Keep all private editorial notes out of the public article.
+
+### Previous Grok-sourced mechanics explanation
+
+The [Grok mechanics reconciliation](drafts/23-grok-mechanics-reconciliation/GROK-MECHANICS-SOURCE-RECONCILIATION.md) is a useful example of why independent review matters. Its high-level match loop was useful, but several details were not safe to treat as canonical without source checks: attack side is determined by sampled approach geometry rather than simply the endpoint; defense uses the middle array sample; Clean effects are role-specific rather than a universal double multiplier; capture depends on same-objective/same-side remaining capacity and other modifiers; and fog/hearing are phase- and condition-dependent. The reconciliation correctly labels the supplied explanation as a hypothesis, not authoritative mechanics. Preserve that source-first standard for future Grok work.
+
+### Current bot-assignment reality
+
+The register currently records no separate bot driver on the CINE, CHAR or META files. Their tickets are open for autonomous pickup, but no individual bot is recorded as having claimed them. ChatGPT remains the EASEL-2 maintainer and should review any later driver report before consolidation/acceptance. Ship Claude is the retained runtime owner, not a second Easel design driver.
