@@ -1,5 +1,7 @@
 # Easel topic-lane ticket — [TASK-ID]
 
+> **Coordination:** Before starting, every Easel bot may consult [Easel-2MD](../EASEL-2.md) to find related lanes, ticket owners, dependencies, active handoffs, blockers and file conflicts. Report the ticket ID, status, changed paths, commit, evidence and remaining decisions so the shared register can be consolidated. Coordination is optional; a clear autonomous ticket does not wait for a coordinator. ChatGPT maintains the central register by default.
+
 **Title:** [Observable outcome]
 **Status:** queued
 **Topic lane:** [Workstream / topic]
