@@ -8,6 +8,18 @@ The workflow definition was updated on `main` in [commit `9adcf9b`](https://gith
 
 **Validation status:** no matching completed Actions run is visible yet for the new workflow configuration. The latest completed code-bearing test result remains run #11 on Node.js 22.24.0, recorded below. Do not claim the Node.js 24 action upgrade or version assertion passed until a run on that configuration is visible and successful.
 
+## Tactics catalogue-wide regression validation
+
+The full expanded card-effect regression was added and verified on exact commit [`75fe8852797ddd03c74fe0de60c0cdb43a6e52ac`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/75fe8852797ddd03c74fe0de60c0cdb43a6e52ac):
+
+- Workflow: Formation Clash Sandbox, run #36 ([run details](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061629079)).
+- Job `validate`: completed successfully.
+- Node.js: `v24.24.0`; explicit Node 24 version assertion passed.
+- `npm run check`: passed (25 syntax checks).
+- `npm test`: 23 passed, 0 failed, cancelled, skipped or todo.
+
+The added catalogue-wide test executes all 19 cards in `MORE_CARDS` against a state with sufficient action points and verifies their provisional flags/counters and final zones. This complements the focused card atomicity/target/deck tests and the 14 core/UI tests.
+
 ## Expanded tactics/skills and Node.js 24 validation
 
 The expanded card/deck/skill prototype and latest state-safety checks passed the updated workflow on exact commit [`0cf0e54f93afbce2409cccf2c66eeb311041a575`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0cf0e54f93afbce2409cccf2c66eeb311041a575):
