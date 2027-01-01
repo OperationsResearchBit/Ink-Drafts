@@ -18,7 +18,7 @@ The latest core-code/test snapshot was validated by [Formation Clash Sandbox CI 
 - `npm run check`: passed.
 - `npm test`: 14 passed, 0 failed.
 
-The workflow configuration was upgraded on `main` to `actions/checkout@v7`, `actions/setup-node@v7`, Node.js 24 and an explicit major-version assertion. This updated configuration is now verified by [Formation Clash Sandbox run #34](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061497372) on code-bearing commit [`0cf0e54`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0cf0e54f93afbce2409cccf2c66eeb311041a575): Node.js `v24.24.0`, runtime-major assertion passed, 25 syntax checks passed, and 22/22 tests passed.
+The workflow configuration was upgraded on `main` to `actions/checkout@v7`, `actions/setup-node@v7`, Node.js 24 and an explicit major-version assertion. This updated configuration is now verified by [Formation Clash Sandbox run #36](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061629079) on code-bearing commit [`75fe885`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/75fe8852797ddd03c74fe0de60c0cdb43a6e52ac): Node.js `v24.24.0`, runtime-major assertion passed, 25 syntax checks passed, and 23/23 tests passed, including all expanded card effects.
 
 All of this certifies only the disconnected Ink-Drafts sandbox. It is not proof of target-repo CI, browser compatibility, multiplayer integrity, staging, hosting or production deployment. See the sandbox [VALIDATION.md](../../../sandbox/formation-clash-rules/VALIDATION.md) for the detailed evidence record.
 
