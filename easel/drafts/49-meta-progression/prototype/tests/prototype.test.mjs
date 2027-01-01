@@ -6,6 +6,7 @@ import {
   MEDIA_OPTIONS,
   battleActionLabel,
   createInitialState,
+  mountPrototype,
   renderScreen,
   transitionState
 } from "../app.mjs";
@@ -140,4 +141,96 @@ test("campaign and match transitions reject out-of-order completion", () => {
   state = transitionState(state, { type: "COMPLETE_TUTORIAL" });
   const prematureMatchComplete = transitionState(state, { type: "COMPLETE_MATCH" });
   assert.equal(prematureMatchComplete, state, "campaign chapter must start before its match can complete");
+});
+
+
+test("mounted UI wires dock, tutorial, campaign, result and Studio interactions", () => {
+  let dockClick;
+  let contentClick;
+  let rendered = "";
+  let statusText = "";
+  const attrs = {};
+  const labelNode = { textContent: "Battle" };
+  const battleButton = {
+    dataset: { action: "battle" },
+    setAttribute(name, value) { attrs[name] = value; },
+    querySelector(selector) { return selector === ".dock-label" ? labelNode : null; }
+  };
+  const navButtons = DESTINATIONS.map((destination) => ({
+    dataset: { destination },
+    attrs: {},
+    setAttribute(name, value) { this.attrs[name] = value; },
+    removeAttribute(name) { delete this.attrs[name]; }
+  }));
+  const content = {
+    addEventListener(type, callback) { if (type === "click") contentClick = callback; },
+    set innerHTML(value) { rendered = value; },
+    get innerHTML() { return rendered; }
+  };
+  const status = { set textContent(value) { statusText = value; }, get textContent() { return statusText; } };
+  const dock = {
+    addEventListener(type, callback) { if (type === "click") dockClick = callback; },
+    querySelectorAll(selector) { return selector === "[data-destination]" ? navButtons : []; },
+    querySelector(selector) { return selector === '[data-action="battle"]' ? battleButton : null; }
+  };
+  const doc = {
+    getElementById(id) {
+      return id === "screen-content" ? content
+        : id === "status-message" ? status
+        : id === "main-dock" ? dock
+        : null;
+    }
+  };
+  const mounted = mountPrototype(doc);
+  assert.ok(mounted, "mount should attach to the required shell nodes");
+  assert.match(rendered, /YOUR PAINTER'S DESK/);
+
+  const dispatchDock = (destination, action) => {
+    const destButton = destination ? navButtons.find((button) => button.dataset.destination === destination) : null;
+    const actButton = action ? battleButton : null;
+    dockClick({
+      target: {
+        closest(selector) {
+          if (selector === "[data-destination]") return destButton;
+          if (selector === "[data-action]") return actButton;
+          return null;
+        }
+      }
+    });
+  };
+  const dispatchContent = (action, medium) => {
+    const actionButton = action ? { dataset: { action } } : null;
+    const mediumButton = medium ? { dataset: { medium } } : null;
+    contentClick({
+      target: {
+        closest(selector) {
+          if (selector === "[data-action]") return actionButton;
+          if (selector === "[data-medium]") return mediumButton;
+          return null;
+        }
+      }
+    });
+  };
+
+  dispatchDock("road", null);
+  assert.equal(mounted.getState().section, "road");
+  assert.equal(navButtons.find((button) => button.dataset.destination === "road").attrs["aria-current"], "page");
+  dispatchDock(null, "battle");
+  assert.equal(mounted.getState().screen, "tutorial");
+  dispatchContent("complete-tutorial", null);
+  assert.equal(mounted.getState().screen, "campaign");
+  dispatchContent("start-campaign", null);
+  assert.equal(mounted.getState().screen, "match");
+  dispatchContent("complete-match", null);
+  assert.equal(mounted.getState().screen, "result");
+  assert.equal(battleButton.attrs["aria-label"], "Battle Again");
+  dispatchDock(null, "battle");
+  assert.equal(mounted.getState().screen, "match");
+  assert.equal(labelNode.textContent, "Battle");
+
+  dispatchDock("studio", null);
+  dispatchContent(null, "powder");
+  assert.equal(mounted.getState().selectedMedium, "powder");
+  assert.match(rendered, /data-medium="powder"/);
+  assert.match(statusText, /Powder sample selected/);
 });
