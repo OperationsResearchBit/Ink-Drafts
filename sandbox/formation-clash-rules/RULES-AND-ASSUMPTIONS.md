@@ -81,3 +81,49 @@ They do **not** provide the game rules that make the cards fully functional:
 - Skill checks are not connected to unit characteristics, training, scenario checks or authoritative combat.
 
 Do not treat these helper APIs or numeric examples as a complete or approved card/skill system. FC-04 must resolve the rules; FC-05 must implement the authoritative effect/turn/trigger lifecycle; FC-06 must present target/hand/field/trigger states truthfully.
+
+
+### Explicit card values and flags
+
+| Card ID | Cost (actions) | Placeholder effect | Status |
+|---|---:|---|---|
+| `quick-strike` | 1 | next attack +1 | Provisional |
+| `feint` | 1 | ignore target defense bonus on next attack | Provisional |
+| `volley` | 2 | next attack +3 | Provisional |
+| `rally` | 1 | refund 1 action | Provisional |
+| `patch-up` | 1 | heal 2, capped at max health (default max 10 in helper) | Provisional |
+| `reposition` | 1 | movement +1 this turn | Provisional |
+| `command` | 0 | draw +1 | Provisional |
+| `overwatch` | 2 | defense +1 and retaliation +1 until next turn | Provisional |
+| `focus-fire` | 2 | selected target's incoming attacks receive +2 this turn | Provisional |
+| `shield-wall` | 1 | defense +1 while in play | Provisional |
+| `entrench` | 2 | defense +2 while in play | Provisional |
+| `sharpshooters` | 3 | accuracy +2 while in play | Provisional |
+| `supply-line` | 2 | action income +1 at turn start | Provisional |
+| `discipline` | 1 | immune to Shaken | Provisional |
+| `field-works` | 3 | defense +3, movement -1 | Provisional |
+| `scout-screen` | 2 | enemy attack accuracy -1 while in play | Provisional |
+| `countercharge` | 1 | retaliation damage +2 on attack trigger | Provisional |
+| `smoke-screen` | 1 | opponent next attack penalty -2 | Provisional |
+| `reserve-line` | 2 | prevent the first break once this turn | Provisional |
+| `flank` | 2 | next attack +2 and ignore terrain penalties | Provisional |
+| `ambush-fire` | 1 | deal 2 damage when an enemy enters your zone | Provisional |
+
+### Explicit skill list and rank values
+
+| Skill ID | Characteristic | Rank | Status |
+|---|---|---|---|
+| `leadership` | fellowship | trained | Provisional |
+| `endurance` | toughness | trained | Provisional |
+| `discipline` | willpower | trained | Provisional |
+| `willpower` | willpower | untrained | Provisional |
+| `scouting` | perception | trained | Provisional |
+| `engineering` | intelligence | untrained | Provisional |
+| `medicine` | intelligence | untrained | Provisional |
+| `marksmanship` | agility | trained | Provisional |
+| `brawling` | strength | trained | Provisional |
+| `initiative` | agility | trained | Provisional |
+| `logistics` | intelligence | expert | Provisional |
+| `morale` | willpower | trained | Provisional |
+
+Helper rank bonuses are untrained 0, trained 1 and expert 2. These values, the normalized roll range [0,1], and the rule that ties fail the acting check are provisional code examples, not approved or sourced rules.
