@@ -1215,3 +1215,18 @@ The project owner must still identify the target product/repository and deployme
 ### Notice to Ship Claude
 
 Ship Claude: the four existing Formation Clash tickets now have linked implementation briefs under the canonical Easel-2MD register. Please assess the package as a coordinated feature, confirm or request the target/rules decisions, report architecture/deployment constraints and identify any retained-work conflicts before implementation. This register note and the brief links are the Ship handoff; no claim is made that a direct message was sent or that the implementation has been accepted, deployed or shipped.
+
+
+## Formation Clash handoff — owner gate and core prototype hardening — 2026-12-31
+
+**Status:** Handoff package expanded and core prototype hardened; no production runtime assigned or deployed.
+
+- New [FC-00 owner decisions and Ship intake brief](drafts/36-formation-clash-ship-handoff/FC-00-OWNER-DECISIONS.md) consolidates the target product/repository, rules authority, deployment destination, operating model and Ship's source/overlap assessment.
+- Updated [handoff index](drafts/36-formation-clash-ship-handoff/README.md) points to FC-00 as the entry gate before FC-04 through FC-07.
+- FC-05 sandbox reference improvements: nested save-state schema validation and explicit v0 optional-container migration; alliance IDs are canonicalized; score overflow is rejected without mutation; failed event effects preserve both deck and state; faction score overflow is rejected; clash participants must have distinct owners and cannot share unit state.
+- Added corresponding core regression cases in `tests/core.test.js`. These are defensive prototype checks only; they do not approve any provisional rules or establish server authority.
+- The earlier verified CI run [53059726269](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53059726269) passed syntax checks and 14/14 tests on commit [`d7a62c6`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/d7a62c6583f988a9aeed09d6292513bfa6846065). Later core hardening commits have not yet been verified by a completed CI run; do not extend that pass claim to the newer source until a matching run completes.
+- Tickets [#4](https://github.com/OperationsResearchBit/Ink-Drafts/issues/4)–[#7](https://github.com/OperationsResearchBit/Ink-Drafts/issues/7) remain open with their Ship implementation briefs linked. Ship can review and estimate; target/rules/deployment decisions remain owner-gated.
+- No Ink-Skirmish runtime, public README, Wiki, deployment configuration or production data was changed. The sandbox remains disconnected.
+
+**Ship notice:** Please start from FC-00, check the intended target and current retained work, then report target architecture, exact prospective runtime paths, dependencies and release constraints. This is recorded via Easel-2MD; no direct Ship message or implementation acceptance is claimed.
