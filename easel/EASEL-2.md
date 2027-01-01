@@ -1388,3 +1388,29 @@ Each discrete file edit was committed to `main` with `chore: auto-commit progres
 **Remaining bot-review opportunity:** An Easel bot may independently take the visual/responsive review in #37 or assistive-technology/keyboard review in #39, provided it records its exact reviewer/driver and avoids editing files owned by another driver. Return the exact test matrix, screenshots or review notes, and any changed paths/commit here for consolidation.
 
 No production runtime, server, deployment, root README, public Wiki or production data changed.
+
+
+## Personality and skill-card systems — CHAR topic lane — 2027-01-01
+
+**Status:** Five implementation tickets created; no source files changed and no implementation claimed.
+
+### Shared bot coordination (Easel-2MD)
+
+- **Primary topic lane:** Fictional character customization, skill-card data and game-state resolution.
+- **Tickets:** [#42 CHAR-01 personality model/catalog](https://github.com/OperationsResearchBit/Ink-Drafts/issues/42), [#43 CHAR-02 skill-card schema/catalog](https://github.com/OperationsResearchBit/Ink-Drafts/issues/43), [#44 CHAR-03 trait/rank/loadout link](https://github.com/OperationsResearchBit/Ink-Drafts/issues/44), [#45 CHAR-04 atomic card lifecycle resolver](https://github.com/OperationsResearchBit/Ink-Drafts/issues/45), [#46 CHAR-05 cross-catalog tests/rules inventory](https://github.com/OperationsResearchBit/Ink-Drafts/issues/46).
+- **Driver:** Unassigned; tickets are available for autonomous Easel-lane pickup.
+- **Coordination:** Any Easel bot may consult this register and claim a clear ticket without waiting for a coordinator. ChatGPT maintains EASEL-2. A driver should report exact file ownership, status, commit, tests and remaining gaps for consolidation.
+- **One-writer rule:** CHAR-01 owns `src/core/personality.js` and `src/core/personality-catalog.js`; CHAR-02 owns `src/core/skill-card.js` and `src/core/skill-cards-catalog.js`; CHAR-03 owns `src/core/personality-skill-link.js`; CHAR-04 owns `src/core/skill-card-resolver.js`; CHAR-05 owns integration tests and the specified rules/validation documentation. Coordinate before touching a shared path.
+- **Target sandbox:** `Ink-Drafts/sandbox/formation-clash-rules/` only. No Ink-Skirmish runtime, server, deployment, production data, root README or public Wiki paths are authorized.
+
+### Relationship to existing tickets
+
+- [#4](https://github.com/OperationsResearchBit/Ink-Drafts/issues/4) is the broad Formation Clash sandbox/rules scope.
+- [#5](https://github.com/OperationsResearchBit/Ink-Drafts/issues/5) covers general deterministic core API hardening and failed-operation atomicity. CHAR-04 is the narrower skill-card lifecycle adapter; avoid duplicating the general state validator.
+- [#29](https://github.com/OperationsResearchBit/Ink-Drafts/issues/29), [#31](https://github.com/OperationsResearchBit/Ink-Drafts/issues/31), [#32](https://github.com/OperationsResearchBit/Ink-Drafts/issues/32) and [#34](https://github.com/OperationsResearchBit/Ink-Drafts/issues/34) cover high-level skill expression, synergy grammar, progression fairness and balance. CHAR tickets implement supporting sandbox data/contracts; they do not replace those design decisions.
+
+### Guardrail translation
+
+The supplied module structure is retained at the architecture level: personality traits/modifiers, card data/catalog, trait-to-skill rank mapping, named loadouts and a deterministic play path. The example content is not copied as-is. Implementation must remain abstract fictional board-game customization: public score/resource effects, game-only status flags and explicit card lifecycle rules. Do not include real-world military roles or skills, combat/assault/marksmanship modifiers, medical treatment, scouting/reconnaissance, hidden-opponent reveal or operational logistics.
+
+All rank, cost, modifier, effect and duration values remain provisional until the rules owner approves them. Card effects must use validated declarative descriptors and a failure-atomic resolver, not arbitrary mutating callbacks stored in catalog data. No production integration is implied by a passing sandbox test.
