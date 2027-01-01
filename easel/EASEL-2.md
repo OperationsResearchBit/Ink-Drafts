@@ -1295,3 +1295,19 @@ Ship Claude: the four existing Formation Clash tickets now have linked implement
 - Important limitation: the new cards set flags/counters only. There is not yet a turn/combat resolver to consume one-shot effects, reverse passive bonuses, expire timed effects, fire hidden triggers, refresh action/draw, recycle discards or validate target visibility. The UI does not expose this catalogue. Skill rank values/formula/tie policy and all card values remain provisional placeholders.
 - Ship can review and estimate now. FC-00 still requires the owner to confirm the product/repository, rules authority or original-ruleset approval, target platform and deployment destination before any production implementation/deployment.
 - No Ink-Skirmish runtime, README, Wiki, deployment configuration or production data was changed.
+
+
+## Formation Clash handoff refinement — card/skill release scope and UI acceptance — 2026-12-31
+
+**Status:** Ship briefs and tickets now cover the supplied additional tactics/skills proposal. No runtime integration or deployment has been performed.
+
+- [FC-00](drafts/36-formation-clash-ship-handoff/FC-00-OWNER-DECISIONS.md) asks the project owner to explicitly include cards/skills in the first release or defer them.
+- [FC-04](drafts/36-formation-clash-ship-handoff/FC-04-RULES-SCOPE-SHIP-BRIEF.md) now lists card play windows, costs/effects, hidden triggers, passive expiry/removal, deck lifecycle, skills and contested-check rules as required source/approval decisions.
+- [FC-05](drafts/36-formation-clash-ship-handoff/FC-05-CORE-RULES-SHIP-BRIEF.md) now includes explicit acceptance criteria for authoritative card cost/play, one-shot effect consumption, passive removal, hidden triggers, target authorization, turn refresh/draw/discard lifecycle and skill progression/roll semantics.
+- [FC-06](drafts/36-formation-clash-ship-handoff/FC-06-UI-SHIP-BRIEF.md) now includes conditional player-facing requirements for card zones, legal play, targets, hidden information, effect timing and accessible skill-check explanation.
+- [FC-07](drafts/36-formation-clash-ship-handoff/FC-07-VALIDATION-AND-DEPLOYMENT-SHIP-BRIEF.md) cites the latest Node 24 CI result.
+- Issues [#4](https://github.com/OperationsResearchBit/Ink-Drafts/issues/4), [#5](https://github.com/OperationsResearchBit/Ink-Drafts/issues/5), [#6](https://github.com/OperationsResearchBit/Ink-Drafts/issues/6) and [#7](https://github.com/OperationsResearchBit/Ink-Drafts/issues/7) are updated. They remain open pending Ship's target-specific work and the FC-00 decision.
+
+**Latest verified prototype:** code commit [`75fe885`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/75fe8852797ddd03c74fe0de60c0cdb43a6e52ac), Actions [run #36](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061629079), Node.js 24.24.0, version assertion passed, 25 syntax checks passed, 23/23 tests passed.
+
+**Unresolved:** this catalogue is not a complete combat/card implementation. No runtime resolver consumes one-shot flags, removes passive effects, expires timed effects, executes hidden triggers, refreshes action/draw or validates targets authoritatively. All numeric values and skill-check formula are provisional. The target repository, rules authority, first-release card scope and deployment destination still require owner confirmation. Easel has not changed any production runtime or deployment files.
