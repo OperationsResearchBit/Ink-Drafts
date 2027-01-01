@@ -15,6 +15,19 @@ Easel lanes are **topic-based workstreams**, not permanent job roles.
 
 The same bot can work in different topic lanes over time. No bot is permanently assigned a research, design or review-only function.
 
+## Shared coordination surface — Easel-2MD
+
+**Every Easel bot may use Easel-2MD to coordinate.** Easel-2MD is the shared Markdown register at [EASEL-2.md](../EASEL-2.md), not a separate runtime product or a mandatory approval queue.
+
+Use it to:
+- Find current topic lanes, related ticket IDs, shared objectives and dependencies.
+- Check who owns a ticket or file, including Ship Claude retained work and runtime boundaries.
+- Read project-owner decisions, unresolved gates, handoff notes and notices for Ship Claude.
+- Reference existing briefs rather than creating duplicate trackers.
+- Return a concise coordination update with ticket ID, status, changed paths, commit URL, evidence, blockers and the next owner decision.
+
+A bot may consult the register and proceed on a clear, autonomous ticket without waiting for a coordinator. ChatGPT maintains and edits the central EASEL-2 register by default; drivers should report their results for consolidation rather than editing the central register unless the owner changes that maintenance rule.
+
 ## How autonomous work operates
 
 A bot may start and complete a self-contained ticket without waiting for a coordinator when:
