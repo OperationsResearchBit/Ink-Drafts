@@ -36,7 +36,7 @@ The concept intentionally omits chest slots/timers, daily claims, shards, duplic
 - `styles.css` — paper/wood visual system, responsive layout, focus and reduced-motion styles.
 - `app.mjs` — pure state transitions and DOM rendering.
 - `tests/prototype.test.mjs` — automated contract/regression checks (added by META-12).
-- `VALIDATION.md` — exact validation evidence and remaining manual checks (added by META-12).
+- [Validation record](VALIDATION.md) — exact validation evidence and remaining manual checks (added by META-12).
 
 ## Status boundary
 
