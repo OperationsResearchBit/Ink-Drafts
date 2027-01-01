@@ -1692,3 +1692,13 @@ The prototype expresses the navigation split and workshop preview without adopti
 **Scope:** all writes remained inside `Ink-Drafts/easel/drafts/49-meta-progression/prototype/` and this central register. No Ink-Skirmish runtime, server, deployment, root README or public Wiki files were changed. No runtime authorization was created.
 
 **Disposition:** #57 and #58 stay open for owner review and the manual checks listed above. Do not call the prototype shipped or close META-02 based only on automated tests.
+
+## META P0 journey coverage extension — 2027-01-01
+
+**Guardrail decision:** PASS for a disconnected, illustrative campaign-to-first-match UX flow in the existing prototype. The first prototype pass omitted the campaign bridge between tutorial and result, so it did not yet represent the full P0 journey in META-01/#47 and META-03/#49.
+
+- META-11 #57 now explicitly extends its existing exact path scope to cover tutorial completion → introductory campaign → sample match → result/progress placeholder → Battle Again.
+- META-12 #58 continues to own only the existing test and validation paths. Tests must cover the full state sequence and prohibit invented card IDs/effects, reward values, rating formulas and campaign thresholds.
+- The flow must remain clearly labelled as sample UX. No live match simulation, game rules, runtime, server, account, reward service, analytics or deployment integration.
+- No new files or additional writer are introduced; existing path ownership remains disjoint and unchanged.
+- Acceptance gap identified through independent review of META-01/#47, META-03/#49, META-04/#50 against the prototype: the original prototype skipped the campaign-to-match bridge. This is a real completeness issue, not a cosmetic preference. It must be closed before describing the P0 prototype as covering the full journey.
