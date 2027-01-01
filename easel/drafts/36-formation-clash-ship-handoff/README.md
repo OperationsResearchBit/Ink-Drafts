@@ -55,6 +55,20 @@ FC-05 depends on FC-04. FC-06 depends on the stable API/state contract from FC-0
 - No browser, screen-reader, physical-device, multiplayer, live-server, production integration or deployment validation is claimed.
 - The sandbox core has since received schema-level save validation, canonical alliance identifiers, participant ownership checks, event-failure atomicity and score-overflow guards; the code-bearing commit `28047d9` passed CI run [#11](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53060580344) with 14/14 tests. These safeguards remain prototype-only. Production still requires target-specific server authority, authenticated ownership, transactional persistence, concurrency/idempotency, trusted random results, migrations, security controls and real deployment validation; see [FC-05](FC-05-CORE-RULES-SHIP-BRIEF.md).
 
+## Latest tactics/skills sandbox increment
+
+DeepSeek's additional card/skill proposal is now represented by a coherent helper-module family under `sandbox/formation-clash-rules/src/core/`: `tactics-cards.js`, `more-cards.js`, `tactics-deck.js`, `example-cards.js`, `decks.js`, `skills.js` and `more-skills.js`.
+
+- Action points are checked and spent through `state.resources.action`.
+- Card effects execute against a draft state and commit only if validation succeeds.
+- Decks support deterministic injected-RNG shuffle and independent card-copy zone state.
+- The skill helper accepts injected normalized rolls for deterministic tests.
+- The catalogue contains 19 additional tactics cards and 12 skills.
+- Eight additional regression tests bring the complete sandbox suite to 22 tests.
+- [Latest verified CI run #34](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061497372) on commit [`0cf0e54`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0cf0e54f93afbce2409cccf2c66eeb311041a575) passed with Node.js 24.24.0, the Node 24 version assertion, 25 syntax checks and 22/22 tests.
+
+This does not complete the actual card/skill gameplay loop: one-shot flags, hidden triggers, passive removal/expiry, turn refresh, target visibility and skill-check integration still need a future resolver and owner-approved rules. They are explicit Ship scope under FC-05 after FC-04; no card values or skill rank numbers are approved.
+
 ## Ship coordination
 
 Ship Claude: please review these four briefs as one connected feature package, confirm the target product and rule authority dependencies, and report any runtime or deployment constraints before implementation. All existing work in Ink-Skirmish remains Ship-owned; this handoff does not authorize ChatGPT to edit Ship runtime files or change Ship's queue. This is a prepared handoff in the Easel coordination register, not a claim that Ship has accepted or implemented it.
