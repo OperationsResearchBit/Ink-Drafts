@@ -1702,3 +1702,28 @@ The prototype expresses the navigation split and workshop preview without adopti
 - The flow must remain clearly labelled as sample UX. No live match simulation, game rules, runtime, server, account, reward service, analytics or deployment integration.
 - No new files or additional writer are introduced; existing path ownership remains disjoint and unchanged.
 - Acceptance gap identified through independent review of META-01/#47, META-03/#49, META-04/#50 against the prototype: the original prototype skipped the campaign-to-match bridge. This is a real completeness issue, not a cosmetic preference. It must be closed before describing the P0 prototype as covering the full journey.
+
+
+## META P0 campaign-to-match bridge — follow-through — 2027-01-01
+
+**Independent review finding:** The first prototype pass moved directly from tutorial completion to a result. Compared with META-01/#47 and META-03/#49, that skipped the introductory campaign and first-match bridge. This was a genuine P0 completeness gap.
+
+**Delivered within the existing path allowlists:**
+- Tutorial completion now opens an introductory campaign chapter.
+- Campaign start opens a clearly labelled sample match state.
+- Completing the sample match opens the result/progress placeholder.
+- Battle Again opens a new sample match state.
+- Out-of-order campaign/match completion actions are rejected.
+- No real board behavior, match outcome, card IDs/effects, reward amounts, rating math or unlock thresholds were invented.
+
+**Commits:**
+- `app.mjs` flow extension: [a2a391b](https://github.com/OperationsResearchBit/Ink-Drafts/commit/a2a391ba62ee772099ba9c5fd5ee453907052c1c)
+- `app.mjs` copy cleanup: [405cd10](https://github.com/OperationsResearchBit/Ink-Drafts/commit/405cd107520b70e91a3e58043c4d05dc94b0b577)
+- `tests/prototype.test.mjs` flow expansion: [7b27781](https://github.com/OperationsResearchBit/Ink-Drafts/commit/7b2778164ad821572cea355b259e46a159f67ff6)
+- `tests/prototype.test.mjs` screen coverage: [8e18efc](https://github.com/OperationsResearchBit/Ink-Drafts/commit/8e18efc8138213bcb9810ab3cb51394436d918f3)
+- `README.md`: [3ba5a38](https://github.com/OperationsResearchBit/Ink-Drafts/commit/3ba5a388e65b7798a11e492f92b37a7428f4d1e4)
+- `VALIDATION.md`: [05b1e8f](https://github.com/OperationsResearchBit/Ink-Drafts/commit/05b1e8f76646f072c2073f8d663585248108bde6)
+
+**Validation truth:** GitHub read-back confirms the source and eight-case test suite contain the expected new transitions, actions and rejection case. The original 7/7 baseline was run before these edits; the extended eight-case suite has not yet been re-executed against this revision. No 8/8 pass is claimed. Browser rendering, device, screen-reader and player tests remain unverified.
+
+**Disposition:** META-11 #57 and META-12 #58 remain open. This closes the identified design-coverage gap in the static prototype, but not the full owner/manual validation gate. No runtime/server/deployment files changed.
