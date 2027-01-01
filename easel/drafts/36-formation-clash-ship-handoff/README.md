@@ -67,7 +67,7 @@ DeepSeek's additional card/skill proposal is now represented by a coherent helpe
 - The expanded suite covers deck creation/play, atomic card effects, all card effect flags, skill checks and existing core/UI behavior (23 tests total).
 - [Latest verified CI run #36](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061629079) on commit [`75fe885`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/75fe8852797ddd03c74fe0de60c0cdb43a6e52ac) passed with Node.js 24.24.0, the Node 24 version assertion, 25 syntax checks and 23/23 tests.
 
-This does not complete the actual card/skill gameplay loop: one-shot flags, hidden triggers, passive removal/expiry, turn refresh, target visibility and skill-check integration still need a future resolver and owner-approved rules. They are explicit Ship scope under FC-05 after FC-04; no card values or skill rank numbers are approved.
+This does not complete the actual card/skill gameplay loop: one-shot flags, hidden triggers, passive removal/expiry, turn refresh, target visibility and skill-check integration still need a future resolver and owner-approved rules. They are explicit Ship scope under FC-05 after FC-04; no card values or skill rank numbers are approved. The [FC-06 UI brief](FC-06-UI-SHIP-BRIEF.md) now covers card/skill presentation conditionally, only when the owner includes them in the first release; otherwise they must be explicitly deferred.
 
 ## Ship coordination
 
