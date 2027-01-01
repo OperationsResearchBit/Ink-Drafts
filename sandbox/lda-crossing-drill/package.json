@@ -1,0 +1,11 @@
+{
+  "name": "lda-checkpoint-tracker-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Disconnected abstract nine-participant checkpoint tracker",
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/core/constants.js && node --check src/core/participants.js && node --check src/core/invariants.js && node --check src/core/checkpoint-engine.js && node --check src/ui/lda-easel.js && node --check tests/participants.test.js && node --check tests/checkpoint-engine.test.js && node --check tests/invariants.test.js",
+    "test": "node --test"
+  }
+}
