@@ -1414,3 +1414,55 @@ No production runtime, server, deployment, root README, public Wiki or productio
 The supplied module structure is retained at the architecture level: personality traits/modifiers, card data/catalog, trait-to-skill rank mapping, named loadouts and a deterministic play path. The example content is not copied as-is. Implementation must remain abstract fictional board-game customization: public score/resource effects, game-only status flags and explicit card lifecycle rules. Do not include real-world military roles or skills, combat/assault/marksmanship modifiers, medical treatment, scouting/reconnaissance, hidden-opponent reveal or operational logistics.
 
 All rank, cost, modifier, effect and duration values remain provisional until the rules owner approves them. Card effects must use validated declarative descriptors and a failure-atomic resolver, not arbitrary mutating callbacks stored in catalog data. No production integration is implied by a passing sandbox test.
+
+
+## Player meta progression — META topic lane — 2027-01-01
+
+**Status:** Prioritized progression roadmap and ten tickets created. No game source code or production runtime changed.
+
+### Product direction
+
+The intended player destination is a connected meta loop: players learn the game through playable tutorials and campaign, earn skill cards, enter the ladder with skilled teammates, and continue unlocking personalities and dot types as they play. The Home Hub keeps one dominant **Battle** action anchored at the bottom; progression systems make the next match more rewarding rather than competing with the match button.
+
+**Journey:** Home Hub → tutorial → campaign → first skill/card unlocks → Battle → post-match rewards → Trophy Road / Ladder → team play → continued collection and mastery.
+
+### Priority order
+
+**P0 — establish the core journey**
+- [#47 — META-01: End-to-end progression spine and unlock map](https://github.com/OperationsResearchBit/Ink-Drafts/issues/47). Deliverable: `easel/drafts/49-meta-progression/PROGRESSION-SPINE.md`.
+- [#48 — META-02: Portrait Home Hub and one persistent Battle button](https://github.com/OperationsResearchBit/Ink-Drafts/issues/48). Deliverable: `easel/drafts/49-meta-progression/HOME-HUB-SPEC.md`.
+- [#49 — META-03: Tutorial-to-campaign onboarding and first unlock sequence](https://github.com/OperationsResearchBit/Ink-Drafts/issues/49). Deliverable: `easel/drafts/49-meta-progression/TUTORIAL-CAMPAIGN-SPEC.md`.
+- [#50 — META-04: Post-match results, reward reveal and next-match loop](https://github.com/OperationsResearchBit/Ink-Drafts/issues/50). Deliverable: `easel/drafts/49-meta-progression/POST-MATCH-REWARDS-SPEC.md`.
+
+**P1 — build the competitive destination and player identity**
+- [#51 — META-05: Trophy Road and ranked ladder progression](https://github.com/OperationsResearchBit/Ink-Drafts/issues/51). Deliverable: `easel/drafts/49-meta-progression/TROPHY-ROAD-LADDER-SPEC.md`.
+- [#52 — META-06: Team formation and skill-compatible ladder play](https://github.com/OperationsResearchBit/Ink-Drafts/issues/52). Deliverable: `easel/drafts/49-meta-progression/TEAM-PLAY-SPEC.md`.
+- [#53 — META-07: Skill-card collection and ladder loadouts](https://github.com/OperationsResearchBit/Ink-Drafts/issues/53). Deliverable: `easel/drafts/49-meta-progression/SKILL-CARD-COLLECTION-SPEC.md`.
+- [#54 — META-08: Personality and dot-type gameplay unlocks](https://github.com/OperationsResearchBit/Ink-Drafts/issues/54). Deliverable: `easel/drafts/49-meta-progression/PERSONALITY-DOT-UNLOCK-SPEC.md`.
+
+**P2 — deepen collection and reward pacing only after the core loop works**
+- [#55 — META-09: Duplicate-card conversion, shards and fair upgrades](https://github.com/OperationsResearchBit/Ink-Drafts/issues/55). Deliverable: `easel/drafts/49-meta-progression/DUPLICATE-SHARDS-ECONOMY.md`.
+- [#56 — META-10: Earned reward chests and healthy reward pacing](https://github.com/OperationsResearchBit/Ink-Drafts/issues/56). Deliverable: `easel/drafts/49-meta-progression/REWARD-CHEST-PACING.md`.
+
+### Dependencies and integration with existing work
+
+- [SKILL-01–06, issues #29–34](https://github.com/OperationsResearchBit/Ink-Drafts/issues/29) cover skill expression, counterplay, synergy grammar, progression fairness, challenge tutorials and balance. META tickets specify where those systems fit in the player journey; they do not replace their rules work.
+- [CHAR-01–05, issues #42–46](https://github.com/OperationsResearchBit/Ink-Drafts/issues/42) cover personality data, skill-card data, trait/loadout links, card lifecycle and integration tests. META-07/08/09 consume those contracts; avoid duplicating catalog or resolver implementation.
+- META-01 is the umbrella dependency. META-02/03/04 define the first-session loop; META-05/06 define competitive play; META-07/08 connect collection to progression; META-09/10 remain deferred until reward and competitive balance are understood.
+
+### Easel-2MD coordination and file ownership
+
+- Every Easel bot may consult this register and autonomously claim a clear ticket. No coordinator approval is required for independent work.
+- Tickets are unassigned and available for bot pickup. Each ticket now names one distinct expected artifact path under `easel/drafts/49-meta-progression/`; one writer per file.
+- Drivers report ticket ID, status, exact path, commit, tests/evidence and remaining decisions to ChatGPT for EASEL-2 consolidation. ChatGPT remains the central register maintainer.
+- These are design/specification tickets only. No Ink-Skirmish runtime, server, deployment, root README or public Wiki paths are authorized.
+
+### Product-quality guardrails
+
+- Keep one persistent Battle action as the Home Hub's visual priority.
+- Unlock systems in stages; do not expose every currency, card, personality, dot type and timer to a new player at once.
+- Skill cards, personalities and dot types should create identity and meaningful choices, not a pay-to-win stat ladder.
+- Duplicate conversion must be transparent and deterministic. Earned chests may add anticipation, but must not block continued play, expire, impose punitive streak loss or sell randomized competitive power. Important gameplay unlocks need guaranteed gameplay earn paths.
+- Treat all economy values, reward rates, rank thresholds, card upgrade curves and unlock cadence as provisional until playtested and approved.
+
+**Current disposition:** All ten META tickets are open. No implementation or production integration has been claimed.
