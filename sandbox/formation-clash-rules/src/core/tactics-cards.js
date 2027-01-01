@@ -16,9 +16,13 @@ function assertStateRecord(state) {
   if (!isPlainRecord(state) || !Object.isExtensible(state)) {
     throw new TypeError("card state must be an extensible plain object");
   }
+  if (Object.getOwnPropertySymbols(state).length > 0) {
+    throw new TypeError("card state cannot contain symbol properties");
+  }
   for (const [key, descriptor] of Object.entries(Object.getOwnPropertyDescriptors(state))) {
-    if (!("value" in descriptor) || descriptor.writable !== true || descriptor.configurable !== true) {
-      throw new TypeError(`card state property must be writable configurable data: ${key}`);
+    if (!("value" in descriptor) || descriptor.writable !== true ||
+        descriptor.configurable !== true || descriptor.enumerable !== true) {
+      throw new TypeError(`card state property must be writable configurable enumerable data: ${key}`);
     }
   }
 }
