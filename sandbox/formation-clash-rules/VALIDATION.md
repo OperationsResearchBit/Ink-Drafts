@@ -4,7 +4,9 @@
 
 ## Current CI workflow configuration
 
-The workflow definition was updated in [commit `9adcf9b`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9adcf9b44bbf2cc3949e259249fb7b800ddaa72b) to use `actions/checkout@v7`, `actions/setup-node@v7` and Node.js 24. The latest completed code-bearing test result remains run #11 on Node.js 22.24.0, recorded above. A successful run of the updated Node.js 24 workflow is required before claiming this toolchain upgrade is validated.
+The workflow definition was updated on `main` in [commit `9adcf9b`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/9adcf9b44bbf2cc3949e259249fb7b800ddaa72b) to use `actions/checkout@v7`, `actions/setup-node@v7` and Node.js 24. [Commit `5fcfaed`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/5fcfaed92478c5e76978d8b54d1560b4604932d1) adds an explicit Node.js 24 major-version assertion before syntax/tests.
+
+**Validation status:** no matching completed Actions run is visible yet for the new workflow configuration. The latest completed code-bearing test result remains run #11 on Node.js 22.24.0, recorded below. Do not claim the Node.js 24 action upgrade or version assertion passed until a run on that configuration is visible and successful.
 
 ## Latest core-hardening validation
 
