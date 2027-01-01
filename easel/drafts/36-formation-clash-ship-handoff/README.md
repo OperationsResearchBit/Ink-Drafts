@@ -64,8 +64,8 @@ DeepSeek's additional card/skill proposal is now represented by a coherent helpe
 - Decks support deterministic injected-RNG shuffle and independent card-copy zone state.
 - The skill helper accepts injected normalized rolls for deterministic tests.
 - The catalogue contains 19 additional tactics cards and 12 skills.
-- Eight additional regression tests bring the complete sandbox suite to 22 tests.
-- [Latest verified CI run #34](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061497372) on commit [`0cf0e54`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0cf0e54f93afbce2409cccf2c66eeb311041a575) passed with Node.js 24.24.0, the Node 24 version assertion, 25 syntax checks and 22/22 tests.
+- The expanded suite covers deck creation/play, atomic card effects, all card effect flags, skill checks and existing core/UI behavior (23 tests total).
+- [Latest verified CI run #36](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53061629079) on commit [`75fe885`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/75fe8852797ddd03c74fe0de60c0cdb43a6e52ac) passed with Node.js 24.24.0, the Node 24 version assertion, 25 syntax checks and 23/23 tests.
 
 This does not complete the actual card/skill gameplay loop: one-shot flags, hidden triggers, passive removal/expiry, turn refresh, target visibility and skill-check integration still need a future resolver and owner-approved rules. They are explicit Ship scope under FC-05 after FC-04; no card values or skill rank numbers are approved.
 
