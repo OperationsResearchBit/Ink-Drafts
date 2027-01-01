@@ -2,6 +2,21 @@
 
 **Status: automated sandbox validation passed; browser/device validation pending.**
 
+## Latest core-hardening validation
+
+The latest core-code/test snapshot was also verified successfully:
+
+- Commit: [`28047d906a7930bf50b02c5ccedffa5c0073648d`](https://github.com/OperationsResearchBit/Ink-Drafts/commit/28047d906a7930bf50b02c5ccedffa5c0073648d)
+- Workflow: Formation Clash Sandbox, run #11 ([run details](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53060580344))
+- Job: `validate` — completed, conclusion `success`
+- Environment: Node.js `v22.24.0`
+- `npm run check`: passed.
+- `npm test`: 14 passed, 0 failed, 0 skipped.
+
+The tests now include defensive regression coverage for complete nested save validation, explicit version-0 default migration, invalid nested saves, canonical alliance IDs, alliance/faction score overflow, event-effect failure atomicity, malformed event cards, duplicate clash owners and aliased unit state.
+
+These changes improve the isolated sandbox's validation quality. They do not establish production identity, server authority, database transactions, anti-cheat, browser/device accessibility or deployment readiness.
+
 ## Verified CI run
 
 The Formation Clash sandbox workflow completed successfully on the following exact source commit:
