@@ -106,7 +106,9 @@ test("P0 screens do not leak deferred economy systems or invented numeric progre
     renderScreen({ ...createInitialState(), section: "studio", screen: "section" }),
     renderScreen({ ...createInitialState(), section: "folio", screen: "section" }),
     renderScreen({ ...createInitialState(), screen: "tutorial" }),
-    renderScreen({ ...createInitialState(), screen: "result", tutorialComplete: true })
+    renderScreen({ ...createInitialState(), screen: "campaign", tutorialComplete: true }),
+    renderScreen({ ...createInitialState(), screen: "match", tutorialComplete: true }),
+    renderScreen({ ...createInitialState(), screen: "result", tutorialComplete: true, campaignComplete: true })
   ].join("\n");
   assert.doesNotMatch(views, /chest|timer|daily claim|shards|premium currency|duplicate conversion|\+1 blocking/i);
   assert.doesNotMatch(views, /\b(?:40|60|80|120|150|200|280|450|600)\s*(?:coins|xp|shards)\b/i);
