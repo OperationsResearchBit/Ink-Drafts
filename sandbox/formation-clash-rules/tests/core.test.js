@@ -96,6 +96,13 @@ test("clash draws do not cause attrition and seeded rolls are repeatable", () =>
   const result = resolveClash(attacker, defender, 0.5);
   assert.equal(result.winner, "a");
   assert.ok(attacker.units.infantry <= 4);
+
+  const duplicateOwner = createArmy("a", "beta");
+  assert.throws(() => resolveClash(attacker, duplicateOwner, 0.5), RangeError);
+  const sharedState = createArmy("c", "beta");
+  const alias = { ...sharedState, ownerId: "d" };
+  assert.throws(() => resolveClash(sharedState, alias, 0.5), RangeError);
+  assert.throws(() => resolveClash({ ...attacker, ownerId: " " }, defender), TypeError);
   assert.throws(() => seededRoll(1.2), RangeError);
 });
 
