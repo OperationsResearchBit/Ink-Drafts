@@ -2156,3 +2156,31 @@ Tickets #42–#46 remain open for owner/rules signoff. Green CI does not close p
 - Run #91 remains the latest full code/test head confirmation: Node v24.24.0, 36 syntax checks, 102/102 tests; run #92 confirms the updated rules inventory also passes the same workflow.
 - The only commits after run #92 are register-only updates; the CHAR source/test files remain the exact code/test head covered by run #91.
 - All #42–#46 issues remain open for rules-owner approval. This is the only remaining gate; implementation and native automated validation are complete within the sandbox.
+## GROW discovery and community launch tickets — 2027-01-02
+
+Created seven scoped tickets in Ink-Drafts from the independent discovery/growth review. These are drafts and audits, not a claim that metadata, art, runtime, README/Wiki or promotional posts have been changed.
+
+- [GROW-01 #59 — repository description and topic metadata](https://github.com/OperationsResearchBit/Ink-Drafts/issues/59): exact description/topics, validate claims, owner-only repository settings.
+- [GROW-02 #60 — social preview / Open Graph creative brief](https://github.com/OperationsResearchBit/Ink-Drafts/issues/60): source-grounded 1200×630 preview concept and owner handoff.
+- [GROW-03 #61 — first-match onboarding and 30-second clarity review](https://github.com/OperationsResearchBit/Ink-Drafts/issues/61): source-grounded tutorial audit and usability criteria.
+- [GROW-04 #62 — bot personality and match-variety audit](https://github.com/OperationsResearchBit/Ink-Drafts/issues/62): inspect current bot logic, propose fair game-only variation.
+- [GROW-05 #63 — shareable battle moment capture / short demo storyboard](https://github.com/OperationsResearchBit/Ink-Drafts/issues/63): authentic 10–20 second demo plan, no fabricated footage.
+- [GROW-06 #64 — community launch kit](https://github.com/OperationsResearchBit/Ink-Drafts/issues/64): channel-specific itch.io, Show HN, Reddit and Discord drafts, with current community-rule checks before publication.
+- [GROW-07 #65 — README, Wiki and contributor discovery audit](https://github.com/OperationsResearchBit/Ink-Drafts/issues/65): source-check play links, create edit drafts and good-first-issue proposals.
+
+### Scope and ownership
+
+- All seven tickets are in Ink-Drafts, not the live Ink-Skirmish repository. They are unassigned/open for owner prioritization.
+- README and public Wiki work is draft-only; do not edit those public surfaces directly. Existing Grok Wiki ownership is unchanged.
+- Repository description/topics and social-preview settings require owner-authorized settings changes; tickets do not imply those settings have been updated.
+- No production runtime, server, deployment, README, Wiki or external community account was changed.
+- Future runtime implementation requires its own exact file/path allowlist in EASEL-2 before edits. Bot audit must first inspect current source and must not introduce hidden-information advantages.
+
+### Independent critique of the source proposal
+
+- **Keep:** clear browser-play positioning, first-session clarity, authentic short gameplay footage, channel-specific community posts and source-grounded contributor entry points.
+- **Qualify:** “live multiplayer”, bots, modes and “no account needed” must be checked against current source and deployed behavior before use in descriptions or promotional copy.
+- **Do not adopt as facts:** the stated star count, repository age, comparative ranking and competitor star ranges are time-sensitive and were not independently verified in this ticket-creation pass.
+- **Reject as a goal:** “Top 10 on GitHub” is not a useful near-term acceptance metric. Prefer verified visits-to-first-match, completed first matches, return play, issue quality and contributor activation.
+
+**Ticket creation only:** no implementation or external publication was performed.
