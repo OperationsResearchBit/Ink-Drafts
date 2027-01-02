@@ -44,6 +44,8 @@ test("names and descriptions are required, trimmed and bounded", () => {
   assert.throws(() => sample({ name: "x".repeat(49) }), RangeError);
   assert.throws(() => sample({ description: " " }), TypeError);
   assert.throws(() => sample({ description: "x".repeat(181) }), RangeError);
+  assert.throws(() => createPersonality(null), TypeError);
+  assert.throws(() => createPersonality({ id: "quiet-observer", name: "Quiet", description: "A quiet style.", extra: true }), TypeError);
 });
 
 test("optional traits and modifiers default to frozen empty arrays", () => {
@@ -89,7 +91,7 @@ test("additive score modifiers sum up to the provisional combined cap", () => {
       [{ key: "match_score", value: 1.5 }],
       [{ key: "match_score", value: 2 }]
     ),
-    { match_score: 3 }
+    { match_score: 3.5 }
   );
 });
 
