@@ -268,3 +268,15 @@ The resolver intentionally supports only the schema's safe subset: action cards 
 - No randomness is used, so resolver behavior is deterministic.
 
 These lifecycle semantics and limits are prototype rules, not approved game rules. The resolver is a testable disconnected adapter, not evidence that the legacy callback card helpers have become a complete playable system.
+
+## Skill-card resolver lifecycle — CHAR-04 provisional extension
+
+The isolated resolver consumes the frozen CHAR-02 card catalogue and uses a separate immutable snapshot state. It does not call the older callback-based tactics-card API.
+
+- Action/passive cards are played in the `main` window. Reaction cards must be armed in the `before_public_score` window and bound to one explicit public event ID; a different event does not trigger them.
+- Action costs use the existing `resources.action` integer convention. Successful action/reaction cards move to discard after resolution/trigger; passive cards move to field and are removed through an explicit unequip operation.
+- Passive public statuses retain a previous boolean value and restore it on unequip. Only one active passive may own a given status at a time; this is a provisional simplifying rule.
+- Command IDs and public event IDs make repeat requests idempotent. A repeated ID does not charge or apply an effect again. Input state is never mutated; failed validation/effect/overflow returns the original snapshot.
+- Current descriptors have no target fields. The resolver rejects unsupported target fields rather than inventing target semantics or exposing hidden state.
+- The resolver currently supports public score deltas, bounded fictional tokens, public status clearing and reversible passive status setting. It is not a complete authoritative game lifecycle or production rules engine.
+- State/card/token/history bounds and all timing/cost/effect values are provisional engineering safeguards, not approved game balance.
