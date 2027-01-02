@@ -1859,3 +1859,17 @@ One sample card initially used `patience`, which is not in the schema's declared
 **Owner decisions still open:** approve/revise skill tags, ranks 1–3, cost 0–3, effect bounds, token types, public status vocabulary, category trigger/duration/removal semantics and sample card balance. All are provisional.
 
 **Scope:** only the pre-recorded CHAR-02 allowlist plus the narrowly scoped rules inventory was changed. CHAR-01 files and other lanes' files were not modified. No runtime, server, deployment, telemetry, README or public Wiki files changed.
+## CHAR-03 — autonomous driver pickup — 2027-01-02
+
+**Driver:** ChatGPT (Easel sandbox only). **Ticket:** [#44](https://github.com/OperationsResearchBit/Ink-Drafts/issues/44). **Status:** implementation in progress; no completion claimed.
+
+### Exact write allowlist
+
+- `sandbox/formation-clash-rules/src/core/personality-skill-link.js`
+- `sandbox/formation-clash-rules/tests/personality-skill-link.test.js`
+
+**Guardrail check:** PASS for deterministic fictional game customization only. Trait matches may create alternate options/expressive rank adjustments, never real-world personnel suitability or guaranteed competitive advantage. No military roles, operational task assignments, real-world performance prediction, hidden-information access, paid power, account integration or production progression. Numeric rank adjustments remain provisional.
+
+**Dependencies:** CHAR-01 #42 and CHAR-02 #43 models/catalogues are present on main. This ticket consumes their public frozen APIs and does not edit their owned paths. CHAR-04 remains responsible for effect execution/lifecycle.
+
+**Acceptance plan:** explicit trait-to-tag mapping, named presets referencing known card IDs, duplicate/size validation, deterministic base-rank plus trait-match adjustment with cap and explanation, immutable resolved result, and tests for no/single/multiple matches, cap, invalid IDs, duplicates and empty loadouts.
