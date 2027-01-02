@@ -1935,3 +1935,33 @@ An initial mapping gave two personality traits the same affinity to a single car
 CHAR-04 / [#45](https://github.com/OperationsResearchBit/Ink-Drafts/issues/45) is the next resolver task. It depends on #43 and consumes #44 output where appropriate. Before first edit, record the exact resolver/test/rules paths in EASEL-2 and keep the implementation sandbox-only, deterministic and failure-atomic. Do not connect these descriptors to existing combat, hidden-information, real-world tactical or production runtime systems. CHAR-05 / #46 remains the cross-catalog integration/validation lane after #45.
 
 **Scope confirmation:** all changes in this pass stayed within the previously recorded CHAR-01/02/03 allowlists and the central register. No existing combat/card modules, package scripts, runtime, server, deployment, telemetry, root README or public Wiki files were modified.
+## CHAR-04 — atomic fictional skill-card resolver — 2027-01-02
+
+**Driver:** ChatGPT (Easel sandbox only). **Ticket:** [#45](https://github.com/OperationsResearchBit/Ink-Drafts/issues/45). **Status:** implementation in progress; no completion claim.
+
+### Exact write allowlist
+
+- `sandbox/formation-clash-rules/src/core/skill-card-resolver.js`
+- `sandbox/formation-clash-rules/tests/skill-card-resolver.test.js`
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` only for a narrow provisional resolver contract/limits inventory.
+
+**One-writer boundary:** do not edit CHAR-01 personality files, CHAR-02 schema/catalog files, CHAR-03 affinity/loadout files, existing combat/tactics/deck/skills modules, package scripts, UI, or runtime. The new resolver consumes the frozen CHAR APIs and remains standalone.
+
+### Guardrail check
+
+**PASS** for a fictional, disconnected state machine that applies only public score deltas, harmless reroll/palette tokens, and public fictional status claims. No hidden-order/visibility access, tactical/operational effects, weapons, injury/medical, scouting, movement, target acquisition, combat state or production integration. Existing callback-based tactics cards are reference-only for the action-resource contract; do not call or reuse their effect callbacks.
+
+### Provisional state contract
+
+- A card instance is identified by `instanceId`, `cardId`, `ownerId`, and `zone` (`hand`, `field`, `discard`). The catalogue descriptor remains immutable and is never edited.
+- Main-window action/passive cards and `before_public_score` reaction cards have distinct legal play windows from CHAR-02 timing metadata.
+- Action costs debit the existing `resources.action` convention. Insufficient resources, wrong owner/zone/window, invalid IDs, invalid state, unsupported targets, or invalid effects fail without changing the input.
+- Successful action cards move to discard; passive cards install to field and their public status claim is removed on unequip; reaction cards are one-shot and move to discard after their event trigger.
+- Public status claims retain source IDs so removing one passive does not erase a same-status claim from another source. Public statuses are derived from active claims.
+- Command IDs are idempotency keys. Replaying the same command returns the prior state without recharging; reusing an ID for a different command is rejected.
+- Resolver returns a new frozen state/result. No partial mutation, arbitrary callback execution, networking, persistence, or hidden information.
+- No current skill-card descriptor accepts a target. The resolver rejects target fields rather than inventing target semantics; if future effects need targets, they require a separate approved schema change.
+
+### Acceptance / validation plan
+
+Test ownership, card instance/card ID linkage, zone/category compatibility, legal windows, resource bounds, action/passive/reaction lifecycle, source-aware passive reversal, repeated command IDs, conflicting replay IDs, invalid target/descriptor, effect overflow and deep immutability. Run the full Formation Clash Actions workflow and record exact Node version/count. All balance/timing values remain provisional; do not claim rules-owner approval.
