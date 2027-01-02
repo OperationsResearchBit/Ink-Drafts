@@ -2113,3 +2113,17 @@ Node.js v22.16.0 is installed in the execution container. The exact committed mo
 One overlapping package-script update had appended the same 11 CHAR syntax checks twice. The check list was deduplicated while preserving all existing checks, leaving 36 unique commands. The integration test was reconciled to the event-bound reaction API; it now proves an unrelated public event does not consume the armed reaction. All numeric values and semantics remain provisional and require owner approval.
 
 **Final lane disposition:** CHAR-01–05 implementation/test artifacts are present, but issues #42–#46 remain open for native Node/CI execution and rules-owner review. Do not mark the personality/card system production-ready or port it into Ink-Skirmish runtime.
+## CHAR-01–05 — authoritative latest validation correction — 2027-01-02
+
+**Supersedes earlier validation notes in this register:** the consolidated rules inventory and the #46 delivery note that reported 79/79 isolated callbacks and no native CI are stale. Native CI is now available.
+
+- Latest full-sandbox native run: [Actions #89](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273561726), Node **v24.24.0**.
+- `npm run check`: **36/36 syntax-check commands passed**.
+- `npm test`: **102/102 tests passed, 0 failed**.
+- The updated rules inventory records this run and replaces the old isolated-harness-only validation statement.
+- The resolver focused test file contains **24** tests; the cross-catalog integration file contains **10** tests. The full sandbox total is 102.
+- Current main at this update: `ef09fae99151866a608962c3a94ecbeabb2bdd61`.
+
+**Independent quality note:** a later driver added command fingerprints and a regression for command-ID reuse with a different operation/card. This corrects the earlier ID-only ledger limitation. The final resolver therefore rejects conflicting command-ID reuse while preserving idempotent identical replays. The implementation still does not support multiple physical copies of one catalogue card, target-bearing effects, same-status passive stacking or automatic passive expiry; those remain explicit owner decisions.
+
+Tickets #42–#46 remain open for owner/rules signoff. Green CI does not close product decisions or establish production readiness.
