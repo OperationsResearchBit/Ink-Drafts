@@ -2198,3 +2198,38 @@ ChatGPT is authorized to create source-grounded Easel audit/draft artifacts only
 - `GROW-07-README-WIKI-CONTRIBUTOR-AUDIT.md` — README/Wiki/contributor review and edit drafts.
 
 One writer per path. No edits to Ink-Skirmish runtime, repository settings, root README, public Wiki, server, deployment or external community accounts. Repository metadata changes require owner-authorized settings access; public README/Wiki changes remain Grok/owner-owned. Runtime onboarding/bot changes, if later desired, require separate exact runtime path authorization and owner assignment.
+## GROW-01–07 source-grounded draft delivery — 2027-01-02
+
+**Status:** All seven GROW tickets have draft/audit artifacts. No external publication, settings change or production edit occurred.
+
+### Deliverables and commits
+
+- [GROW-01 metadata audit](drafts/59-growth-discovery/GROW-01-REPOSITORY-METADATA.md) — [commit dd3d381](https://github.com/OperationsResearchBit/Ink-Drafts/commit/dd3d381d10e7a930a828197539a9e94d12fde5ab). Verified description `agpl3 `, no topics, AGPL-3.0. Drafted concise description/topics; owner must apply settings.
+- [GROW-02 social preview brief](drafts/59-growth-discovery/GROW-02-SOCIAL-PREVIEW-BRIEF.md) — [commit 6a143ab](https://github.com/OperationsResearchBit/Ink-Drafts/commit/6a143abc475648ccb391d4d510003257b4edcac7). Corrected proposal: both Classic and 5v5 pages already declare OG/Twitter large-image metadata and use existing `docs/og-preview.png` at 1200×630. Binary not visually inspected; do not replace without comparison.
+- [GROW-03 onboarding audit](drafts/59-growth-discovery/GROW-03-FIRST-MATCH-ONBOARDING.md) — [commit 3c1fdbf](https://github.com/OperationsResearchBit/Ink-Drafts/commit/3c1fdbfdc0247680e79b0c44f23fa6db3687e60f). Four-panel tutorial draft plus usability criteria grounded in README rules. No live user test.
+- [GROW-04 bot audit](drafts/59-growth-discovery/GROW-04-BOT-VARIETY-AUDIT.md) — [commit 3bf6b20](https://github.com/OperationsResearchBit/Ink-Drafts/commit/3bf6b204defebc861627dfcb73ed6a48b13caece). Source confirms three personalities, two moods and seat-level weights; bot comments say enemy orders are never peeked. Proposed seeded tests/metrics; no code change or simulation claimed.
+- [GROW-05 demo storyboard](drafts/59-growth-discovery/GROW-05-SHAREABLE-DEMO-STORYBOARD.md) — [commit 8cc26dd](https://github.com/OperationsResearchBit/Ink-Drafts/commit/8cc26dd810b904902c645cc6e58b1274b0f848ae). 15-second silent-first storyboard; authentic footage still required.
+- [GROW-06 launch kit](drafts/59-growth-discovery/GROW-06-COMMUNITY-LAUNCH-KIT.md) — [commit feb7fe4](https://github.com/OperationsResearchBit/Ink-Drafts/commit/feb7fe480aff0b2f47f6929a07c5548884d5582e). Official Show HN and itch.io docs checked; Reddit rules carry live-verification caveats. HN draft must be rewritten by submitter in their own voice. No publication.
+- [GROW-07 README/Wiki/contributor audit](drafts/59-growth-discovery/GROW-07-README-WIKI-CONTRIBUTOR-AUDIT.md) — [commit 1bc1259](https://github.com/OperationsResearchBit/Ink-Drafts/commit/1bc12593071f46e6d6531deeebc592c8b8e2dfef). README already contains substantive play/rules/deployment/player guide content. Deployed URLs and public Wiki could not be fetched, so not marked verified.
+- [Pack index](drafts/59-growth-discovery/README.md) — [commit 0256d53](https://github.com/OperationsResearchBit/Ink-Drafts/commit/0256d53e801f7f44992707b2fb94804576092333).
+
+### Independent critique of the original growth proposal
+
+- **Accurate:** repository description is vague and topics are empty; first-session clarity, authentic gameplay footage, and better channel-specific outreach are useful priorities.
+- **Already implemented:** social preview metadata and a 1200×630 OG image already exist; the original claim that the preview is merely auto-generated/absent was unsupported. Visual assessment is still needed before judging quality.
+- **Already substantial:** README has direct Classic/5v5 links, four-step play instructions, core resolution rules, rewards, playback explanation, invite-room explanation, deployment and Wiki links. Improve precision, not bulk.
+- **Existing bot variety:** `server/bots.js` already has generalist/aggressor/sentinel, sweep/guard moods and seat-level bold/careful weights. New personality labels alone would be redundant; prioritize deterministic/fairness evidence.
+- **Unverified:** live play-link availability, WebSocket reliability, no-account behavior in a fresh session, mobile compatibility, public Wiki contents and actual first-match comprehension. Do not promote these as tested.
+- **Community caution:** Show HN requires a personally made, playable project and submitter participation; itch.io requires accurate metadata and a correctly packaged HTML5 ZIP. Reddit rules differ by subreddit and may change; recheck live rules before each post.
+- **Metrics:** prioritize first valid order, match completion, return play and useful feedback rather than raw star count or “Top 10” claims.
+
+### Ticket and ownership status
+
+- #59–#65 remain open for owner review/approval; all seven issue bodies now link their delivery artifacts.
+- No direct edit to Ink-Skirmish runtime, server, root README or public Wiki. Grok/public Wiki ownership remains unchanged.
+- No GitHub repository settings, itch.io page, social post or external account was changed.
+- No new runtime issues created. Future runtime work requires exact path allowlisting and owner assignment before first edit.
+
+### Next practical gate
+
+Owner should apply GROW-01 settings, arrange a real browser/device smoke test of both play links, visually inspect existing OG image, then decide whether to record footage and prepare a restricted itch.io page. Do not spend effort generating a replacement social image until the existing asset has been inspected.
