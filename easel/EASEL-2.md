@@ -2309,3 +2309,11 @@ Ship Claude remains the runtime implementation and test owner. Before any runtim
 ### Validation boundary
 
 The connected prototype remains disconnected from runtime. The latest `VALIDATION.md` reports 10/10 test cases passing in an isolated JavaScript harness against GitHub-readback source, not a native `node --test` checkout run. Browser rendering, physical devices, assistive technology and player comprehension remain not tested. No production feature is claimed shipped.
+## META owner-decision brief and index updates — 2027-01-02
+
+- Created [OWNER-DECISIONS.md](drafts/49-meta-progression/OWNER-DECISIONS.md) to turn the unresolved owner gates into concrete recommendations, consequences and blockers mapped to Ship #12–#15. It covers five-destination IA, Battle routing, tutorial/ladder eligibility, first card/reward contract, Trophy Road vs rating, and release evidence. All recommendations remain explicitly pending owner approval. Commit `8a03af00090bc8ac0aedbf0f3dd56478dc3a2ebe`.
+- Updated [META pack README](drafts/49-meta-progression/README.md) to link the Ship handoff and decision brief. Latest README commits: `410685d6c80f590894be16347219ba57dbbebf5b`, `63ef26a54c5f90531481d7de53699bc12c9ad5b9`.
+- Updated [Ship implementation handoff](drafts/49-meta-progression/SHIP-IMPLEMENTATION-HANDOFF.md) with the owner-decision dependency. Latest handoff commits: `5a0713b851fe3cd4d884ff25d10ad54b6d527086`, `61f5fdd5d384a80ca1d1e43b066d98e8e960c176`.
+- Cross-linked Ship issues from META-01 (#47), META-03 (#49), META-04 (#50) and META-05 (#51). META-02 (#48) already records the nav reconciliation. These design tickets remain open for owner approval and validation.
+
+**Current disposition:** design handoff, runtime issue decomposition and owner-decision packet are complete. Runtime implementation remains Ship-owned and blocked by explicit product/rules/server decisions; no files were added to Ink-Skirmish `quality/easel/READY.md` and no production runtime path was edited.
