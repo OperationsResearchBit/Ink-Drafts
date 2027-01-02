@@ -8,7 +8,7 @@ import { getSkillCard } from "./skill-cards-catalog.js";
  */
 
 export const PERSONALITY_TRAIT_SKILL_TAGS = Object.freeze({
-  curious: Object.freeze(["creativity", "adaptability"]),
+  curious: Object.freeze(["creativity"]),
   expressive: Object.freeze(["creativity", "collaboration"]),
   methodical: Object.freeze(["focus", "reflection"]),
   collaborative: Object.freeze(["collaboration"]),
