@@ -156,7 +156,8 @@ test("catalogue rejects duplicates and protects its records and list", () => {
   assert.equal(Object.isFrozen(listed), true);
   assert.equal(Object.isFrozen(listed[0].effects[0]), true);
   assert.throws(() => listed.push(card), TypeError);
-  assert.throws(() => { listed[0].name = "Changed"; }, TypeError);
+  assert.equal(Reflect.set(listed[0], "name", "Changed"), false);
+  assert.notEqual(listed[0].name, "Changed");
   assert.notEqual(listed[0].name, "Changed");
   assert.equal(getSkillCard("margin-note").name, "Margin Note");
   assert.equal(getSkillCard("missing"), null);
