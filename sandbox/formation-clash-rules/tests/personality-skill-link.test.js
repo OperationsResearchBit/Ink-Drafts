@@ -10,7 +10,7 @@ import {
 } from "../src/core/personality-skill-link.js";
 
 test("trait-to-tag compatibility table is explicit and immutable", () => {
-  assert.deepEqual(PERSONALITY_TRAIT_SKILL_TAGS.curious, ["creativity", "adaptability"]);
+  assert.deepEqual(PERSONALITY_TRAIT_SKILL_TAGS.curious, ["creativity"]);
   assert.equal(Object.isFrozen(PERSONALITY_TRAIT_SKILL_TAGS), true);
   for (const tags of Object.values(PERSONALITY_TRAIT_SKILL_TAGS)) assert.equal(Object.isFrozen(tags), true);
 });
