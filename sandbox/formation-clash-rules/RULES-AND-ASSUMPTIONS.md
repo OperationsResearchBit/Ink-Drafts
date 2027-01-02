@@ -127,3 +127,41 @@ Do not treat these helper APIs or numeric examples as a complete or approved car
 | `morale` | willpower | trained | Provisional |
 
 Helper rank bonuses are untrained 0, trained 1 and expert 2. These values, the normalized roll range [0,1], and the rule that ties fail the acting check are provisional code examples, not approved or sourced rules.
+
+
+## Fictional personality catalogue — CHAR-01 provisional extension
+
+The disconnected sandbox now includes a small fictional personality model. These are presentation/identity examples and non-tactical game-scoring descriptors only. They are not sourced rules, not approved balance values, and not an Ink-Skirmish production contract.
+
+### Bounded trait vocabulary
+
+- `curious`
+- `expressive`
+- `methodical`
+- `collaborative`
+- `adaptable`
+- `patient`
+
+Each personality may declare zero or more unique traits from this vocabulary. Unknown traits and duplicate traits are rejected.
+
+### Modifier keys and combination policies
+
+| Modifier key | Per-record range | Combination policy | Status |
+|---|---:|---|---|
+| `match_score` | 0–2 | Additive; contributions sum without a shared cap. | Provisional |
+| `teamwork_score` | 0–2 | Capped; contributions sum up to a combined cap of 2. | Provisional |
+| `style_mastery` | 0–2 | Mutually exclusive; combining more than one contribution is rejected. | Provisional |
+
+All values and combination policies require rules-owner approval. These modifiers do not affect attack, defense, movement, combat, hidden information, scouting, medical or operational logistics. They are deliberately limited to abstract public scoring/identity progression.
+
+### Example fictional styles
+
+- **Curious Cartographer** — curious/adaptable; illustrative style-mastery contribution.
+- **Patient Archivist** — patient/methodical; illustrative match-score contribution.
+- **Expressive Host** — expressive/collaborative; illustrative teamwork-score contribution.
+
+The model validates lowercase kebab-case IDs, trimmed/bounded display text, optional trait/modifier arrays, exact modifier record shape, finite key-bounded values and duplicate trait/modifier keys. The catalogue rejects duplicate IDs and exposes frozen records/list snapshots rather than its backing map.
+
+### Implementation boundary
+
+The model and catalogue are isolated under `src/core/personality.js` and `src/core/personality-catalog.js`. Focused tests live in `tests/personality.test.js`. No existing combat, card, skill, runtime, server, deployment, telemetry, README or public Wiki module is changed by CHAR-01.
