@@ -2048,3 +2048,21 @@ Update `npm run check` to syntax-check the new CHAR modules and focused/integrat
 - [CHAR-05 #46](https://github.com/OperationsResearchBit/Ink-Drafts/issues/46): integration and syntax checks updated; keep open pending run #84 readback, consolidated inventory audit and owner review.
 
 **Scope:** CHAR-04 resolver/test/rules paths and CHAR-05 integration-test/package/rules paths only. No existing tactics/combat modules, production runtime, server, deployment, telemetry, README or public Wiki files changed.
+## CHAR-04 / CHAR-05 — final native CI and inventory closeout — 2027-01-02
+
+<badge>Run #84 passed</badge> GitHub Actions [run #84](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273424607) on **Node 24.24.0** completed successfully: `npm run check` passed and `npm test` reported **101 tests, 101 pass, 0 fail**. This run includes the resolver duplicate-armed-reaction validation and updated CHAR-05 integration contract.
+
+### Final evidence
+
+- CHAR-04 resolver focused test file currently contains 23 Node built-in cases, including event-bound reaction arming, wrong-event non-consumption, target-field rejection, failure atomicity, passive restoration and idempotent replay.
+- CHAR-05 integration tests now bind reactions to exact public event IDs and verify a different event leaves the reaction armed.
+- `package.json` syntax checks include all CHAR-01–04 modules and focused/integration test files; `npm test` runs the complete built-in suite.
+- The shared rules inventory now lists numeric/schema bounds and unresolved lifecycle decisions: unique catalogue card IDs/no physical duplicates, one passive owner per status, action `clear_status` subset, reaction score/token subset, reaction expiry, ID-only command idempotency and no target-bearing effects.
+- The final source invariant check prevents one reaction card from being armed more than once: [commit 3ca6f2d](https://github.com/OperationsResearchBit/Ink-Drafts/commit/3ca6f2d55e0132989f20291152fb51d4e1135e87).
+- The consolidated rules inventory update is [commit fd5117d](https://github.com/OperationsResearchBit/Ink-Drafts/commit/fd5117d089ad73354010206016c07b5df86243ee).
+
+### Independent review conclusion
+
+The CHAR lanes now have a green native full-sandbox CI run. This validates the committed source/tests and cross-module wiring; it does not approve provisional rules, establish production readiness or substitute for human gameplay testing. The resolver's current card identity model cannot represent multiple physical copies, its command ledger cannot distinguish a same-ID/different-payload replay, and its passive/status/reaction lifecycle restrictions still require owner decisions. Those limitations are explicit in the rules inventory and issue records #42–#46.
+
+**Ticket status:** #42, #43, #44, #45 and #46 remain open for rules-owner approval and product decisions. Do not close them solely because CI is green. No production runtime/server/deployment, root README or public Wiki changes were made.
