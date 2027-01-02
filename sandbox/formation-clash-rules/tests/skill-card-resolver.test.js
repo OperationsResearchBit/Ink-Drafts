@@ -83,6 +83,11 @@ test("replayed command IDs are idempotent and do not charge twice", () => {
   assert.equal(second.state, first.state);
   assert.equal(second.state.resources.action, 2);
   assert.equal(second.state.publicScore, 1);
+  const wrongOwnerReplay = resolveSkillCardPlay(first.state, {
+    ownerId: "player-b", cardId: "margin-note", commandId: "cmd-replay", window: "main"
+  });
+  assert.equal(wrongOwnerReplay.ok, false);
+  assert.equal(wrongOwnerReplay.reason, "owner_mismatch");
 });
 
 test("passive cards install reversible status and move to the field", () => {
@@ -204,6 +209,11 @@ test("passive removal command is idempotent", () => {
   assert.equal(second.ok, true);
   assert.equal(second.duplicate, true);
   assert.equal(second.state, first.state);
+  const wrongOwnerReplay = unequipSkillCard(first.state, {
+    ownerId: "player-b", cardId: "steady-gallery", commandId: "cmd-passive-idem-remove"
+  });
+  assert.equal(wrongOwnerReplay.ok, false);
+  assert.equal(wrongOwnerReplay.reason, "owner_mismatch");
 });
 
 test("unsupported category/effect combinations fail without charging or moving cards", () => {
