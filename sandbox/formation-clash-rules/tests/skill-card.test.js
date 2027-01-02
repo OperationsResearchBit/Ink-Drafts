@@ -42,6 +42,7 @@ test("schema rejects unknown fields and malformed root values", () => {
   assert.throws(() => base({ extra: true }), TypeError);
   assert.throws(() => base({ id: "Bad ID" }), TypeError);
   assert.throws(() => base({ id: "bad--id" }), TypeError);
+  assert.throws(() => base({ id: "a".repeat(65) }), RangeError);
   assert.throws(() => base({ name: " padded " }), TypeError);
   assert.throws(() => base({ description: "" }), TypeError);
 });
@@ -51,6 +52,9 @@ test("skill tags are bounded, unique and required as an array", () => {
   assert.throws(() => base({ skillTags: ["scouting"] }), RangeError);
   assert.throws(() => base({ skillTags: ["focus", "focus"] }), RangeError);
   assert.throws(() => base({ skillTags: "focus" }), TypeError);
+  const sparseTags = [];
+  sparseTags.length = 1;
+  assert.throws(() => base({ skillTags: sparseTags }), RangeError);
 });
 
 test("rank is bounded to the declared provisional ranks", () => {
@@ -129,6 +133,9 @@ test("status descriptors accept only public fictional status labels", () => {
 test("unknown effect kinds and malformed effect arrays are rejected", () => {
   assert.throws(() => base({ effects: [{ kind: "attack_bonus", amount: 1 }] }), RangeError);
   assert.throws(() => base({ effects: [] }), RangeError);
+  const sparseEffects = [];
+  sparseEffects.length = 1;
+  assert.throws(() => base({ effects: sparseEffects }), TypeError);
   assert.throws(() => base({ effects: [{ kind: "score_delta", amount: 1 }, { kind: "score_delta", amount: 1 }, { kind: "score_delta", amount: 1 }, { kind: "score_delta", amount: 1 }] }), RangeError);
 });
 
