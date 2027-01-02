@@ -280,3 +280,38 @@ The isolated resolver consumes the frozen CHAR-02 card catalogue and uses a sepa
 - Current descriptors have no target fields. The resolver rejects unsupported target fields rather than inventing target semantics or exposing hidden state.
 - The resolver currently supports public score deltas, bounded fictional tokens, public status clearing and reversible passive status setting. It is not a complete authoritative game lifecycle or production rules engine.
 - State/card/token/history bounds and all timing/cost/effect values are provisional engineering safeguards, not approved game balance.
+## CHAR-04 / CHAR-05 consolidated resolver bounds and open decisions — 2027-01-02
+
+### Provisional numeric and structural inventory
+
+| Item | Current sandbox value/contract | Status / decision owner |
+|---|---:|---|
+| Personality modifier contribution | Per-record 0–2 | Provisional; approve range and semantics. |
+| Combined `teamwork_score` | Capped at 2 | Provisional; confirm shared cap. |
+| Skill-card rank | 1–3 | Provisional; approve rank scale. |
+| Skill-card action cost | 0–3 | Provisional; approve resource costs. |
+| Skill-card ID length | Maximum 64 characters | Engineering validation bound; approve/change if naming contract requires. |
+| Skill-card descriptor effects | 1–3 descriptors per card | Provisional schema bound. |
+| Public score delta | Integer -2 through +2 per descriptor | Provisional effect bound. |
+| Token grant | Exactly 1 `reroll` or `palette` token per descriptor | Provisional effect bound; resolver token totals must remain safe integers. |
+| Personality affinity | +1 display rank for one or more matches, applied once | Provisional; no competitive power impact. |
+| Effective affinity rank | Capped at 3 | Provisional display cap. |
+| Skill loadout | Maximum 5 cards | Provisional collection/loadout limit. |
+| Action resource | Non-negative safe integer | Engineering validation; no income/refresh rule is defined here. |
+| Public score | Safe integer, may be negative | Engineering validation; no score ceiling or win condition is defined here. |
+| Token totals | Non-negative safe integers | Engineering validation; no economy cap/expiry beyond current resolver behavior is approved. |
+
+### Resolver lifecycle rules and unresolved questions
+
+- **Card identity:** current state zones contain unique catalogue `cardId` values. One state belongs to one `ownerId`; a second physical copy of the same catalogue card is not representable. Decide whether physical instance IDs and duplicate copies are needed before broadening the model.
+- **Action timing:** action and passive cards play in `main`; reaction cards are armed in `before_public_score` and bound to one exact public event ID. Confirm whether this is the intended player-facing timing.
+- **Reaction duration:** the matching public event consumes the reaction and moves it to discard. A non-matching event does not consume it. Confirm whether an event-bound reaction can be cancelled or expire without that event.
+- **Passive status policy:** one passive may own a given public status at a time; unequip restores the boolean value captured at equip. Confirm whether same-status stacking, overlapping claims or action-driven status changes should be supported.
+- **Action status behavior:** current action resolver supports `clear_status`; `set_status` is reserved for reversible passive cards. Confirm whether this restriction is intentional.
+- **Reaction effect subset:** current resolver permits public score deltas and token grants for reactions; it does not permit status effects. Confirm or revise.
+- **Idempotency:** repeated command IDs and event IDs are no-op duplicates. The command ledger stores IDs, not payload fingerprints, so a reused command ID with a different payload is also treated as a duplicate rather than explicitly reported as a conflict. Decide whether payload-level conflict detection is required.
+- **Targets:** no current skill-card descriptor has a target. Unknown `targetId` fields are rejected. No target selection, visibility, hidden-information or opponent-state access is implemented.
+- **Failure atomicity:** validation/effect/overflow failure returns the original frozen snapshot. There is no persistence or server authority; callers own snapshot replacement.
+- **Physical lifecycle:** action cards discard after play, passive cards remain equipped until explicit unequip, and reaction cards discard after their bound event. No turn scheduler or automatic passive expiry is defined.
+
+These are explicit sandbox contracts and unresolved design decisions, not approved live-game rules. The full CI pass proves code/test consistency only.
