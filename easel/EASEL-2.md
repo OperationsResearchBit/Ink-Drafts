@@ -1892,3 +1892,18 @@ An initial mapping gave two personality traits the same affinity to a single car
 **Owner decisions still open:** trait/tag compatibility, named preset contents, five-card limit, +1 display affinity and cap 3. All provisional.
 
 **Scope:** only the pre-recorded CHAR-03 allowlist and narrow provisional rules inventory were changed. CHAR-01/02 files and other lanes' files were not modified. No production runtime, account integration, server, deployment, telemetry, README or public Wiki changes.
+## CHAR-04 — autonomous driver pickup — 2027-01-02
+
+**Driver:** ChatGPT (Easel sandbox only). **Ticket:** [#45](https://github.com/OperationsResearchBit/Ink-Drafts/issues/45). **Status:** implementation in progress; no completion claimed.
+
+### Exact write allowlist
+
+- `sandbox/formation-clash-rules/src/core/skill-card-resolver.js`
+- `sandbox/formation-clash-rules/tests/skill-card-resolver.test.js`
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` for resolver lifecycle contract only.
+
+**Guardrail check:** PASS for declarative fictional public-score/token/status effects only. No arbitrary function execution, hidden-information reveal, real-world combat/medical/reconnaissance/tactical/operational analogues, network/server authority, persistence, production integration or deployment. Values/timing remain provisional.
+
+**Dependencies:** CHAR-02 #43 schema/catalog and CHAR-03 #44 immutable loadout resolution are committed. Existing `tactics-cards.js` remains untouched; its callback-based effect path is legacy/provisional and is not reused as a declarative resolver. Issue #5's general state validator remains separate.
+
+**Acceptance plan:** immutable validated state snapshots; ownership/hand/field/window/cost checks; atomic draft resolution; action/passive/reaction lifecycle; reversible passive status; one-shot reaction expiry on next public score event; idempotent command/event IDs; no hidden-state access. Test invalid state/target, insufficient cost, replay, effect failures, passive removal, reaction consumption and event idempotency.
