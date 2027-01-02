@@ -2014,3 +2014,37 @@ Review hardened state validation (token/status keys, zone-category constraints, 
 Fictional public score, harmless tokens and public status flags only. Test catalogue composition, loadout resolution, action/passive/reaction lifecycle, failure atomicity, duplicate command/event behavior and immutable records. Reactions must be explicitly armed in the `before_public_score` window and bound to one event ID; do not relax CHAR-04 to trigger all reactions on any next event. No hidden-information or combat/tactical effects, production integration or player data.
 
 Update `npm run check` to syntax-check the new CHAR modules and focused/integration test files; `npm test` already uses Node's built-in test runner and auto-discovers `*.test.js`. Record exact Actions run, Node version, pass/fail count, and owner decisions separately. All numerical values remain provisional.
+## CHAR-04 / CHAR-05 — reaction contract, integration and full CI update — 2027-01-02
+
+**Status:** Resolver, focused tests, cross-catalog integration test, syntax-check command and provisional lifecycle inventory are committed. Native Actions run [#82](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273397619) passed on **Node 24.24.0: 101/101 tests, 0 failures**, with syntax checks passing. Run [#84](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273424607) is checking the follow-up duplicate-armed-reaction invariant.
+
+### Corrected contract (supersedes the earlier pickup draft)
+
+- The actual resolver state stores unique catalogue `cardId` values in `hand`/`field`/`discard` zones and one `ownerId` for the state. It does **not** yet model separate physical instance IDs or multiple copies of one catalogue card. The earlier proposed instance-ID wording was not implemented and must not be cited as delivered.
+- Action/passive cards play in `main`; reaction cards require `before_public_score` plus a specific `publicEventId`. They trigger only for that exact event and then move to discard. Other events leave them armed.
+- Public score changes, reroll/palette tokens and public status flags are the only supported effect state. Passive cards save/restore their prior boolean status on unequip. Current validation permits only one passive owner per status.
+- Unknown command/event fields (including `targetId`) are rejected; no target-capable descriptors or hidden-state APIs exist.
+- Repeated command IDs and event IDs are idempotent no-ops. The current command ledger stores IDs only, so a reused command ID with a different payload is also treated as a duplicate no-op rather than payload-compared; do not claim conflicting-payload detection.
+- All resolver operations work on cloned draft snapshots and return frozen state; failures preserve the original state. Reaction event effects are applied to a draft before the event's score delta is committed.
+
+### Native CI progression
+
+- Run #82: **101 tests, 101 pass, 0 fail**, Node 24.24.0; syntax check and test steps both passed. This includes 23 focused resolver tests and cross-catalog integration cases.
+- The initial resolver change exposed two stale CHAR-05 integration cases that still armed reactions in the main window and expected any next score event to consume them. Those tests were updated to bind the intended event and assert a non-matching event leaves the reaction armed. The resolver was not weakened.
+- `package.json` syntax checks now include all CHAR-01–04 modules and focused/integration test files. `npm test` continues to use Node's built-in test runner.
+- A later independent hardening commit adds validation that one reaction card cannot be armed more than once. Run #84 is the verification run for that commit; do not claim its result until read back.
+
+### Independent review / remaining simplifications
+
+- Positive: event-bound reaction windows now match the CHAR-02 timing metadata; one-shot consumption is deterministic and tested; target fields are rejected rather than silently ignored.
+- Remaining design simplification: state zones use unique catalogue card IDs, so repeated physical copies are unsupported. If duplicate copies are desired, a future owner-approved state model needs distinct instance IDs and corresponding zone/loadout rules.
+- Remaining idempotency simplification: repeated command IDs cannot be distinguished by payload because the ledger stores only IDs. The replay is still a no-op and cannot double-charge; a future protocol may store command fingerprints if conflict detection is required.
+- Passive same-status stacking is prohibited, and the prior boolean is restored on unequip. Owner must approve that policy; no multi-source status ownership is claimed.
+- Numeric values, category windows, status list, token caps and lifecycle rules remain provisional. Passing CI is not game-rule approval.
+
+### Ticket disposition
+
+- [CHAR-04 #45](https://github.com/OperationsResearchBit/Ink-Drafts/issues/45): implementation delivered within the recorded allowlist; keep open pending run #84 readback and owner review of the simplifications above.
+- [CHAR-05 #46](https://github.com/OperationsResearchBit/Ink-Drafts/issues/46): integration and syntax checks updated; keep open pending run #84 readback, consolidated inventory audit and owner review.
+
+**Scope:** CHAR-04 resolver/test/rules paths and CHAR-05 integration-test/package/rules paths only. No existing tactics/combat modules, production runtime, server, deployment, telemetry, README or public Wiki files changed.
