@@ -123,10 +123,11 @@ export function createSkillCard(input = {}) {
   if (typeof input.id !== "string" || !ID_PATTERN.test(input.id)) {
     throw new TypeError("skill-card id must be lowercase kebab-case");
   }
+  if (input.id.length > 64) throw new RangeError("skill-card id is too long");
   assertText(input.name, "skill-card name", 48);
   assertText(input.description, "skill-card description", 180);
   if (!Array.isArray(input.skillTags)) throw new TypeError("skillTags must be an array");
-  const tags = input.skillTags.map((tag, index) => {
+  const tags = Array.from(input.skillTags, (tag, index) => {
     if (typeof tag !== "string" || !VALID_TAGS.has(tag)) {
       throw new RangeError(`unknown skill tag at index ${index}: ${tag}`);
     }
@@ -151,6 +152,6 @@ export function createSkillCard(input = {}) {
     category: input.category,
     cost: input.cost,
     timing: cloneTiming(input.timing, input.category),
-    effects: Object.freeze(input.effects.map(cloneEffect)),
+    effects: Object.freeze(Array.from(input.effects, cloneEffect)),
   });
 }
