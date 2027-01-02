@@ -2328,3 +2328,9 @@ The connected prototype remains disconnected from runtime. The latest `VALIDATIO
 - Added source-audit sections to Ink-Skirmish Ship issues [#12](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/12), [#13](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/13), [#14](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/14) and [#15](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/15). The candidate paths are inspection hints, not path authorization.
 
 **Implementation gate unchanged:** Ship Claude owns runtime files. The four tickets remain backlog and do not enter `quality/easel/READY.md` until owner decisions, live-source reinspection, exact minimal path allowlists and validation plans are recorded. No runtime file was edited.
+## META runtime baseline CI evidence — 2027-01-02
+
+- For inspected Ink-Skirmish main SHA `44986c30a6becccc720695442d7dc21df189558a`, GitHub Actions [Server tests](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53277985558) and [Deploy to itch.io](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53277985486) both completed successfully.
+- This is baseline evidence only; it does not validate the proposed META Hub/Road UI, visual rendering, device accessibility or human comprehension.
+- The separate Easel release guard `node quality/easel/test.js` remains tracked by [Ink-Skirmish #11](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/11); a green Server tests workflow alone does not prove that same-SHA guard passed.
+- Appended the CI baseline to [SHIP-SOURCE-AUDIT.md](drafts/49-meta-progression/SHIP-SOURCE-AUDIT.md), commit `f007a8e06b825d034e87ec47d27b9319719bcebc`.
