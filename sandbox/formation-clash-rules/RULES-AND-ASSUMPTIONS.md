@@ -360,3 +360,10 @@ This inventory consolidates every numeric/schema/lifecycle value introduced by t
 The CHAR resolver does not upgrade or replace the older callback-based `tactics-cards.js` helpers. The new declarative schema and resolver are separate. The current effect subset deliberately excludes target-bearing effects, hidden information, combat, movement, injury, medical, scouting, weapons, operational orders and real-world supplies. If target-based or broader effects are ever proposed, they require a separate owner-approved schema/rules change and visibility-safe tests.
 
 Owner/rules approval is still required for every numeric bound, modifier key, trait/tag mapping, card name, card cost, rank, effect amount, token/status vocabulary, preset, reaction window, passive restoration behavior and loadout limit. Passing sandbox checks establishes engineering behavior only, not balance or production readiness.
+
+
+### Latest native CI confirmation — 2027-01-02
+
+- GitHub Actions [run #91](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273687774) completed successfully on current test/code head `133d717e8674c8c0b5601a2ba670c1ecc5dfe7c3`.
+- The preceding full run #89 explicitly reported Node.js v24.24.0, all 36 syntax checks passing and 102/102 tests passing. Run #91 confirms the final test cleanup still passes.
+- The current integration test has 10 cases. All CHAR values remain provisional and require owner approval.
