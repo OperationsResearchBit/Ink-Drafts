@@ -237,3 +237,34 @@ The provisional maximum loadout size is five cards. Caller-supplied empty loadou
 ### Boundary
 
 The resolver returns frozen records with base rank, display-only effective rank, adjustment amount and matched trait/tag explanation. It does not mutate either catalogue and does not execute card effects. No paid power, account progression, hidden information, real-world occupational suitability or operational task assignment is modeled.
+
+
+## Skill-card resolver lifecycle — CHAR-04 provisional extension
+
+The isolated resolver uses immutable state snapshots and declarative effect descriptors from CHAR-02. It does not call the legacy callback-based `tactics-cards.js` API and does not provide server authority, persistence, networking or production integration.
+
+### State and ownership
+
+A resolver state contains one owner ID, an action resource, public score, reroll/palette token counts, three public fictional status flags, hand/field/discard card-ID zones, active passive status records, processed command IDs and processed public-event IDs. Each catalogue card ID represents one physical copy in this prototype state and may occupy only one zone. The state factory and every successful transition return deeply frozen snapshots.
+
+Play requires matching owner, card in hand, main play window and sufficient action resource. Failed validation/effect attempts return the original snapshot and do not charge resources or change zones. Replayed command IDs are successful no-ops after owner validation.
+
+### Category lifecycle
+
+| Category | On play | Later lifecycle |
+|---|---|---|
+| Action | Deduct cost, resolve public score/token/status-clear effects, move card to discard. | Instant; no persistent effect remains. |
+| Passive | Deduct cost, install reversible public status flag, move card to field. | Explicit unequip restores the status value recorded before installation and moves card to discard. |
+| Reaction | Deduct cost and arm card in field; no effect fires immediately. | The next public score event applies its public score/token effect and consumes the card to discard. Event IDs prevent duplicate application. |
+
+The resolver intentionally supports only the schema's safe subset: action cards may adjust public score, grant a token or clear a public status; passive cards may set reversible public statuses; reaction cards may adjust public score or grant a token on the next public score event. Unsupported category/effect combinations fail atomically. There are no target-bearing effects, hidden information or visibility bypass.
+
+### Idempotency and limits
+
+- Processed command IDs prevent a repeated play or unequip from charging/applying twice.
+- Processed public-event IDs prevent the same public score event from consuming a reaction twice.
+- Public score and token arithmetic is checked for safe-integer overflow before a new snapshot is returned.
+- Passive status ownership is unique while equipped; an existing active passive cannot be silently overwritten.
+- No randomness is used, so resolver behavior is deterministic.
+
+These lifecycle semantics and limits are prototype rules, not approved game rules. The resolver is a testable disconnected adapter, not evidence that the legacy callback card helpers have become a complete playable system.
