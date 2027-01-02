@@ -349,10 +349,9 @@ This inventory consolidates every numeric/schema/lifecycle value introduced by t
 
 ### Validation record — 2027-01-02
 
-- Node.js available in the execution container: **v22.16.0**.
-- Intended native commands from this sandbox directory: `npm test` (script: `node --test`) and `npm run check` (36 unique `node --check` commands).
-- **Isolated harness result: 79 test callbacks passed, 0 failed** against exact GitHub-readback module/test source across CHAR-01, CHAR-02, CHAR-03, CHAR-04 and the CHAR-05 integration suite.
-- The native `npm test` and `npm run check` commands were **not run** in this environment because no local repository checkout was available. The 79/79 result is not a native Node test-runner result. Do not report it as CI.
+- **Native GitHub Actions run #89:** Node.js **v24.24.0**; `npm run check` passed all **36** `node --check` commands; `npm test` passed **102/102 tests, 0 failed**.
+- Run evidence: https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273561726
+- The earlier 79/79 isolated-harness result is superseded by this native full-sandbox CI run. Local execution in the model container was not used as the pass evidence.
 - No browser/device testing applies to these data/rules modules. No human playtest, owner rules approval or production integration is claimed.
 - Latest cross-catalog syntax-check list: [package.json](./package.json). The test command remains Node's built-in test runner and auto-discovers the `*.test.js` files.
 
