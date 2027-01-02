@@ -2127,3 +2127,9 @@ One overlapping package-script update had appended the same 11 CHAR syntax check
 **Independent quality note:** a later driver added command fingerprints and a regression for command-ID reuse with a different operation/card. This corrects the earlier ID-only ledger limitation. The final resolver therefore rejects conflicting command-ID reuse while preserving idempotent identical replays. The implementation still does not support multiple physical copies of one catalogue card, target-bearing effects, same-status passive stacking or automatic passive expiry; those remain explicit owner decisions.
 
 Tickets #42–#46 remain open for owner/rules signoff. Green CI does not close product decisions or establish production readiness.
+## CHAR-02 final test cleanup and current-main CI — 2027-01-02
+
+- Independent readback found a duplicated `assert.notEqual` line in `tests/skill-card.test.js` after the strict-mode mutation assertion was changed to `Reflect.set`. Removed the redundant assertion; no behavior changed. [Commit 133d717](https://github.com/OperationsResearchBit/Ink-Drafts/commit/133d717e8674c8c0b5601a2ba670c1ecc5dfe7c3).
+- The exact current-main commit then passed native Actions [run #91](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273687774): Node v24.24.0; all 36 syntax checks passed; **102/102 tests passed, 0 failed**.
+- This is the latest verified full-sandbox result after the final test cleanup. It supersedes earlier validation summaries and stale notes that native CI was outstanding.
+- Current main: `133d717e8674c8c0b5601a2ba670c1ecc5dfe7c3` at the time of this check. The central register itself is maintained separately and will receive the final head pointer in the next update.
