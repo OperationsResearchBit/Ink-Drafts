@@ -268,6 +268,7 @@ test("state validation rejects action cards in the field and incomplete passive 
     zones: { hand: [], field: ["steady-gallery"], discard: [] },
   };
   assert.throws(() => resolvePublicScoreEvent(passiveWithoutRecord, { eventId: "bad-passive" }), /missing its active effect/);
+  assert.throws(() => resolvePublicScoreEvent({ ...base, commandFingerprints: { orphan: "fingerprint" } }, { eventId: "bad-fingerprint" }), /correspond one-to-one/);
 });
 
 
@@ -305,4 +306,19 @@ test("unsupported target fields are rejected instead of silently ignored", () =>
   assert.throws(() => resolvePublicScoreEvent(state, {
     eventId: "event-target", scoreDelta: 1, targetId: "hidden-target",
   }), /unsupported field: targetId/);
+});
+
+
+test("reusing a command ID for a different operation is rejected", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 2, hand: ["margin-note"] });
+  const first = play(state, "margin-note", "cmd-fingerprint");
+  const conflict = resolveSkillCardPlay(first.state, {
+    ownerId: "player-a",
+    cardId: "steady-gallery",
+    commandId: "cmd-fingerprint",
+    window: "main",
+  });
+  assert.equal(conflict.ok, false);
+  assert.equal(conflict.reason, "command_id_conflict");
+  assert.equal(conflict.state, first.state);
 });
