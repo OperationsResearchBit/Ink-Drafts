@@ -293,8 +293,8 @@ export function unequipSkillCard(state, { ownerId, cardId, commandId } = {}) {
   assertId(ownerId, "ownerId");
   assertId(cardId, "cardId");
   assertId(commandId, "commandId");
-  if (state.processedCommandIds.includes(commandId)) return result(true, state, null, true);
   if (ownerId !== state.ownerId) return result(false, state, "owner_mismatch");
+  if (state.processedCommandIds.includes(commandId)) return result(true, state, null, true);
   const card = getSkillCard(cardId);
   if (!card || card.category !== "passive") return result(false, state, "not_a_passive_card");
   if (!state.zones.field.includes(cardId)) return result(false, state, "passive_not_equipped");
