@@ -85,7 +85,7 @@ test("modifier values must be finite and within the key-specific bounds", () => 
   assert.throws(() => sample({ modifiers: [{ key: "match_score", value: 2.01 }] }), RangeError);
 });
 
-test("additive score modifiers sum up to the provisional combined cap", () => {
+test("additive score modifiers sum without a shared cap", () => {
   assert.deepEqual(
     combinePersonalityModifiers(
       [{ key: "match_score", value: 1.5 }],
