@@ -2334,3 +2334,8 @@ The connected prototype remains disconnected from runtime. The latest `VALIDATIO
 - This is baseline evidence only; it does not validate the proposed META Hub/Road UI, visual rendering, device accessibility or human comprehension.
 - The separate Easel release guard `node quality/easel/test.js` remains tracked by [Ink-Skirmish #11](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/11); a green Server tests workflow alone does not prove that same-SHA guard passed.
 - Appended the CI baseline to [SHIP-SOURCE-AUDIT.md](drafts/49-meta-progression/SHIP-SOURCE-AUDIT.md), commit `f007a8e06b825d034e87ec47d27b9319719bcebc`.
+## Final Hub migration note — Army unlock preservation — 2027-01-02
+
+- Updated [HOME-HUB-SPEC.md](drafts/49-meta-progression/HOME-HUB-SPEC.md) to state that Army remains visible but its existing three-finished-match unit-selection gate must be preserved unless the owner explicitly changes it. Navigation must not grant new unit access. Commit `18820846f0bab31fe973c328e6575ebc499cc8f9`.
+- Latest current Ink-Drafts `main` head observed after this update: `18820846f0bab31fe973c328e6575ebc499cc8f9`.
+- Local `git clone` could not be established in this execution environment because DNS resolution for `github.com` failed. Repository edits were committed directly to GitHub `main` through the authenticated GitHub contents API with `chore: auto-commit progress`; no claim is made that a local `git add`/shell push was run.
