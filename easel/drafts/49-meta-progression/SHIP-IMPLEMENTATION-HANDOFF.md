@@ -124,3 +124,7 @@ The [Home Hub spec](HOME-HUB-SPEC.md) now aligns with the prototype-backed five-
 - [#15 Trophy Road/ranked presentation](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/15) — P1, blocked on reward/rating/placement/party/reset decisions and EAS-015 reconciliation.
 
 These are runtime-owner backlog issues, not Ready-for-Ship entries or file-path permissions. Ship Claude retains implementation and test ownership. For each issue, inspect current source and retained work, propose an exact path allowlist, and record the assignment plus Ship notice in EASEL-2 before the first runtime edit.
+
+## Owner decision dependency
+
+Use [OWNER-DECISIONS.md](OWNER-DECISIONS.md) as the single decision sheet for the remaining product/rules gates. It records recommended defaults, unresolved owner choices and which Ship issue each choice blocks. The recommendations are not approvals. Ship can continue source inspection and ticket preparation, but must not implement unapproved navigation, eligibility, rewards or rating policy.
