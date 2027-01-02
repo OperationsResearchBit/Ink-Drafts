@@ -1839,3 +1839,23 @@ Independent review found and corrected two real quality issues before delivery: 
 **Dependencies / ownership:** #43 owns the schema/catalog and focused tests; #42's personality model/catalog files remain untouched. #44 owns the separate personality-to-skill link; #45 owns lifecycle resolver. #43 records descriptors only and must not implement runtime effect execution.
 
 **Acceptance plan:** validate exact fields, stable IDs, skill tags, rank, category, cost, duration/trigger/removal metadata and declarative effect descriptors; reject unknown kinds/extra fields/malformed values; freeze nested data and catalog lookups; test timing/removal metadata and provisional value boundaries.
+## CHAR-02 — skill-card schema/catalog implementation — 2027-01-02
+
+**Status:** Schema/catalog and focused tests committed. Combined CHAR-01/#42 and CHAR-02/#43 suite: **30/30 passed** in an isolated JavaScript harness over exact GitHub-readback modules and test callbacks. Native Node runner and full-sandbox regression remain unrun. Issue [#43](https://github.com/OperationsResearchBit/Ink-Drafts/issues/43) remains open.
+
+### Files and commits
+
+- `sandbox/formation-clash-rules/src/core/skill-card.js` — exact-field schema, bounded tags/ranks/costs, category-specific lifecycle metadata and declarative effect descriptors — [commit 6dd0601](https://github.com/OperationsResearchBit/Ink-Drafts/commit/6dd060155882e42729e8fc63c351251738083d8b).
+- `sandbox/formation-clash-rules/src/core/skill-cards-catalog.js` — five fictional cards, duplicate-ID checks and immutable lookup/list API — [latest commit 56bff95](https://github.com/OperationsResearchBit/Ink-Drafts/commit/56bff95cb4a15b26f9fd0c74e259179c98129c98).
+- `sandbox/formation-clash-rules/tests/skill-card.test.js` — 15 focused Node built-in cases — [commit 707e9bc](https://github.com/OperationsResearchBit/Ink-Drafts/commit/707e9bce892d0e33729729ccb72e7a6dafec5dde).
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` — provisional card vocabulary, lifecycle and effect inventory — [latest commit ffc68bc](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ffc68bc0df208a431202b23417e430fcb03b9133).
+
+### Independent review and validation
+
+Combined CHAR-01/#42 and CHAR-02/#43 focused suites passed **30/30** in an isolated JS harness. This is not native `node --test`; that and the full sandbox suite remain unrun in this environment.
+
+One sample card initially used `patience`, which is not in the schema's declared skill-tag vocabulary. It was caught by source review and corrected to `reflection` before the combined pass. Schema/catalog do not execute effect descriptors; CHAR-04 remains responsible for atomic effect lifecycle. The sample catalog is deliberately not a complete playable card system.
+
+**Owner decisions still open:** approve/revise skill tags, ranks 1–3, cost 0–3, effect bounds, token types, public status vocabulary, category trigger/duration/removal semantics and sample card balance. All are provisional.
+
+**Scope:** only the pre-recorded CHAR-02 allowlist plus the narrowly scoped rules inventory was changed. CHAR-01 files and other lanes' files were not modified. No runtime, server, deployment, telemetry, README or public Wiki files changed.
