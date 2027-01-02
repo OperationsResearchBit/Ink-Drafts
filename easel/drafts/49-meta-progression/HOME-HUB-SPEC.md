@@ -94,6 +94,7 @@ Prototype in portrait at narrow and common phone widths, then landscape and tabl
 The five-destination model in [META-11 (#57)](https://github.com/OperationsResearchBit/Ink-Drafts/issues/57) is the current prototype-backed recommendation. It resolves the earlier label mismatch in this draft without claiming final owner approval:
 
 - **Army:** commander identity, skill-card collection and loadout choices. Collection is not a separate persistent destination.
+  - **Migration note:** the current runtime opens unit selection after three finished matches. Keep Army visible in the Hub, but preserve a truthful training/locked preview state until the owner explicitly approves changing that gate; do not hide the destination or grant new unit access by navigation alone.
 - **Road:** Trophy Road milestones and ranked ladder presentation. Competitive rating remains visibly separate from account XP and campaign progress.
 - **Battle:** the single persistent primary action. First-session tutorial, campaign continuation, mode entry and match start belong to this journey; the CTA label/context may change, but its position and visual priority do not.
 - **Studio:** cosmetic-only painter medium, banner and line appearance preview/equip. It does not own gameplay loadouts.
