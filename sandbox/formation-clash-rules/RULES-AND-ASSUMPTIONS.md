@@ -315,3 +315,49 @@ The isolated resolver consumes the frozen CHAR-02 card catalogue and uses a sepa
 - **Physical lifecycle:** action cards discard after play, passive cards remain equipped until explicit unequip, and reaction cards discard after their bound event. No turn scheduler or automatic passive expiry is defined.
 
 These are explicit sandbox contracts and unresolved design decisions, not approved live-game rules. The full CI pass proves code/test consistency only.
+
+## CHAR-01–05 consolidated provisional values and validation inventory
+
+This inventory consolidates every numeric/schema/lifecycle value introduced by the personality and skill-card lane. **None of these values or semantics are approved balance rules.** They exist to make the disconnected prototype deterministic and testable.
+
+| Area | Provisional value / rule | Meaning and unresolved decision |
+|---|---|---|
+| Personality display name | 1–48 characters | UI/schema bound; approve final naming policy. |
+| Personality description | 1–180 characters | UI/schema bound; approve final text limit. |
+| Personality traits | Six labels: curious, expressive, methodical, collaborative, adaptable, patient | Bounded fictional vocabulary; owner must approve labels and trait meaning. |
+| Personality modifier per-record range | 0–2 | Non-negative example bounds; owner must approve. |
+| `match_score` | Additive, no shared cap | Contributions sum; approve whether this key should exist. |
+| `teamwork_score` | Additive, combined cap 2 | Provisional cap; approve semantics. |
+| `style_mastery` | Mutually exclusive | A second contribution is rejected; approve exclusivity. |
+| Skill-card tags | Six labels: creativity, focus, collaboration, adaptability, reflection, craft | Bounded fictional vocabulary; approve mappings. |
+| Skill-card rank | Integer 1–3 | Provisional base rank scale. |
+| Skill-card cost | Integer 0–3 | Provisional action-resource cost. |
+| Effects per card | 1–3 descriptors | Schema limit; approve if multi-effect cards are needed. |
+| `score_delta` | Integer -2 to +2 | Public score only; provisional effect bound. |
+| `grant_token` | Exactly one token per descriptor | Token types are reroll and palette; both are fictional, non-premium game tokens. |
+| Public statuses | inspired, uncertain, celebrated | Public flags only; approve vocabulary and semantics. |
+| Categories/timing | Action/on_play/instant/discard; Passive/while_equipped/equipped/revert on unequip; Reaction/before_public_score/next_event/discard after trigger | Category-specific timing triples; owner must approve windows and expiry. |
+| Trait affinity | +1 display rank for one or more matches; multiple matches do not stack; display rank cap 3 | `rankUse: display_only`; no competitive power impact. Approve or remove. |
+| Loadout presets | open-sketch (3 cards), shared-studio (3), quiet-practice (2) | Named sample presets; approve names and card lists. |
+| Loadout size | Maximum 5 cards; empty loadout allowed | Provisional UI/rules limit. |
+| Resolver action resource | Non-negative safe integer | Uses `resources.action`; approve cost and refresh rules separately. |
+| Public score/tokens | Safe-integer arithmetic | Overflow rejects the whole transition. |
+| Reaction binding | One specific `publicEventId` per armed reaction | Reaction fires only on the matching public event, not any later event. |
+| Passive expiry | Explicit unequip restores the pre-install public status value | No turn timer is implemented; approve lifecycle semantics. |
+| Idempotency | Caller-supplied command IDs and public event IDs | Replays do not charge/apply twice; conflicting command-ID reuse is rejected. |
+| Randomness/tie behavior | None in this lane | No random roll, contested check or tie rule is implemented by CHAR-01–05. |
+
+### Validation record — 2027-01-02
+
+- Node.js available in the execution container: **v22.16.0**.
+- Intended native commands from this sandbox directory: `npm test` (script: `node --test`) and `npm run check` (36 unique `node --check` commands).
+- **Isolated harness result: 79 test callbacks passed, 0 failed** against exact GitHub-readback module/test source across CHAR-01, CHAR-02, CHAR-03, CHAR-04 and the CHAR-05 integration suite.
+- The native `npm test` and `npm run check` commands were **not run** in this environment because no local repository checkout was available. The 79/79 result is not a native Node test-runner result. Do not report it as CI.
+- No browser/device testing applies to these data/rules modules. No human playtest, owner rules approval or production integration is claimed.
+- Latest cross-catalog syntax-check list: [package.json](./package.json). The test command remains Node's built-in test runner and auto-discovers the `*.test.js` files.
+
+### Cross-lane boundary and unresolved choices
+
+The CHAR resolver does not upgrade or replace the older callback-based `tactics-cards.js` helpers. The new declarative schema and resolver are separate. The current effect subset deliberately excludes target-bearing effects, hidden information, combat, movement, injury, medical, scouting, weapons, operational orders and real-world supplies. If target-based or broader effects are ever proposed, they require a separate owner-approved schema/rules change and visibility-safe tests.
+
+Owner/rules approval is still required for every numeric bound, modifier key, trait/tag mapping, card name, card cost, rank, effect amount, token/status vocabulary, preset, reaction window, passive restoration behavior and loadout limit. Passing sandbox checks establishes engineering behavior only, not balance or production readiness.
