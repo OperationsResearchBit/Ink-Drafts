@@ -209,8 +209,8 @@ export function resolveSkillCardPlay(state, {
   assertId(ownerId, "ownerId");
   assertId(cardId, "cardId");
   assertId(commandId, "commandId");
-  if (state.processedCommandIds.includes(commandId)) return result(true, state, null, true);
   if (ownerId !== state.ownerId) return result(false, state, "owner_mismatch");
+  if (state.processedCommandIds.includes(commandId)) return result(true, state, null, true);
   if (window !== "main") return result(false, state, "invalid_play_window");
   const card = getSkillCard(cardId);
   if (!card) return result(false, state, "unknown_card");
