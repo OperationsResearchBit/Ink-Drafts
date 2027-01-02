@@ -1803,3 +1803,23 @@ The new mounted test improves confidence in the connected prototype interaction 
 **Dependencies / ownership:** #42 owns the personality model/catalog and its focused tests. #43–#46 retain their disjoint skill-card and resolver paths. No existing files at the two model/catalog paths exist on `main`; this is a new isolated implementation. The existing `skills.js` vocabulary is reference-only and is not modified.
 
 **Acceptance plan:** validate stable IDs/names, bounded trait vocabulary, optional fields, duplicate catalog IDs, finite/range-safe modifiers, immutable nested records and read-only lookup results; define per-key add/cap/exclusive combination policy and test its boundaries. Keep any numeric values clearly provisional. Native Node tests and full sandbox regression checks will be reported separately from any source-only review.
+## CHAR-01 — personality model/catalog implementation — 2027-01-02
+
+**Status:** Implementation and focused tests committed; 15/15 test callbacks passed in an isolated JavaScript harness over exact GitHub-readback source. Native Node test runner and full-sandbox regression remain unrun. Issue [#42](https://github.com/OperationsResearchBit/Ink-Drafts/issues/42) remains open for those checks and rules-owner approval.
+
+### Files and commits
+
+- `sandbox/formation-clash-rules/src/core/personality.js` — validated immutable factory, bounded traits/modifier vocabulary and explicit combination policies — [latest commit c841a40](https://github.com/OperationsResearchBit/Ink-Drafts/commit/c841a402f9e52b3565f7cdd4863cfeed04976eec).
+- `sandbox/formation-clash-rules/src/core/personality-catalog.js` — three fictional styles, duplicate-ID rejection and frozen lookup/list API — [commit a47c5ac](https://github.com/OperationsResearchBit/Ink-Drafts/commit/a47c5accba22019961a18b44f35214d02f988d94).
+- `sandbox/formation-clash-rules/tests/personality.test.js` — 15 focused Node built-in regression cases — [latest commit 74db6ea](https://github.com/OperationsResearchBit/Ink-Drafts/commit/74db6eab228e9c82b93d737ca5884e9b46c8c05c).
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` — explicit provisional vocabulary and policy inventory — [commit decbd25](https://github.com/OperationsResearchBit/Ink-Drafts/commit/decbd25502558b06b7e94cdcec872c0bf556fce4).
+
+### Review and validation
+
+**15/15 passed** in an isolated JavaScript harness that executed exact committed test callbacks against exact committed model/catalog modules. This is not a native `node --test` process. Native runner/full-sandbox test and syntax commands remain to be run in a normal checkout; no claim of those checks is made.
+
+Independent review found and corrected two real quality issues before delivery: the initial additive and capped modifier policies were behaviorally identical, and a strict-mode-only mutation assertion was unsuitable for the isolated non-module harness. The additive policy now sums without a shared cap; the capped policy caps at 2; exclusive style mastery rejects multiple contributions. The immutability test verifies mutation cannot change the catalogue snapshot.
+
+**Owner decisions still open:** approve or revise the six trait labels, three modifier keys, per-record range 0–2 and the additive/capped/exclusive semantics. These remain provisional. No tactical, military, medical, scouting or operational modifiers were added.
+
+**Scope:** only the pre-recorded CHAR-01 allowlist was changed. No existing skill/card/character resolver modules, runtime, server, deployment, telemetry, README or public Wiki files were modified. CHAR-02–05 remain separate, disjoint tasks.
