@@ -97,8 +97,13 @@ test("resolved reaction cards trigger once at the next public score event", () =
     ownerId: "player-a",
     cardId: "second-draft",
     commandId: "integration-reaction-arm",
+    window: "before_public_score",
+    publicEventId: "integration-score-event",
   });
-  const event = resolvePublicScoreEvent(armed.state, { eventId: "integration-score-event" });
+  const otherEvent = resolvePublicScoreEvent(armed.state, { eventId: "different-score-event" });
+  assert.equal(otherEvent.state.tokens.reroll, 0);
+  assert.deepEqual(otherEvent.state.zones.field, ["second-draft"]);
+  const event = resolvePublicScoreEvent(otherEvent.state, { eventId: "integration-score-event" });
   const replay = resolvePublicScoreEvent(event.state, { eventId: "integration-score-event" });
   assert.equal(event.state.tokens.reroll, 1);
   assert.deepEqual(event.state.zones.discard, ["second-draft"]);
@@ -162,6 +167,8 @@ test("failed public-score overflow after a resolved reaction is atomic", () => {
     ownerId: "player-a",
     cardId: "second-draft",
     commandId: "integration-overflow-arm",
+    window: "before_public_score",
+    publicEventId: "integration-overflow-event",
   });
   const failed = resolvePublicScoreEvent(armed.state, {
     eventId: "integration-overflow-event",
