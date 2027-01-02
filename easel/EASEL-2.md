@@ -1965,3 +1965,22 @@ CHAR-04 / [#45](https://github.com/OperationsResearchBit/Ink-Drafts/issues/45) i
 ### Acceptance / validation plan
 
 Test ownership, card instance/card ID linkage, zone/category compatibility, legal windows, resource bounds, action/passive/reaction lifecycle, source-aware passive reversal, repeated command IDs, conflicting replay IDs, invalid target/descriptor, effect overflow and deep immutability. Run the full Formation Clash Actions workflow and record exact Node version/count. All balance/timing values remain provisional; do not claim rules-owner approval.
+## CHAR-04 — declarative skill-card resolver — 2027-01-02
+
+**Status:** Resolver and focused regression source committed. Twenty test callbacks passed in an isolated JavaScript harness over exact GitHub-readback source. Native Node runner/full-sandbox regression remain unrun. Issue [#45](https://github.com/OperationsResearchBit/Ink-Drafts/issues/45) remains open.
+
+### Files and commits
+
+- `sandbox/formation-clash-rules/src/core/skill-card-resolver.js` — frozen state snapshots, ownership/cost/zone checks, atomic category lifecycle and command/event idempotency — [latest commit 517edef](https://github.com/OperationsResearchBit/Ink-Drafts/commit/517edef88f04ef5ec1fe5db128e2f4265f3d6417).
+- `sandbox/formation-clash-rules/tests/skill-card-resolver.test.js` — 20 focused regression cases — [latest commit ccea0ba](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ccea0bad96243ecdeffbd939dc04362647cb72d7).
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` — state, timing, removal and idempotency contract — [commit c63c254](https://github.com/OperationsResearchBit/Ink-Drafts/commit/c63c254a575f4c00df7e688de0596b90d8b41236).
+
+### Independent review and validation
+
+**20/20 passed** in an isolated JavaScript harness against exact committed resolver/schema/catalog/test read-backs. Not a native `node --test` run; native runner/full-sandbox regression remain outstanding.
+
+Review hardened state validation (token/status keys, zone-category constraints, active-passive records) and moved owner validation ahead of idempotency lookup. Failed overflow/unsupported effects return the original frozen snapshot. Reaction cards consume on the next public score event; passive status is restored on explicit unequip.
+
+**Scope boundary:** the resolver intentionally supports only action public-score/token/status-clear effects, passive reversible public-status effects, and reaction public-score/token effects. There are no target-based effects or hidden-information APIs. The old callback-based card helper remains unchanged; no production or runtime authority is implied.
+
+**Owner decisions still open:** confirm action windows, cost semantics, reaction event timing, passive restoration semantics, public status list and all numeric/timing values. All remain provisional. CHAR-05 cross-catalog regression/rules inventory is the next CHAR lane.
