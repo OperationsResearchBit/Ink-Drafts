@@ -2144,3 +2144,9 @@ Tickets #42–#46 remain open for owner/rules signoff. Green CI does not close p
 - Latest branch head at this read-back: `826ae527fabedb3847ec9dcdddd74ccefb0e012a`.
 
 **Independent critique update:** the additional driver’s event-bound reaction design was retained after review because it is more precise than an unbound “next event” trigger. The final corrections include exact-key call order, unique armed reaction card validation, command fingerprints, tests for conflicting command IDs, and deduplicated syntax-check commands. No separate bot identity is recorded for the commits authored as `OperationsResearchBit`; do not attribute them to a named bot.
+## Final branch-head reconciliation — 2027-01-02
+
+- Latest `main` head after the additional rules-inventory confirmation commit: `a0fa3052b8c7531ff544cfc6b125221cd6507c92`.
+- Latest `RULES-AND-ASSUMPTIONS.md` readback includes the native run #91 confirmation; current blob SHA: `749b15d41649cd77b72f67804998836312bb9d3a` before the final confirmation-only commit, then `1f54c47f14d914b81a22fe5fd218d5ecebc73bb1` as verified after update.
+- Latest code/test head remains `133d717e8674c8c0b5601a2ba670c1ecc5dfe7c3`, covered by native Actions run #91: 36 syntax checks and 102/102 tests pass on Node v24.24.0.
+- All CHAR-01–05 tickets remain open only for owner/rules approval and explicit product decisions. The implementation and native automated validation stages are complete; production integration is not part of this work.
