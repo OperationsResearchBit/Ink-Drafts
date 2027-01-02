@@ -2066,3 +2066,23 @@ Update `npm run check` to syntax-check the new CHAR modules and focused/integrat
 The CHAR lanes now have a green native full-sandbox CI run. This validates the committed source/tests and cross-module wiring; it does not approve provisional rules, establish production readiness or substitute for human gameplay testing. The resolver's current card identity model cannot represent multiple physical copies, its command ledger cannot distinguish a same-ID/different-payload replay, and its passive/status/reaction lifecycle restrictions still require owner decisions. Those limitations are explicit in the rules inventory and issue records #42–#46.
 
 **Ticket status:** #42, #43, #44, #45 and #46 remain open for rules-owner approval and product decisions. Do not close them solely because CI is green. No production runtime/server/deployment, root README or public Wiki changes were made.
+## CHAR-04 / CHAR-05 — command fingerprint hardening and latest CI — 2027-01-02
+
+**Latest native CI:** GitHub Actions [run #87](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273492863) passed on Node 24.24.0: syntax check passed; **102/102 tests passed, 0 failed**. Run #86 also passed 102/102 after the fingerprint tests were added.
+
+### Additional independent review correction
+
+- CHAR-04 now stores a command fingerprint alongside each processed command ID. A replay with the same operation/card/window/event is an idempotent no-op; reusing the same ID for a different play or unequip command returns `command_id_conflict` without changing state.
+- Added a focused test for conflicting command-ID reuse and a state-validation test for orphaned/mismatched fingerprint records. Resolver focused tests now total **24**.
+- The previous register note that the command ledger stored IDs only is superseded. Current implementation stores both IDs and payload-derived fingerprints. The fingerprint includes operation, card ID, window and public event ID; owner is checked against the state before replay handling.
+- Relevant source hardening: [commit 7ea28bc](https://github.com/OperationsResearchBit/Ink-Drafts/commit/7ea28bc2dfd3a38b585580206ea5d63784689863); [conflict/consistency tests commit ffd8095](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ffd809577a4d7404c98281b39a305f99fb88985d).
+
+### Updated limitations / product decisions
+
+- Current card zones still use unique catalogue card IDs; physical duplicate instances are unsupported.
+- Only one passive may own a given status; passive unequip restores the prior boolean value.
+- Reaction cards must bind to a single `before_public_score` event ID; they do not fire on unrelated events.
+- Target-bearing effects remain unsupported; unknown target fields are rejected.
+- Fingerprint validation is now implemented; all numeric/timing semantics and the above lifecycle choices remain provisional pending owner approval.
+
+**Ticket status:** #42–#46 remain open for rules-owner review. CI success is not rules approval or a human playtest.
