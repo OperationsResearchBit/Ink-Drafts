@@ -165,7 +165,8 @@ test("catalogue snapshots input and does not expose mutable backing collections"
   assert.deepEqual(listed[0].traits, ["patient"]);
   assert.equal(Object.isFrozen(listed), true);
   assert.throws(() => listed.push(sample()), TypeError);
-  assert.throws(() => { listed[0].name = "Changed"; }, TypeError);
+  assert.equal(Reflect.set(listed[0], "name", "Changed"), false);
+  assert.equal(listed[0].name, "Quiet Observer");
   assert.equal(listed[0].name, "Quiet Observer");
   assert.equal(catalog.get("quiet-observer").name, "Quiet Observer");
 });
