@@ -207,3 +207,33 @@ Unknown effect kinds, unknown token/status values, malformed descriptor keys and
 | Fresh Perspective | Action | 1 | 1 | Clear uncertain status |
 
 These examples are deliberately about public score, harmless creative-choice tokens and fictional public status flags. They do not define the resolver or authoritative match rules.
+
+
+## Personality-to-skill affinity and loadout presets — CHAR-03 provisional extension
+
+CHAR-03 connects the fictional personality and skill-card catalogues through a deterministic, explainable affinity table. This is a customization/variety layer only. The effective affinity rank is **display-only** and has `competitivePowerImpact: false`; it must not change card effects, scoring outcomes or competitive strength. The +1 affinity display and rank cap are provisional.
+
+### Trait-to-tag mapping
+
+| Personality trait | Compatible skill tags |
+|---|---|
+| `curious` | `creativity` |
+| `expressive` | `creativity`, `collaboration` |
+| `methodical` | `focus`, `reflection` |
+| `collaborative` | `collaboration` |
+| `adaptable` | `adaptability` |
+| `patient` | `focus`, `reflection` |
+
+A card receives one display-only affinity rank when at least one personality trait matches one of its skill tags. Multiple matching traits are listed in the explanation but do not stack additional rank. Effective display rank is capped at 3. No match leaves the base display rank unchanged.
+
+### Named presets
+
+- `open-sketch`: Margin Note, Second Draft, Fresh Perspective.
+- `shared-studio`: Shared Palette, Steady Gallery, Margin Note.
+- `quiet-practice`: Steady Gallery, Fresh Perspective.
+
+The provisional maximum loadout size is five cards. Caller-supplied empty loadouts are valid; unknown IDs, duplicates and over-limit lists are rejected. Presets are immutable snapshots of known card IDs.
+
+### Boundary
+
+The resolver returns frozen records with base rank, display-only effective rank, adjustment amount and matched trait/tag explanation. It does not mutate either catalogue and does not execute card effects. No paid power, account progression, hidden information, real-world occupational suitability or operational task assignment is modeled.
