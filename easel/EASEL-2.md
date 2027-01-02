@@ -2317,3 +2317,14 @@ The connected prototype remains disconnected from runtime. The latest `VALIDATIO
 - Cross-linked Ship issues from META-01 (#47), META-03 (#49), META-04 (#50) and META-05 (#51). META-02 (#48) already records the nav reconciliation. These design tickets remain open for owner approval and validation.
 
 **Current disposition:** design handoff, runtime issue decomposition and owner-decision packet are complete. Runtime implementation remains Ship-owned and blocked by explicit product/rules/server decisions; no files were added to Ink-Skirmish `quality/easel/READY.md` and no production runtime path was edited.
+## META current-runtime source audit — 2027-01-02
+
+- Completed a read-only source pass against Ink-Skirmish `main` SHA `44986c30a6becccc720695442d7dc21df189558a`. Created [SHIP-SOURCE-AUDIT.md](drafts/49-meta-progression/SHIP-SOURCE-AUDIT.md), commit `b6bd99df5b24c64141d3a268a926a6aab366a5ab`.
+- Key findings: current home has separate Campaign/Learn/Quick play/5v5 friends/Army entries and Player vs ranked entry; Army's selection gate is 3 finished matches; four lessons and first-order coaching already exist; Story and Classic campaigns are already separate; result payload, wallet, achievements and ladder settlement already exist; cosmetics, awards and account/recovery panes already exist; Elo and public standings are already server-owned.
+- Found inaccurate tutorial copy in `docs/game/lessons.js`: it says XP “climbs the ladder,” while the existing client/server keep XP-based painter tiers distinct from competitive Elo. Ship #13 now explicitly records this correction.
+- Clarified current result/reward semantics: `server/lib/finish.js` has an in-memory `r.finished` guard and sends authoritative result/wallet fields; restart/retry guarantees must be checked before advertising crash-safe idempotency or adding grants.
+- Updated [OWNER-DECISIONS.md](drafts/49-meta-progression/OWNER-DECISIONS.md) with source-backed baseline and gate implications (commit `0f934a556720a556f391f2113a5faadd6c617a05`).
+- Updated pack index (commit `dbef4c6c532781737b12d8b4b65b8a7906fbc21c`) and Ship handoff (commit `5e8384f245445b7d3204d7a308e45febe923a8df`) to link the audit.
+- Added source-audit sections to Ink-Skirmish Ship issues [#12](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/12), [#13](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/13), [#14](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/14) and [#15](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/15). The candidate paths are inspection hints, not path authorization.
+
+**Implementation gate unchanged:** Ship Claude owns runtime files. The four tickets remain backlog and do not enter `quality/easel/READY.md` until owner decisions, live-source reinspection, exact minimal path allowlists and validation plans are recorded. No runtime file was edited.
