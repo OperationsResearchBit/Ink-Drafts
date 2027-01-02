@@ -34,6 +34,8 @@ test("state factory rejects invalid owner, resource, score, zone and unknown car
   assert.throws(() => createSkillCardState({ ownerId: "player-a", publicScore: 1.5 }), RangeError);
   assert.throws(() => createSkillCardState({ ownerId: "player-a", hand: ["unknown-card"] }), RangeError);
   assert.throws(() => createSkillCardState({ ownerId: "player-a", hand: ["margin-note", "margin-note"] }), RangeError);
+  assert.throws(() => createSkillCardState({ ownerId: "player-a", tokens: { coins: 1 } }), TypeError);
+  assert.throws(() => createSkillCardState({ ownerId: "player-a", statuses: { hidden: true } }), TypeError);
 });
 
 test("action card play charges once, applies public score effect and discards", () => {
@@ -111,16 +113,19 @@ test("unequipping a passive restores its previous status and discards it", () =>
   assert.deepEqual(removed.state.activePassives, []);
 });
 
-test("a second passive cannot take an already controlled status", () => {
-  const state = createSkillCardState({
-    ownerId: "player-a", action: 5, hand: ["steady-gallery", "steady-gallery"]
+test("passive removal rejects wrong owners and non-passive cards", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 2, hand: ["steady-gallery"] });
+  const equipped = play(state, "steady-gallery", "cmd-passive-owner-play");
+  const wrongOwner = unequipSkillCard(equipped.state, {
+    ownerId: "player-b", cardId: "steady-gallery", commandId: "cmd-passive-owner-fail"
   });
-  const first = play(state, "steady-gallery", "cmd-passive-one");
-  // Physical duplicate IDs are deliberately unsupported by this catalogue state.
-  assert.equal(first.ok, true);
-  const repeated = play(first.state, "steady-gallery", "cmd-passive-two");
-  assert.equal(repeated.reason, "card_not_in_hand");
-  assert.equal(repeated.state, first.state);
+  assert.equal(wrongOwner.ok, false);
+  assert.equal(wrongOwner.reason, "owner_mismatch");
+  const notPassive = unequipSkillCard(equipped.state, {
+    ownerId: "player-a", cardId: "margin-note", commandId: "cmd-not-passive"
+  });
+  assert.equal(notPassive.ok, false);
+  assert.equal(notPassive.reason, "not_a_passive_card");
 });
 
 test("reaction cards arm in the field and fire on the next public score event", () => {
@@ -224,4 +229,30 @@ test("reaction cards in the field are expired by the next public event only", ()
   const event = resolvePublicScoreEvent(armed.state, { eventId: "next-public-event" });
   assert.equal(event.state.zones.field.length, 0);
   assert.equal(event.state.zones.discard.length, 1);
+});
+
+
+test("action effect overflow fails without charging or moving the card", () => {
+  const state = createSkillCardState({
+    ownerId: "player-a", action: 2, hand: ["margin-note"], publicScore: Number.MAX_SAFE_INTEGER
+  });
+  const failed = play(state, "margin-note", "cmd-action-overflow");
+  assert.equal(failed.ok, false);
+  assert.equal(failed.state, state);
+  assert.equal(failed.state.resources.action, 2);
+  assert.deepEqual(failed.state.zones.hand, ["margin-note"]);
+});
+
+test("state validation rejects action cards in the field and incomplete passive records", () => {
+  const base = createSkillCardState({ ownerId: "player-a" });
+  const actionInField = {
+    ...base,
+    zones: { hand: [], field: ["margin-note"], discard: [] },
+  };
+  assert.throws(() => play(actionInField, "margin-note", "cmd-invalid-field"), /action cards cannot remain/);
+  const passiveWithoutRecord = {
+    ...base,
+    zones: { hand: [], field: ["steady-gallery"], discard: [] },
+  };
+  assert.throws(() => resolvePublicScoreEvent(passiveWithoutRecord, { eventId: "bad-passive" }), /missing its active effect/);
 });
