@@ -2086,3 +2086,30 @@ The CHAR lanes now have a green native full-sandbox CI run. This validates the c
 - Fingerprint validation is now implemented; all numeric/timing semantics and the above lifecycle choices remain provisional pending owner approval.
 
 **Ticket status:** #42–#46 remain open for rules-owner review. CI success is not rules approval or a human playtest.
+## CHAR-04 independent review reconciliation — 2027-01-02
+
+An additional driver authored several resolver/test commits under the GitHub account `OperationsResearchBit`; no separate bot identity is recorded, so this is not attributed to a named bot. The event-bound reaction design is a meaningful improvement over a generic next-event trigger: reaction cards are armed for one explicit public event ID and only fire on that event. Tests were updated to cover matching and non-matching events.
+
+**Independent disposition: Accept with revisions.** Review identified/corrected the `unequipSkillCard` exact-key helper call using the wrong argument order, added one-to-one armed-reaction card validation, and added command fingerprints so a command ID reused for a different card/operation is rejected as `command_id_conflict`. The resolver currently has 24 focused tests; the full CHAR lane has 79 isolated-harness test callbacks passing. The source still has no target-based effects, hidden-information API or turn scheduler; passive effects expire only on explicit unequip. Native Node/CI execution remains outstanding.
+
+Latest corrective commits: [3ca6f2d](https://github.com/OperationsResearchBit/Ink-Drafts/commit/3ca6f2d55e0132989f20291152fb51d4e1135e87) (exact-key/armed-card uniqueness), [7ea28bc](https://github.com/OperationsResearchBit/Ink-Drafts/commit/7ea28bc2dfd3a38b585580206ea5d63784689863) (command fingerprints), [ffd8095](https://github.com/OperationsResearchBit/Ink-Drafts/commit/ffd809577a4d7404c98281b39a305f99fb88985d) (resolver regressions).
+
+## CHAR-05 — cross-catalog integration and validation — 2027-01-02
+
+**Status:** Integration test, package syntax-check list and provisional rules inventory committed. Combined CHAR-01–05 isolated-harness result: **79/79 passed** against exact current GitHub-readback source/test callbacks. Native Node commands and CI remain unrun; issue [#46](https://github.com/OperationsResearchBit/Ink-Drafts/issues/46) remains open.
+
+### Files and commits
+
+- `sandbox/formation-clash-rules/tests/character-systems.integration.test.js` — 10 cross-module cases for catalogue composition, affinity, action/passive/reaction lifecycle, failure atomicity, event idempotency and immutable data — [latest read-back](https://github.com/OperationsResearchBit/Ink-Drafts/blob/main/sandbox/formation-clash-rules/tests/character-systems.integration.test.js).
+- `sandbox/formation-clash-rules/package.json` — [commit 7041dbb](https://github.com/OperationsResearchBit/Ink-Drafts/commit/7041dbb4ca7cf12668a13b3e4b925623941f19aa); 36 unique syntax-check commands, and `npm test` remains `node --test`.
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` — [commit 66d752c](https://github.com/OperationsResearchBit/Ink-Drafts/commit/66d752ca0d93ddc99b9d1f2b718c422448caa569); consolidated numeric/effect/rank/timing/expiry/tie inventory.
+
+### Validation and honesty boundary
+
+Node.js v22.16.0 is installed in the execution container. The exact committed modules and test callbacks for CHAR-01–05 were executed in an isolated JS harness: **79 passed, 0 failed**. This is not a native Node test-runner or CI result. `npm test` and `npm run check` were not run because a local repository checkout was unavailable. No browser/device test applies to these data/rules modules; no human playtest or production integration is claimed.
+
+### Independent quality review
+
+One overlapping package-script update had appended the same 11 CHAR syntax checks twice. The check list was deduplicated while preserving all existing checks, leaving 36 unique commands. The integration test was reconciled to the event-bound reaction API; it now proves an unrelated public event does not consume the armed reaction. All numeric values and semantics remain provisional and require owner approval.
+
+**Final lane disposition:** CHAR-01–05 implementation/test artifacts are present, but issues #42–#46 remain open for native Node/CI execution and rules-owner review. Do not mark the personality/card system production-ready or port it into Ink-Skirmish runtime.
