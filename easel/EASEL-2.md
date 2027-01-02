@@ -2275,3 +2275,37 @@ The remaining limitations are already documented and should stay visible: one ph
 ### Next gate
 
 Product/rules owner approval is required for the first-session lesson/eligibility sequence and the authoritative match-result/reward contract. Trophy Road additionally needs rating, placement, party and reset decisions. Once the relevant decisions are approved, convert only the first slice into an exact-path Ship ticket; do not release all four slices as an unsequenced bundle.
+## META Hub / Trophy Road Ship queue — source reconciliation and ticket handoff — 2027-01-02
+
+**Status:** Design reconciliation and Ship backlog handoff complete; runtime implementation not yet authorized.
+
+### Work completed
+
+- Reconciled the mismatch between META-02's older Campaign/Collection/Ladder/Team navigation labels and the META-11 connected prototype. Updated `easel/drafts/49-meta-progression/HOME-HUB-SPEC.md` with the working recommendation **Army · Road · Battle · Studio · Folio**, ownership boundaries, campaign entry through Battle, and contextual Team access. Owner approval remains pending. File commit: `a911c84dbc6d1cd92df557d42fa9d50c524530a9`.
+- Extended `easel/drafts/49-meta-progression/SHIP-IMPLEMENTATION-HANDOFF.md` with the source-reconciliation notes and runtime issue links. File commit: `5a0713b851fe3cd4d884ff25d10ad54b6d527086`.
+- Updated Ink-Drafts META-02 issue [#48](https://github.com/OperationsResearchBit/Ink-Drafts/issues/48) to reference the revised navigation model and preserve the owner-approval gate.
+
+### Ship backlog in Ink-Skirmish
+
+Created four runtime-owner issues; all are **Backlog / not Ready for Ship**, unassigned and do not themselves authorize edits:
+
+- [Ink-Skirmish #12 — Hub shell](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/12), P0. Owner must approve destination mapping, Battle behavior and Team entry.
+- [Ink-Skirmish #13 — tutorial/campaign](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/13), P0. Owner must approve lesson order, first-match eligibility and card earn rules. Reuse existing eight-chapter `inkCamp8`; preserve Classic `inkCamp`.
+- [Ink-Skirmish #14 — result/progress](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/14), P0. Requires authoritative match-result and idempotent reward-delivery contract.
+- [Ink-Skirmish #15 — Trophy Road/ranked presentation](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/15), P1. Requires approved milestone/rating/placement/party/reset decisions and reconciliation with EAS-015.
+
+### Independent current-source review
+
+- Current Ink-Skirmish `main` head at review: `44986c30a6becccc720695442d7dc21df189558a` (latest observed commit `EAS-028 pen ripple trial behind ?ripple=1`, 2027-01-02). No META runtime work appears in the current Ready file or ticket index.
+- Current `quality/easel/READY.md` lists only EAS-048 and EAS-049 as Ready for Ship. Do not add META issues there until their owner gates, source/path inspection and test plans are complete.
+- `quality/easel/SHIP-CLAUDE-TICKETS.md` records the existing eight-chapter campaign and separate `inkCamp8` save while preserving Classic `inkCamp`; verify current source again before implementation.
+- EAS-015 already owns Player vs / unranked Play Now separation and public standings. Its source handoff reports an existing server-side Elo ladder; META Trophy Road must reuse verified authoritative data and must not add a second rating model or duplicate leaderboard.
+- Open PR #4 is community contributor/safety entry-point work on `community/onboarding-preview`, not a META Hub runtime change. No current open PR overlap with the proposed Hub implementation was found in this review.
+
+### Runtime ownership / next gate
+
+Ship Claude remains the runtime implementation and test owner. Before any runtime edit, Ship must inspect current source, retained Ship work and live state, then record the exact file/path allowlist, task ID, implementation owner, tests and Ship coordination notice here. The four issues above are backlog handoffs only. Product owner decisions remain required; Easel can continue design review and prototype validation without treating those decisions as settled.
+
+### Validation boundary
+
+The connected prototype remains disconnected from runtime. The latest `VALIDATION.md` reports 10/10 test cases passing in an isolated JavaScript harness against GitHub-readback source, not a native `node --test` checkout run. Browser rendering, physical devices, assistive technology and player comprehension remain not tested. No production feature is claimed shipped.
