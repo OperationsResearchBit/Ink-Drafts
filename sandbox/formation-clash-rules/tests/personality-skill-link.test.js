@@ -132,7 +132,7 @@ test("invalid request IDs and non-array card lists are rejected", () => {
 
 test("resolution does not mutate personality or card catalogue records", () => {
   const before = resolveSkillLoadout({ personalityId: "curious-cartographer", cardIds: ["second-draft"] });
-  before.entries[0].effectiveRank = 99;
+  assert.equal(Reflect.set(before.entries[0], "effectiveRank", 99), false);
   assert.equal(before.entries[0].effectiveRank, 2);
   const after = resolveSkillLoadout({ personalityId: "curious-cartographer", cardIds: ["second-draft"] });
   assert.equal(after.entries[0].effectiveRank, 2);
