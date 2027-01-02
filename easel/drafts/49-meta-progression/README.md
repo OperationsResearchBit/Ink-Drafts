@@ -58,3 +58,7 @@
 ## Review / evidence boundary
 
 These are authored design drafts, not production specs, implemented features or player-tested results. Numeric thresholds and catalog values are intentionally omitted. The P0 flow should be prototyped and tested before the P2 reward systems are reconsidered. All tickets remain open pending owner/rules review.
+
+## Ship implementation handoff
+
+The current Ship sequence and runtime backlog links are collected in [SHIP-IMPLEMENTATION-HANDOFF.md](SHIP-IMPLEMENTATION-HANDOFF.md). The working navigation model is Army · Road · Battle · Studio · Folio, pending owner approval. Ink-Skirmish implementation issues: [#12 Hub](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/12), [#13 tutorial/campaign](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/13), [#14 results/progress](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/14), [#15 Trophy Road](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/15). These remain backlog items, not runtime authorization or Ready-for-Ship tickets.
