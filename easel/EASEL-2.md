@@ -1787,3 +1787,19 @@ The new mounted test improves confidence in the connected prototype interaction 
 **Independent critique:** the static UI remains a concept prototype. The structure is now more complete and the event wiring is covered, but its visual density, one-handed reach, focus order after content swaps, live swatch comprehension and landscape fallback need real browser/device/assistive-technology review. No additional bot contribution is claimed; the reviewed proposal remains Grok's supplied text/image, not a bot-authored commit.
 
 **Scope confirmation:** README under META-11's existing allowlist, tests and validation under META-12's allowlist, plus this central register. No runtime/server/deployment, root README or public Wiki file changed.
+## CHAR-01 — autonomous driver pickup — 2027-01-02
+
+**Driver:** ChatGPT (Easel sandbox only). **Ticket:** [#42](https://github.com/OperationsResearchBit/Ink-Drafts/issues/42). **Status:** implementation in progress; no completion claimed.
+
+### Exact write allowlist
+
+- `sandbox/formation-clash-rules/src/core/personality.js`
+- `sandbox/formation-clash-rules/src/core/personality-catalog.js`
+- `sandbox/formation-clash-rules/tests/personality.test.js`
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` only if a narrowly scoped provisional rules inventory update is required; no edits to existing combat/card modules.
+
+**Guardrail check:** PASS for a fictional tabletop personality identity model with bounded non-tactical traits and public game-scoring/collection modifiers only. Exclude attack, defense, movement, assault, marksmanship, medical, scouting, and operational logistics effects. All numeric examples are provisional. No production runtime, server, deployment, telemetry, root README, public Wiki or shared package/runtime integration.
+
+**Dependencies / ownership:** #42 owns the personality model/catalog and its focused tests. #43–#46 retain their disjoint skill-card and resolver paths. No existing files at the two model/catalog paths exist on `main`; this is a new isolated implementation. The existing `skills.js` vocabulary is reference-only and is not modified.
+
+**Acceptance plan:** validate stable IDs/names, bounded trait vocabulary, optional fields, duplicate catalog IDs, finite/range-safe modifiers, immutable nested records and read-only lookup results; define per-key add/cap/exclusive combination policy and test its boundaries. Keep any numeric values clearly provisional. Native Node tests and full sandbox regression checks will be reported separately from any source-only review.
