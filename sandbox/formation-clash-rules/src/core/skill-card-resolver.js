@@ -85,7 +85,11 @@ function validateState(state) {
   for (const zone of ["hand", "field", "discard"]) {
     assertUniqueStrings(state.zones[zone], `zones.${zone}`);
     for (const cardId of state.zones[zone]) {
-      if (!getSkillCard(cardId)) throw new RangeError(`unknown card in ${zone}: ${cardId}`);
+      const card = getSkillCard(cardId);
+      if (!card) throw new RangeError(`unknown card in ${zone}: ${cardId}`);
+      if (zone === "field" && card.category === "action") {
+        throw new RangeError("action cards cannot remain in the field");
+      }
       allIds.push(cardId);
     }
   }
@@ -105,6 +109,17 @@ function validateState(state) {
     }
     if (activeStatuses.has(active.status)) throw new RangeError("only one passive may own a status at a time");
     activeStatuses.add(active.status);
+  }
+  for (const cardId of state.zones.field) {
+    const card = getSkillCard(cardId);
+    if (card.category === "passive" && !state.activePassives.some(active => active.cardId === cardId)) {
+      throw new RangeError("equipped passive is missing its active effect record");
+    }
+  }
+  for (const active of state.activePassives) {
+    if (!state.zones.field.includes(active.cardId)) {
+      throw new RangeError("active passive card is not equipped");
+    }
   }
 }
 
@@ -152,6 +167,12 @@ export function createSkillCardState({
   tokens = {},
   statuses = {},
 } = {}) {
+  if (!isRecord(tokens) || Object.keys(tokens).some(key => !TOKEN_KEYS.includes(key))) {
+    throw new TypeError("tokens may contain only reroll and palette");
+  }
+  if (!isRecord(statuses) || Object.keys(statuses).some(key => !STATUS_KEYS.includes(key))) {
+    throw new TypeError("statuses may contain only inspired, uncertain and celebrated");
+  }
   const state = {
     ownerId,
     resources: { action },
