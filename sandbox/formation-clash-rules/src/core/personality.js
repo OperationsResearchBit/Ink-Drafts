@@ -13,7 +13,7 @@ export const PERSONALITY_TRAITS = Object.freeze([
 ]);
 
 export const PERSONALITY_MODIFIER_POLICIES = Object.freeze({
-  match_score: Object.freeze({ mode: "additive", min: 0, max: 2, combinedCap: 3 }),
+  match_score: Object.freeze({ mode: "additive", min: 0, max: 2 }),
   teamwork_score: Object.freeze({ mode: "capped", min: 0, max: 2, combinedCap: 2 }),
   style_mastery: Object.freeze({ mode: "exclusive", min: 0, max: 2 }),
 });
@@ -59,13 +59,15 @@ function cloneModifier(modifier, index) {
  *
  * Numeric values are provisional examples, not approved balance rules.
  */
-export function createPersonality({
-  id,
-  name,
-  description,
-  traits = [],
-  modifiers = [],
-} = {}) {
+export function createPersonality(input = {}) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new TypeError("personality input must be an object");
+  }
+  const allowedKeys = new Set(["id", "name", "description", "traits", "modifiers"]);
+  for (const key of Object.keys(input)) {
+    if (!allowedKeys.has(key)) throw new TypeError(`unknown personality field: ${key}`);
+  }
+  const { id, name, description, traits = [], modifiers = [] } = input;
   assertId(id);
   assertText(name, "personality name", 48);
   assertText(description, "personality description", 180);
@@ -127,8 +129,8 @@ export function combinePersonalityModifiers(...groups) {
 
   for (const [key, total] of Object.entries(totals)) {
     const policy = PERSONALITY_MODIFIER_POLICIES[key];
+    if (!Number.isFinite(total)) throw new RangeError(`combined modifier ${key} overflowed`);
     if (policy.mode === "capped") totals[key] = Math.min(total, policy.combinedCap);
-    if (policy.mode === "additive") totals[key] = Math.min(total, policy.combinedCap);
   }
   return Object.freeze({ ...totals });
 }
