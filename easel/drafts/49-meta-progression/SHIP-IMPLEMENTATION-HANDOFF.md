@@ -128,3 +128,15 @@ These are runtime-owner backlog issues, not Ready-for-Ship entries or file-path 
 ## Owner decision dependency
 
 Use [OWNER-DECISIONS.md](OWNER-DECISIONS.md) as the single decision sheet for the remaining product/rules gates. It records recommended defaults, unresolved owner choices and which Ship issue each choice blocks. The recommendations are not approvals. Ship can continue source inspection and ticket preparation, but must not implement unapproved navigation, eligibility, rewards or rating policy.
+## Runtime source audit
+
+See [SHIP-SOURCE-AUDIT.md](SHIP-SOURCE-AUDIT.md), a read-only review pinned to Ink-Skirmish main SHA `44986c30a6becccc720695442d7dc21df189558a`. Key implementation implications:
+
+- Current Home is Campaign / Learn to play / Quick play (or 5v5 friends) / Army, with Player vs as a separate ranked route in the non-5v5 flow. Ship should preserve those mode distinctions while designing the Battle entry.
+- Army's current selection gate is three finished matches. Keep the destination visible, but do not silently remove or alter the gate; resolve the locked-preview behavior with the owner.
+- Four tutorial lessons, first-order coaching and both campaign sets already exist. Reconcile them; do not replace or duplicate them. Correct current XP-vs-ladder wording that conflicts with the existing Elo separation.
+- Existing match-end payload, wallet, coins/XP, achievements and ranked result are already server-owned. Reuse and verify delivery semantics; do not add parallel reward state.
+- Current cosmetics, awards, profile and account/recovery panes can inform Studio/Folio. Keep recovery secrets private.
+- Ranked Elo and public standings already exist. EAS-015 owns Player vs separation and standings; META-04 must add only an approved Trophy Road milestone layer.
+
+The audit's candidate source paths are inspection hints, not an implementation allowlist. Ship must independently confirm the minimal files against the current main SHA and retained work before any runtime change.
