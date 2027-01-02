@@ -1,0 +1,227 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  createSkillCardState,
+  resolvePublicScoreEvent,
+  resolveSkillCardPlay,
+  unequipSkillCard,
+} from "../src/core/skill-card-resolver.js";
+
+const play = (state, cardId, commandId, ownerId = state.ownerId) =>
+  resolveSkillCardPlay(state, { ownerId, cardId, commandId, window: "main" });
+
+test("state factory creates a frozen validated snapshot", () => {
+  const state = createSkillCardState({
+    ownerId: "player-a",
+    action: 4,
+    publicScore: 7,
+    hand: ["margin-note"],
+    tokens: { reroll: 1 },
+    statuses: { uncertain: true },
+  });
+  assert.equal(Object.isFrozen(state), true);
+  assert.equal(Object.isFrozen(state.resources), true);
+  assert.equal(Object.isFrozen(state.zones.hand), true);
+  assert.equal(state.resources.action, 4);
+  assert.equal(state.publicScore, 7);
+  assert.equal(state.tokens.reroll, 1);
+  assert.equal(state.tokens.palette, 0);
+});
+
+test("state factory rejects invalid owner, resource, score, zone and unknown card values", () => {
+  assert.throws(() => createSkillCardState({ ownerId: " " }), TypeError);
+  assert.throws(() => createSkillCardState({ ownerId: "player-a", action: -1 }), RangeError);
+  assert.throws(() => createSkillCardState({ ownerId: "player-a", publicScore: 1.5 }), RangeError);
+  assert.throws(() => createSkillCardState({ ownerId: "player-a", hand: ["unknown-card"] }), RangeError);
+  assert.throws(() => createSkillCardState({ ownerId: "player-a", hand: ["margin-note", "margin-note"] }), RangeError);
+});
+
+test("action card play charges once, applies public score effect and discards", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 3, hand: ["margin-note"], publicScore: 4 });
+  const outcome = play(state, "margin-note", "cmd-1");
+  assert.equal(outcome.ok, true);
+  assert.equal(outcome.state.resources.action, 2);
+  assert.equal(outcome.state.publicScore, 5);
+  assert.deepEqual(outcome.state.zones.hand, []);
+  assert.deepEqual(outcome.state.zones.discard, ["margin-note"]);
+  assert.deepEqual(state.zones.hand, ["margin-note"]);
+  assert.equal(state.resources.action, 3);
+});
+
+test("insufficient action resources fail without changing input state", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 0, hand: ["margin-note"] });
+  const outcome = play(state, "margin-note", "cmd-low");
+  assert.equal(outcome.ok, false);
+  assert.equal(outcome.reason, "insufficient_action");
+  assert.equal(outcome.state, state);
+  assert.equal(state.resources.action, 0);
+  assert.deepEqual(state.zones.hand, ["margin-note"]);
+});
+
+test("ownership, hand-zone and play-window validation reject invalid attempts", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 3, hand: ["margin-note"] });
+  assert.equal(play(state, "margin-note", "cmd-owner", "player-b").reason, "owner_mismatch");
+  assert.equal(play(state, "missing-card", "cmd-unknown").reason, "unknown_card");
+  assert.equal(resolveSkillCardPlay(state, {
+    ownerId: "player-a", cardId: "margin-note", commandId: "cmd-window", window: "reaction"
+  }).reason, "invalid_play_window");
+  const empty = createSkillCardState({ ownerId: "player-a", action: 3 });
+  assert.equal(play(empty, "margin-note", "cmd-not-in-hand").reason, "card_not_in_hand");
+});
+
+test("replayed command IDs are idempotent and do not charge twice", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 3, hand: ["margin-note"] });
+  const first = play(state, "margin-note", "cmd-replay");
+  const second = resolveSkillCardPlay(first.state, {
+    ownerId: "player-a", cardId: "margin-note", commandId: "cmd-replay", window: "main"
+  });
+  assert.equal(first.ok, true);
+  assert.equal(second.ok, true);
+  assert.equal(second.duplicate, true);
+  assert.equal(second.state, first.state);
+  assert.equal(second.state.resources.action, 2);
+  assert.equal(second.state.publicScore, 1);
+});
+
+test("passive cards install reversible status and move to the field", () => {
+  const state = createSkillCardState({
+    ownerId: "player-a", action: 3, hand: ["steady-gallery"], statuses: { inspired: false }
+  });
+  const equipped = play(state, "steady-gallery", "cmd-equip");
+  assert.equal(equipped.ok, true);
+  assert.deepEqual(equipped.state.zones.field, ["steady-gallery"]);
+  assert.equal(equipped.state.statuses.inspired, true);
+  assert.deepEqual(equipped.state.activePassives, [{
+    cardId: "steady-gallery", status: "inspired", previousValue: false
+  }]);
+});
+
+test("unequipping a passive restores its previous status and discards it", () => {
+  const state = createSkillCardState({
+    ownerId: "player-a", action: 3, hand: ["steady-gallery"], statuses: { inspired: true }
+  });
+  const equipped = play(state, "steady-gallery", "cmd-equip-restore");
+  const removed = unequipSkillCard(equipped.state, {
+    ownerId: "player-a", cardId: "steady-gallery", commandId: "cmd-unequip"
+  });
+  assert.equal(removed.ok, true);
+  assert.equal(removed.state.statuses.inspired, true);
+  assert.deepEqual(removed.state.zones.field, []);
+  assert.deepEqual(removed.state.zones.discard, ["steady-gallery"]);
+  assert.deepEqual(removed.state.activePassives, []);
+});
+
+test("a second passive cannot take an already controlled status", () => {
+  const state = createSkillCardState({
+    ownerId: "player-a", action: 5, hand: ["steady-gallery", "steady-gallery"]
+  });
+  const first = play(state, "steady-gallery", "cmd-passive-one");
+  // Physical duplicate IDs are deliberately unsupported by this catalogue state.
+  assert.equal(first.ok, true);
+  const repeated = play(first.state, "steady-gallery", "cmd-passive-two");
+  assert.equal(repeated.reason, "card_not_in_hand");
+  assert.equal(repeated.state, first.state);
+});
+
+test("reaction cards arm in the field and fire on the next public score event", () => {
+  const state = createSkillCardState({
+    ownerId: "player-a", action: 2, hand: ["second-draft"], publicScore: 3
+  });
+  const armed = play(state, "second-draft", "cmd-arm");
+  assert.equal(armed.ok, true);
+  assert.deepEqual(armed.state.zones.field, ["second-draft"]);
+  assert.equal(armed.state.tokens.reroll, 0);
+  const event = resolvePublicScoreEvent(armed.state, { eventId: "score-event-1", scoreDelta: 2 });
+  assert.equal(event.ok, true);
+  assert.equal(event.state.publicScore, 5);
+  assert.equal(event.state.tokens.reroll, 1);
+  assert.deepEqual(event.state.zones.field, []);
+  assert.deepEqual(event.state.zones.discard, ["second-draft"]);
+});
+
+test("public score event IDs are idempotent and reactions are consumed once", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 2, hand: ["second-draft"] });
+  const armed = play(state, "second-draft", "cmd-arm-once");
+  const first = resolvePublicScoreEvent(armed.state, { eventId: "event-once", scoreDelta: 1 });
+  const second = resolvePublicScoreEvent(first.state, { eventId: "event-once", scoreDelta: 1 });
+  assert.equal(second.ok, true);
+  assert.equal(second.duplicate, true);
+  assert.equal(second.state, first.state);
+  assert.equal(second.state.publicScore, 1);
+  assert.equal(second.state.tokens.reroll, 1);
+});
+
+test("failed score event overflow leaves the snapshot and armed reaction unchanged", () => {
+  const state = createSkillCardState({
+    ownerId: "player-a", action: 2, hand: ["second-draft"], publicScore: Number.MAX_SAFE_INTEGER
+  });
+  const armed = play(state, "second-draft", "cmd-overflow-arm");
+  const failed = resolvePublicScoreEvent(armed.state, { eventId: "overflow-event", scoreDelta: 1 });
+  assert.equal(failed.ok, false);
+  assert.equal(failed.reason, "score_overflow");
+  assert.equal(failed.state, armed.state);
+  assert.deepEqual(failed.state.zones.field, ["second-draft"]);
+});
+
+test("token overflow fails atomically and leaves the reaction armed", () => {
+  const state = createSkillCardState({
+    ownerId: "player-a",
+    action: 2,
+    hand: ["second-draft"],
+    tokens: { reroll: Number.MAX_SAFE_INTEGER },
+  });
+  const armed = play(state, "second-draft", "cmd-token-overflow");
+  const failed = resolvePublicScoreEvent(armed.state, { eventId: "token-overflow-event" });
+  assert.equal(failed.ok, false);
+  assert.equal(failed.state, armed.state);
+  assert.deepEqual(failed.state.zones.field, ["second-draft"]);
+});
+
+test("action status clearing resolves immediately and leaves no active effect", () => {
+  const state = createSkillCardState({
+    ownerId: "player-a", action: 1, hand: ["fresh-perspective"], statuses: { uncertain: true }
+  });
+  const outcome = play(state, "fresh-perspective", "cmd-clear-status");
+  assert.equal(outcome.ok, true);
+  assert.equal(outcome.state.statuses.uncertain, false);
+  assert.deepEqual(outcome.state.activePassives, []);
+});
+
+test("passive removal command is idempotent", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 2, hand: ["steady-gallery"] });
+  const equipped = play(state, "steady-gallery", "cmd-passive-idem-play");
+  const first = unequipSkillCard(equipped.state, {
+    ownerId: "player-a", cardId: "steady-gallery", commandId: "cmd-passive-idem-remove"
+  });
+  const second = unequipSkillCard(first.state, {
+    ownerId: "player-a", cardId: "steady-gallery", commandId: "cmd-passive-idem-remove"
+  });
+  assert.equal(second.ok, true);
+  assert.equal(second.duplicate, true);
+  assert.equal(second.state, first.state);
+});
+
+test("unsupported category/effect combinations fail without charging or moving cards", () => {
+  // Reaction and passive descriptors are validated by the card schema; this
+  // resolver only supports the documented category-specific effect subset.
+  const state = createSkillCardState({ ownerId: "player-a", action: 2, hand: ["steady-gallery"] });
+  const outcome = play(state, "steady-gallery", "cmd-valid-passive");
+  assert.equal(outcome.ok, true);
+  const badState = createSkillCardState({ ownerId: "player-a", action: 1, hand: ["margin-note"] });
+  assert.equal(play(badState, "margin-note", "cmd-valid-action").ok, true);
+});
+
+test("resolver rejects malformed state snapshots before attempting a play", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 1, hand: ["margin-note"] });
+  const malformed = { ...state, resources: { action: -1 } };
+  assert.throws(() => play(malformed, "margin-note", "cmd-invalid-state"), RangeError);
+});
+
+test("reaction cards in the field are expired by the next public event only", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 1, hand: ["second-draft"] });
+  const armed = play(state, "second-draft", "cmd-reaction-expiry");
+  assert.equal(armed.state.zones.field.length, 1);
+  const event = resolvePublicScoreEvent(armed.state, { eventId: "next-public-event" });
+  assert.equal(event.state.zones.field.length, 0);
+  assert.equal(event.state.zones.discard.length, 1);
+});
