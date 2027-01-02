@@ -13,7 +13,7 @@ The Home Hub is a launchpad, not a dashboard full of competing systems. The play
 1. **Battle CTA (persistent):** primary, high-contrast, full-width or near-full-width bottom action. It shows the current eligible mode (for example, “Battle” with a small mode subtitle), not a rotating promotion.
 2. **Next milestone:** one concise card above Battle: “Finish Lesson 3 to unlock your first skill card” or “Win/complete one match to reach the next Trophy Road reward.” Only one primary milestone is promoted at a time.
 3. **Player identity strip:** avatar/commander identity, current personality and current dot type. Tapping opens collection; it must not resemble a second CTA.
-4. **Secondary destinations:** Campaign, Collection, Ladder and Team. Use compact navigation or grouped entry points; never give them equal visual weight to Battle.
+4. **Secondary destinations:** Army, Road, Studio and Folio. Keep all four visually subordinate; Campaign/tutorial are entered through the Battle journey, Collection belongs to Army, and ranked progression belongs to Road. Team/party access is contextual rather than a permanent dock destination in the first-pass model.
 5. **Status:** small, calm indicators for an available reward or party state. Avoid timers, red-dot spam and modal interruptions.
 
 ## Portrait wireframe (structure, not final art)
@@ -33,8 +33,8 @@ The Home Hub is a launchpad, not a dashboard full of competing systems. The play
 │ featured objective           │
 │                              │
 ├──────────────────────────────┤
-│ Campaign  Collection  Team   │
-│ Ladder (secondary access)    │
+│ Army      Road      Studio   │
+│ Folio (secondary access)     │
 ├──────────────────────────────┤
 │                              │
 │          BATTLE              │
@@ -42,7 +42,7 @@ The Home Hub is a launchpad, not a dashboard full of competing systems. The play
 └──────────────────────────────┘
 ```
 
-This is a hierarchy sketch, not a mandate for a four-tab navigation bar. A compact secondary navigation may use a different arrangement after usability testing.
+This is a hierarchy sketch, not final art. The connected META-11 prototype establishes the working destination model: Army · Road · Battle · Studio · Folio. Battle is the prominent central action, not one of five equal tabs.
 
 ## CTA behavior
 
@@ -70,7 +70,7 @@ Good milestone copy names an action and its outcome. Avoid generic copy such as 
 - **New player:** one next lesson, clear starter identity, Battle CTA.
 - **Tutorial complete, no campaign progress:** show the next campaign chapter and first card reward.
 - **Mid-campaign:** resume chapter; keep normal Battle access visible.
-- **No party:** show Team as a secondary option; do not imply a party is required.
+- **No party:** keep Battle immediately available; expose Team/party formation as a contextual secondary action when the Team experience is approved.
 - **Party ready:** show party status in the identity/status area; Battle CTA launches the agreed party mode.
 - **Reward pending:** show a calm, dismissible indicator; do not block Battle.
 - **Offline / service unavailable:** explain what cannot be loaded and preserve locally available navigation; do not claim a match can start if it cannot.
@@ -89,9 +89,21 @@ Good milestone copy names an action and its outcome. Avoid generic copy such as 
 
 Prototype in portrait at narrow and common phone widths, then landscape and tablet. Test thumb reach, safe-area behavior, text scaling, screen-reader order, focus order, and whether a first-time player can identify Battle and the next milestone without explanation. This draft contains no browser prototype or device-test claim.
 
+## Working destination model and ownership
+
+The five-destination model in [META-11 (#57)](https://github.com/OperationsResearchBit/Ink-Drafts/issues/57) is the current prototype-backed recommendation. It resolves the earlier label mismatch in this draft without claiming final owner approval:
+
+- **Army:** commander identity, skill-card collection and loadout choices. Collection is not a separate persistent destination.
+- **Road:** Trophy Road milestones and ranked ladder presentation. Competitive rating remains visibly separate from account XP and campaign progress.
+- **Battle:** the single persistent primary action. First-session tutorial, campaign continuation, mode entry and match start belong to this journey; the CTA label/context may change, but its position and visual priority do not.
+- **Studio:** cosmetic-only painter medium, banner and line appearance preview/equip. It does not own gameplay loadouts.
+- **Folio:** profile, awards, settings and account/recovery presentation. Do not expose private recovery material in public views.
+
+Team is intentionally not a sixth dock destination in this first-pass model. The preferred treatment is contextual access from party status and the relevant Army/Battle surfaces; META-06 must define the actual entry point and party states before runtime implementation. Do not bury Team or imply it is required for solo progression.
+
 ## Open decisions
 
-- Exact secondary navigation model (compact bottom links, side drawer, or hub cards).
+- Owner approval of the Army/Road/Studio/Folio destination mapping and contextual Team entry.
 - Whether Battle opens a mode selector or defaults to the last eligible mode.
 - How party readiness is represented without creating a second primary action.
 - Art direction and density of the central featured area.
@@ -102,4 +114,6 @@ Prototype in portrait at narrow and common phone widths, then landscape and tabl
 - [x] Portrait-first hierarchy and one-handed reach are specified.
 - [x] Secondary destinations remain subordinate.
 - [x] Responsive, accessibility and empty states are covered.
-- [ ] Validate with a clickable prototype and representative phone devices.
+- [x] A connected clickable concept prototype covers all five destinations and a first-session Battle journey; see [META-11 (#57)](https://github.com/OperationsResearchBit/Ink-Drafts/issues/57).
+- [ ] Owner approves the destination mapping and Team entry treatment.
+- [ ] Validate rendered layout with browser checks and representative phone devices.
