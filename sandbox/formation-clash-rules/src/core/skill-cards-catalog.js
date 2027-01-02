@@ -43,7 +43,7 @@ const SAMPLE_CARDS = Object.freeze([
     id: "steady-gallery",
     name: "Steady Gallery",
     description: "While equipped, maintain the inspired status.",
-    skillTags: ["focus", "patience"],
+    skillTags: ["focus", "reflection"],
     rank: 2,
     category: "passive",
     cost: 2,
