@@ -7,8 +7,11 @@ import {
   unequipSkillCard,
 } from "../src/core/skill-card-resolver.js";
 
-const play = (state, cardId, commandId, ownerId = state.ownerId) =>
-  resolveSkillCardPlay(state, { ownerId, cardId, commandId, window: "main" });
+const play = (state, cardId, commandId, ownerId = state.ownerId, window = "main", publicEventId) =>
+  resolveSkillCardPlay(state, {
+    ownerId, cardId, commandId, window,
+    ...(publicEventId === undefined ? {} : { publicEventId }),
+  });
 
 test("state factory creates a frozen validated snapshot", () => {
   const state = createSkillCardState({
@@ -137,7 +140,7 @@ test("reaction cards arm in the field and fire on the next public score event", 
   const state = createSkillCardState({
     ownerId: "player-a", action: 2, hand: ["second-draft"], publicScore: 3
   });
-  const armed = play(state, "second-draft", "cmd-arm");
+  const armed = play(state, "second-draft", "cmd-arm", state.ownerId, "before_public_score", "score-event-1");
   assert.equal(armed.ok, true);
   assert.deepEqual(armed.state.zones.field, ["second-draft"]);
   assert.equal(armed.state.tokens.reroll, 0);
@@ -151,7 +154,7 @@ test("reaction cards arm in the field and fire on the next public score event", 
 
 test("public score event IDs are idempotent and reactions are consumed once", () => {
   const state = createSkillCardState({ ownerId: "player-a", action: 2, hand: ["second-draft"] });
-  const armed = play(state, "second-draft", "cmd-arm-once");
+  const armed = play(state, "second-draft", "cmd-arm-once", state.ownerId, "before_public_score", "event-once");
   const first = resolvePublicScoreEvent(armed.state, { eventId: "event-once", scoreDelta: 1 });
   const second = resolvePublicScoreEvent(first.state, { eventId: "event-once", scoreDelta: 1 });
   assert.equal(second.ok, true);
@@ -165,7 +168,7 @@ test("failed score event overflow leaves the snapshot and armed reaction unchang
   const state = createSkillCardState({
     ownerId: "player-a", action: 2, hand: ["second-draft"], publicScore: Number.MAX_SAFE_INTEGER
   });
-  const armed = play(state, "second-draft", "cmd-overflow-arm");
+  const armed = play(state, "second-draft", "cmd-overflow-arm", state.ownerId, "before_public_score", "overflow-event");
   const failed = resolvePublicScoreEvent(armed.state, { eventId: "overflow-event", scoreDelta: 1 });
   assert.equal(failed.ok, false);
   assert.equal(failed.reason, "score_overflow");
@@ -180,7 +183,7 @@ test("token overflow fails atomically and leaves the reaction armed", () => {
     hand: ["second-draft"],
     tokens: { reroll: Number.MAX_SAFE_INTEGER },
   });
-  const armed = play(state, "second-draft", "cmd-token-overflow");
+  const armed = play(state, "second-draft", "cmd-token-overflow", state.ownerId, "before_public_score", "token-overflow-event");
   const failed = resolvePublicScoreEvent(armed.state, { eventId: "token-overflow-event" });
   assert.equal(failed.ok, false);
   assert.equal(failed.state, armed.state);
@@ -234,7 +237,7 @@ test("resolver rejects malformed state snapshots before attempting a play", () =
 
 test("reaction cards in the field are expired by the next public event only", () => {
   const state = createSkillCardState({ ownerId: "player-a", action: 1, hand: ["second-draft"] });
-  const armed = play(state, "second-draft", "cmd-reaction-expiry");
+  const armed = play(state, "second-draft", "cmd-reaction-expiry", state.ownerId, "before_public_score", "next-public-event");
   assert.equal(armed.state.zones.field.length, 1);
   const event = resolvePublicScoreEvent(armed.state, { eventId: "next-public-event" });
   assert.equal(event.state.zones.field.length, 0);
@@ -265,4 +268,41 @@ test("state validation rejects action cards in the field and incomplete passive 
     zones: { hand: [], field: ["steady-gallery"], discard: [] },
   };
   assert.throws(() => resolvePublicScoreEvent(passiveWithoutRecord, { eventId: "bad-passive" }), /missing its active effect/);
+});
+
+
+test("reaction cards require the before-public-score window and a bound event ID", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 2, hand: ["second-draft"] });
+  assert.equal(play(state, "second-draft", "cmd-reaction-main").reason, "invalid_play_window");
+  assert.equal(resolveSkillCardPlay(state, {
+    ownerId: "player-a", cardId: "second-draft", commandId: "cmd-reaction-no-event",
+    window: "before_public_score",
+  }).reason, "invalid_play_window");
+  const armed = play(state, "second-draft", "cmd-reaction-bound", state.ownerId, "before_public_score", "event-bound");
+  assert.equal(armed.ok, true);
+  assert.deepEqual(armed.state.armedReactions, [{ cardId: "second-draft", eventId: "event-bound" }]);
+});
+
+test("reaction only fires for its bound public event", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 2, hand: ["second-draft"] });
+  const armed = play(state, "second-draft", "cmd-bound-event", state.ownerId, "before_public_score", "event-right");
+  const other = resolvePublicScoreEvent(armed.state, { eventId: "event-other", scoreDelta: 2 });
+  assert.equal(other.ok, true);
+  assert.equal(other.state.tokens.reroll, 0);
+  assert.deepEqual(other.state.zones.field, ["second-draft"]);
+  const matching = resolvePublicScoreEvent(other.state, { eventId: "event-right" });
+  assert.equal(matching.ok, true);
+  assert.equal(matching.state.tokens.reroll, 1);
+  assert.deepEqual(matching.state.zones.discard, ["second-draft"]);
+});
+
+test("unsupported target fields are rejected instead of silently ignored", () => {
+  const state = createSkillCardState({ ownerId: "player-a", action: 2, hand: ["margin-note"] });
+  assert.throws(() => resolveSkillCardPlay(state, {
+    ownerId: "player-a", cardId: "margin-note", commandId: "cmd-target",
+    window: "main", targetId: "hidden-target",
+  }), /unsupported field: targetId/);
+  assert.throws(() => resolvePublicScoreEvent(state, {
+    eventId: "event-target", scoreDelta: 1, targetId: "hidden-target",
+  }), /unsupported field: targetId/);
 });
