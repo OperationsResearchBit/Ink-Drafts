@@ -165,3 +165,45 @@ The model validates lowercase kebab-case IDs, trimmed/bounded display text, opti
 ### Implementation boundary
 
 The model and catalogue are isolated under `src/core/personality.js` and `src/core/personality-catalog.js`. Focused tests live in `tests/personality.test.js`. No existing combat, card, skill, runtime, server, deployment, telemetry, README or public Wiki module is changed by CHAR-01.
+
+
+## Fictional skill-card catalogue — CHAR-02 provisional extension
+
+The disconnected sandbox now includes a declarative skill-card schema and a small fictional catalogue. Card data is validated and frozen; this module does not execute effects or mutate match state. All ranks, costs, amounts, and lifecycle semantics below are provisional examples and require rules-owner approval.
+
+### Bounded skill tags and ranks
+
+Tags: `creativity`, `focus`, `collaboration`, `adaptability`, `reflection`, `craft`.
+
+Ranks: 1, 2, 3. Card cost: integer 0–3. Each card may contain one to three declarative effect descriptors. These numeric bounds are schema limits for the prototype, not approved balance.
+
+### Categories, timing and removal
+
+| Category | Trigger | Duration | Removal semantics |
+|---|---|---|---|
+| `action` | `on_play` | `instant` | `discard_after_resolution` |
+| `passive` | `while_equipped` | `equipped` | `revert_on_unequip` |
+| `reaction` | `before_public_score` | `next_event` | `discard_after_trigger` |
+
+The schema requires the timing triple associated with the category; unsupported combinations are rejected. The future resolver must implement the declared semantics atomically and must not infer extra behavior from card names or descriptions.
+
+### Declarative effect vocabulary
+
+- `score_delta`: bounded integer amount from -2 to 2.
+- `grant_token`: one `reroll` or `palette` token.
+- `set_status`: set one public fictional status (`inspired`, `uncertain`, `celebrated`).
+- `clear_status`: clear one of those same public fictional statuses.
+
+Unknown effect kinds, unknown token/status values, malformed descriptor keys and unsupported fields are rejected. There are no arbitrary functions, callback strings, hidden-information effects, combat or injury effects, scouting, medical treatment, real-world supplies, formations or operational orders.
+
+### Sample catalogue
+
+| Card | Category | Cost | Rank | Illustrative effect |
+|---|---|---:|---:|---|
+| Margin Note | Action | 1 | 1 | Public score +1 |
+| Shared Palette | Action | 2 | 2 | Gain one palette token |
+| Second Draft | Reaction | 1 | 1 | One reroll token at the next public score event |
+| Steady Gallery | Passive | 2 | 2 | Inspired status while equipped; revert on unequip |
+| Fresh Perspective | Action | 1 | 1 | Clear uncertain status |
+
+These examples are deliberately about public score, harmless creative-choice tokens and fictional public status flags. They do not define the resolver or authoritative match rules.
