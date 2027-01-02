@@ -1873,3 +1873,22 @@ One sample card initially used `patience`, which is not in the schema's declared
 **Dependencies:** CHAR-01 #42 and CHAR-02 #43 models/catalogues are present on main. This ticket consumes their public frozen APIs and does not edit their owned paths. CHAR-04 remains responsible for effect execution/lifecycle.
 
 **Acceptance plan:** explicit trait-to-tag mapping, named presets referencing known card IDs, duplicate/size validation, deterministic base-rank plus trait-match adjustment with cap and explanation, immutable resolved result, and tests for no/single/multiple matches, cap, invalid IDs, duplicates and empty loadouts.
+## CHAR-03 — personality/skill affinity and loadout resolver — 2027-01-02
+
+**Status:** Link/loadout module and focused regression source committed. Fifteen test callbacks passed in an isolated JavaScript harness against exact committed dependencies. Native Node runner and full-sandbox checks remain unrun. Issue [#44](https://github.com/OperationsResearchBit/Ink-Drafts/issues/44) remains open.
+
+### Files and commits
+
+- `sandbox/formation-clash-rules/src/core/personality-skill-link.js` — trait/tag compatibility, named presets, validated resolution and explainable affinity — [latest commit c019216](https://github.com/OperationsResearchBit/Ink-Drafts/commit/c019216c545eba25288911dcaefde0f416636178).
+- `sandbox/formation-clash-rules/tests/personality-skill-link.test.js` — 15 focused Node built-in tests — [latest commit 5d81adc](https://github.com/OperationsResearchBit/Ink-Drafts/commit/5d81adc26c813b67deb94881f240a795a051ef2a).
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` — provisional mapping, preset and display-rank semantics — [commit 484e054](https://github.com/OperationsResearchBit/Ink-Drafts/commit/484e05417eb830161b1f616a9f6e2c7bfb1569ec).
+
+### Product/guardrail review
+
+An initial mapping gave two personality traits the same affinity to a single card, obscuring the intended single-match test. The mapping was revised so curious → creativity and adaptable → adaptability; multi-match behavior is tested separately. Rank affinity is explicitly **display-only** and returns `competitivePowerImpact: false`, so personality matching does not grant competitive strength or modify card effects. The resolver only validates/returns data; CHAR-04 owns effect execution.
+
+**Validation:** 15/15 test callbacks passed in an isolated JavaScript harness. Not a native Node test-runner pass. Native `node --test` and full-sandbox checks remain outstanding.
+
+**Owner decisions still open:** trait/tag compatibility, named preset contents, five-card limit, +1 display affinity and cap 3. All provisional.
+
+**Scope:** only the pre-recorded CHAR-03 allowlist and narrow provisional rules inventory were changed. CHAR-01/02 files and other lanes' files were not modified. No production runtime, account integration, server, deployment, telemetry, README or public Wiki changes.
