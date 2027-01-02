@@ -2233,3 +2233,31 @@ One writer per path. No edits to Ink-Skirmish runtime, repository settings, root
 ### Next practical gate
 
 Owner should apply GROW-01 settings, arrange a real browser/device smoke test of both play links, visually inspect existing OG image, then decide whether to record footage and prepare a restricted itch.io page. Do not spend effort generating a replacement social image until the existing asset has been inspected.
+
+## CHAR-01–05 implementation reconciliation and independent review — 2027-01-02
+
+**Status:** Implementation and native sandbox CI are present on current repository history; tickets #42–#46 remain open for rules-owner decisions, not because their initial code deliverables are absent. The earlier CHAR lane heading above is a historical ticket-creation snapshot and its “no source files changed / unassigned” status is superseded by the delivery updates recorded on the issues.
+
+### Current evidence
+
+- CHAR-01–04 source and focused tests are present under `sandbox/formation-clash-rules/src/core/` and `sandbox/formation-clash-rules/tests/`.
+- CHAR-05 integration tests, package syntax-check additions and the consolidated provisional rules inventory are present.
+- GitHub Actions [run #92](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273743677) completed successfully on 2027-01-02 (push event, head `a0fa3052b8c7531ff544cfc6b125221cd6507c92`). The issue records that run #91 confirmed the final code/test head `133d717e8674c8c0b5601a2ba670c1ecc5dfe7c3`, with Node v24.24.0, 36 syntax checks and 102/102 tests; run #92 validates the subsequent rules-inventory update. Treat the latest native CI evidence as code/test consistency, not owner approval or balance proof.
+- No production Ink-Skirmish runtime, server, deployment, root README or public Wiki changes are part of this lane.
+
+### Independent source review — disposition: Accept with revisions
+
+The implementation is substantially more concrete than a generic card-system scaffold: schemas are declarative, catalogues return frozen records, the resolver uses immutable snapshots and failure-atomic transitions, reactions are bound to explicit public event IDs, and command fingerprints reject conflicting command-ID reuse. The implementation also correctly keeps affinity rank display-only and refuses unsupported target fields rather than inventing hidden-information behavior.
+
+Two small review items remain:
+
+1. **Documentation/source mismatch:** `src/core/personality.js`'s `combinePersonalityModifiers` JSDoc says `match_score` is “sum, then cap at 3,” while the executable policy and consolidated rules inventory define it as additive with no shared cap. Update the stale comment or deliberately change the policy only after owner approval. Do not silently treat the comment as the implemented rule.
+2. **Catalog input strictness:** `createPersonalityCatalog` reconstructs each input from a selected set of properties before calling `createPersonality`; unexpected extra source fields are therefore discarded instead of rejected, unlike the exact-key validation used by the skill-card schema. Consider validating the source record's own keys before reconstruction and add a regression case. This is a defensive contract-consistency improvement, not evidence of a currently exploitable production issue.
+
+The remaining limitations are already documented and should stay visible: one physical copy per catalogue card ID; one passive owner per status; explicit unequip rather than automatic expiry; event-bound reaction lifecycle; no target-bearing effects; provisional modifier/rank/cost/effect/loadout values. These require rules-owner decisions before any production adaptation. Do not expand scope to resolve them by guesswork.
+
+### Ownership and next gate
+
+- Keep CHAR-01–05 source paths under their recorded one-writer ownership; this review does not authorize overlapping edits.
+- Keep #42–#46 open until the owner reviews the provisional vocabulary, mappings, numerical bounds, card lifecycle and simplifications.
+- Any source follow-up should be a narrowly scoped revision against the two review items above, with exact path ownership agreed before editing. No new feature or production integration is authorized by this audit.
