@@ -1984,3 +1984,16 @@ Review hardened state validation (token/status keys, zone-category constraints, 
 **Scope boundary:** the resolver intentionally supports only action public-score/token/status-clear effects, passive reversible public-status effects, and reaction public-score/token effects. There are no target-based effects or hidden-information APIs. The old callback-based card helper remains unchanged; no production or runtime authority is implied.
 
 **Owner decisions still open:** confirm action windows, cost semantics, reaction event timing, passive restoration semantics, public status list and all numeric/timing values. All remain provisional. CHAR-05 cross-catalog regression/rules inventory is the next CHAR lane.
+## CHAR-05 — autonomous driver pickup — 2027-01-02
+
+**Driver:** ChatGPT (Easel sandbox only). **Ticket:** [#46](https://github.com/OperationsResearchBit/Ink-Drafts/issues/46). **Status:** integration tests and command/documentation updates in progress; no completion claimed.
+
+### Exact write allowlist
+
+- `sandbox/formation-clash-rules/tests/character-systems.integration.test.js`
+- `sandbox/formation-clash-rules/package.json` — add only the four CHAR module/test files to the existing syntax-check command; preserve all existing checks/scripts.
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` — consolidated provisional number/effect/timing inventory and validation record.
+
+**Guardrail check:** PASS for fictional personality, declarative card and abstract public-score/token/status lifecycle integration only. No operational doctrine, real-world roles, weapons, injury/medical treatment, scouting or hidden-opponent information. No Ink-Skirmish runtime, server, deployment, player data, README or public Wiki changes.
+
+**Dependencies:** CHAR-01–04 files are committed and separately owned; this ticket only adds a new integration test file, minimally extends package syntax checks and updates the shared rules inventory. No existing module is edited.
