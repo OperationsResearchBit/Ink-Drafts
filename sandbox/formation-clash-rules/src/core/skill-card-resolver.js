@@ -96,15 +96,18 @@ function validateState(state) {
   }
   if (new Set(allIds).size !== allIds.length) throw new RangeError("a physical card ID cannot occupy multiple zones");
   if (!Array.isArray(state.armedReactions)) throw new TypeError("armedReactions must be an array");
+  const armedCardIds = [];
   for (const reaction of state.armedReactions) {
     exactKeys(reaction, ["cardId", "eventId"], "armed reaction");
     assertId(reaction.cardId, "armed reaction cardId");
     assertId(reaction.eventId, "armed reaction eventId");
+    armedCardIds.push(reaction.cardId);
     const card = getSkillCard(reaction.cardId);
     if (!card || card.category !== "reaction" || !state.zones.field.includes(reaction.cardId)) {
       throw new RangeError("armed reaction must refer to a reaction card in the field");
     }
   }
+  if (new Set(armedCardIds).size !== armedCardIds.length) throw new RangeError("a reaction card can only be armed once");
   assertUniqueStrings(state.processedCommandIds, "processedCommandIds");
   assertUniqueStrings(state.processedEventIds, "processedEventIds");
   if (!Array.isArray(state.activePassives)) throw new TypeError("activePassives must be an array");
@@ -310,7 +313,7 @@ export function resolvePublicScoreEvent(state, command = {}) {
  */
 export function unequipSkillCard(state, command = {}) {
   validateState(state);
-  exactKeys(command, ["ownerId", "cardId", "commandId"], [], "unequip command");
+  exactKeys(command, ["ownerId", "cardId", "commandId"], "unequip command");
   const { ownerId, cardId, commandId } = command;
   assertId(ownerId, "ownerId");
   assertId(cardId, "cardId");
