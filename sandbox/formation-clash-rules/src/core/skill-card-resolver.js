@@ -4,7 +4,7 @@ const TOKEN_KEYS = Object.freeze(["reroll", "palette"]);
 const STATUS_KEYS = Object.freeze(["inspired", "uncertain", "celebrated"]);
 const STATE_KEYS = Object.freeze([
   "ownerId", "resources", "publicScore", "tokens", "statuses", "zones",
-  "activePassives", "processedCommandIds", "processedEventIds",
+  "activePassives", "armedReactions", "processedCommandIds", "processedEventIds",
 ]);
 
 function isRecord(value) {
@@ -57,6 +57,7 @@ function cloneState(state) {
       discard: [...state.zones.discard],
     },
     activePassives: state.activePassives.map(effect => ({ ...effect })),
+    armedReactions: (state.armedReactions ?? []).map(reaction => ({ ...reaction })),
     processedCommandIds: [...state.processedCommandIds],
     processedEventIds: [...state.processedEventIds],
   };
@@ -94,6 +95,16 @@ function validateState(state) {
     }
   }
   if (new Set(allIds).size !== allIds.length) throw new RangeError("a physical card ID cannot occupy multiple zones");
+  if (!Array.isArray(state.armedReactions)) throw new TypeError("armedReactions must be an array");
+  for (const reaction of state.armedReactions) {
+    exactKeys(reaction, ["cardId", "eventId"], "armed reaction");
+    assertId(reaction.cardId, "armed reaction cardId");
+    assertId(reaction.eventId, "armed reaction eventId");
+    const card = getSkillCard(reaction.cardId);
+    if (!card || card.category !== "reaction" || !state.zones.field.includes(reaction.cardId)) {
+      throw new RangeError("armed reaction must refer to a reaction card in the field");
+    }
+  }
   assertUniqueStrings(state.processedCommandIds, "processedCommandIds");
   assertUniqueStrings(state.processedEventIds, "processedEventIds");
   if (!Array.isArray(state.activePassives)) throw new TypeError("activePassives must be an array");
@@ -114,6 +125,9 @@ function validateState(state) {
     const card = getSkillCard(cardId);
     if (card.category === "passive" && !state.activePassives.some(active => active.cardId === cardId)) {
       throw new RangeError("equipped passive is missing its active effect record");
+    }
+    if (card.category === "reaction" && !state.armedReactions.some(active => active.cardId === cardId)) {
+      throw new RangeError("reaction card in field is missing its event binding");
     }
   }
   for (const active of state.activePassives) {
@@ -188,6 +202,7 @@ export function createSkillCardState({
     },
     zones: { hand: [...hand], field: [], discard: [] },
     activePassives: [],
+    armedReactions: [],
     processedCommandIds: [],
     processedEventIds: [],
   };
@@ -199,21 +214,23 @@ export function createSkillCardState({
  * Play a declarative card from hand. The input snapshot is never mutated.
  * A repeated command ID returns the original state as a successful no-op.
  */
-export function resolveSkillCardPlay(state, {
-  ownerId,
-  cardId,
-  commandId,
-  window = "main",
-} = {}) {
+export function resolveSkillCardPlay(state, command = {}) {
   validateState(state);
+  exactKeys(command, ["ownerId", "cardId", "commandId"], ["window", "publicEventId"], "play command");
+  const { ownerId, cardId, commandId, window = "main", publicEventId } = command;
   assertId(ownerId, "ownerId");
   assertId(cardId, "cardId");
   assertId(commandId, "commandId");
   if (ownerId !== state.ownerId) return result(false, state, "owner_mismatch");
   if (state.processedCommandIds.includes(commandId)) return result(true, state, null, true);
-  if (window !== "main") return result(false, state, "invalid_play_window");
   const card = getSkillCard(cardId);
   if (!card) return result(false, state, "unknown_card");
+  if (card.category === "reaction") {
+    if (window !== "before_public_score" || typeof publicEventId !== "string" || !publicEventId.trim() || publicEventId !== publicEventId.trim()) return result(false, state, "invalid_play_window");
+    if (state.processedEventIds.includes(publicEventId)) return result(false, state, "event_already_processed");
+  } else if (window !== "main" || publicEventId !== undefined) {
+    return result(false, state, "invalid_play_window");
+  }
   if (!state.zones.hand.includes(cardId)) return result(false, state, "card_not_in_hand");
   if (state.resources.action < card.cost) return result(false, state, "insufficient_action");
 
@@ -245,6 +262,7 @@ export function resolveSkillCardPlay(state, {
           throw new RangeError("reaction cards may only adjust public score or grant a token");
         }
       }
+      draft.armedReactions.push({ cardId, eventId: publicEventId });
       draft.zones.field.push(cardId);
     } else {
       throw new RangeError("unsupported card category");
@@ -259,25 +277,27 @@ export function resolveSkillCardPlay(state, {
 /**
  * Resolve one public score event and consume every armed reaction exactly once.
  */
-export function resolvePublicScoreEvent(state, { eventId, scoreDelta = 0 } = {}) {
+export function resolvePublicScoreEvent(state, command = {}) {
   validateState(state);
+  exactKeys(command, ["eventId"], ["scoreDelta"], "public score event");
+  const { eventId, scoreDelta = 0 } = command;
   assertId(eventId, "eventId");
   if (!Number.isSafeInteger(scoreDelta)) throw new RangeError("scoreDelta must be a safe integer");
   if (state.processedEventIds.includes(eventId)) return result(true, state, null, true);
 
   const draft = cloneState(state);
-  const nextScore = draft.publicScore + scoreDelta;
-  if (!Number.isSafeInteger(nextScore)) return result(false, state, "score_overflow");
-  draft.publicScore = nextScore;
-
   try {
-    const reactions = draft.zones.field.filter(cardId => getSkillCard(cardId)?.category === "reaction");
-    for (const cardId of reactions) {
-      const card = getSkillCard(cardId);
+    const reactions = draft.armedReactions.filter(reaction => reaction.eventId === eventId);
+    for (const reaction of reactions) {
+      const card = getSkillCard(reaction.cardId);
       for (const effect of card.effects) applyEffect(draft, effect);
-      draft.zones.field = draft.zones.field.filter(id => id !== cardId);
-      draft.zones.discard.push(cardId);
+      draft.zones.field = draft.zones.field.filter(id => id !== reaction.cardId);
+      draft.zones.discard.push(reaction.cardId);
     }
+    draft.armedReactions = draft.armedReactions.filter(reaction => reaction.eventId !== eventId);
+    const nextScore = draft.publicScore + scoreDelta;
+    if (!Number.isSafeInteger(nextScore)) throw new RangeError("score_overflow");
+    draft.publicScore = nextScore;
     draft.processedEventIds.push(eventId);
     return result(true, finalize(draft));
   } catch (error) {
@@ -288,8 +308,10 @@ export function resolvePublicScoreEvent(state, { eventId, scoreDelta = 0 } = {})
 /**
  * Remove a passive card and restore the public status value it replaced.
  */
-export function unequipSkillCard(state, { ownerId, cardId, commandId } = {}) {
+export function unequipSkillCard(state, command = {}) {
   validateState(state);
+  exactKeys(command, ["ownerId", "cardId", "commandId"], [], "unequip command");
+  const { ownerId, cardId, commandId } = command;
   assertId(ownerId, "ownerId");
   assertId(cardId, "cardId");
   assertId(commandId, "commandId");
