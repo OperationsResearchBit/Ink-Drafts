@@ -1907,3 +1907,31 @@ An initial mapping gave two personality traits the same affinity to a single car
 **Dependencies:** CHAR-02 #43 schema/catalog and CHAR-03 #44 immutable loadout resolution are committed. Existing `tactics-cards.js` remains untouched; its callback-based effect path is legacy/provisional and is not reused as a declarative resolver. Issue #5's general state validator remains separate.
 
 **Acceptance plan:** immutable validated state snapshots; ownership/hand/field/window/cost checks; atomic draft resolution; action/passive/reaction lifecycle; reversible passive status; one-shot reaction expiry on next public score event; idempotent command/event IDs; no hidden-state access. Test invalid state/target, insufficient cost, replay, effect failures, passive removal, reaction consumption and event idempotency.
+## CHAR-01 / CHAR-02 / CHAR-03 — native CI and independent review — 2027-01-02
+
+**Status:** Full sandbox CI is now green. GitHub Actions run [#64](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273069566) ran the repository workflow on **Node 24.24.0**; syntax check passed and **68/68 tests passed, 0 failed**. This is a native CI run, distinct from the earlier isolated harness results.
+
+### Corrections found by actual CI and source review
+
+- **CHAR-01 / #42:** CI caught a strict-mode test defect in the frozen-catalog mutation test. Direct assignment to a frozen record threw before the test could assert the result. Changed the test to assert the expected `TypeError` explicitly. [Commit 6cf830e](https://github.com/OperationsResearchBit/Ink-Drafts/commit/6cf830e79fa49b15fdaa8dedcd456f894f4b058d).
+- **CHAR-02 / #43:** independent source review found that `Array.prototype.map()` skips sparse array holes, so malformed sparse tag/effect arrays could evade element validation. Replaced with `Array.from()` and added sparse-array tests. Added a 64-character card-ID bound and overlength test. [Schema commit 5ae2234](https://github.com/OperationsResearchBit/Ink-Drafts/commit/5ae22341fd956bb9cf240a09f1b4999b7e83d8ea); [test commit f2d1cdc](https://github.com/OperationsResearchBit/Ink-Drafts/commit/f2d1cdc49c59d9e5312f9bbbaf4690026b1f115b); [rules inventory commit 90fbfd8](https://github.com/OperationsResearchBit/Ink-Drafts/commit/90fbfd8ceedd16f21f1d539c871bb5f7e0725027). The frozen-catalog mutation test was also corrected to expect strict-mode `TypeError`: [commit 19eeb3e](https://github.com/OperationsResearchBit/Ink-Drafts/commit/19eeb3e0b49eaeb132afe08b867ab7b43b751a8a).
+- **CHAR-03 / #44:** independent CI review caught a mismatched single-trait fixture. `curious-cartographer` has both `curious` and `adaptable`; `second-draft` has the `adaptability` tag, so the implementation correctly found two matches while the test expected one. The mapping/test were revised; the latest test expects the single `adaptable` match. The implementation's rank affinity is explicitly display-only with `competitivePowerImpact: false`.
+
+### Current CI evidence
+
+- Run #64: [Formation Clash Sandbox — success](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273069566). Node 24.24.0; syntax check success; **68 tests, 68 pass, 0 fail**.
+- Earlier runs #56–#62 failed on the strict-mode and single-match test defects above. Those failures were not hidden; each was traced to its exact failing test and corrected before the green run.
+- Current main at the time of this register update: `ed8d4c98d3b35a246b31fc99f5ca06e25a986773`. The three issue records #42/#43/#44 now include their correction/validation notes.
+
+### Independent product/quality disposition
+
+- CHAR-01: model/catalog behavior is coherent, immutable and explicit; all modifier policies and numeric ranges remain provisional pending owner approval.
+- CHAR-02: declarative descriptors are intentionally not executable. Dense array validation, strict key checks, bounded fields and explicit timing metadata improve robustness. The five-card sample set is still illustrative, not a complete playable lifecycle.
+- CHAR-03: trait-to-tag affinity is deterministic and explainable. Its display-only/non-competitive behavior avoids a power advantage but means it does not yet change actual card effects; owner must explicitly approve that interpretation before it is treated as final game design.
+- No bot attribution is inferred from commit author alone. #44 work was reviewed from the actual source/tests and CI evidence; no generic 'complete' label is accepted in place of that evidence.
+
+### Next dependency
+
+CHAR-04 / [#45](https://github.com/OperationsResearchBit/Ink-Drafts/issues/45) is the next resolver task. It depends on #43 and consumes #44 output where appropriate. Before first edit, record the exact resolver/test/rules paths in EASEL-2 and keep the implementation sandbox-only, deterministic and failure-atomic. Do not connect these descriptors to existing combat, hidden-information, real-world tactical or production runtime systems. CHAR-05 / #46 remains the cross-catalog integration/validation lane after #45.
+
+**Scope confirmation:** all changes in this pass stayed within the previously recorded CHAR-01/02/03 allowlists and the central register. No existing combat/card modules, package scripts, runtime, server, deployment, telemetry, root README or public Wiki files were modified.
