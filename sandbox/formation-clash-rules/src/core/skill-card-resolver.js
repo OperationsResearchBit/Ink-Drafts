@@ -17,9 +17,10 @@ function exactKeys(value, keys, label, optional = []) {
   if (!isRecord(value)) throw new TypeError(`${label} must be a plain object`);
   const actual = Object.keys(value);
   const allowed = new Set([...keys, ...optional]);
-  if (keys.some(key => !Object.hasOwn(value, key)) || actual.some(key => !allowed.has(key))) {
-    throw new TypeError(`${label} contains missing or unsupported fields`);
-  }
+  const missing = keys.filter(key => !Object.hasOwn(value, key));
+  const unsupported = actual.filter(key => !allowed.has(key));
+  if (missing.length) throw new TypeError(`${label} is missing required fields: ${missing.join(", ")}`);
+  if (unsupported.length) throw new TypeError(`${label} contains unsupported field: ${unsupported.join(", ")}`);
 }
 function assertId(value, label) {
   if (typeof value !== "string" || !value.trim() || value !== value.trim()) {
