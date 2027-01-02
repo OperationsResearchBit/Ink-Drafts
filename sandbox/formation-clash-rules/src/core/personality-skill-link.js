@@ -87,6 +87,8 @@ function resolveCard(cardId, personality) {
     baseRank: card.rank,
     effectiveRank,
     rankAdjustment,
+    rankUse: "display_only",
+    competitivePowerImpact: false,
     matchedTraits: Object.freeze(matches),
     explanation: matches.length
       ? `+1 rank: ${matches.map(match => match.trait).join(", ")} matches ${card.skillTags.join(", ")}.`
@@ -98,7 +100,16 @@ function resolveCard(cardId, personality) {
  * Resolve either a named preset or a caller-supplied card ID list.
  * Empty caller-supplied loadouts are valid. Duplicate/unknown IDs are rejected.
  */
-export function resolveSkillLoadout({ personalityId, presetId, cardIds } = {}) {
+export function resolveSkillLoadout(input = {}) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new TypeError("loadout request must be an object");
+  }
+  for (const key of Object.keys(input)) {
+    if (!["personalityId", "presetId", "cardIds"].includes(key)) {
+      throw new TypeError(`unknown loadout request field: ${key}`);
+    }
+  }
+  const { personalityId, presetId, cardIds } = input;
   assertIdentifier(personalityId, "personality id");
   const personality = getPersonality(personalityId);
   if (!personality) throw new RangeError(`unknown personality id: ${personalityId}`);
