@@ -194,7 +194,7 @@ The schema requires the timing triple associated with the category; unsupported 
 - `set_status`: set one public fictional status (`inspired`, `uncertain`, `celebrated`).
 - `clear_status`: clear one of those same public fictional statuses.
 
-Unknown effect kinds, unknown token/status values, malformed descriptor keys and unsupported fields are rejected. There are no arbitrary functions, callback strings, hidden-information effects, combat or injury effects, scouting, medical treatment, real-world supplies, formations or operational orders.
+Unknown effect kinds, unknown token/status values, malformed descriptor keys and unsupported fields are rejected. There are no arbitrary functions, callback strings, hidden-information effects, combat or injury effects, scouting, medical treatment, real-world supplies, formations or operational orders. Card IDs are limited to 64 lowercase kebab-case characters. Skill-tag and effect arrays are validated densely, so sparse JavaScript arrays cannot skip element validation.
 
 ### Sample catalogue
 
