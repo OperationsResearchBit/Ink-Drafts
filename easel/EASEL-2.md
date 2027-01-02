@@ -1997,3 +1997,20 @@ Review hardened state validation (token/status keys, zone-category constraints, 
 **Guardrail check:** PASS for fictional personality, declarative card and abstract public-score/token/status lifecycle integration only. No operational doctrine, real-world roles, weapons, injury/medical treatment, scouting or hidden-opponent information. No Ink-Skirmish runtime, server, deployment, player data, README or public Wiki changes.
 
 **Dependencies:** CHAR-01–04 files are committed and separately owned; this ticket only adds a new integration test file, minimally extends package syntax checks and updates the shared rules inventory. No existing module is edited.
+## CHAR-05 — cross-catalog integration and validation — 2027-01-02
+
+**Driver:** ChatGPT (Easel sandbox only). **Ticket:** [#46](https://github.com/OperationsResearchBit/Ink-Drafts/issues/46). **Status:** integration alignment in progress; no completion claim.
+
+### Exact write allowlist
+
+- `sandbox/formation-clash-rules/tests/character-systems.integration.test.js`
+- `sandbox/formation-clash-rules/package.json`
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` for the narrow CHAR inventory only.
+
+**One-writer boundary:** do not edit CHAR-01/02/03/04 implementation modules or their focused test files. This lane owns only the cross-module integration test, sandbox syntax/test script list and provisional cross-system inventory.
+
+### Guardrail / validation plan
+
+Fictional public score, harmless tokens and public status flags only. Test catalogue composition, loadout resolution, action/passive/reaction lifecycle, failure atomicity, duplicate command/event behavior and immutable records. Reactions must be explicitly armed in the `before_public_score` window and bound to one event ID; do not relax CHAR-04 to trigger all reactions on any next event. No hidden-information or combat/tactical effects, production integration or player data.
+
+Update `npm run check` to syntax-check the new CHAR modules and focused/integration test files; `npm test` already uses Node's built-in test runner and auto-discovers `*.test.js`. Record exact Actions run, Node version, pass/fail count, and owner decisions separately. All numerical values remain provisional.
