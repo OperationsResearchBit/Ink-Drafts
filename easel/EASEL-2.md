@@ -2184,3 +2184,17 @@ Created seven scoped tickets in Ink-Drafts from the independent discovery/growth
 - **Reject as a goal:** “Top 10 on GitHub” is not a useful near-term acceptance metric. Prefer verified visits-to-first-match, completed first matches, return play, issue quality and contributor activation.
 
 **Ticket creation only:** no implementation or external publication was performed.
+## GROW-01–07 execution allowlist — 2027-01-02
+
+ChatGPT is authorized to create source-grounded Easel audit/draft artifacts only under `easel/drafts/59-growth-discovery/`. Exact paths:
+
+- `README.md` — index, findings and status.
+- `GROW-01-REPOSITORY-METADATA.md` — description/topic audit and owner settings handoff.
+- `GROW-02-SOCIAL-PREVIEW-BRIEF.md` — creative brief and asset specification; any generated draft image stored in this directory.
+- `GROW-03-FIRST-MATCH-ONBOARDING.md` — current entry-flow audit and tutorial draft.
+- `GROW-04-BOT-VARIETY-AUDIT.md` — source-grounded behavior review and test matrix.
+- `GROW-05-SHAREABLE-DEMO-STORYBOARD.md` — authentic footage storyboard/capture plan.
+- `GROW-06-COMMUNITY-LAUNCH-KIT.md` — channel-specific draft copy and rules checklist.
+- `GROW-07-README-WIKI-CONTRIBUTOR-AUDIT.md` — README/Wiki/contributor review and edit drafts.
+
+One writer per path. No edits to Ink-Skirmish runtime, repository settings, root README, public Wiki, server, deployment or external community accounts. Repository metadata changes require owner-authorized settings access; public README/Wiki changes remain Grok/owner-owned. Runtime onboarding/bot changes, if later desired, require separate exact runtime path authorization and owner assignment.
