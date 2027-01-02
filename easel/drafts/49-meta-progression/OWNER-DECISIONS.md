@@ -99,3 +99,14 @@ Record each category independently. A passing unit suite or CSS breakpoint asser
 - [#15 Trophy Road](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/15)
 
 **Important:** these four issues are backlog handoffs only. They are not marked Ready for Ship and do not authorize runtime paths. Ship Claude must inspect current runtime source and retained work, then record exact task/path permissions and validation scope in EASEL-2 before the first runtime edit.
+## Verified current runtime baseline
+
+See the [read-only Ship source audit](SHIP-SOURCE-AUDIT.md), pinned to Ink-Skirmish main SHA `44986c30a6becccc720695442d7dc21df189558a`. The owner decisions should account for these current facts:
+
+- Existing Army access/selection is gated after **3 finished matches** (`ARMY_GAMES = 3`); the destination can remain visible with a truthful training-lock/preview state. Changing this gate requires owner approval.
+- Four short tutorial lessons already exist. The final lesson copy currently conflates XP and ladder; the current ranked code separates them. Correct the copy as part of onboarding integration.
+- Home currently exposes separate Campaign, Learn to play, Quick play/5v5 friends and Army entries; Player vs is a separate ranked path in the non-5v5 home flow. Battle routing must preserve mode semantics.
+- Campaign already has four Classic missions and an eight-chapter Story set with separate save keys. Preserve both.
+- Server match results already include authoritative outcome, coins, XP, bonuses, achievements and ladder updates. Reuse these; verify persistence/retry semantics before adding rewards or claiming stronger idempotency.
+- Cosmetics, awards and account/recovery panes already exist. Studio/Folio should reorganize existing controls, not create duplicate catalogs or expose recovery secrets.
+- Server-side ranked Elo and public standings already exist and are covered by tests. Trophy Road is the missing distinct milestone layer; it needs its own approved progression measure and reward rules, not another rating model.
