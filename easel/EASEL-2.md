@@ -1823,3 +1823,19 @@ Independent review found and corrected two real quality issues before delivery: 
 **Owner decisions still open:** approve or revise the six trait labels, three modifier keys, per-record range 0–2 and the additive/capped/exclusive semantics. These remain provisional. No tactical, military, medical, scouting or operational modifiers were added.
 
 **Scope:** only the pre-recorded CHAR-01 allowlist was changed. No existing skill/card/character resolver modules, runtime, server, deployment, telemetry, README or public Wiki files were modified. CHAR-02–05 remain separate, disjoint tasks.
+## CHAR-02 — autonomous driver pickup — 2027-01-02
+
+**Driver:** ChatGPT (Easel sandbox only). **Ticket:** [#43](https://github.com/OperationsResearchBit/Ink-Drafts/issues/43). **Status:** implementation in progress; no completion claimed.
+
+### Exact write allowlist
+
+- `sandbox/formation-clash-rules/src/core/skill-card.js`
+- `sandbox/formation-clash-rules/src/core/skill-cards-catalog.js`
+- `sandbox/formation-clash-rules/tests/skill-card.test.js`
+- `sandbox/formation-clash-rules/RULES-AND-ASSUMPTIONS.md` for a narrow provisional skill-card inventory only.
+
+**Guardrail check:** PASS only for fictional abstract board-game effects: public score adjustments, harmless game-only tokens and public fictional status flags. Exclude the supplied real-world-themed names/effects, weapons, marksmanship, assault, scouting/reconnaissance, hidden-opponent reveal, combat injury/recovery, medical treatment, real-world supplies, formations and operational orders. No arbitrary callbacks, direct state mutation or hidden-information bypass. No production integration or external dependencies.
+
+**Dependencies / ownership:** #43 owns the schema/catalog and focused tests; #42's personality model/catalog files remain untouched. #44 owns the separate personality-to-skill link; #45 owns lifecycle resolver. #43 records descriptors only and must not implement runtime effect execution.
+
+**Acceptance plan:** validate exact fields, stable IDs, skill tags, rank, category, cost, duration/trigger/removal metadata and declarative effect descriptors; reject unknown kinds/extra fields/malformed values; freeze nested data and catalog lookups; test timing/removal metadata and provisional value boundaries.
