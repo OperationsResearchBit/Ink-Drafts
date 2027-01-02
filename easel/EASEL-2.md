@@ -2261,3 +2261,17 @@ The remaining limitations are already documented and should stay visible: one ph
 - Keep CHAR-01–05 source paths under their recorded one-writer ownership; this review does not authorize overlapping edits.
 - Keep #42–#46 open until the owner reviews the provisional vocabulary, mappings, numerical bounds, card lifecycle and simplifications.
 - Any source follow-up should be a narrowly scoped revision against the two review items above, with exact path ownership agreed before editing. No new feature or production integration is authorized by this audit.
+
+## META Hub and Trophy Road — Ship implementation handoff — 2027-01-02
+
+**Status:** Sequenced handoff draft committed; not a runtime authorization or Ready-for-Ship ticket.
+
+- Added [SHIP-IMPLEMENTATION-HANDOFF.md](drafts/49-meta-progression/SHIP-IMPLEMENTATION-HANDOFF.md) in the META design pack. It converts META-01–05 into four ordered Ship slices: portrait Hub/navigation (P0), tutorial/campaign (P0), post-match/result progress (P0), then Trophy Road (P1).
+- The handoff preserves the core product invariant: one persistent dominant Battle CTA; one promoted next milestone; Battle → readable result → guaranteed progress → Battle. Trophy Road milestones remain separate from competitive rating.
+- It explicitly defers team-play expansion, collection/personality implementation pending CHAR/SKILL contracts, duplicate/shard economy and chests. It prohibits invented thresholds, currencies, rating rules or unapproved reward delivery.
+- Each slice has acceptance criteria and explicit owner/rules/server blockers. Before runtime work, Ship must inspect source and record exact runtime file/path allowlists in EASEL-2, and the corresponding ticket must be added to Ink-Skirmish quality/easel/READY.md. Ship owns runtime code; Easel owns design/spec review.
+- No Ink-Skirmish runtime, server, deployment, READY.md, README or public Wiki files were changed. No Ship ticket was marked ready and no implementation was claimed.
+
+### Next gate
+
+Product/rules owner approval is required for the first-session lesson/eligibility sequence and the authoritative match-result/reward contract. Trophy Road additionally needs rating, placement, party and reset decisions. Once the relevant decisions are approved, convert only the first slice into an exact-path Ship ticket; do not release all four slices as an unsequenced bundle.
