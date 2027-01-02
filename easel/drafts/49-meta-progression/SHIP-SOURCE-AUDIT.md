@@ -71,3 +71,11 @@ Ship must pick the minimal actual files after checking current `main`, retained 
 ## Review conclusion
 
 The runtime already has meaningful foundations for tutorial, campaign, Army unlock, cosmetic customization, awards, match results and ranked standings. The new work is chiefly an information-architecture integration and a distinct Trophy Road progression model—not a greenfield game shell. Ship should implement one vertical slice at a time, preserving existing save, wallet, queue, privacy and rating behavior. No runtime changes or tests were made in this audit.
+## CI baseline for the inspected runtime SHA
+
+For the inspected Ink-Skirmish `main` commit `44986c30a6becccc720695442d7dc21df189558a`, GitHub Actions reports:
+
+- [Server tests](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53277985558): success.
+- [Deploy to itch.io](https://github.com/OperationsResearchBit/Ink-Skirmish/actions/runs/53277985486): success.
+
+This is baseline CI for the existing commit, not proof that the proposed META UI is implemented, visually correct, or tested on devices. The separate `node quality/easel/test.js` guard is tracked independently in [Ink-Skirmish #11](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/11); a green Server tests workflow alone does not satisfy that same-SHA release gate.
