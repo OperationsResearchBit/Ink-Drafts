@@ -104,3 +104,23 @@ For each slice, report separately: automated unit/integration tests; static/brow
 - [Post-match rewards](POST-MATCH-REWARDS-SPEC.md)
 - [Trophy Road/ladder](TROPHY-ROAD-LADDER-SPEC.md)
 - [Connected portrait prototype](prototype/README.md)
+## Source-reconciliation notes — 2027-01-02
+
+### Navigation model
+
+The [Home Hub spec](HOME-HUB-SPEC.md) now aligns with the prototype-backed five-destination model from META-11 (#57): **Army · Road · Battle · Studio · Folio**. Army owns collection/loadouts; Road owns Trophy Road and ranked presentation; Studio owns cosmetics; Folio owns profile/awards/settings; Battle owns the persistent primary action and the tutorial/campaign/match entry journey. Team is contextual, not a sixth persistent dock item in the first slice. Owner approval of this mapping and the precise Team entry point remain open; do not treat the recommendation as approved product policy.
+
+### Existing runtime systems to reuse
+
+- The current Ship campaign handoff records an eight-chapter implementation using a separate `inkCamp8` save key while preserving the original four Classic missions and `inkCamp`. META-02 must audit and reuse that implementation rather than create a second campaign or migrate Classic progress.
+- EAS-015 already covers Player vs / unranked Play Now separation and the public ladder. Its source audit records an existing server-side Elo ladder. META-04 must reconcile with EAS-015's current merged/live state and existing authoritative rating/read paths; it must not create a second rating engine or duplicate leaderboard.
+- The above are source/handoff findings to verify against current `main` before runtime edits. A design note or older implementation report is not proof of current deployed behavior.
+
+### Ship tickets created in Ink-Skirmish
+
+- [#12 Hub shell](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/12) — P0, blocked on owner approval of the navigation model and Team entry.
+- [#13 First-session tutorial/campaign](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/13) — P0, blocked on lesson/eligibility/card earn decisions; preserve Classic and `inkCamp8` independence.
+- [#14 Post-match result/progress](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/14) — P0, blocked on authoritative result and idempotent reward contract.
+- [#15 Trophy Road/ranked presentation](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/15) — P1, blocked on reward/rating/placement/party/reset decisions and EAS-015 reconciliation.
+
+These are runtime-owner backlog issues, not Ready-for-Ship entries or file-path permissions. Ship Claude retains implementation and test ownership. For each issue, inspect current source and retained work, propose an exact path allowlist, and record the assignment plus Ship notice in EASEL-2 before the first runtime edit.
