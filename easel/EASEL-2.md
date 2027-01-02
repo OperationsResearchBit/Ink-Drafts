@@ -2150,3 +2150,9 @@ Tickets #42–#46 remain open for owner/rules signoff. Green CI does not close p
 - Latest `RULES-AND-ASSUMPTIONS.md` readback includes the native run #91 confirmation; current blob SHA: `c674f0614d718a410700e8e127bfc425d5ea30ef`.
 - Latest code/test head remains `133d717e8674c8c0b5601a2ba670c1ecc5dfe7c3`, covered by native Actions run #91: 36 syntax checks and 102/102 tests pass on Node v24.24.0.
 - All CHAR-01–05 tickets remain open only for owner/rules approval and explicit product decisions. The implementation and native automated validation stages are complete; production integration is not part of this work.
+## CHAR-01–05 — final rules-inventory CI and register reconciliation — 2027-01-02
+
+- GitHub Actions [run #92](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273743677) completed successfully on the consolidated rules-inventory commit `a0fa3052b8c7531ff544cfc6b125221cd6507c92`; setup, Node-version verification, syntax check and test steps all succeeded.
+- Run #91 remains the latest full code/test head confirmation: Node v24.24.0, 36 syntax checks, 102/102 tests; run #92 confirms the updated rules inventory also passes the same workflow.
+- The only commits after run #92 are register-only updates; the CHAR source/test files remain the exact code/test head covered by run #91.
+- All #42–#46 issues remain open for rules-owner approval. This is the only remaining gate; implementation and native automated validation are complete within the sandbox.
