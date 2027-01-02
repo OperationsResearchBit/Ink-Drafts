@@ -2133,3 +2133,14 @@ Tickets #42–#46 remain open for owner/rules signoff. Green CI does not close p
 - The exact current-main commit then passed native Actions [run #91](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273687774): Node v24.24.0; all 36 syntax checks passed; **102/102 tests passed, 0 failed**.
 - This is the latest verified full-sandbox result after the final test cleanup. It supersedes earlier validation summaries and stale notes that native CI was outstanding.
 - Current main: `133d717e8674c8c0b5601a2ba670c1ecc5dfe7c3` at the time of this check. The central register itself is maintained separately and will receive the final head pointer in the next update.
+## CHAR-01–05 — latest current-head CI and final read-back — 2027-01-02
+
+**Latest native workflow:** GitHub Actions [run #91](https://github.com/OperationsResearchBit/Ink-Drafts/actions/runs/53273687774) completed successfully on current test/code head `133d717e8674c8c0b5601a2ba670c1ecc5dfe7c3`. Run #89 explicitly reported Node v24.24.0, 36/36 syntax checks and 102/102 tests; #91 confirms the final test cleanup still passes. No failed check is recorded.
+
+- `tests/character-systems.integration.test.js` latest blob SHA: `59c80cb29a92f12356183f15f839259b8132f0ee` (10 tests).
+- `package.json` retains 36 unique syntax-check commands and `npm test` = `node --test`.
+- `RULES-AND-ASSUMPTIONS.md` now inventories all provisional bounds and lifecycle rules; its latest blob SHA at this read-back: `1f54c47f14d914b81a22fe5fd218d5ecebc73bb1`.
+- All five CHAR issues #42–#46 remain open for owner/rules approval. CI is green, but no numeric value, trait mapping, card cost, timing or lifecycle rule is owner-approved by implication.
+- Latest branch head at this read-back: `826ae527fabedb3847ec9dcdddd74ccefb0e012a`.
+
+**Independent critique update:** the additional driver’s event-bound reaction design was retained after review because it is more precise than an unbound “next event” trigger. The final corrections include exact-key call order, unique armed reaction card validation, command fingerprints, tests for conflicting command IDs, and deduplicated syntax-check commands. No separate bot identity is recorded for the commits authored as `OperationsResearchBit`; do not attribute them to a named bot.
