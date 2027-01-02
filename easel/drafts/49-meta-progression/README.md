@@ -62,3 +62,5 @@ These are authored design drafts, not production specs, implemented features or 
 ## Ship implementation handoff
 
 The current Ship sequence and runtime backlog links are collected in [SHIP-IMPLEMENTATION-HANDOFF.md](SHIP-IMPLEMENTATION-HANDOFF.md). The working navigation model is Army · Road · Battle · Studio · Folio, pending owner approval. Ink-Skirmish implementation issues: [#12 Hub](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/12), [#13 tutorial/campaign](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/13), [#14 results/progress](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/14), [#15 Trophy Road](https://github.com/OperationsResearchBit/Ink-Skirmish/issues/15). These remain backlog items, not runtime authorization or Ready-for-Ship tickets.
+
+Before those runtime issues can move to Ready, use the [owner decision brief](OWNER-DECISIONS.md) to resolve the destination map, Battle routing, first-session eligibility, result/reward contract and Trophy Road rules. No numerical thresholds or reward policy are approved by the draft pack.
