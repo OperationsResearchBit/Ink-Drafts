@@ -4,7 +4,7 @@ const TOKEN_KEYS = Object.freeze(["reroll", "palette"]);
 const STATUS_KEYS = Object.freeze(["inspired", "uncertain", "celebrated"]);
 const STATE_KEYS = Object.freeze([
   "ownerId", "resources", "publicScore", "tokens", "statuses", "zones",
-  "activePassives", "armedReactions", "processedCommandIds", "processedEventIds",
+  "activePassives", "armedReactions", "processedCommandIds", "commandFingerprints", "processedEventIds",
 ]);
 
 function isRecord(value) {
@@ -59,6 +59,7 @@ function cloneState(state) {
     activePassives: state.activePassives.map(effect => ({ ...effect })),
     armedReactions: (state.armedReactions ?? []).map(reaction => ({ ...reaction })),
     processedCommandIds: [...state.processedCommandIds],
+    commandFingerprints: { ...state.commandFingerprints },
     processedEventIds: [...state.processedEventIds],
   };
 }
@@ -109,6 +110,16 @@ function validateState(state) {
   }
   if (new Set(armedCardIds).size !== armedCardIds.length) throw new RangeError("a reaction card can only be armed once");
   assertUniqueStrings(state.processedCommandIds, "processedCommandIds");
+  if (!isRecord(state.commandFingerprints)) throw new TypeError("commandFingerprints must be a plain object");
+  const fingerprintIds = Object.keys(state.commandFingerprints);
+  for (const id of fingerprintIds) {
+    assertId(id, "command fingerprint ID");
+    assertId(state.commandFingerprints[id], "command fingerprint");
+  }
+  if (fingerprintIds.length !== state.processedCommandIds.length ||
+      state.processedCommandIds.some(id => !Object.hasOwn(state.commandFingerprints, id))) {
+    throw new RangeError("command fingerprints must correspond one-to-one with processed command IDs");
+  }
   assertUniqueStrings(state.processedEventIds, "processedEventIds");
   if (!Array.isArray(state.activePassives)) throw new TypeError("activePassives must be an array");
   const activeStatuses = new Set();
@@ -164,8 +175,9 @@ function applyEffect(draft, effect) {
   throw new RangeError(`effect ${effect.kind} is not valid in this resolution window`);
 }
 
-function appendCommand(draft, commandId) {
+function appendCommand(draft, commandId, fingerprint) {
   draft.processedCommandIds.push(commandId);
+  draft.commandFingerprints[commandId] = fingerprint;
 }
 
 function finalize(draft) {
@@ -207,6 +219,7 @@ export function createSkillCardState({
     activePassives: [],
     armedReactions: [],
     processedCommandIds: [],
+    commandFingerprints: {},
     processedEventIds: [],
   };
   validateState(state);
@@ -225,7 +238,12 @@ export function resolveSkillCardPlay(state, command = {}) {
   assertId(cardId, "cardId");
   assertId(commandId, "commandId");
   if (ownerId !== state.ownerId) return result(false, state, "owner_mismatch");
-  if (state.processedCommandIds.includes(commandId)) return result(true, state, null, true);
+  const playFingerprint = `play:${cardId}:${window}:${publicEventId ?? ""}`;
+  if (state.processedCommandIds.includes(commandId)) {
+    return state.commandFingerprints[commandId] === playFingerprint
+      ? result(true, state, null, true)
+      : result(false, state, "command_id_conflict");
+  }
   const card = getSkillCard(cardId);
   if (!card) return result(false, state, "unknown_card");
   if (card.category === "reaction") {
@@ -270,7 +288,7 @@ export function resolveSkillCardPlay(state, command = {}) {
     } else {
       throw new RangeError("unsupported card category");
     }
-    appendCommand(draft, commandId);
+    appendCommand(draft, commandId, playFingerprint);
     return result(true, finalize(draft));
   } catch (error) {
     return result(false, state, error instanceof Error ? error.message : "effect_failed");
@@ -319,7 +337,12 @@ export function unequipSkillCard(state, command = {}) {
   assertId(cardId, "cardId");
   assertId(commandId, "commandId");
   if (ownerId !== state.ownerId) return result(false, state, "owner_mismatch");
-  if (state.processedCommandIds.includes(commandId)) return result(true, state, null, true);
+  const unequipFingerprint = `unequip:${cardId}`;
+  if (state.processedCommandIds.includes(commandId)) {
+    return state.commandFingerprints[commandId] === unequipFingerprint
+      ? result(true, state, null, true)
+      : result(false, state, "command_id_conflict");
+  }
   const card = getSkillCard(cardId);
   if (!card || card.category !== "passive") return result(false, state, "not_a_passive_card");
   if (!state.zones.field.includes(cardId)) return result(false, state, "passive_not_equipped");
@@ -331,6 +354,6 @@ export function unequipSkillCard(state, command = {}) {
   draft.activePassives = draft.activePassives.filter(active => active.cardId !== cardId);
   draft.zones.field = draft.zones.field.filter(id => id !== cardId);
   draft.zones.discard.push(cardId);
-  appendCommand(draft, commandId);
+  appendCommand(draft, commandId, unequipFingerprint);
   return result(true, finalize(draft));
 }
