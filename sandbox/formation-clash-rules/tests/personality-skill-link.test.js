@@ -54,8 +54,8 @@ test("a single trait match applies one provisional affinity rank", () => {
   assert.equal(entry.baseRank, 1);
   assert.equal(entry.effectiveRank, 2);
   assert.equal(entry.rankAdjustment, 1);
-  assert.deepEqual(entry.matchedTraits.map(match => match.trait), ["curious"]);
-  assert.match(entry.explanation, /curious/);
+  assert.deepEqual(entry.matchedTraits.map(match => match.trait), ["adaptable"]);
+  assert.match(entry.explanation, /adaptable/);
 });
 
 test("multiple matching traits are explained but do not stack rank bonuses", () => {
