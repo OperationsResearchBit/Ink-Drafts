@@ -13,15 +13,14 @@ function isRecord(value) {
   return prototype === Object.prototype || prototype === null;
 }
 
-function exactKeys(value, keys, label) {
+function exactKeys(value, keys, label, optional = []) {
   if (!isRecord(value)) throw new TypeError(`${label} must be a plain object`);
-  const actual = Object.keys(value).sort();
-  const expected = [...keys].sort();
-  if (actual.length !== expected.length || actual.some((key, index) => key !== expected[index])) {
-    throw new TypeError(`${label} must contain exactly: ${expected.join(", ")}`);
+  const actual = Object.keys(value);
+  const allowed = new Set([...keys, ...optional]);
+  if (keys.some(key => !Object.hasOwn(value, key)) || actual.some(key => !allowed.has(key))) {
+    throw new TypeError(`${label} contains missing or unsupported fields`);
   }
 }
-
 function assertId(value, label) {
   if (typeof value !== "string" || !value.trim() || value !== value.trim()) {
     throw new TypeError(`${label} must be a non-empty trimmed string`);
@@ -216,7 +215,7 @@ export function createSkillCardState({
  */
 export function resolveSkillCardPlay(state, command = {}) {
   validateState(state);
-  exactKeys(command, ["ownerId", "cardId", "commandId"], ["window", "publicEventId"], "play command");
+  exactKeys(command, ["ownerId", "cardId", "commandId"], "play command", ["window", "publicEventId"]);
   const { ownerId, cardId, commandId, window = "main", publicEventId } = command;
   assertId(ownerId, "ownerId");
   assertId(cardId, "cardId");
@@ -279,7 +278,7 @@ export function resolveSkillCardPlay(state, command = {}) {
  */
 export function resolvePublicScoreEvent(state, command = {}) {
   validateState(state);
-  exactKeys(command, ["eventId"], ["scoreDelta"], "public score event");
+  exactKeys(command, ["eventId"], "public score event", ["scoreDelta"]);
   const { eventId, scoreDelta = 0 } = command;
   assertId(eventId, "eventId");
   if (!Number.isSafeInteger(scoreDelta)) throw new RangeError("scoreDelta must be a safe integer");
